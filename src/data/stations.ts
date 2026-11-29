@@ -40,6 +40,16 @@ export const stations: Station[] = [
   { slug: "minamimachida", romaji: "Minami-machida Grandberry Park", lineColor: "#20A288", name: "南町田グランベリーパーク", kana: "みなみまちだぐらんべりーぱーく", lines: ["東急田園都市線"], lat: 35.5117, lng: 139.4707, blurb: "駅前の商業施設と鶴間公園がつながっている。" },
   { slug: "tsurukawa", romaji: "Tsurukawa", lineColor: "#2288CC", name: "鶴川", kana: "つるかわ", lines: ["小田急線"], lat: 35.5836, lng: 139.4817, blurb: "町田市の北東の住宅地。駅から先はバスや車で動く人が多い。" },
   { slug: "futakotamagawa", romaji: "Futako-tamagawa", lineColor: "#20A288", name: "二子玉川", kana: "ふたこたまがわ", lines: ["東急田園都市線", "東急大井町線"], lat: 35.6116, lng: 139.6266, blurb: "多摩川の河川敷と二子玉川公園が近い。犬の散歩をする人が多い街。" },
+  { slug: "kitasenju", romaji: "Kita-senju", lineColor: "#F15A22", name: "北千住", kana: "きたせんじゅ", lines: ["JR常磐線", "東京メトロ日比谷線", "東武スカイツリーライン"], lat: 35.7497, lng: 139.8049, blurb: "宿場町の名残がある商店街の街。荒川の河川敷も近い。" },
+  { slug: "ekoda", romaji: "Ekoda", lineColor: "#E8A31A", name: "江古田", kana: "えこだ", lines: ["西武池袋線"], lat: 35.7377, lng: 139.6728, blurb: "大学が集まる学生の街。駅のまわりに小さな店が多い。" },
+  { slug: "oshiage", romaji: "Oshiage", lineColor: "#8F76D6", name: "押上", kana: "おしあげ", lines: ["東京メトロ半蔵門線", "都営浅草線", "京成押上線"], lat: 35.7104, lng: 139.8132, blurb: "東京スカイツリーの最寄り駅。北十間川沿いが散歩しやすい。" },
+  { slug: "kuramae", romaji: "Kuramae", lineColor: "#E85298", name: "蔵前", kana: "くらまえ", lines: ["都営浅草線", "都営大江戸線"], lat: 35.7036, lng: 139.7908, blurb: "隅田川沿いの街。小さな工房やカフェが多い。" },
+  { slug: "kokuritsukyogijo", romaji: "Kokuritsu-kyogijo", lineColor: "#B6007A", name: "国立競技場", kana: "こくりつきょうぎじょう", lines: ["都営大江戸線"], lat: 35.6799, lng: 139.7146, blurb: "明治神宮外苑と明治公園の最寄り。" },
+  { slug: "kitasando", romaji: "Kita-sando", lineColor: "#9C5E31", name: "北参道", kana: "きたさんどう", lines: ["東京メトロ副都心線"], lat: 35.6782, lng: 139.7053, blurb: "千駄ヶ谷の住宅地。明治神宮の北参道の入口。" },
+  { slug: "hiroo", romaji: "Hiroo", lineColor: "#B5B5AC", name: "広尾", kana: "ひろお", lines: ["東京メトロ日比谷線"], lat: 35.6505, lng: 139.7222, blurb: "有栖川宮記念公園が近い。大使館の多い落ち着いた街。" },
+  { slug: "seisekisakuragaoka", romaji: "Seiseki-sakuragaoka", lineColor: "#DD0077", name: "聖蹟桜ヶ丘", kana: "せいせきさくらがおか", lines: ["京王線"], lat: 35.6508, lng: 139.4467, blurb: "多摩川と大栗川に挟まれた街。河川敷が散歩コース。" },
+  { slug: "toyosu", romaji: "Toyosu", lineColor: "#C1A470", name: "豊洲", kana: "とよす", lines: ["東京メトロ有楽町線", "ゆりかもめ"], lat: 35.6549, lng: 139.7963, blurb: "運河沿いの遊歩道と豊洲ぐるり公園がある湾岸の街。" },
+  { slug: "nishikasai", romaji: "Nishi-kasai", lineColor: "#009BBF", name: "西葛西", kana: "にしかさい", lines: ["東京メトロ東西線"], lat: 35.6646, lng: 139.8593, blurb: "葛西臨海公園や行船公園に近い住宅地。" },
 ];
 
 export const stationBySlug = (slug: string) => stations.find((s) => s.slug === slug);
