@@ -28,6 +28,18 @@ export const stations: Station[] = [
   { slug: "kamata", romaji: "Kamata", lineColor: "#00B2E5", name: "蒲田", kana: "かまた", lines: ["JR京浜東北線", "東急池上線", "東急多摩川線"], lat: 35.5626, lng: 139.7161, blurb: "大田区の中心。西口と東口で街の雰囲気が変わる。" },
   { slug: "machida", romaji: "Machida", lineColor: "#9ACD32", name: "町田", kana: "まちだ", lines: ["JR横浜線", "小田急線"], lat: 35.5421, lng: 139.4456, blurb: "JRと小田急の駅が少し離れている。乗り換えは歩いて数分。" },
   { slug: "shakujiikoen", romaji: "Shakujii-koen", lineColor: "#E8A31A", name: "石神井公園", kana: "しゃくじいこうえん", lines: ["西武池袋線"], lat: 35.7436, lng: 139.6066, blurb: "石神井公園の池のまわりは犬の散歩コースとして人気。" },
+  { slug: "hachiojiminamino", romaji: "Hachioji-minamino", lineColor: "#9ACD32", name: "八王子みなみ野", kana: "はちおうじみなみの", lines: ["JR横浜線"], lat: 35.6303, lng: 139.3336, blurb: "駅の西側に住宅地と緑地が広がる。車で来る人も多いエリア。" },
+  { slug: "shinkiba", romaji: "Shin-kiba", lineColor: "#C1A470", name: "新木場", kana: "しんきば", lines: ["東京メトロ有楽町線", "りんかい線", "JR京葉線"], lat: 35.6458, lng: 139.8266, blurb: "倉庫や木材の会社が多い街。夢の島公園が近い。" },
+  { slug: "kiyosumishirakawa", romaji: "Kiyosumi-shirakawa", lineColor: "#8F76D6", name: "清澄白河", kana: "きよすみしらかわ", lines: ["東京メトロ半蔵門線", "都営大江戸線"], lat: 35.682, lng: 139.7993, blurb: "コーヒーの店が多い下町。清澄庭園と木場公園が近い。" },
+  { slug: "morishita", romaji: "Morishita", lineColor: "#6CBB5A", name: "森下", kana: "もりした", lines: ["都営新宿線", "都営大江戸線"], lat: 35.688, lng: 139.7972, blurb: "清澄白河の隣駅。隅田川テラスまで歩いて行ける。" },
+  { slug: "monzennakacho", romaji: "Monzen-nakacho", lineColor: "#009BBF", name: "門前仲町", kana: "もんぜんなかちょう", lines: ["東京メトロ東西線", "都営大江戸線"], lat: 35.672, lng: 139.7963, blurb: "富岡八幡宮と深川不動堂の門前町。" },
+  { slug: "kameido", romaji: "Kameido", lineColor: "#FFD400", name: "亀戸", kana: "かめいど", lines: ["JR総武線", "東武亀戸線"], lat: 35.6974, lng: 139.8263, blurb: "亀戸天神の街。東口の先に亀戸中央公園がある。" },
+  { slug: "daishimae", romaji: "Daishimae", lineColor: "#0F6CC3", name: "大師前", kana: "だいしまえ", lines: ["東武大師線"], lat: 35.7783, lng: 139.7785, blurb: "西新井大師の最寄り駅。西新井駅から1駅。" },
+  { slug: "takenotsuka", romaji: "Takenotsuka", lineColor: "#0F6CC3", name: "竹ノ塚", kana: "たけのつか", lines: ["東武スカイツリーライン"], lat: 35.7944, lng: 139.7905, blurb: "足立区の北の住宅地。" },
+  { slug: "rokucho", romaji: "Rokucho", lineColor: "#E4007F", name: "六町", kana: "ろくちょう", lines: ["つくばエクスプレス"], lat: 35.7851, lng: 139.8213, blurb: "つくばエクスプレス沿線の住宅地。車で来る人も多い。" },
+  { slug: "minamimachida", romaji: "Minami-machida Grandberry Park", lineColor: "#20A288", name: "南町田グランベリーパーク", kana: "みなみまちだぐらんべりーぱーく", lines: ["東急田園都市線"], lat: 35.5117, lng: 139.4707, blurb: "駅前の商業施設と鶴間公園がつながっている。" },
+  { slug: "tsurukawa", romaji: "Tsurukawa", lineColor: "#2288CC", name: "鶴川", kana: "つるかわ", lines: ["小田急線"], lat: 35.5836, lng: 139.4817, blurb: "町田市の北東の住宅地。駅から先はバスや車で動く人が多い。" },
+  { slug: "futakotamagawa", romaji: "Futako-tamagawa", lineColor: "#20A288", name: "二子玉川", kana: "ふたこたまがわ", lines: ["東急田園都市線", "東急大井町線"], lat: 35.6116, lng: 139.6266, blurb: "多摩川の河川敷と二子玉川公園が近い。犬の散歩をする人が多い街。" },
 ];
 
 export const stationBySlug = (slug: string) => stations.find((s) => s.slug === slug);
