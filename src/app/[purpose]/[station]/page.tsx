@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     };
   }
   return {
-    title: `${st.name}駅の電源・Wi-Fiのある作業カフェ${n > 0 ? ` ${n}店` : ""}｜公式情報で確認`,
+    title: `${st.name}駅で勉強・作業できる電源カフェ${n > 0 ? ` ${n}店` : ""}｜公式情報で確認`,
     description: `${st.name}駅周辺で作業できるカフェを、電源・Wi-Fi・席数・営業時間を公式情報で確かめてまとめました。`,
     alternates: { canonical: `/${p.slug}/${st.slug}/` },
   };

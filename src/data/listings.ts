@@ -3010,6 +3010,48 @@ export const listings: Listing[] = [
     sources: [ { label: "loger cafe 公式（ぐるなび）", url: "https://r.gnavi.co.jp/9v1484600000/", official: true } ],
     note: "ビストロも兼ねたカフェ。昼から夜まで通しで開いている。", checkedAt: "2026-11-29",
   },
+  {
+    id: "jre-mall-cafe-yokohama", name: "JRE MALL Cafe（BECK'S COFFEE 併設）", kind: "cafe", station: "yokohama", purposes: ["work"],
+    lat: 35.4660, lng: 139.6223, address: "神奈川県横浜市西区高島2-16-1 JR横浜駅 中央北改札内",
+    access: "JR横浜駅 中央北改札の中（改札内）",
+    hours: "BECK'S COFFEE 7:00–21:00",
+    facts: [
+      { label: "Wi-Fi", value: "店内でWi-Fiが使える", src: 0 },
+      { label: "電源", value: "備え付けのコンセントで充電できる", src: 0 },
+      { label: "席", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "JRE MALL Cafe 公式ページ（JR東日本）", url: "https://shopping.jreast.co.jp/feature/F000-7750/mallcafe", official: true },
+      { label: "JR東日本 公式メディア（2025年8月更新）", url: "https://media.jreast.co.jp/articles/4366", official: true },
+    ],
+    note: "改札の中にあるので、きっぷか入場券が必要。電車の前後に少し作業したいときに。", checkedAt: "2026-11-29",
+  },
+  {
+    id: "247-coffee-roaster-yokohama", name: "24/7 coffee&roaster 横浜", kind: "cafe", station: "yokohama", purposes: ["work"],
+    lat: 35.4648, lng: 139.6232, address: "神奈川県横浜市西区高島2-16-1 ルミネ横浜店3F",
+    access: "横浜駅から100m（ルミネ横浜 3階）",
+    hours: "月〜金 10:00–21:00、土日祝 10:00–20:30（ルミネ横浜の休館日に準ずる）",
+    facts: [
+      { label: "席", value: "28席（テーブル席）", src: 0 },
+      { label: "Wi-Fi", value: "フリーWi-Fiなし", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [ { label: "24/7 coffee&roaster 横浜 公式 店舗ページ（ダイヤモンドダイニング）", url: "https://www.dd-holdings.jp/shops/247/yokohama", official: true } ],
+    note: "Wi-Fiはないので、読書やノートでの勉強向き。予約はできない。", checkedAt: "2026-11-29",
+  },
+  {
+    id: "mitsumoto-coffee-cial-yokohama", name: "三本珈琲店 CIAL横浜", kind: "cafe", station: "yokohama", purposes: ["work"],
+    lat: 35.4652, lng: 139.6215, address: "神奈川県横浜市西区南幸1-1-1 JR横浜タワー CIAL横浜 B2",
+    access: "JR横浜駅直結（CIAL横浜 地下2階）",
+    hours: "10:00–21:00",
+    facts: [
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [ { label: "CIAL横浜 公式 フロアガイド", url: "https://www.jryscc.co.jp/cial/yokohama/floorguide/detail.php?store_id=34", official: true } ],
+    note: "横浜の老舗ロースターが出している珈琲専門店。", checkedAt: "2026-11-29",
+  },
 ];
 
 export const listingById = (id: string) => listings.find((l) => l.id === id);
