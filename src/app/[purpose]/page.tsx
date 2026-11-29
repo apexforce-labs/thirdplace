@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const p = purposeBySlug((await params).purpose);
   if (!p) return {};
   const description = p.slug === "dog"
-    ? "犬と入れるカフェ・ランチを、店内OKかテラスのみか、犬用メニューの有無まで公式サイトで確かめて東京の駅ごとにまとめています。"
+    ? "犬と入れるカフェ・ランチを、店内OKかテラスのみか、犬用メニュー・駐車場まで、お店が出している情報で確かめて東京の駅ごとにまとめています。"
     : `${p.lead}電源やWi-Fiを公式情報で確かめたお店を、東京の駅ごとにまとめています。`;
-  return { title: p.slug === "dog" ? "東京で犬と入れるカフェ・ランチ｜公式サイトで確認" : `東京で${p.name}ならここ`, description, alternates: { canonical: `/${p.slug}/` } };
+  return { title: p.slug === "dog" ? "東京で犬と入れるカフェ・ランチ｜店内OK・テラスのみを駅ごとに" : `東京で${p.name}ならここ`, description, alternates: { canonical: `/${p.slug}/` } };
 }
 
 export default async function PurposePage({ params }: { params: Params }) {
@@ -30,7 +30,7 @@ export default async function PurposePage({ params }: { params: Params }) {
           <h1>{p.name}</h1>
           <p>
             {p.slug === "dog"
-              ? "店内に入れるか、テラス席だけか、犬用メニューがあるか。お店の公式サイトに書かれている犬連れのルールだけを載せています。"
+              ? "店内に入れるか、テラス席だけか、犬用メニューがあるか。お店の公式サイトや、お店が予約サイトに載せている店舗情報に書かれている犬連れのルールだけを、出典つきで載せています。"
               : `${p.lead}まずは電源・Wi-Fi・席数・営業時間を公式情報で確かめたお店を載せています。`}
           </p>
         </div>

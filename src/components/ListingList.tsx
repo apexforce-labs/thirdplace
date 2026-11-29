@@ -5,7 +5,7 @@ import { DOG_WHERE, dogMenuText, dogParkingText } from "@/lib/dog";
 const KIND: Record<Listing["kind"], string> = { cafe: "カフェ", lounge: "ラウンジ", coworking: "コワーキング" };
 const pickFact = (l: Listing, label: string) => l.facts.find((f) => f.label === label)?.value;
 
-export function ListingList({ items }: { items: Listing[] }) {
+export function ListingList({ items, start = 0 }: { items: Listing[]; start?: number }) {
   if (items.length === 0) {
     return (
       <p className="empty">
@@ -23,7 +23,7 @@ export function ListingList({ items }: { items: Listing[] }) {
         return (
           <li key={l.id}>
             <Link href={`/place/${l.id}/`} className="listing-card" id={`listing-${l.id}`}>
-              <span className="listing-no" aria-hidden>{i + 1}</span>
+              <span className="listing-no" aria-hidden>{start + i + 1}</span>
               <h3>{l.name}</h3>
               <p className="sub">{KIND[l.kind]}・{l.access}</p>
               <ul className="facts">

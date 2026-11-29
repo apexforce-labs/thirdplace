@@ -128,7 +128,7 @@ export function DogSummary({ items }: { items: Listing[] }) {
   const parking = items.filter((l) => l.dog?.parking === "own").length;
   const tiles = [
     { icon: "store" as const, tone: "lav", label: "掲載店", value: items.length },
-    { icon: "dog" as const, tone: "rose", label: "店内もOK", value: count("inside") },
+    { icon: "dog" as const, tone: "rose", label: "店内OK", value: count("inside") },
     { icon: "terrace" as const, tone: "mint", label: "テラスのみ", value: count("terrace") },
     { icon: "food" as const, tone: "sand", label: "犬ごはんあり", value: items.filter((l) => l.dog?.menu).length },
     { icon: "info" as const, tone: "lav", label: "お店の駐車場あり", value: parking },
