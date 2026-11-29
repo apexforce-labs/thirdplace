@@ -4,3 +4,28 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# 駅ページと内容が重なる記事は駅ページにまとめる（2026-11-29）
+[[redirects]]
+  from = "/articles/shibuya-power-wifi-cafe/*"
+  to = "/work/shibuya/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/shinjuku-power-wifi-cafe/*"
+  to = "/work/shinjuku/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/shibuya-power-wifi-cafe"
+  to = "/work/shibuya/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/shinjuku-power-wifi-cafe"
+  to = "/work/shinjuku/"
+  status = 301
+  force = true
