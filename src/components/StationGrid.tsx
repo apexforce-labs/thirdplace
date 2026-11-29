@@ -10,9 +10,9 @@ export function StationGrid({ only }: { only?: Purpose }) {
   const list = only ? [only] : readyPurposes;
   return (
     <div className="station-grid">
-      {stations.filter((s) => !only || stationSlugsFor(only.slug).includes(s.slug)).map((s) => (
+      {stations.filter((s) => list.some((p) => stationSlugsFor(p.slug).includes(s.slug))).map((s) => (
         <div key={s.slug} className="eki" style={{ "--line": s.lineColor } as CSSProperties}>
-          <Link href={`/${list[0].slug}/${s.slug}/`} className="plate">
+          <Link href={`/${list.find((p) => stationSlugsFor(p.slug).includes(s.slug))!.slug}/${s.slug}/`} className="plate">
             <span className="kana">{s.kana}</span>
             <span className="kanji">{s.name}</span>
             <span className="romaji">{s.romaji}</span>

@@ -7,6 +7,7 @@ import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import type { PurposeSlug } from "@/lib/types";
 import { ListingList } from "@/components/ListingList";
 import { ListingMap } from "@/components/ListingMap";
+import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
 
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const n = listingsByStation(st.slug, p.slug as PurposeSlug).length;
   if (p.slug === "dog") {
     return {
-      title: `${st.name}駅で犬と入れるカフェ・ランチ ${n}店｜犬OKを公式サイトで確認`,
-      description: `${st.name}駅の近くで犬連れOKのお店を、店内OKかテラスのみか、犬用メニューの有無まで公式サイトで確かめてまとめました。`,
+      title: `${st.name}駅で犬と入れるカフェ・ランチ ${n}店｜店内OK・テラスのみを確認`,
+      description: `${st.name}駅の近くで犬連れOKのお店を、店内OKかテラスのみか、犬用メニュー・駐車場まで、お店が出している情報で確かめてまとめました。`,
       alternates: { canonical: `/${p.slug}/${st.slug}/` },
     };
   }
@@ -40,7 +41,12 @@ export default async function Page({ params }: { params: Params }) {
   const { purpose, station } = await params;
   const p = purposeBySlug(purpose); const st = stationBySlug(station);
   if (!p?.ready || !st || !stationSlugsFor(p.slug).includes(st.slug)) notFound();
-  const items = listingsByStation(st.slug, p.slug as PurposeSlug);
+  const raw = listingsByStation(st.slug, p.slug as PurposeSlug);
+  // 犬と行くは「店内OK → テラスのみ → 要相談」の順に並べ、見出しで分ける
+  const groups = p.slug === "dog"
+    ? DOG_GROUPS.map((g) => ({ ...g, items: raw.filter((l) => l.dog?.where === g.where) })).filter((g) => g.items.length > 0)
+    : [{ where: null, title: "", lead: "", items: raw }];
+  const items = groups.flatMap((g) => g.items);
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
   return (
     <div className="wrap station-page">
@@ -55,13 +61,26 @@ export default async function Page({ params }: { params: Params }) {
         <p className="blurb">{st.blurb}</p>
         <p className="muted">
           {p.slug === "dog"
-            ? `${items.length}店。犬連れのルール（店内OK・テラスのみ・事前に相談）は各店の公式サイトで確かめたものです。`
+            ? `${items.length}店。犬連れのルール（店内OK・テラスのみ・事前に相談）は、各店の公式サイトやお店の掲載情報で確かめたものです（出典は各店のページに）。`
             : `${items.length}店。電源・Wi-Fi・席数・営業時間は各店の公式情報で確かめたものです。`}
         </p>
       </header>
       <div className="station-layout">
         <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1 }))} />
-        <ListingList items={items} />
+        <div className="listing-groups">
+          {groups.map((g, gi) => {
+            const start = groups.slice(0, gi).reduce((n, x) => n + x.items.length, 0);
+            return g.title ? (
+              <section key={g.title} className="listing-group" aria-label={g.title}>
+                <h2 className="group-h">{g.title}<span className="num">{g.items.length}店</span></h2>
+                <p className="group-lead">{g.lead}</p>
+                <ListingList items={g.items} start={start} />
+              </section>
+            ) : (
+              <ListingList key="all" items={g.items} />
+            );
+          })}
+        </div>
       </div>
       {related.length > 0 && (
         <nav className="station-articles" aria-label={`${st.name}駅の読みもの`}>

@@ -710,3 +710,7 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .station-articles a:hover { transform: translate(-1px, -1px); }
 .dog-panel h2 { margin: 0; padding: 14px 20px; font-size: 15px; border-bottom: 1.5px solid var(--hair); }
 .dog-panel dd a { font-size: 13px; text-decoration: underline; }
+.listing-groups { display: grid; gap: 28px; align-content: start; }
+.listing-group .group-h { font-size: 18px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; }
+.listing-group .group-h .num { font-size: 13px; color: var(--ink-3); }
+.listing-group .group-lead { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); }
