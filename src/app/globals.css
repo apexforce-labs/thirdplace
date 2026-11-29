@@ -714,3 +714,15 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .listing-group .group-h { font-size: 18px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; }
 .listing-group .group-h .num { font-size: 13px; color: var(--ink-3); }
 .listing-group .group-lead { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); }
+
+/* トップ：犬と行けるお店 */
+.dog-home-lead { margin: -8px 0 18px; color: var(--ink-2, inherit); line-height: 1.8; max-width: 46em; }
+.dog-home-counts { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dog-count { background: var(--p-dog-soft); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.dog-count strong { font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--p-dog); }
+.dog-count strong small { font-size: 14px; margin-left: 2px; }
+.dog-count span { font-size: 13px; font-weight: 700; }
+.dog-home .other-stations { margin-top: 0; }
+@media (max-width: 640px) {
+  .dog-home-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
