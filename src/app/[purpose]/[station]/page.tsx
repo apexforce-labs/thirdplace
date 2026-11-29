@@ -42,7 +42,7 @@ export default async function Page({ params }: { params: Params }) {
   const p = purposeBySlug(purpose); const st = stationBySlug(station);
   if (!p?.ready || !st || !stationSlugsFor(p.slug).includes(st.slug)) notFound();
   const raw = listingsByStation(st.slug, p.slug as PurposeSlug);
-  // 犬と行くは「店内OK → テラスのみ → 要相談」の順に並べ、見出しで分ける
+  // 犬と行くは「店内OK → テラスのみ → 要確認」の順に並べ、見出しで分ける
   const groups = p.slug === "dog"
     ? DOG_GROUPS.map((g) => ({ ...g, items: raw.filter((l) => l.dog?.where === g.where) })).filter((g) => g.items.length > 0)
     : [{ where: null, title: "", lead: "", items: raw }];
@@ -61,7 +61,7 @@ export default async function Page({ params }: { params: Params }) {
         <p className="blurb">{st.blurb}</p>
         <p className="muted">
           {p.slug === "dog"
-            ? `${items.length}店。犬連れのルール（店内OK・テラスのみ・事前に相談）は、各店の公式サイトやお店の掲載情報で確かめたものです（出典は各店のページに）。`
+            ? `${items.length}店。犬連れのルール（店内OK・テラスのみ・要確認）は、各店の公式サイトやお店の掲載情報で確かめたものです（出典は各店のページに）。`
             : `${items.length}店。電源・Wi-Fi・席数・営業時間は各店の公式情報で確かめたものです。`}
         </p>
       </header>
