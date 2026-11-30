@@ -3322,6 +3322,185 @@ export const listings: Listing[] = [
     sources: renoirSrc("喫茶室ルノアール", "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shinjuku-ku/takadanobaba-2chome.html"),
     note: "駅前店より少し奥にある店。", checkedAt: "2026-11-29",
   },
+  {
+    id: "asa-yoshiyasu-kichijoji", name: "Swing Chair & Hemp Cafe 麻よしやす", kind: "cafe", station: "kichijoji", purposes: ["work"],
+    lat: 35.7065, lng: 139.577, address: "東京都武蔵野市吉祥寺本町2-7-13 レディーバードビル301号",
+    access: "JR・京王井の頭線 吉祥寺駅から徒歩5分",
+    hours: "11:30–18:00（L.O. 17:30）。しばらくは毎週金曜休み",
+    facts: [
+      { label: "Wi-Fi", value: "無料の高速Wi-Fiあり", src: 0 },
+      { label: "電源", value: "全ての席に電源あり（コンセント30口）", src: 0 },
+      { label: "席", value: "ロッキングチェア7席・ハンモック7席・ソファー1台", src: 0 },
+      { label: "ルール", value: "混雑時は90分制。予約不可。PC・スマホの通話や音出しは禁止", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "麻よしやす 公式サイト", url: "https://r.goope.jp/asa44/", official: true },
+    ],
+    note: "ハンモックやロッキングチェアに座って作業できる個人店。全席に電源がある。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "musashino-coffee-kichijoji", name: "武蔵野珈琲店", kind: "cafe", station: "kichijoji", purposes: ["work"],
+    lat: 35.702, lng: 139.58, address: "東京都武蔵野市吉祥寺南町1-16-11 荻上ビル2F",
+    access: "吉祥寺駅 南口から徒歩3分（マルイの横の通りを井の頭公園へ向かった左側の2階）",
+    hours: "11:00–21:00（年中無休）",
+    facts: [
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "武蔵野珈琲店 公式サイト", url: "https://oishicoffee.com/", official: true },
+    ],
+    note: "吉祥寺の老舗の喫茶店。読書やノートでの勉強向き。子ども連れは不可と公式に書かれている。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "cafe-russia-kichijoji", name: "Cafe RUSSIA", kind: "cafe", station: "kichijoji", purposes: ["work"],
+    lat: 35.7038, lng: 139.579, address: "東京都武蔵野市吉祥寺本町1-4-10 ナインビル B1F",
+    access: "JR吉祥寺駅から徒歩3分",
+    hours: "11:30–22:00（L.O. 21:00、無休）",
+    facts: [
+      { label: "席", value: "30席", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "Cafe RUSSIA 公式ページ", url: "https://caferussia.foodre.jp/", official: true },
+    ],
+    note: "ロシア料理も出すカフェ。お茶だけの利用もできると公式に書かれている。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "blue-bottle-nakameguro", name: "ブルーボトルコーヒー 中目黒カフェ", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.6385, lng: 139.6935, address: "東京都目黒区中目黒3-23-16",
+    access: "駒沢通り沿い、中目黒と祐天寺の中間",
+    hours: "毎日 8:00–19:00",
+    facts: [
+      { label: "Wi-Fi", value: "あり", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席", value: "33席", src: 0 },
+    ],
+    sources: [
+      { label: "ブルーボトルコーヒー 公式 店舗ページ", url: "https://store.bluebottlecoffee.jp/pages/nakameguro", official: true },
+    ],
+    note: "駅から少し歩くぶん落ち着いている。朝8時から。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "tokyo-circus-cafe-tamachi", name: "TOKYO CIRCUS CAFE", kind: "cafe", station: "tamachi", purposes: ["work"],
+    lat: 35.648, lng: 139.7465, address: "東京都港区芝4-12-3 S4S BLDG",
+    access: "田町・三田エリア（公式ページに駅からの道順の記載なし）",
+    hours: "毎日 11:00–22:00",
+    facts: [
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "TOKYO CIRCUS 公式サイト", url: "https://tokyo-circus.com/", official: true },
+    ],
+    note: "田町の個人経営のカフェ。毎日夜22時まで開いている。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "wendys-firstkitchen-gotanda", name: "ウェンディーズ・ファーストキッチン 五反田東口店", kind: "cafe", station: "gotanda", purposes: ["work"],
+    lat: 35.6275, lng: 139.725, address: "東京都品川区東五反田1-13-12 営和五反田ビル",
+    access: "五反田駅 東口側",
+    hours: "7:00–22:00（日祝 8:00–22:00）",
+    facts: [
+      { label: "Wi-Fi", value: "あり（公式の設備欄）", src: 0 },
+      { label: "電源", value: "あり（公式の設備欄）", src: 0 },
+      { label: "席", value: "42席", src: 0 },
+    ],
+    sources: [
+      { label: "ウェンディーズ・ファーストキッチン 公式 店舗ページ", url: "https://wendys-firstkitchen.co.jp/shop/map.php?shopid=10", official: true },
+    ],
+    note: "電源とWi-Fiが公式に書かれている。朝7時から。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "renoir-ikebukuro-kitaguchi", name: "喫茶室ルノアール 池袋北口駅前店", kind: "cafe", station: "ikebukuro", purposes: ["work"],
+    lat: 35.732, lng: 139.7095, address: "東京都豊島区西池袋1-28-1 第二西池袋ビル2F",
+    access: "JR池袋駅 北口20c番出口を出てすぐ",
+    hours: "月〜土 7:30–22:00、日祝 8:00–22:00",
+    facts: [
+      renoirPower,
+      renoirWifi,
+      { label: "席数", value: "禁煙45席・加熱式たばこ専用32席（分煙）", src: 0 },
+    ],
+    sources: renoirSrc("喫茶室ルノアール", "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/toshima-ku/ikebukuro-kitaguchi-ekimae.html"),
+    note: "北口の目の前。朝7時半から。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "renoir-shinjuku-nishiguchi-ekimae", name: "喫茶室ルノアール 新宿西口駅前店", kind: "cafe", station: "shinjuku", purposes: ["work"],
+    lat: 35.6895, lng: 139.6985, address: "東京都新宿区西新宿1-17-1 日本生命新宿西口ビル2F",
+    access: "JR新宿駅 南口から徒歩3分（甲州街道沿い）",
+    hours: "毎日 7:30–22:00",
+    facts: [
+      renoirPower,
+      renoirWifi,
+      { label: "席数", value: "禁煙26席・加熱式たばこ専用30席（分煙）", src: 0 },
+    ],
+    sources: renoirSrc("喫茶室ルノアール", "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shinjuku-ku/shinjuku-nishiguchi-ekimae.html"),
+    note: "南口から近い。禁煙席は26席と少なめ。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "renoir-shibuya-centergai", name: "喫茶室ルノアール 渋谷センター街店", kind: "cafe", station: "shibuya", purposes: ["work"],
+    lat: 35.66, lng: 139.699, address: "東京都渋谷区宇田川町25-3 プリンスビル2F",
+    access: "JR渋谷駅 ハチ公口から徒歩1分",
+    hours: "毎日 8:00–22:00",
+    facts: [
+      renoirPower,
+      renoirWifi,
+      { label: "席数", value: "禁煙24席・加熱式たばこ専用40席（分煙）", src: 0 },
+    ],
+    sources: renoirSrc("喫茶室ルノアール", "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shibuya-ku/shibuya-centergai.html"),
+    note: "ハチ公口から近い。禁煙席は24席と少なめ。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "pronto-shinjuku-higashiguchi", name: "PRONTO 新宿駅東口店", kind: "cafe", station: "shinjuku", purposes: ["work"],
+    lat: 35.6915, lng: 139.7015, address: "東京都新宿区新宿3-21-3",
+    access: "新宿駅の東口側（公式の最寄駅：新宿駅）",
+    hours: "毎日 9:00–22:00（金土は22:30まで。17:30からは夜の営業）",
+    facts: [
+      { label: "Wi-Fi", value: "PRONTO FREE Wi-Fi あり", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "110席", src: 0 },
+      { label: "たばこ", value: "分煙（禁煙席／加熱式たばこ専用席／喫煙ブース）", src: 0 },
+    ],
+    sources: [
+      { label: "PRONTO 公式 店舗ページ", url: "https://shop.pronto.co.jp/detail/235/", official: true },
+    ],
+    note: "110席と広い。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "pronto-isetan-yokohama", name: "PRONTO FOOD＆TIME ISETAN YOKOHAMA店", kind: "cafe", station: "yokohama", purposes: ["work"],
+    lat: 35.4655, lng: 139.621, address: "神奈川県横浜市西区南幸1-5-1 ジョイナス地下1階",
+    access: "横浜駅（相鉄ジョイナス地下1階）",
+    hours: "毎日 7:30–23:00（17時からは夜の営業）",
+    facts: [
+      { label: "Wi-Fi", value: "PRONTO FREE Wi-Fi あり", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "124席", src: 0 },
+      { label: "たばこ", value: "全席禁煙（喫煙ブースあり）", src: 0 },
+    ],
+    sources: [
+      { label: "PRONTO 公式 店舗ページ", url: "https://shop.pronto.co.jp/detail/274/", official: true },
+    ],
+    note: "124席と広く、朝7時半から。", checkedAt: "2026-11-30",
+  },
+  {
+    id: "pronto-yokohama-keikyu-ex-inn", name: "PRONTO 横浜京急EXイン店", kind: "cafe", station: "yokohama", purposes: ["work"],
+    lat: 35.467, lng: 139.625, address: "神奈川県横浜市神奈川区金港町5-7 京急EXイン横浜駅東口",
+    access: "横浜駅 東口側（公式の最寄駅：横浜駅）",
+    hours: "月〜土 7:00–23:00、日 7:00–18:00",
+    facts: [
+      { label: "Wi-Fi", value: "PRONTO FREE Wi-Fi あり", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "62席", src: 0 },
+      { label: "たばこ", value: "分煙（禁煙席／加熱式たばこ専用席）", src: 0 },
+    ],
+    sources: [
+      { label: "PRONTO 公式 店舗ページ", url: "https://shop.pronto.co.jp/detail/229/", official: true },
+    ],
+    note: "ホテルの1階にある店。朝7時から。", checkedAt: "2026-11-30",
+  },
 ];
 
 export const listingById = (id: string) => listings.find((l) => l.id === id);
