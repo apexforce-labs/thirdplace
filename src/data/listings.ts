@@ -3501,6 +3501,111 @@ export const listings: Listing[] = [
     ],
     note: "ホテルの1階にある店。朝7時から。", checkedAt: "2026-11-30",
   },
+  {
+    id: "excelsior-ochanomizu", name: "エクセルシオール カフェ お茶の水店", kind: "cafe", station: "ochanomizu", purposes: ["work"],
+    lat: 35.6985, lng: 139.7635, address: "東京都千代田区神田駿河台2-1 御茶ノ水安田ビル1F",
+    access: "JR御茶ノ水駅の近く（駿河台側）",
+    hours: "平日 6:45–22:00、土日祝 7:00–21:00",
+    facts: [
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "席数", value: "全82席が禁煙（喫煙ブースは別）", src: 0 },
+    ],
+    sources: [
+      { label: "エクセルシオール カフェ 公式 店舗ページ（ドトール）", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=5000030", official: true },
+    ],
+    note: "82席と広く、平日は朝6時45分から。", checkedAt: "2026-12-01",
+  },
+  {
+    id: "sarutahiko-atre-akihabara", name: "猿田彦珈琲 アトレ秋葉原1", kind: "cafe", station: "akihabara", purposes: ["work"],
+    lat: 35.6985, lng: 139.7725, address: "東京都千代田区外神田1-17-6 アトレ秋葉原1 1階",
+    access: "JR秋葉原駅（アトレ秋葉原1の1階）",
+    hours: "8:00–22:00（休業日はアトレに準ずる）",
+    facts: [
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "猿田彦珈琲 公式 店舗ページ", url: "https://brand.sarutahiko.jp/shop/atreakihabara1", official: true },
+    ],
+    note: "駅ビルの1階。ラストオーダーなしで22時まで。", checkedAt: "2026-12-01",
+  },
+  {
+    id: "portal-cafe-akiba-tolim", name: "ポータルカフェ アキバ・トリム店", kind: "cafe", station: "akihabara", purposes: ["work"],
+    lat: 35.698, lng: 139.7745, address: "東京都千代田区神田佐久間町1-6-5 アキバ・トリム2F",
+    access: "JR秋葉原駅 中央改札口を出て右横すぐ、つくばエクスプレス秋葉原駅 A1出口直結",
+    hours: "7:00–21:00（L.O. 20:00）",
+    facts: [
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "アキバ・トリム 公式 店舗ページ", url: "https://akiba-tolim.com/shop/portalcafe/", official: true },
+    ],
+    note: "駅の改札からすぐ。朝7時から。", checkedAt: "2026-12-01",
+  },
+  {
+    id: "ueshima-nakameguro", name: "上島珈琲店 中目黒店", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.644, lng: 139.699, address: "東京都目黒区上目黒3-1-1",
+    access: "中目黒駅の近く（公式ページに道順の記載なし）",
+    hours: "毎日 7:00–20:00（定休日なし）",
+    facts: [
+      { label: "Wi-Fi", value: "Wi-Fi フリー", src: 0 },
+      { label: "電源", value: "コンセント席あり", src: 0 },
+      { label: "席数", value: "禁煙37席・加熱式たばこ専用32席（分煙）", src: 0 },
+    ],
+    sources: [
+      { label: "上島珈琲店 公式 店舗ページ（UCC）", url: "https://shop.ufs.co.jp/ufs/spot/detail?code=3631", official: true },
+    ],
+    note: "電源とWi-Fiの両方が公式に書かれている。朝7時から。", checkedAt: "2026-12-01",
+  },
+  {
+    id: "city-bakery-nakameguro", name: "THE CITY BAKERY 中目黒駅", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.6435, lng: 139.6985, address: "東京都目黒区上目黒3-4-15 中目黒高架下",
+    access: "中目黒駅の改札を出た目の前",
+    hours: "7:30–21:00",
+    facts: [
+      { label: "席数", value: "34席", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "THE CITY BAKERY 公式 店舗ページ", url: "https://thecitybakery.jp/shop/nakameguro.html", official: true },
+    ],
+    note: "改札を出てすぐのベーカリーカフェ。朝7時半から。", checkedAt: "2026-12-01",
+  },
+  {
+    id: "miyakoshiya-ebisu-gardenplace", name: "宮越屋珈琲 恵比寿ガーデンプレイス店", kind: "cafe", station: "ebisu", purposes: ["work"],
+    lat: 35.6425, lng: 139.7135, address: "恵比寿ガーデンプレイス センタープラザ B1",
+    access: "恵比寿ガーデンプレイスの中（センタープラザ地下1階）",
+    hours: "10:00–22:00",
+    facts: [
+      { label: "席数", value: "100席", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "予約", value: "予約不可", src: 0 },
+    ],
+    sources: [
+      { label: "恵比寿ガーデンプレイス 公式 店舗ページ", url: "https://gardenplace.jp/shop/detail.php?id=364", official: true },
+    ],
+    note: "100席と広い喫茶店。夜22時まで。", checkedAt: "2026-12-01",
+  },
+  {
+    id: "timeout-cafe-ebisu", name: "Time Out Café & Diner", kind: "cafe", station: "ebisu", purposes: ["work"],
+    lat: 35.648, lng: 139.7095, address: "東京都渋谷区東3-16-6 リキッドルーム2F",
+    access: "JR恵比寿駅 西口・日比谷線恵比寿駅 2番出口から徒歩3分",
+    hours: "火〜金 11:30–21:00、土 13:00–20:00（月・日・祝休み）",
+    facts: [
+      { label: "Wi-Fi", value: "無線LANインターネットあり", src: 1 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 1 },
+    ],
+    sources: [
+      { label: "Time Out Café & Diner 公式サイト", url: "https://www.timeoutcafe.jp/", official: true },
+      { label: "Time Out Café & Diner 公式 アクセス", url: "https://www.timeoutcafe.jp/about-access", official: true },
+    ],
+    note: "ライブハウスの2階にある個人経営のカフェ。日曜と月曜は休み。", checkedAt: "2026-12-01",
+  },
 ];
 
 export const listingById = (id: string) => listings.find((l) => l.id === id);
