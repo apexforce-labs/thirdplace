@@ -5,7 +5,7 @@ type Dog = NonNullable<Listing["dog"]>;
 /** 犬が入れる場所（一覧・表で使う短い言葉） */
 export const DOG_WHERE: Record<Dog["where"], string> = { inside: "店内OK", terrace: "テラスのみ", ask: "要確認" };
 
-export const dogMenuText = (d: Dog) => (d.menu ? "あり" : "公式に記載なし");
+export const dogMenuText = (d: Dog) => (d.menu ? "あり" : "記載なし");
 
 export const dogParkingText = (d: Dog) =>
   (d.parking === "own" ? "お店の駐車場あり" : d.parking === "none" ? "お店の駐車場なし" : "お店の駐車場は記載なし") +

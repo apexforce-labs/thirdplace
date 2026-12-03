@@ -50,6 +50,11 @@ export const stations: Station[] = [
   { slug: "seisekisakuragaoka", romaji: "Seiseki-sakuragaoka", lineColor: "#DD0077", name: "聖蹟桜ヶ丘", kana: "せいせきさくらがおか", lines: ["京王線"], lat: 35.6508, lng: 139.4467, blurb: "多摩川と大栗川に挟まれた街。河川敷が散歩コース。" },
   { slug: "toyosu", romaji: "Toyosu", lineColor: "#C1A470", name: "豊洲", kana: "とよす", lines: ["東京メトロ有楽町線", "ゆりかもめ"], lat: 35.6549, lng: 139.7963, blurb: "運河沿いの遊歩道と豊洲ぐるり公園がある湾岸の街。" },
   { slug: "nishikasai", romaji: "Nishi-kasai", lineColor: "#009BBF", name: "西葛西", kana: "にしかさい", lines: ["東京メトロ東西線"], lat: 35.6646, lng: 139.8593, blurb: "葛西臨海公園や行船公園に近い住宅地。" },
+  { slug: "hachioji", romaji: "Hachioji", lineColor: "#F15A22", name: "八王子", kana: "はちおうじ", lines: ["JR中央線", "JR横浜線", "京王線（京王八王子駅）"], lat: 35.6558, lng: 139.3389, blurb: "多摩地域の中心の街。北口側に商店街が広がる。" },
+  { slug: "nishihachioji", romaji: "Nishi-hachioji", lineColor: "#F15A22", name: "西八王子", kana: "にしはちおうじ", lines: ["JR中央線"], lat: 35.6567, lng: 139.3125, blurb: "八王子駅の西隣。北側は浅川沿いの住宅地。" },
+  { slug: "takaosanguchi", romaji: "Takaosanguchi", lineColor: "#DD0077", name: "高尾山口", kana: "たかおさんぐち", lines: ["京王高尾線"], lat: 35.6324, lng: 139.2697, blurb: "高尾山の登山口の駅。犬と山歩きをする人も多い。" },
+  { slug: "minamiosawa", romaji: "Minami-osawa", lineColor: "#DD0077", name: "南大沢", kana: "みなみおおさわ", lines: ["京王相模原線"], lat: 35.6136, lng: 139.3797, blurb: "駅前に商業施設、まわりに公園の多いニュータウン。" },
+  { slug: "kobuchi", romaji: "Kobuchi", lineColor: "#9ACD32", name: "古淵", kana: "こぶち", lines: ["JR横浜線"], lat: 35.5583, lng: 139.4198, blurb: "町田市と相模原市の境の住宅地。大きな商業施設が駅の近くにある。" },
 ];
 
 export const stationBySlug = (slug: string) => stations.find((s) => s.slug === slug);
