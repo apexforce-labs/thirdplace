@@ -7,6 +7,8 @@ import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import type { PurposeSlug } from "@/lib/types";
 import { ListingList } from "@/components/ListingList";
 import { ListingMap } from "@/components/ListingMap";
+import { ListingFilter } from "@/components/ListingFilter";
+import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
@@ -47,6 +49,7 @@ export default async function Page({ params }: { params: Params }) {
     ? DOG_GROUPS.map((g) => ({ ...g, items: raw.filter((l) => l.dog?.where === g.where) })).filter((g) => g.items.length > 0)
     : [{ where: null, title: "", lead: "", items: raw }];
   const items = groups.flatMap((g) => g.items);
+  const flags = items.map((l) => ({ power: ["yes", "some"].includes(powerInfo(l).level), wifi: wifiInfo(l).level === "yes", indie: isIndie(l) }));
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
   return (
     <div className="wrap station-page">
@@ -74,10 +77,12 @@ export default async function Page({ params }: { params: Params }) {
               <section key={g.title} className="listing-group" aria-label={g.title}>
                 <h2 className="group-h">{g.title}<span className="num">{g.items.length}店</span></h2>
                 <p className="group-lead">{g.lead}</p>
-                <ListingList items={g.items} start={start} />
+                <ListingList items={g.items} start={start} mode={p.slug === "dog" ? "dog" : "work"} />
               </section>
             ) : (
-              <ListingList key="all" items={g.items} />
+              <ListingFilter key="all" flags={flags}>
+                <ListingList items={g.items} mode="work" />
+              </ListingFilter>
             );
           })}
         </div>
