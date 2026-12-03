@@ -3720,6 +3720,63 @@ export const listings: Listing[] = [
     sources: [ { label: "PRONTO 公式 店舗ページ", url: "https://shop.pronto.co.jp/detail/263/", official: true } ],
     note: "平日だけ開くオフィスビル1階のカフェ。全席禁煙。", checkedAt: "2026-12-03",
   },
+  {
+    id: "good-sound-coffee-nakameguro", name: "GOOD SOUND COFFEE 中目黒店", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.6440, lng: 139.6985, address: "東京都目黒区上目黒1-6-5",
+    access: "中目黒駅から徒歩2分",
+    hours: "毎日 8:00–23:00（不定休）",
+    facts: [
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "電源", value: "一部の席に電源コンセントあり", src: 0 },
+      { label: "席数", value: "60席", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [ { label: "食べログ（お店が出している公式情報）", url: "https://tabelog.com/tokyo/A1317/A131701/13264592/", official: true } ],
+    note: "駅から2分で60席、夜23時まで。電源は一部の席だけ。", checkedAt: "2026-12-03",
+  },
+  {
+    id: "and-oimo-tokyo-cafe-nakameguro", name: "& OIMO TOKYO CAFE 中目黒店", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.6470, lng: 139.6965, address: "東京都目黒区青葉台1-14-4 CONTRAL nakameguro 1F",
+    access: "中目黒駅から徒歩10分",
+    hours: "月〜金 9:00–18:00、土日祝 9:00–19:00（定休日なし）",
+    facts: [
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "席数", value: "45席（カウンター6・テーブル27・テラス12）", src: 0 },
+      { label: "支払い", value: "キャッシュレスのみ", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ（お店が出している公式情報）", url: "https://tabelog.com/tokyo/A1317/A131701/13260371/", official: true },
+      { label: "& OIMO TOKYO 公式サイト", url: "https://www.oimotokyo.com/", official: true },
+    ],
+    note: "さつまいもスイーツのカフェ。全席禁煙。臨時休業は公式サイト・SNSで案内。", checkedAt: "2026-12-03",
+  },
+  {
+    id: "cafe-facon-nakameguro", name: "カフェ ファソン 中目黒本店", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.6430, lng: 139.6975, address: "東京都目黒区上目黒3-8-3 千陽中目黒ビル・アネックス 3F",
+    access: "中目黒駅の近く（公式ページに道順の記載なし）",
+    hours: "10:00–22:00（不定休）",
+    facts: [
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [ { label: "カフェ ファソン 公式 中目黒本店", url: "http://cafefacon.com/nakameguro.html", official: true } ],
+    note: "自家焙煎のコーヒー店。夜22時まで。", checkedAt: "2026-12-03",
+  },
+  {
+    id: "tameals-shinagawa", name: "タミルズ（エキュート品川サウス）", kind: "cafe", station: "shinagawa", purposes: ["work"],
+    lat: 35.6285, lng: 139.7395, address: "東京都港区高輪3-26-27 エキュート品川サウス",
+    access: "JR品川駅の構内（エキュート品川サウス）",
+    hours: "月〜土 7:00–23:00、日祝 7:00–22:00（無休）",
+    facts: [
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "席数", value: "47席", src: 0 },
+      { label: "たばこ", value: "分煙（立ち席の喫煙室あり）", src: 0 },
+    ],
+    sources: [ { label: "食べログ（お店が出している公式情報）", url: "https://tabelog.com/tokyo/A1314/A131403/13123452/", official: true } ],
+    note: "駅の構内で朝7時から。夜はお酒も出すカフェ。", checkedAt: "2026-12-03",
+  },
 ];
 
 export const listingById = (id: string) => listings.find((l) => l.id === id);
