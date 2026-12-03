@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             return (
               <div key={i}>
                 {b.h && <h2>{b.h}</h2>}
-                <ListingList items={b.listings.map((id) => listingById(id)).filter((l) => l !== undefined)} />
+                <ListingList items={b.listings.map((id) => listingById(id)).filter((l) => l !== undefined)} mode={purpose === "dog" ? "dog" : "work"} />
               </div>
             );
           }
