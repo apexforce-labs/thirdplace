@@ -54,6 +54,7 @@ export const stations: Station[] = [
   { slug: "nishihachioji", romaji: "Nishi-hachioji", lineColor: "#F15A22", name: "西八王子", kana: "にしはちおうじ", lines: ["JR中央線"], lat: 35.6567, lng: 139.3125, blurb: "八王子駅の西隣。北側は浅川沿いの住宅地。" },
   { slug: "takaosanguchi", romaji: "Takaosanguchi", lineColor: "#DD0077", name: "高尾山口", kana: "たかおさんぐち", lines: ["京王高尾線"], lat: 35.6324, lng: 139.2697, blurb: "高尾山の登山口の駅。犬と山歩きをする人も多い。" },
   { slug: "minamiosawa", romaji: "Minami-osawa", lineColor: "#DD0077", name: "南大沢", kana: "みなみおおさわ", lines: ["京王相模原線"], lat: 35.6136, lng: 139.3797, blurb: "駅前に商業施設、まわりに公園の多いニュータウン。" },
+  { slug: "kobuchi", romaji: "Kobuchi", lineColor: "#9ACD32", name: "古淵", kana: "こぶち", lines: ["JR横浜線"], lat: 35.5583, lng: 139.4198, blurb: "町田市と相模原市の境の住宅地。大きな商業施設が駅の近くにある。" },
 ];
 
 export const stationBySlug = (slug: string) => stations.find((s) => s.slug === slug);
