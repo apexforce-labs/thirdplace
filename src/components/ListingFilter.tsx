@@ -2,9 +2,9 @@
 import { useState, type ReactNode } from "react";
 
 type Key = "power" | "wifi" | "indie";
-const LABEL: Record<Key, string> = { power: "電源あり", wifi: "Wi-Fiあり", indie: "個人店" };
+const LABEL: Record<Key, string> = { power: "電源あり", wifi: "Wi-Fiあり", indie: "チェーン以外" };
 
-/** 作業カフェの一覧を「電源あり」「Wi-Fiあり」「個人店」で絞り込む。カードは全件HTMLに出したまま、CSSで隠す */
+/** 作業カフェの一覧を「電源あり」「Wi-Fiあり」「チェーン以外」で絞り込む。カードは全件HTMLに出したまま、CSSで隠す */
 export function ListingFilter({ flags, children }: { flags: Record<Key, boolean>[]; children: ReactNode }) {
   const counts = { power: 0, wifi: 0, indie: 0 } as Record<Key, number>;
   for (const f of flags) for (const k of Object.keys(counts) as Key[]) if (f[k]) counts[k]++;

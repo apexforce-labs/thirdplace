@@ -1,5 +1,6 @@
 import type { PurposeSlug } from "@/lib/types";
 import { stations } from "./stations";
+import { independentListings } from "./listings-independent";
 
 /**
  * 実在のお店（公開情報で確認したもの）。
@@ -36,7 +37,7 @@ export type Listing = {
   /** お店の公式Instagramの投稿URL（埋め込み表示。画像はこちらに保存しない） */
   instagram?: string[];
   checkedAt: string; // 公開情報を確認した日 YYYY-MM-DD
-  /** チェーンではない個人店・小さなお店（1〜数店舗だけの店）。一覧に「個人店」と出す */
+  /** チェーンではないお店（個人店や1〜数店舗だけのお店）。一覧に「チェーン以外」と出す */
   indie?: boolean;
   /** 現地で測った作業スコア（各1〜5）。測っていない項目は書かない。仮の値は入れない */
   scores?: Partial<Record<ScoreKey, number>>;
@@ -68,6 +69,7 @@ const sbuxPower = { label: "電源", value: "公式ページに記載なし（�
 const SBUX_NOTE = "セルフ式のチェーン。電源の有無は公式に書かれていないので、使えるかは店で確認を。";
 
 export const listings: Listing[] = [
+  ...independentListings,
   {
     id: "blue-bottle-shibuya",
     name: "ブルーボトルコーヒー 渋谷カフェ",

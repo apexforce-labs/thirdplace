@@ -32,7 +32,7 @@ export function DogBadge({ d }: { d: NonNullable<Listing["dog"]> }) {
 }
 
 export function IndieTag({ l }: { l: Listing }) {
-  return isIndie(l) ? <span className="indie-tag">個人店</span> : null;
+  return isIndie(l) ? <span className="indie-tag">チェーン以外</span> : null;
 }
 
 /** 店舗ページ上部の「ひと目でわかる」タイル */
