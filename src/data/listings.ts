@@ -4103,6 +4103,34 @@ export const listings: Listing[] = [
     ],
     note: "自家焙煎の個人店。混んでいるときは長居を控えるようお店が案内している。", checkedAt: "2026-12-04",
   },
+  {
+    id: "cafe-lounge-colon-tamachi", name: "カフェラウンジ コロン", kind: "cafe", station: "tamachi", purposes: ["work"],
+    lat: 35.6440, lng: 139.7500, address: "東京都港区芝浦2-16-8 3F",
+    access: "JR田町駅 東口から徒歩5分、三田駅から徒歩6分",
+    hours: "月〜金 11:30–22:00、土 17:00–22:00（日曜・祝日は貸切予約のみ）",
+    facts: [
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "席数", value: "85席", src: 0 },
+      { label: "たばこ", value: "全席禁煙（店外に喫煙スペース）", src: 0 },
+    ],
+    sources: [ { label: "食べログ（お店が出している公式情報）", url: "https://tabelog.com/tokyo/A1314/A131402/13193250/", official: true } ],
+    note: "田町駅東口側の85席のカフェ。夜はお酒も出す。平日は22時まで。", checkedAt: "2026-12-05",
+  },
+  {
+    id: "bread-coffee-ikedayama-gotanda", name: "Bread&Coffee IKEDAYAMA 本店", kind: "cafe", station: "gotanda", purposes: ["work"],
+    lat: 35.6235, lng: 139.7275, address: "東京都品川区東五反田5-10-18",
+    access: "JR五反田駅から徒歩5分、都営浅草線 五反田駅から徒歩3分",
+    hours: "毎日 8:00–19:00（年末年始休み）",
+    facts: [
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "28席", src: 0 },
+      { label: "たばこ", value: "禁煙", src: 0 },
+    ],
+    sources: [ { label: "Bread&Coffee IKEDAYAMA 公式 本店ページ", url: "https://bc-ikedayama.com/ikedayama/", official: true } ],
+    note: "パンとコーヒーの店。朝8時から毎日営業。", checkedAt: "2026-12-05",
+  },
 ];
 
 export const listingById = (id: string) => listings.find((l) => l.id === id);
