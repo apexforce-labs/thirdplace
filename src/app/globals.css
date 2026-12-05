@@ -768,28 +768,18 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .group-head .group-title { font-size: 16px; }
 .group-head .group-lead { margin: 0; color: var(--ink-2); }
 
-.dog-group-art { position: relative; flex: none; width: 96px; height: 72px; }
-.dog-group-art .dga-scene { position: absolute; inset: 0 auto auto 0; width: 64px; height: 48px; }
-.dog-group-art .dga-dog { position: absolute; right: 0; bottom: 0; width: 64px; height: 48px; }
-.dog-group-art-inside { --dga-bg: #b9ebd1; }
-.dog-group-art-terrace { --dga-bg: #ffc58f; }
-.dog-group-art-ask { --dga-bg: #cfd8ea; }
+.dog-group-art { flex: none; width: 112px; height: 84px; border-radius: 16px; display: block; }
 
 /* 駅ページの見出しイラスト */
 .station-head-dog { position: relative; }
-.station-head-art { position: absolute; right: 0; top: -8px; width: 150px; height: 120px; pointer-events: none; }
-.station-head-art .sha-person { position: absolute; left: 0; bottom: 0; width: 64px; height: 120px; display: block; }
-.station-head-art .sha-dog { position: absolute; right: 0; bottom: 0; width: 84px; height: 63px; }
-.station-head-dog .title, .station-head-dog .blurb, .station-head-dog .muted { padding-right: 160px; }
+.station-head-art { position: absolute; right: 0; top: -12px; width: 180px; height: 117px; pointer-events: none; }
+.station-head-art .dog-hero-art { width: 100%; height: 100%; display: block; }
+.station-head-dog .title, .station-head-dog .blurb, .station-head-dog .muted { padding-right: 190px; }
 @media (max-width: 640px) {
-  .station-head-art { position: relative; top: 0; order: 5; justify-self: end; margin-top: -8px; width: 120px; height: 96px; }
-  .station-head-art .sha-person { width: 52px; height: 96px; }
-  .station-head-art .sha-dog { width: 68px; height: 51px; }
+  .station-head-art { position: relative; top: 0; order: 5; justify-self: end; margin-top: -8px; width: 140px; height: 91px; }
   .station-head-dog .title, .station-head-dog .blurb, .station-head-dog .muted { padding-right: 0; }
   .dog-badge-lg { font-size: 18px; }
-  .dog-group-art { width: 78px; height: 60px; }
-  .dog-group-art .dga-scene { width: 52px; height: 39px; }
-  .dog-group-art .dga-dog { width: 52px; height: 39px; }
+  .dog-group-art { width: 88px; height: 66px; }
 }
 
 /* 店舗ページの「犬と行く前に」 */

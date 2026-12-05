@@ -5,8 +5,7 @@ import { notFound } from "next/navigation";
 import { stationBySlug, stations } from "@/data/stations";
 import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import type { PurposeSlug } from "@/lib/types";
-import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
-import { Dog, Person } from "@/components/People";
+import { DogGroupArt, DogHeroArt, DogWhereBadge } from "@/components/DogWhere";
 import { ListingList } from "@/components/ListingList";
 import { ListingMap } from "@/components/ListingMap";
 import { DOG_GROUPS } from "@/lib/dog";
@@ -57,10 +56,7 @@ export default async function Page({ params }: { params: Params }) {
       </nav>
       <header className={`station-head${p.slug === "dog" ? " station-head-dog" : ""}`}>
         {p.slug === "dog" && (
-          <div className="station-head-art" aria-hidden>
-            <Person pose="WalkingBW" hair="ShortWavy" face="Smile" fill="#ffc93c" className="sha-person" />
-            <Dog className="sha-dog" fill="#ffffff" />
-          </div>
+          <div className="station-head-art" aria-hidden><DogHeroArt /></div>
         )}
         <div className="title">
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
