@@ -6,7 +6,8 @@ import { stationBySlug } from "@/data/stations";
 import { PlacePhotos } from "@/components/PlacePhotos";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { ScoreRadar } from "@/components/ScoreRadar";
-import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
+import { dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
+import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -55,9 +56,12 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           {isWork && <ScoreRadar scores={l.scores} />}
           {l.dog && (
             <section className="detail panel dog-panel" aria-labelledby="dog-h">
-              <h2 id="dog-h">犬と行く前に</h2>
+              <div className="dog-panel-head">
+                <h2 id="dog-h">犬と行く前に</h2>
+                <DogGroupArt where={l.dog.where} />
+              </div>
               <dl>
-                <dt>犬が入れる場所</dt><dd><b>{DOG_WHERE[l.dog.where]}</b>　{l.dog.whereNote}</dd>
+                <dt>犬が入れる場所</dt><dd className="dog-where-dd"><DogWhereBadge where={l.dog.where} size="lg" /><span className="dog-where-note">{l.dog.whereNote}</span></dd>
                 <dt>犬ごはん</dt><dd>{dogMenuText(l.dog)}</dd>
                 <dt>駐車場</dt>
                 <dd>
