@@ -726,3 +726,63 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 @media (max-width: 640px) {
   .dog-home-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- 犬と行く：店内OK／テラスのみのバッジとイラスト ---------- */
+:root {
+  --dog-in: #1f8a5b; --dog-in-bg: #e2f5eb;
+  --dog-te: #c4601a; --dog-te-bg: #fdecd9;
+  --dog-ask: #4f5d7e; --dog-ask-bg: #e8ecf4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --dog-in: #5fd59e; --dog-in-bg: #143326; --dog-te: #ffa766; --dog-te-bg: #3a2414; --dog-ask: #a9b6d6; --dog-ask-bg: #222a3a; }
+}
+:root[data-theme="dark"] { --dog-in: #5fd59e; --dog-in-bg: #143326; --dog-te: #ffa766; --dog-te-bg: #3a2414; --dog-ask: #a9b6d6; --dog-ask-bg: #222a3a; }
+
+.dog-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; border-radius: 99px; white-space: nowrap; line-height: 1; border: 2px solid currentColor; }
+.dog-badge-ic { display: inline-grid; place-items: center; }
+.dog-badge-ic svg { width: 100%; height: 100%; }
+.dog-badge-inside { color: var(--dog-in); background: var(--dog-in-bg); }
+.dog-badge-terrace { color: var(--dog-te); background: var(--dog-te-bg); }
+.dog-badge-ask { color: var(--dog-ask); background: var(--dog-ask-bg); }
+.dog-badge-sm { font-size: 12.5px; padding: 4px 10px 4px 7px; border-width: 1.5px; }
+.dog-badge-sm .dog-badge-ic { width: 15px; height: 15px; }
+.dog-badge-md { font-size: 17px; padding: 7px 14px 7px 10px; }
+.dog-badge-md .dog-badge-ic { width: 22px; height: 22px; }
+.dog-badge-lg { font-size: 21px; padding: 9px 18px 9px 12px; }
+.dog-badge-lg .dog-badge-ic { width: 26px; height: 26px; }
+
+/* お店カード */
+.listing-card.is-dog { border-width: 2px; }
+.listing-card.dog-inside { border-top: 6px solid var(--dog-in); }
+.listing-card.dog-terrace { border-top: 6px solid var(--dog-te); }
+.listing-card.dog-ask { border-top: 6px solid var(--dog-ask); }
+.dog-where-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-right: 32px; margin-bottom: 2px; }
+.dog-where-note { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+
+/* グループ見出し */
+.group-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 12px 16px 12px 10px; border-radius: var(--r); }
+.group-head-inside { background: var(--dog-in-bg); }
+.group-head-terrace { background: var(--dog-te-bg); }
+.group-head-ask { background: var(--dog-ask-bg); }
+.group-head .group-h { flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+.group-head .group-title { font-size: 16px; }
+.group-head .group-lead { margin: 0; color: var(--ink-2); }
+
+.dog-group-art { flex: none; width: 112px; height: 84px; border-radius: 16px; display: block; }
+
+/* 駅ページの見出しイラスト */
+.station-head-dog { position: relative; }
+.station-head-art { position: absolute; right: 0; top: -12px; width: 180px; height: 117px; pointer-events: none; }
+.station-head-art .dog-hero-art { width: 100%; height: 100%; display: block; }
+.station-head-dog .title, .station-head-dog .blurb, .station-head-dog .muted { padding-right: 190px; }
+@media (max-width: 640px) {
+  .station-head-art { position: relative; top: 0; order: 5; justify-self: end; margin-top: -8px; width: 140px; height: 91px; }
+  .station-head-dog .title, .station-head-dog .blurb, .station-head-dog .muted { padding-right: 0; }
+  .dog-badge-lg { font-size: 18px; }
+  .dog-group-art { width: 88px; height: 66px; }
+}
+
+/* 店舗ページの「犬と行く前に」 */
+.dog-panel-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--hair); padding-right: 14px; }
+.dog-panel-head h2 { border-bottom: 0 !important; }
+.dog-where-dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }

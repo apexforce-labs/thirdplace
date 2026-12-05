@@ -1,6 +1,7 @@
 import type { ArticleIcon } from "@/lib/types";
 import type { Listing } from "@/data/listings";
 import { DOG_WHERE } from "@/lib/dog";
+import { DogWhereBadge } from "./DogWhere";
 
 const fact = (l: Listing, label: string) => l.facts.find((f) => f.label === label)?.value;
 /** 公式に「ある」と書かれているか（記載なし・紹介記事だけの情報は数えない） */
@@ -164,7 +165,7 @@ export function DogCompare({ items }: { items: Listing[] }) {
             {items.map((l, i) => (
               <tr key={l.id}>
                 <th scope="row"><a href={`#listing-${l.id}`}><span className="art-no num">{i + 1}</span>{l.name}</a></th>
-                <td>{l.dog ? DOG_WHERE[l.dog.where] : <span className="mk mk-no" aria-label="記載なし">—</span>}</td>
+                <td>{l.dog ? <DogWhereBadge where={l.dog.where} size="sm" /> : <span className="mk mk-no" aria-label="記載なし">—</span>}</td>
                 <td><Mark ok={!!l.dog?.menu} /></td>
                 <td>{l.dog?.parking === "own" ? "あり" : l.dog?.parking === "none" ? "なし" : <span className="mk mk-no" aria-label="記載なし">—</span>}</td>
               </tr>

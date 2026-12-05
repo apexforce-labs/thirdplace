@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Listing } from "@/data/listings";
-import { DOG_WHERE, dogMenuText, dogParkingText } from "@/lib/dog";
+import { dogMenuText, dogParkingText } from "@/lib/dog";
+import { DogWhereBadge } from "./DogWhere";
 
 const KIND: Record<Listing["kind"], string> = { cafe: "カフェ", lounge: "ラウンジ", coworking: "コワーキング" };
 const pickFact = (l: Listing, label: string) => l.facts.find((f) => f.label === label)?.value;
@@ -22,15 +23,20 @@ export function ListingList({ items, start = 0 }: { items: Listing[]; start?: nu
         const isWork = l.purposes.includes("work");
         return (
           <li key={l.id}>
-            <Link href={`/place/${l.id}/`} className="listing-card" id={`listing-${l.id}`}>
+            <Link href={`/place/${l.id}/`} className={`listing-card${l.dog ? ` is-dog dog-${l.dog.where}` : ""}`} id={`listing-${l.id}`}>
               <span className="listing-no" aria-hidden>{start + i + 1}</span>
+              {l.dog && (
+                <span className="dog-where-row">
+                  <DogWhereBadge where={l.dog.where} />
+                  <span className="dog-where-note">{l.dog.whereNote}</span>
+                </span>
+              )}
               <h3>{l.name}</h3>
               <p className="sub">{KIND[l.kind]}・{l.access}</p>
               <ul className="facts">
                 <li><b>営業</b>{l.hours}</li>
                 {l.dog ? (
                   <>
-                    <li><b>犬</b>{DOG_WHERE[l.dog.where]}（{l.dog.whereNote}）</li>
                     <li><b>犬ごはん</b>{dogMenuText(l.dog)}</li>
                     <li><b>駐車場</b>{dogParkingText(l.dog)}</li>
                   </>
