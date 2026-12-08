@@ -4,7 +4,7 @@ import { listings, stationSlugsFor } from "@/data/listings";
 import { readyPurposes } from "@/lib/purposes";
 
 export const dynamic = "force-static";
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace.apexforce.co";
+const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace-japan.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
