@@ -11,6 +11,9 @@ import { ListingMap } from "@/components/ListingMap";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
+import { WorkPicks, WorkStats } from "@/components/WorkStationGuide";
+import { workDescription } from "@/lib/workSeo";
+import { SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ purpose: string; station: string }>;
 
@@ -32,8 +35,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     };
   }
   return {
-    title: `${st.name}駅で勉強・作業できる電源カフェ${n > 0 ? ` ${n}店` : ""}｜公式情報で確認`,
-    description: `${st.name}駅周辺で作業できるカフェを、電源・Wi-Fi・席数・営業時間を公式情報で確かめてまとめました。`,
+    title: `${st.name}駅の電源・Wi-Fiカフェ${n > 0 ? `${n}選` : ""}｜作業・勉強できる店を公式情報で確認`,
+    description: workDescription(st.name, listingsByStation(st.slug, p.slug as PurposeSlug)),
     alternates: { canonical: `/${p.slug}/${st.slug}/` },
   };
 }
@@ -48,6 +51,25 @@ export default async function Page({ params }: { params: Params }) {
     ? DOG_GROUPS.map((g) => ({ ...g, items: raw.filter((l) => l.dog?.where === g.where) })).filter((g) => g.items.length > 0)
     : [{ where: null, title: "", lead: "", items: raw }];
   const items = groups.flatMap((g) => g.items);
+  const isWork = p.slug === "work";
+  const pageUrl = `${SITE_URL}/${p.slug}/${st.slug}/`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: p.name, item: `${SITE_URL}/${p.slug}/` },
+        { "@type": "ListItem", position: 3, name: `${st.name}駅`, item: pageUrl },
+      ],
+    },
+    {
+      "@context": "https://schema.org", "@type": "ItemList",
+      name: isWork ? `${st.name}駅で作業・勉強できるカフェ` : `${st.name}駅で${p.verb}カフェ`,
+      numberOfItems: items.length,
+      itemListElement: items.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
+    },
+  ];
+  const otherPurposes = readyPurposes.filter((x) => x.slug !== p.slug && stationSlugsFor(x.slug).includes(st.slug));
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
   return (
     <div className="wrap station-page">
@@ -60,7 +82,7 @@ export default async function Page({ params }: { params: Params }) {
         )}
         <div className="title">
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
-          <h1>{st.name}駅で{p.verb}カフェ</h1>
+          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で${p.verb}カフェ`}</h1>
         </div>
         <p className="blurb">{st.blurb}</p>
         <p className="muted">
@@ -68,6 +90,7 @@ export default async function Page({ params }: { params: Params }) {
             ? `${items.length}店。犬連れのルール（店内OK・テラスのみ・要確認）は、各店の公式サイトやお店の掲載情報で確かめたものです（出典は各店のページに）。`
             : `${items.length}店。電源・Wi-Fi・席数・営業時間は各店の公式情報で確かめたものです。`}
         </p>
+        {isWork && <WorkStats items={items} />}
       </header>
       <div className="station-layout">
         <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1 }))} />
@@ -91,6 +114,16 @@ export default async function Page({ params }: { params: Params }) {
           })}
         </div>
       </div>
+      {isWork && <WorkPicks stationName={st.name} items={items} />}
+      {otherPurposes.length > 0 && (
+        <p className="station-also">
+          {otherPurposes.map((x) => (
+            <Link key={x.slug} href={`/${x.slug}/${st.slug}/`}>{st.name}駅で{x.verb}カフェ</Link>
+          ))}
+          もあります。
+        </p>
+      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {related.length > 0 && (
         <nav className="station-articles" aria-label={`${st.name}駅の読みもの`}>
           <h2>{st.name}駅の読みもの</h2>
