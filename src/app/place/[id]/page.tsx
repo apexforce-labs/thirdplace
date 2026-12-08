@@ -107,6 +107,11 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
             <span>{isWork ? "電源の場所やWi-Fiの速さ、混み具合を教えてください。確認してページに反映します。" : "犬連れのルールが変わっていたら教えてください。公式サイトで確かめて直します。"}</span>
             <Link href="/submit/" className="btn white">情報を送る</Link>
           </div>
+          <div className="side-card panel">
+            <b>このお店の方へ</b>
+            <span>掲載情報の更新や、写真・メニューの追加を受け付けています（無料）。</span>
+            <Link href="/for-shops/" className="btn white">お店の方の窓口</Link>
+          </div>
         </aside>
       </div>
       <script

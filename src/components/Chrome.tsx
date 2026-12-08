@@ -33,6 +33,7 @@ export function SiteFooter() {
         <div className="links">
           <Link href="/about/">このサイトについて</Link>
           <Link href="/submit/">情報の追加・修正</Link>
+          <Link href="/for-shops/">お店の方へ</Link>
           <Link href="/articles/">読みもの</Link>
           <Link href="/privacy/">プライバシーポリシー</Link>
           <Link href="/operator/">運営者情報</Link>
