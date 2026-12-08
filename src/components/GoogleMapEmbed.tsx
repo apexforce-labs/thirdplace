@@ -6,6 +6,10 @@
 // 制限つきの公開キー（Maps Embed API のみ、thirdplace-tokyo.netlify.app からのみ有効）
 const KEY = process.env.NEXT_PUBLIC_GMAPS_EMBED_KEY ?? "AIzaSyAQMoGo__sg6OGDWkXKGcSIrNqMgrgpNsQ";
 
+// APIキーは本番ドメインでしか通らない。Netlifyのプレビュー（deploy-preview-N--…）では
+// キーなしの埋め込みに切り替えて、「このAPIキーは使えません」エラーを出さない。
+const IS_PROD = !process.env.CONTEXT || process.env.CONTEXT === "production";
+
 export function GoogleMapEmbed({ name, address }: { name: string; address: string }) {
   const q = `${name} ${address}`;
   const open = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -14,7 +18,11 @@ export function GoogleMapEmbed({ name, address }: { name: string; address: strin
       {KEY && (
         <iframe
           title={`${name}の地図`}
-          src={`https://www.google.com/maps/embed/v1/place?key=${KEY}&q=${encodeURIComponent(q)}&language=ja&region=JP`}
+          src={
+            IS_PROD
+              ? `https://www.google.com/maps/embed/v1/place?key=${KEY}&q=${encodeURIComponent(q)}&language=ja&region=JP`
+              : `https://maps.google.com/maps?q=${encodeURIComponent(q)}&hl=ja&z=16&output=embed`
+          }
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
