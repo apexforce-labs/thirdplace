@@ -55,6 +55,13 @@ export const stations: Station[] = [
   { slug: "takaosanguchi", romaji: "Takaosanguchi", lineColor: "#DD0077", name: "高尾山口", kana: "たかおさんぐち", lines: ["京王高尾線"], lat: 35.6324, lng: 139.2697, blurb: "高尾山の登山口の駅。犬と山歩きをする人も多い。" },
   { slug: "minamiosawa", romaji: "Minami-osawa", lineColor: "#DD0077", name: "南大沢", kana: "みなみおおさわ", lines: ["京王相模原線"], lat: 35.6136, lng: 139.3797, blurb: "駅前に商業施設、まわりに公園の多いニュータウン。" },
   { slug: "kobuchi", romaji: "Kobuchi", lineColor: "#9ACD32", name: "古淵", kana: "こぶち", lines: ["JR横浜線"], lat: 35.5583, lng: 139.4198, blurb: "町田市と相模原市の境の住宅地。大きな商業施設が駅の近くにある。" },
+  { slug: "omotesando", romaji: "Omotesando", lineColor: "#FF9500", name: "表参道", kana: "おもてさんどう", lines: ["東京メトロ銀座線", "東京メトロ半蔵門線", "東京メトロ千代田線"], lat: 35.6652, lng: 139.7123, blurb: "青山通りと表参道が交わる駅。路地に小さな店が多い。" },
+  { slug: "waseda", romaji: "Waseda", lineColor: "#009BBF", name: "早稲田", kana: "わせだ", lines: ["東京メトロ東西線"], lat: 35.7058, lng: 139.721, blurb: "大学のまわりの街。早稲田通り沿いに店が並ぶ。" },
+  { slug: "hirai", romaji: "Hirai", lineColor: "#FFD400", name: "平井", kana: "ひらい", lines: ["JR総武線"], lat: 35.7063, lng: 139.8424, blurb: "荒川と旧中川にはさまれた住宅地。" },
+  { slug: "kagurazaka", romaji: "Kagurazaka", lineColor: "#009BBF", name: "神楽坂", kana: "かぐらざか", lines: ["東京メトロ東西線"], lat: 35.7039, lng: 139.7344, blurb: "坂と路地の街。駅の近くに落ち着いた店が多い。" },
+  { slug: "kuhombutsu", romaji: "Kuhombutsu", lineColor: "#F18C43", name: "九品仏", kana: "くほんぶつ", lines: ["東急大井町線"], lat: 35.6052, lng: 139.6612, blurb: "自由が丘のとなりの静かな住宅地。" },
+  { slug: "shinjukugyoenmae", romaji: "Shinjukugyoenmae", lineColor: "#F62E36", name: "新宿御苑前", kana: "しんじゅくぎょえんまえ", lines: ["東京メトロ丸ノ内線"], lat: 35.6886, lng: 139.7106, blurb: "新宿御苑のすぐ北にある駅。新宿の中心より落ち着いている。" },
+  { slug: "higashiikebukuro", romaji: "Higashiikebukuro", lineColor: "#C1A470", name: "東池袋", kana: "ひがしいけぶくろ", lines: ["東京メトロ有楽町線", "都電荒川線"], lat: 35.7255, lng: 139.7193, blurb: "池袋の東側。サンシャインシティに近い。" },
 ];
 
 export const stationBySlug = (slug: string) => stations.find((s) => s.slug === slug);
