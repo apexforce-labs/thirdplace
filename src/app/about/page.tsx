@@ -22,7 +22,7 @@ export default function About() {
         <h2>情報の修正・追加</h2>
         <p>閉店や営業時間の変更、載っていないお店に気づいたら、<Link href="/submit/">情報を送る</Link>から教えてください。確認してから反映します。</p>
         <h2>運営者</h2>
-        <p>apexforce（<a href="https://apexforce.co" target="_blank" rel="noopener noreferrer">https://apexforce.co</a>）。お問い合わせは<Link href="/contact/">お問い合わせ</Link>から。</p>
+        <p>apexforce（<a href="https://apexforce.co" target="_blank" rel="noopener noreferrer">https://apexforce.co</a>）。詳しくは<Link href="/operator/">運営者情報</Link>、お問い合わせは<Link href="/contact/">お問い合わせ</Link>から。</p>
         <h2>広告について</h2>
         <p>一部のページに広告やPRを含むことがあります。その場合はページ内に明記します。</p>
       </article>
