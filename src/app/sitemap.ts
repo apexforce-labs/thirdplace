@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/contact/` },
     { url: `${BASE}/for-shops/` },
     { url: `${BASE}/ad-policy/` },
+    { url: `${BASE}/operator/` },
+    { url: `${BASE}/disclaimer/` },
     ...readyPurposes.map((p) => ({ url: `${BASE}/${p.slug}/` })),
     ...readyScenes().map((sc) => ({ url: `${BASE}/scene/${sc.slug}/` })),
     ...readyPurposes.flatMap((p) => stationSlugsFor(p.slug).map((s) => ({ url: `${BASE}/${p.slug}/${s}/` }))),

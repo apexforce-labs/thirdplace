@@ -32,7 +32,7 @@ export default function AdPolicy() {
           <li>記事内に成果報酬型の広告リンク（アフィリエイト）がある場合は、その記事に表示します。</li>
         </ul>
         <h2>ご相談</h2>
-        <p>掲載内容の修正や有料掲載のご相談は<Link href="/for-shops/">お店・運営会社の方へ</Link>から、それ以外は<Link href="/contact/">お問い合わせ</Link>からどうぞ。</p>
+        <p>掲載内容の修正や有料掲載のご相談は<Link href="/for-shops/">お店・運営会社の方へ</Link>から、それ以外は<Link href="/contact/">お問い合わせ</Link>からどうぞ。運営者は<Link href="/operator/">運営者情報</Link>をご覧ください。</p>
       </article>
     </div>
   );
