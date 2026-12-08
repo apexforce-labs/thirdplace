@@ -3,7 +3,7 @@ import Link from "next/link";
 import { stations } from "@/data/stations";
 import { listings, listingById } from "@/data/listings";
 import { articles } from "@/data/articles";
-import { PURPOSES } from "@/lib/purposes";
+import { readyPurposes } from "@/lib/purposes";
 import { PurposeIcon } from "@/components/Icons";
 import { StationGrid } from "@/components/StationGrid";
 import { CupMark } from "@/components/Illustrations";
@@ -35,7 +35,7 @@ export default function Home() {
               電源はある？ Wi-Fiは？ 何時まで？ 作業できるカフェを、各店の公式情報で確かめて東京の駅ごとにまとめました。犬と入れるお店は、店内OKかテラスのみか、犬ごはんや駐車場があるかまで、お店が出している情報で確かめて{dogShops.length}店を載せています。
             </p>
             <div className="answers" role="list" aria-label="目的をえらぶ">
-              {PURPOSES.map((p) => {
+              {readyPurposes.map((p) => {
                 const label = { work: "カフェで作業したい", dog: "犬とおでかけしたい", kids: "子どもと過ごしたい", party: "誕生会をひらきたい" }[p.slug];
                 return p.ready ? (
                   <Link key={p.slug} role="listitem" href={`/${p.slug}/`} className={`answer${p.slug === "work" ? " primary" : ""}`}>
@@ -52,7 +52,7 @@ export default function Home() {
               })}
             </div>
           </div>
-          <HeroStage pick={pick} station={`${pickStation.name}駅`} count={workCount} />
+          <HeroStage pick={pick} station={`${pickStation.name}駅`} count={workCount} dogCount={dogShops.length} />
         </div>
       </section>
 
@@ -61,7 +61,7 @@ export default function Home() {
           <h2>目的からさがす</h2>
         </div>
         <div className="purposes">
-          {PURPOSES.map((p) => {
+          {readyPurposes.map((p) => {
             const style = { "--c": p.color, "--soft": p.soft } as CSSProperties;
             const inner = (
               <>
