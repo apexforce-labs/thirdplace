@@ -36,6 +36,11 @@ export type Listing = {
   /** お店の公式Instagramの投稿URL（埋め込み表示。画像はこちらに保存しない） */
   instagram?: string[];
   checkedAt: string; // 公開情報を確認した日 YYYY-MM-DD
+  /**
+   * 有料掲載の期間（YYYY-MM-DD、両端を含む）。期間中は一覧と店舗ページに「PR」を表示する。
+   * 有料でも facts・dog・scores は公式情報と実測のとおりに書き、評価は変えない（/ad-policy/ 参照）
+   */
+  sponsored?: { from: string; until: string };
   /** 現地で測った作業スコア（各1〜5）。測っていない項目は書かない。仮の値は入れない */
   scores?: Partial<Record<ScoreKey, number>>;
   /** 犬と行くページ用。公式サイトに書かれている犬の同伴ルールだけを入れる */
@@ -5744,3 +5749,8 @@ export const stationSlugsFor = (purpose: PurposeSlug) =>
 
 export const listingsByStation = (slug: string, purpose?: PurposeSlug) =>
   listings.filter((l) => l.station === slug && (!purpose || l.purposes.includes(purpose)));
+
+/** 有料掲載の期間中か（静的書き出しなのでビルドした日で判定する） */
+export function isSponsored(l: Listing, today = new Date().toISOString().slice(0, 10)): boolean {
+  return !!l.sponsored && l.sponsored.from <= today && today <= l.sponsored.until;
+}

@@ -829,3 +829,9 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .art-links h2 { font-size: 18px; margin: 0 0 10px; }
 .art-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .art-links a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 有料掲載の表示（/ad-policy/） */
+.pr-label { display: inline-block; margin-right: .5em; padding: .1em .45em; border: 1px solid var(--ink-3); border-radius: 4px; font-size: .62em; font-weight: 700; letter-spacing: .05em; color: var(--ink-2); vertical-align: .2em; line-height: 1.4; }
+.pr-note { font-size: .85rem; color: var(--ink-2); margin-top: .5em; }
+.prose h2 { margin-top: 1.6em; font-size: 1.15rem; }
+.prose ul { padding-left: 1.2em; line-height: 1.8; }

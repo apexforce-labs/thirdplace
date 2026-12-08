@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listingById, listings } from "@/data/listings";
+import { isSponsored, listingById, listings } from "@/data/listings";
 import { stationBySlug } from "@/data/stations";
 import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
@@ -44,7 +44,10 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
       </nav>
       <header className="spot-head">
         <p className="eyebrow">{st.name}駅・{l.access}</p>
-        <h1>{l.name}</h1>
+        <h1>{isSponsored(l) && <span className="pr-label">PR</span>}{l.name}</h1>
+        {isSponsored(l) && (
+          <p className="pr-note">このページは、お店から掲載料をいただいています。電源・Wi-Fi・犬の同伴ルールなどは公式情報のとおりに載せています（<Link href="/ad-policy/">広告・掲載ポリシー</Link>）。</p>
+        )}
         <p className="sub">
           <span>営業 {l.hours}</span>
           <span>公開情報の確認 {l.checkedAt.replaceAll("-", ".")}</span>
