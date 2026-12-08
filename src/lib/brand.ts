@@ -2,5 +2,5 @@
 export const BRAND = {
   name: "Third place",
   romaji: "thirdplace",
-  tagline: "電源・Wi-Fiを確かめた作業カフェ案内",
+  tagline: "作業カフェと犬と行けるお店の案内",
 };

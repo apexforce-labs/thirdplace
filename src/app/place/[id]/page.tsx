@@ -103,7 +103,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <GoogleMapEmbed name={l.name} address={l.address} />
           <div className="side-card panel">
             <b>行ってみた方へ</b>
-            <span>{isWork ? "電源の場所やWi-Fiの速さ、混み具合を教えてください。確認してスコアに反映します。" : "犬連れのルールが変わっていたら教えてください。公式サイトで確かめて直します。"}</span>
+            <span>{isWork ? "電源の場所やWi-Fiの速さ、混み具合を教えてください。確認してページに反映します。" : "犬連れのルールが変わっていたら教えてください。公式サイトで確かめて直します。"}</span>
             <Link href="/submit/" className="btn white">情報を送る</Link>
           </div>
         </aside>
