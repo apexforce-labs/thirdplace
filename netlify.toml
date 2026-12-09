@@ -29,3 +29,28 @@
   to = "/work/shinjuku/"
   status = 301
   force = true
+
+# 駅ページと狙う検索語が重なる記事を駅ページにまとめる（2026-12-09）
+[[redirects]]
+  from = "/articles/yokohama-power-wifi-cafe/*"
+  to = "/work/yokohama/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/yokohama-power-wifi-cafe"
+  to = "/work/yokohama/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/ebisu-power-wifi-cafe/*"
+  to = "/work/ebisu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/ebisu-power-wifi-cafe"
+  to = "/work/ebisu/"
+  status = 301
+  force = true
