@@ -45,3 +45,51 @@ export function WorkPicks({ stationName, items }: { stationName: string; items: 
     </section>
   );
 }
+
+const seatText = (l: Listing) => l.facts.find((f) => f.label === "席数")?.value.replace(/（.*?）/g, "") ?? "—";
+const closeText = (l: Listing) => {
+  if (/24時間/.test(l.hours)) return "24時間";
+  const ends = [...l.hours.matchAll(/[–〜~-]\s*(\d{1,2}):(\d{2})/g)].map((m) => ({ h: Number(m[1]), m: m[2] }));
+  if (ends.length === 0) return "—";
+  const last = ends.reduce((a, b) => (b.h * 60 + Number(b.m) > a.h * 60 + Number(a.m) ? b : a));
+  return last.h >= 24 ? `翌${last.h - 24}:${last.m}` : `${last.h}:${last.m}`;
+};
+
+/** 店ごとの電源・Wi-Fi・席数・閉店時刻を1つの表で見比べる（公式情報だけ） */
+export function WorkTable({ items, caption }: { items: Listing[]; caption: string }) {
+  return (
+    <section className="work-table" aria-label={caption}>
+      <h2>{caption}</h2>
+      <div className="work-table-scroll">
+        <table>
+          <thead><tr><th>店</th><th>電源</th><th>Wi-Fi</th><th>席数</th><th>閉店</th></tr></thead>
+          <tbody>
+            {items.map((l) => (
+              <tr key={l.id}>
+                <th scope="row"><Link href={`/place/${l.id}/`}>{l.name}</Link></th>
+                <td className={hasPower(l) ? "yes" : "unk"}>{hasPower(l) ? "あり" : "未記載"}</td>
+                <td className={hasWifi(l) ? "yes" : "unk"}>{hasWifi(l) ? "あり" : "未記載"}</td>
+                <td>{seatText(l)}</td>
+                <td>{closeText(l)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted">「未記載」は公式情報に書かれていないという意味です。店舗で確かめてください。</p>
+    </section>
+  );
+}
+
+/** 駅ページから絞り込みページへのリンク */
+export function WorkTopicChips({ station, stationName, topics }: { station: string; stationName: string; topics: { slug: string; label: string; n: number }[] }) {
+  if (topics.length === 0) return null;
+  return (
+    <nav className="work-chips" aria-label={`${stationName}駅で絞り込む`}>
+      <span>絞り込む</span>
+      {topics.map((t) => (
+        <Link key={t.slug} href={`/work/${station}/${t.slug}/`}>{t.label}<span className="num">{t.n}</span></Link>
+      ))}
+    </nav>
+  );
+}
