@@ -1,0 +1,38 @@
+/* トップのシーン別の行と、/scene/ ページ */
+.scene-hero { padding: 28px 0 6px; }
+.scene-hero h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.25; margin: 6px 0 8px; }
+.scene-hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 92%, transparent 92%); }
+.scene-hero p { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+.scene-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 18px 0 0; padding: 0 0 2px; border-bottom: 1.5px solid var(--hair); }
+.scene-tabs::-webkit-scrollbar { display: none; }
+.scene-tabs a { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 10px 10px; font-size: 12px; font-weight: 700; color: var(--ink-2); border-bottom: 3px solid transparent; }
+.scene-tabs a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.scene-tabs .grp { flex: none; align-self: center; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: var(--ink-3); writing-mode: vertical-rl; padding: 0 2px; }
+.scene-tabs a.dog { color: #b8582a; }
+.scene-row { margin: 26px 0 0; scroll-margin-top: 80px; }
+.scene-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 10px; }
+.scene-row-head h2 { font-size: 19px; margin: 0; }
+.scene-row-head a { font-size: 13px; font-weight: 700; color: var(--pink); white-space: nowrap; }
+.scene-row-lead { font-size: 12.5px; color: var(--ink-3); margin: -6px 0 10px; }
+.shop-scroll { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: 2px 0 6px; list-style: none; }
+.shop-scroll::-webkit-scrollbar { display: none; }
+.shop-scroll li { flex: none; width: 196px; scroll-snap-align: start; }
+.shop-card { display: grid; gap: 6px; height: 100%; align-content: start; border: 1.5px solid var(--edge); border-radius: 16px; overflow: hidden; background: var(--surface); color: inherit; padding-bottom: 12px; }
+.shop-card:hover { border-color: var(--ink); }
+.shop-band { display: flex; justify-content: space-between; align-items: baseline; background: var(--line); color: #fff; padding: 22px 12px 8px; }
+.shop-st { font-family: var(--font-display); font-weight: 800; font-size: 18px; }
+.shop-romaji { font-size: 10px; font-weight: 700; letter-spacing: .06em; opacity: .85; }
+.shop-card b { font-size: 14px; line-height: 1.45; padding: 0 12px; }
+.shop-card small { font-size: 11.5px; color: var(--ink-3); padding: 0 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.shop-tags { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px; }
+.shop-tags span { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 7px; background: var(--lav); color: var(--pink); }
+.shop-tags span.dog { background: var(--sand); color: #b8582a; }
+.home-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.home-door { display: grid; gap: 4px; border: 2px solid var(--ink); border-radius: 18px; padding: 16px; color: inherit; background: var(--soft); }
+.home-door b { font-family: var(--font-display); font-size: 19px; }
+.home-door span { font-size: 12.5px; color: var(--ink-2); }
+.home-door strong { font-family: var(--font-latin); font-weight: 900; font-size: 22px; color: var(--c); }
+.scene-station { margin-top: 28px; }
+.scene-station h2 { font-size: 20px; margin: 0 0 10px; }
+.scene-others { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0; }
+.scene-others a { display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--edge); border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; color: inherit; }
