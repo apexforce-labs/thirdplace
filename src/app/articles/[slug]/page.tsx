@@ -66,6 +66,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
+        {a.slug.endsWith("-wifi-power") && a.slug !== "chain-cafe-wifi-power" && !a.body.some((b) => b.links?.some((l) => l.href === "/articles/chain-cafe-wifi-power/")) && (
+          <section className="art-links">
+            <h2>ほかのチェーンとくらべる</h2>
+            <ul><li><Link href="/articles/chain-cafe-wifi-power/">カフェチェーンのWi-Fi・電源比較 →</Link></li></ul>
+          </section>
+        )}
         {a.station && purpose === "work" && a.title.includes("勉強") && (
           <section className="art-links">
             <h2>ほかの駅もくらべる</h2>
