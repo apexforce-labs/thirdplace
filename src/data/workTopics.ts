@@ -53,6 +53,7 @@ export const workTopics: WorkTopic[] = [
   area("yokohama", "west-exit", "西口", [
     "renoir-yokohama-nishiguchi-kitasaiwai", "doutor-yokohama-joinus", "doutor-yokohama-minamisaiwai", "excelsior-yokohama-ekinia",
     "pronto-isetan-yokohama", "perch-yokohama", "roku-cafe-yokohama", "veloce-yokohama-nishiguchi", "uni-coffee-yokohama-joinus",
+    "ueshima-yokohama-kitasaiwai", "oslo-coffee-yokohama-joinus", "starbucks-yokohama-nishiguchi",
   ], "ジョイナス・高島屋と北幸・南幸のオフィス街。平沼橋側まで歩ける。"),
   area("yokohama", "east-exit", "東口", [
     "doutor-yokohama-higashiguchi", "pronto-yokohama-keikyu-ex-inn", "coffee-bar-blue-mountain-sogo-yokohama", "cafe-de-tkp-yokohama",
@@ -67,10 +68,12 @@ export const workTopics: WorkTopic[] = [
   area("ebisu", "west-exit", "西口", [
     "starbucks-atre-ebisu-2f", "starbucks-ebisu-union-bldg", "saint-marc-ebisu-ekimae", "loger-cafe-ebisu", "timeout-cafe-ebisu",
     "koso-cafe-biorise-ebisu", "cafe-mid-stamp-ebisu", "cafe-accueil-ebisu", "doutor-ebisu-ekimae", "blue-bottle-ebisu",
+    "pile-cafe-ebisu",
   ], "駒沢通りと恵比寿南・恵比寿西。代官山側にも歩ける。"),
   area("ebisu", "east-exit", "東口・ガーデンプレイス", [
     "starbucks-ebisu-garden-place-tower", "pronto-ebisu-higashiguchi", "miyakoshiya-ebisu-gardenplace",
     "cafe-de-crie-grand-ebisu-garden-place", "espresso-d-works-ebisu", "starbucks-ebisu-first-square",
+    "verve-coffee-ebisu-garden-place", "and-cafe-yebisu-garden-cinema", "tullys-ebisu-subaru-bldg",
   ], "動く歩道でガーデンプレイスへ。オフィスの多い恵比寿1〜4丁目。"),
 ];
 
