@@ -821,3 +821,11 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .work-table td.yes { font-weight: 700; }
 .work-table td.unk { color: var(--ink-3); }
 .work-table .muted { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+
+/* 記事の一覧を作業・勉強と犬で分ける */
+.section-note { margin: -6px 0 16px; font-size: 14px; color: var(--ink-2); }
+.sub-head { margin: 22px 0 12px; font-size: 15px; font-weight: 800; color: var(--ink-2); }
+.art-links { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
+.art-links h2 { font-size: 18px; margin: 0 0 10px; }
+.art-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.art-links a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

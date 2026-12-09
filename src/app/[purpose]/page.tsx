@@ -8,6 +8,8 @@ import { stations } from "@/data/stations";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { DOG_AREAS } from "@/lib/routes";
 import { PurposeIcon } from "@/components/Icons";
+import { ArticleCards } from "@/components/ArticleCards";
+import { articles, studyArticles } from "@/data/articles";
 
 type Params = Promise<{ purpose: string }>;
 export const dynamicParams = false;
@@ -64,6 +66,20 @@ export default async function PurposePage({ params }: { params: Params }) {
         const first = [...areas].sort((a, b) => b.total - a.total)[0];
         return <DogAreaMap areas={areas} initial={first.key} />;
       })() : <WorkRouteMap />}
+      {p.slug === "work" ? (
+        <>
+          <div className="section-head" style={{ marginTop: 48 }}><h2>勉強におすすめのカフェ</h2></div>
+          <p className="section-note">営業時間・席数・時間制限の有無・電源で選んだお店を、記事にまとめています。</p>
+          <ArticleCards items={studyArticles()} />
+          <div className="section-head" style={{ marginTop: 48 }}><h2>Wi-Fi・電源をチェーンごとに</h2></div>
+          <ArticleCards items={articles.filter((a) => (a.purpose ?? "work") === "work" && a.slug.endsWith("wifi-power"))} />
+        </>
+      ) : (
+        <>
+          <div className="section-head" style={{ marginTop: 48 }}><h2>犬と行けるお店の記事</h2></div>
+          <ArticleCards items={articles.filter((a) => a.purpose === "dog")} />
+        </>
+      )}
     </section>
   );
 }

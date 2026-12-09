@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { listings } from "@/data/listings";
 import { articles } from "@/data/articles";
+import { ArticleCards } from "@/components/ArticleCards";
 import { CupMark } from "@/components/Illustrations";
 import { SceneIcon, ShopCard } from "@/components/SceneParts";
 import { GROUPS, readyScenes, sceneShops, spread } from "@/lib/scenes";
@@ -69,15 +70,10 @@ export default function Home() {
           <h2>読みもの</h2>
           <Link href="/articles/">すべて見る →</Link>
         </div>
-        <div className="article-list">
-          {[...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3).map((a) => (
-            <Link key={a.slug} href={`/articles/${a.slug}/`} className="article-card">
-              <h3>{a.title}</h3>
-              <p>{a.lead}</p>
-              <span className="meta"><span>{a.publishedAt.replaceAll("-", ".")}</span><span>{a.readMin}分で読めます</span></span>
-            </Link>
-          ))}
-        </div>
+        <h3 className="sub-head">作業・勉強</h3>
+        <ArticleCards items={[...articles].filter((a) => (a.purpose ?? "work") === "work").sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3)} />
+        <h3 className="sub-head">犬と行く</h3>
+        <ArticleCards items={[...articles].filter((a) => a.purpose === "dog").sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3)} />
       </section>
     </div>
   );

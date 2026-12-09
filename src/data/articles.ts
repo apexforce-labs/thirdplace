@@ -2,6 +2,44 @@ import type { Article } from "@/lib/types";
 
 export const articles: Article[] = [
   {
+    slug: "study-cafe-tokyo",
+    title: "東京で勉強できるカフェ17選｜営業時間・席数・長居のしやすさで選んだおすすめを駅別に",
+    lead: "東京で勉強できるカフェを、朝早くから夜まで開いているか、席数が多くて混んでいても座りやすいか、公式に時間制限が書かれていないか、電源が公式に書かれているか、で選びました。新宿・渋谷・池袋・東京駅など12駅の17店を、駅ごとにまとめています。",
+    purpose: "work",
+    publishedAt: "2026-12-09",
+    readMin: 4,
+    body: [
+      { h: "おすすめの基準", icon: "info", points: ["営業時間：平日は朝8:00までに開く店。夜はほとんどが21:00以降まで（COFFEE VALLEYは20:00、淡路坂珈琲は19:00まで）", "席数：50席以上。席が多い店のほうが、混む時間でも座れる見込みが高い", "長居のしやすさ：公式に時間制限が書かれていない店だけを選んだ（混雑時2時間制などの店は外した）", "電源：コンセントや電源サービスが公式に書かれている店だけ", "静かさ・混み具合：まだ現地で測っていないので点数はつけていない。分煙か全席禁煙かなど、公式に書かれていることだけを載せている"] },
+      { h: "朝いちばんに勉強を始めたいとき", icon: "clock", points: ["6:30から：ドトール 横浜南幸店（毎日）", "6:45から：エクセルシオール 八重洲一丁目店・渋谷宮益坂店・お茶の水店（平日）", "7:00から：サンマルクカフェ 恵比寿駅前店・池袋東口店、エクセルシオール 秋葉原中央通り店、NEW YORKER'S Cafe 高田馬場1丁目店（月〜土）、カフェ ラ ヴォワ（新宿）", "7:30から：喫茶室ルノアール 品川高輪口店・吉祥寺南口駅前店（毎日）"] },
+      { h: "夜おそくまで勉強したいとき", icon: "clock", points: ["23:00まで：サンマルクカフェ 恵比寿駅前店（L.O. 22:30）、GOOD SOUND COFFEE 中目黒店", "22:00まで：喫茶室ルノアールの各店、NEW YORKER'S Cafe 高田馬場1丁目店、カフェ ラ ヴォワ、サンマルクカフェ 池袋東口店 など"] },
+      { h: "席が多くて座りやすい店", icon: "seat", points: ["エクセルシオール 秋葉原中央通り店：全111席が禁煙", "喫茶室ルノアール 品川高輪口店：禁煙75席・加熱式たばこ専用32席", "サンマルクカフェ 恵比寿駅前店：106席、全席禁煙", "エクセルシオール 八重洲一丁目店：全102席（禁煙61席）", "喫茶室ルノアール 新宿ハルク横店：禁煙72席・加熱式たばこ専用29席"] },
+      { h: "たばこのにおいが気になる人に", icon: "smoke", points: ["全席禁煙：サンマルクカフェ 恵比寿駅前店、COFFEE VALLEY（池袋）、GOOD SOUND COFFEE 中目黒店", "全席禁煙（喫煙ブースは別）：エクセルシオール お茶の水店・秋葉原中央通り店・渋谷宮益坂店", "喫茶室ルノアール・NEW YORKER'S Cafeは分煙。禁煙席を選ぶ"] },
+      { h: "新宿", listings: ["renoir-shinjuku-halc-yoko", "cafe-la-voie-kadoya-hotel-shinjuku"] },
+      { h: "渋谷", listings: ["excelsior-shibuya-miyamasuzaka", "renoir-shibuya-miyashita-park"] },
+      { h: "池袋", listings: ["saint-marc-ikebukuro-higashiguchi", "coffee-valley-ikebukuro"] },
+      { h: "東京駅", listings: ["excelsior-yaesu-1chome", "renoir-tokyo-yaesu-sakura"] },
+      { h: "高田馬場", listings: ["nyc-takadanobaba-1chome"] },
+      { h: "御茶ノ水", listings: ["excelsior-ochanomizu", "awajizaka-coffee-ochanomizu"] },
+      { h: "横浜", listings: ["doutor-yokohama-minamisaiwai"] },
+      { h: "品川", listings: ["renoir-shinagawa-takanawaguchi"] },
+      { h: "秋葉原", listings: ["excelsior-akihabara-chuo-dori"] },
+      { h: "吉祥寺", listings: ["renoir-kichijoji-minamiguchi-ekimae"] },
+      { h: "恵比寿", listings: ["saint-marc-ebisu-ekimae"] },
+      { h: "中目黒", listings: ["good-sound-coffee-nakameguro"] },
+      { h: "駅ごとにもっとくわしく", links: [
+        { href: "/articles/shinjuku-study-work-cafe/", label: "新宿で勉強できるカフェ" },
+        { href: "/articles/shibuya-study-work-cafe/", label: "渋谷で勉強できるカフェ" },
+        { href: "/articles/ikebukuro-study-work-cafe/", label: "池袋で勉強できるカフェ" },
+        { href: "/articles/tokyo-study-work-cafe/", label: "東京駅で勉強できるカフェ" },
+        { href: "/articles/takadanobaba-study-work-cafe/", label: "高田馬場で勉強できるカフェ" },
+        { href: "/articles/ochanomizu-study-work-cafe/", label: "御茶ノ水で勉強できるカフェ" },
+        { href: "/articles/yokohama-study-work-cafe/", label: "横浜駅で勉強できるカフェ" },
+        { href: "/articles/cafe-study-how-long/", label: "カフェで勉強は何時間まで？" },
+      ] },
+      { p: "営業時間や設備、席数は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。静かさや混み具合は、現地で確かめたら追記します。" },
+    ],
+  },
+  {
     slug: "doutor-wifi-power",
     title: "ドトールのWi-Fiとコンセント｜電源がある店・ない店を公式の設備欄で確認",
     lead: "ドトールコーヒーショップは、公式の店舗ページの設備欄に「FREE Wi-Fi」と「コンセント」の有無が載っています。東京・横浜の8店を、コンセントの記載がある店とない店に分けました。",
@@ -510,5 +548,11 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+/** 勉強向けの記事（作業カフェページの「勉強におすすめ」に出す）。総まとめを先頭に */
+export const studyArticles = () =>
+  articles
+    .filter((a) => (a.purpose ?? "work") === "work" && a.title.includes("勉強"))
+    .sort((a, b) => Number(!!a.station) - Number(!!b.station));
 
 export const articleBySlug = (slug: string) => articles.find((a) => a.slug === slug);
