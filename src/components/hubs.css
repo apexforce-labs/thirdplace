@@ -1,0 +1,47 @@
+/* 作業（路線図）・犬（エリアマップ）のまとめページの駅えらび */
+.route-map { max-width: 520px; margin: 0 auto; }
+.route-map .ring { width: 100%; height: auto; display: block; }
+.ring-title { font-family: var(--font-display); font-weight: 800; font-size: 18px; fill: var(--ink); }
+.ring-sub { font-size: 11px; fill: var(--ink-3); }
+.ring-stop .dot { fill: var(--surface); stroke: var(--ink); stroke-width: 3; transition: fill .12s; }
+.ring-stop:hover .dot, .ring-stop:focus .dot { fill: var(--yellow); }
+.ring-label { font-family: var(--font-display); font-weight: 800; font-size: 15px; fill: var(--ink); }
+.ring-num { font-family: var(--font-latin); font-weight: 900; font-size: 12px; fill: var(--pink); }
+.route-line { margin: 18px 0 0; }
+.route-name { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; margin: 0 0 8px; }
+.route-name i { width: 28px; height: 8px; border-radius: 4px; background: var(--lc); display: inline-block; }
+.route-line .track { position: relative; list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; }
+.route-line .track::before { content: ""; position: absolute; left: 14px; right: 14px; top: 8px; height: 6px; border-radius: 3px; background: var(--lc); }
+.route-line .track li { position: relative; flex: 1; min-width: 0; }
+.route-line .track a { display: flex; flex-direction: column; align-items: center; gap: 4px; color: inherit; text-align: center; padding-bottom: 4px; }
+.route-line .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 3px solid var(--ink); }
+.route-line .dot.transfer { border-color: #80C241; box-shadow: 0 0 0 2px var(--ink); }
+.route-line a:hover .dot { background: var(--yellow); }
+.route-line b { font-family: var(--font-display); font-size: 14px; line-height: 1.25; }
+.route-line small { font-family: var(--font-latin); font-weight: 900; font-size: 13px; color: var(--pink); }
+.route-others { margin-top: 20px; }
+.route-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.route-others a { display: inline-flex; gap: 6px; border: 1.5px solid var(--edge); border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 14px; color: inherit; }
+.route-others .num { color: var(--pink); }
+
+.area-map { max-width: 520px; margin: 0 auto; }
+.area-svg { width: 100%; height: auto; display: block; background: var(--tint); border-radius: 18px; }
+.area-svg .bay { fill: #dde8f7; }
+.area-svg .river { fill: none; stroke: #c9d8ee; stroke-width: 7; stroke-linecap: round; }
+.area-svg .geo { font-size: 11px; fill: #7d93b8; }
+.bubble { cursor: pointer; outline: none; }
+.bubble circle { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; transition: fill .12s; }
+.bubble:hover circle, .bubble:focus-visible circle { fill: var(--sand); }
+.bubble.on circle { fill: var(--yellow); }
+.bubble-num { font-family: var(--font-latin); font-weight: 900; font-size: 18px; fill: #16204a; }
+.bubble-label { font-weight: 700; font-size: 12px; fill: var(--ink); stroke: var(--tint); stroke-width: 4; paint-order: stroke; }
+.area-hint { font-size: 12.5px; color: var(--ink-3); margin: 8px 0 14px; }
+.area-sheet h3 { font-size: 20px; margin: 0 0 10px; display: flex; align-items: baseline; gap: 8px; }
+.area-sheet h3 small { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+.area-sheet ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.area-sheet a { display: grid; gap: 2px; border: 1.5px solid var(--edge); border-radius: 12px; padding: 10px 12px; color: inherit; background: var(--surface); }
+.area-sheet a:hover { border-color: var(--ink); }
+.area-sheet b { font-family: var(--font-display); font-size: 17px; }
+.area-sheet .kana { font-size: 10.5px; color: var(--ink-3); letter-spacing: .08em; }
+.area-sheet .cnt { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.area-sheet .cnt .in { color: var(--c-dog, #e0783f); }
