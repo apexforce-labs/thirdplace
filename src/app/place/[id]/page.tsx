@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listingById, listings } from "@/data/listings";
 import { stationBySlug } from "@/data/stations";
+import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { ScoreRadar } from "@/components/ScoreRadar";
@@ -108,6 +109,16 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           </div>
         </aside>
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": l.kind === "cafe" ? "CafeOrCoffeeShop" : "LocalBusiness",
+          name: l.name, url: `${SITE_URL}/place/${l.id}/`,
+          address: { "@type": "PostalAddress", streetAddress: l.address, addressCountry: "JP" },
+          geo: { "@type": "GeoCoordinates", latitude: l.lat, longitude: l.lng },
+          ...((own) => (own.length ? { sameAs: own } : {}))(l.sources.filter((x) => x.official && !/tabelog\.com/.test(x.url)).map((x) => x.url)),
+        }) }}
+      />
     </div>
   );
 }
