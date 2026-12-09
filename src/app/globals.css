@@ -804,3 +804,20 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .work-picks .muted { font-size: 12px; color: var(--ink-3); }
 .station-also { margin-top: 20px; font-size: 14px; }
 .station-also a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.work-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.work-chips > span { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.work-chips a { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border: 1.5px solid var(--pink); border-radius: 99px; font-size: 13px; font-weight: 700; }
+.work-chips .num { color: var(--ink-3); font-weight: 500; }
+.work-table { margin-top: 24px; min-width: 0; }
+.station-page > * { min-width: 0; }
+.work-table h2 { font-size: 16px; margin-bottom: 8px; }
+.work-table-scroll { overflow-x: auto; border: 2px solid var(--hair); border-radius: var(--r); }
+.work-table table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 420px; }
+.work-table th, .work-table td { padding: 8px 10px; border-bottom: 1px solid var(--hair); text-align: left; white-space: nowrap; }
+.work-table td:nth-child(4) { white-space: normal; min-width: 72px; }
+.work-table tbody th { white-space: normal; font-weight: 700; min-width: 140px; }
+.work-table tbody th a { text-decoration: underline; text-underline-offset: 3px; }
+.work-table thead th { font-size: 12px; color: var(--ink-3); background: var(--tint); }
+.work-table td.yes { font-weight: 700; }
+.work-table td.unk { color: var(--ink-3); }
+.work-table .muted { font-size: 12px; color: var(--ink-3); margin-top: 6px; }

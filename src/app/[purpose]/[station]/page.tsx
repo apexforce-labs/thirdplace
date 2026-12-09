@@ -11,7 +11,8 @@ import { ListingMap } from "@/components/ListingMap";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
-import { WorkPicks, WorkStats } from "@/components/WorkStationGuide";
+import { WorkPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
+import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription } from "@/lib/workSeo";
 import { SITE_URL } from "@/lib/site";
 
@@ -91,6 +92,7 @@ export default async function Page({ params }: { params: Params }) {
             : `${items.length}店。電源・Wi-Fi・席数・営業時間は各店の公式情報で確かめたものです。`}
         </p>
         {isWork && <WorkStats items={items} />}
+        {isWork && <WorkTopicChips station={st.slug} stationName={st.name} topics={topicsForStation(st.slug).map((t) => ({ slug: t.slug, label: t.label, n: topicItems(t).length }))} />}
       </header>
       <div className="station-layout">
         <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1 }))} />
@@ -114,6 +116,7 @@ export default async function Page({ params }: { params: Params }) {
           })}
         </div>
       </div>
+      {isWork && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}
       {isWork && <WorkPicks stationName={st.name} items={items} />}
       {otherPurposes.length > 0 && (
         <p className="station-also">
