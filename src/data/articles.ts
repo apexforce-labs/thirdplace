@@ -2,6 +2,36 @@ import type { Article } from "@/lib/types";
 
 export const articles: Article[] = [
   {
+    slug: "dog-cafe-tokyo",
+    title: "東京のドッグカフェ34選｜犬と店内に入れる店・大型犬OKの店をお店の情報で確認",
+    lead: "東京で犬と一緒に入れるカフェを、大型犬まで店内OKの店、店内OKの店、大型犬もテラス席でOKの店に分けて34店まとめました。犬連れのルールは、お店の公式サイトや、お店が予約サイトに載せている情報で確かめています。",
+    purpose: "dog",
+    publishedAt: "2026-12-09",
+    readMin: 4,
+    body: [
+      { h: "選び方", icon: "dog", points: ["店内OKか、テラス席だけか：雨の日や暑い日・寒い日は店内OKの店が安心", "犬の大きさ：大型犬は店内に入れる店が限られる。行く前に店のルールを確認する", "犬用メニュー：犬ごはんやおやつがある店もある（一覧の「犬ごはん」で確認）", "駐車場：車で行くなら、お店の駐車場があるかを確認する"] },
+      { h: "大型犬まで店内OKの店（14店）", icon: "dog", points: ["都心：広尾・恵比寿・中目黒・新宿御苑前・東池袋・国立競技場・蔵前", "世田谷・目黒：下北沢・祐天寺・田園調布・二子玉川", "そのほか：北千住・聖蹟桜ヶ丘・古淵", "席数が少ない店や、入店に条件がある店もあるので、各店の条件を確認する"] },
+      { h: "大型犬まで店内OK", listings: ["bondi-cafe-hiroo", "rue-favart-ebisu", "sandwich-store-aobadai", "armwood-cottage-shinjuku", "kazamidori-minamiikebukuro", "blue-six-coffee-meijikoen", "paradise-poke-kuramae", "dogberry-shimokitazawa", "nukuinu-yutenji", "denen-sabo", "lunatique-futakotamagawa", "khb-kitasenju", "fleurus27-seisekisakuragaoka", "dog-cafe-uru-kobuchi"] },
+      { h: "店内OK（犬の大きさの条件は店ごとに確認）", listings: ["slow-table-nakameguro", "f-bulls-cafe-nakameguro", "evergreen-cafe-ebisu", "ps-coffee-gakugeidaigaku", "minimal-maat-jiyugaoka", "pebble-shimokitazawa", "ww-cafe-books-shimokitazawa", "at-home-kichijoji", "gyutan-ushisuke-kichijoji", "gelato9-futakotamagawa", "cafe-tanton-kiyosumishirakawa", "cafe-polaris-morishita"] },
+      { h: "大型犬もテラス席ならOK", listings: ["kuss-daikanyama", "accueil-ebisu", "l-for-you-omotesando", "unplan-kagurazaka-cafe", "denenchofu-club", "tokyo-fruits-okusawa", "belle-aube-toyosu", "ddsk-saigon-kitchen-toyosu"] },
+      { h: "エリアごとにもっとくわしく", links: [
+        { href: "/articles/ebisu-dog-friendly-cafe/", label: "恵比寿で犬と行けるカフェ3選" },
+        { href: "/articles/kiyosumishirakawa-dog-friendly-cafe/", label: "清澄白河・森下・門前仲町で犬と店内に入れるカフェ3選" },
+        { href: "/articles/machida-dog-friendly-cafe/", label: "町田で犬と行けるカフェ5選" },
+        { href: "/articles/kitasenju-dog-friendly-cafe/", label: "北千住で犬と行けるカフェ・ごはん4選" },
+        { href: "/articles/shakujiikoen-dog-friendly-cafe/", label: "石神井公園で犬と行けるカフェ・ごはん2選" },
+        { href: "/articles/hachioji-dog-friendly-cafe/", label: "八王子で犬と行けるカフェ・ごはん5選" },
+        { href: "/articles/komazawa-dog-friendly-cafe/", label: "駒沢公園の近くで犬と入れるカフェ・ごはん2選" },
+        { href: "/articles/futakotamagawa-dog-friendly-cafe/", label: "二子玉川で犬と入れるカフェ・ごはん2選" },
+        { href: "/articles/denenchofu-dog-friendly-cafe/", label: "田園調布で犬と入れるカフェ・レストラン2選" },
+        { href: "/articles/toyosu-dog-friendly-cafe/", label: "豊洲で犬と行けるカフェ・ごはん3選" },
+        { href: "/articles/shimokitazawa-dog-friendly-cafe/", label: "下北沢で犬と店内に入れるカフェ3選" },
+        { href: "/articles/kichijoji-dog-friendly-cafe/", label: "吉祥寺で犬と入れるカフェ・ランチ3選" },
+      ] },
+      { p: "犬連れのルールは変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
+    ],
+  },
+  {
     slug: "komeda-wifi-power",
     title: "コメダ珈琲のWi-Fiとコンセント｜電源がある店を公式の店舗情報で確認（東京・横浜13店）",
     lead: "コメダ珈琲店は、公式の店舗情報に「Free Wi-Fi」と「電源（コンセント）」の有無が店ごとに載っています。新宿・渋谷・池袋・吉祥寺・秋葉原・横浜・高田馬場の駅近くの13店を調べ、コンセントがある店とない店に分けました。",

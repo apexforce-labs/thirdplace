@@ -72,6 +72,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <ul><li><Link href="/articles/chain-cafe-wifi-power/">カフェチェーンのWi-Fi・電源比較 →</Link></li></ul>
           </section>
         )}
+        {a.station && purpose === "dog" && (
+          <section className="art-links">
+            <h2>ほかのエリアもくらべる</h2>
+            <ul><li><Link href="/articles/dog-cafe-tokyo/">東京のドッグカフェ34選（大型犬OK・店内OK） →</Link></li></ul>
+          </section>
+        )}
         {a.station && purpose === "work" && a.title.includes("勉強") && (
           <section className="art-links">
             <h2>ほかの駅もくらべる</h2>
