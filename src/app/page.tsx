@@ -4,50 +4,53 @@ import { listings } from "@/data/listings";
 import { articles } from "@/data/articles";
 import { CupMark } from "@/components/Illustrations";
 import { SceneIcon, ShopCard } from "@/components/SceneParts";
-import { readyScenes, sceneShops, spread } from "@/lib/scenes";
+import { GROUPS, readyScenes, sceneShops, spread } from "@/lib/scenes";
 
 export default function Home() {
   const scenes = readyScenes();
   const used = new Set<string>();
   const workCount = listings.filter((l) => l.purposes.includes("work")).length;
   const dogCount = listings.filter((l) => l.purposes.includes("dog") && l.dog).length;
-  const groups = [
-    { key: "work", label: "作業", items: scenes.filter((s) => s.purpose === "work") },
-    { key: "dog", label: "犬と", items: scenes.filter((s) => s.purpose === "dog") },
-  ];
+  const groups = GROUPS.map((g) => ({ ...g, items: scenes.filter((s) => s.group === g.key) })).filter((g) => g.items.length);
   return (
     <div className="wrap">
       <section className="scene-hero">
         <p className="hero2-eyebrow"><CupMark size={26} /> 東京の作業カフェと、犬と入れるお店の案内</p>
         <h1>きょうは、<br />どこで<em>過ごそう</em>。</h1>
         <p>やりたいことから選べます。作業できるカフェ{workCount}店と、犬と入れるお店{dogCount}店を、各店の公式情報で確かめて載せています。</p>
-        <nav className="scene-tabs" aria-label="シーンからさがす">
+        <nav className="scene-tabs" aria-label="目的からさがす">
           {groups.map((g) => (
-            <span key={g.key} style={{ display: "contents" }}>
-              <span className="grp" aria-hidden>{g.label}</span>
-              {g.items.map((s) => (
-                <a key={s.slug} href={`#s-${s.slug}`} className={s.purpose === "dog" ? "dog" : ""}><SceneIcon icon={s.icon} />{s.label}</a>
-              ))}
-            </span>
+            <a key={g.key} href={`#g-${g.key}`} className={g.key === "dog" ? "dog" : ""}><SceneIcon icon={g.icon} />{g.label}</a>
           ))}
         </nav>
       </section>
 
-      {scenes.map((s) => {
-        const shops = sceneShops(s);
-        return (
-          <section key={s.slug} id={`s-${s.slug}`} className="scene-row">
-            <div className="scene-row-head">
-              <h2>{s.title}</h2>
-              <Link href={`/scene/${s.slug}/`}>{shops.length}店すべて →</Link>
-            </div>
-            <p className="scene-row-lead">{s.lead}</p>
-            <ul className="shop-scroll">
-              {spread(shops, 10, used).map((l) => <li key={l.id}><ShopCard l={l} /></li>)}
-            </ul>
-          </section>
-        );
-      })}
+      {groups.map((g) => (
+        <section key={g.key} id={`g-${g.key}`} className="scene-group">
+          <div className="scene-group-head">
+            <h2><SceneIcon icon={g.icon} />{g.label}<small>{g.title}</small></h2>
+            {g.hub && <Link href={g.hub}>駅から選ぶ →</Link>}
+          </div>
+          <nav className="scene-subs" aria-label={`${g.label}の小分類`}>
+            {g.items.map((s) => <a key={s.slug} href={`#s-${s.slug}`}>{s.label}</a>)}
+          </nav>
+          {g.items.map((s) => {
+            const shops = sceneShops(s);
+            return (
+              <div key={s.slug} id={`s-${s.slug}`} className="scene-row">
+                <div className="scene-row-head">
+                  <h3>{s.title}</h3>
+                  <Link href={`/scene/${s.slug}/`}>{shops.length}店すべて →</Link>
+                </div>
+                <p className="scene-row-lead">{s.lead}</p>
+                <ul className="shop-scroll">
+                  {spread(shops, 10, used).map((l) => <li key={l.id}><ShopCard l={l} /></li>)}
+                </ul>
+              </div>
+            );
+          })}
+        </section>
+      ))}
 
       <section className="section">
         <div className="section-head"><h2>駅からさがす</h2></div>

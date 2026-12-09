@@ -9,9 +9,9 @@
 .scene-tabs a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 .scene-tabs .grp { flex: none; align-self: center; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: var(--ink-3); writing-mode: vertical-rl; padding: 0 2px; }
 .scene-tabs a.dog { color: #b8582a; }
-.scene-row { margin: 26px 0 0; scroll-margin-top: 80px; }
+.scene-row { margin: 18px 0 0; scroll-margin-top: 80px; }
 .scene-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 10px; }
-.scene-row-head h2 { font-size: 19px; margin: 0; }
+.scene-row-head h3 { font-size: 16.5px; margin: 0; }
 .scene-row-head a { font-size: 13px; font-weight: 700; color: var(--pink); white-space: nowrap; }
 .scene-row-lead { font-size: 12.5px; color: var(--ink-3); margin: -6px 0 10px; }
 .shop-scroll { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: 2px 0 6px; list-style: none; }
@@ -36,3 +36,13 @@
 .scene-station h2 { font-size: 20px; margin: 0 0 10px; }
 .scene-others { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0; }
 .scene-others a { display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--edge); border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13px; color: inherit; }
+.scene-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.scene-tabs a { font-size: 13px; }
+.scene-group { margin: 34px 0 0; padding-top: 22px; border-top: 2px solid var(--ink); scroll-margin-top: 70px; }
+.scene-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.scene-group-head h2 { display: flex; align-items: center; gap: 8px; font-size: 24px; margin: 0; flex-wrap: wrap; }
+.scene-group-head h2 small { font-family: var(--font-body, inherit); font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
+.scene-group-head > a { font-size: 13px; font-weight: 700; color: var(--pink); white-space: nowrap; }
+.scene-subs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.scene-subs a { font-size: 12.5px; font-weight: 700; border: 1.5px solid var(--edge); border-radius: 99px; padding: 4px 12px; color: var(--ink-2); }
+.scene-subs a:hover { border-color: var(--ink); color: var(--ink); }

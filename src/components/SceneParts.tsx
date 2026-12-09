@@ -16,6 +16,7 @@ export function SceneIcon({ icon }: { icon: Scene["icon"] }) {
     house: <><path d="M4 13 14 5l10 8v10H4z" {...P} /><path d="M11 23v-6h6v6" {...P} /></>,
     terrace: <><path d="M4 11 14 5l10 6z" {...P} /><path d="M14 11v13M8 24h12M6 17h16" {...P} /></>,
     bone: <path d="M8 9a3 3 0 1 1 2-3l8 8a3 3 0 1 1 3 2 3 3 0 1 1-2 3l-8-8a3 3 0 1 1-3-2z" {...P} />,
+    dish: <><path d="M4 18h20M6 18a8 8 0 0 1 16 0M14 8v2M3 22h22" {...P} /></>,
     car: <><path d="M5 18v-4l3-6h12l3 6v4z" {...P} /><circle cx="9" cy="20" r="2" {...P} /><circle cx="19" cy="20" r="2" {...P} /></>,
   };
   return <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden>{d[icon]}</svg>;
@@ -28,7 +29,6 @@ export function ShopCard({ l }: { l: Listing }) {
   if (l.dog) {
     tags.push({ t: DOG_WHERE[l.dog.where], dog: true });
     if (l.dog.menu) tags.push({ t: "犬ごはん", dog: true });
-    if (l.dog.parking === "own") tags.push({ t: "駐車場", dog: true });
   } else {
     if (hasPower(l)) tags.push({ t: "電源" });
     if (opensEarly(l)) tags.push({ t: "朝早く" });
