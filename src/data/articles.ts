@@ -2,6 +2,38 @@ import type { Article } from "@/lib/types";
 
 export const articles: Article[] = [
   {
+    slug: "renoir-wifi-power",
+    title: "喫茶室ルノアールのWi-Fiと電源｜1日3時間の無料Wi-Fiと、東京・横浜の18店を公式情報で確認",
+    lead: "ルノアールは、無料Wi-Fiと電源サービスが公式に案内されている喫茶店チェーンです。Wi-Fiの使える時間や、駅ごとの店をまとめました。",
+    publishedAt: "2026-12-09",
+    readMin: 3,
+    body: [
+      { h: "ルノアールのWi-Fi", icon: "wifi", points: ["無料Wi-Fi「Renoir Miyama Wi-Fi」が使える（1日3時間まで）", "ほかに Wi2・au Wi-Fi SPOT・BBモバイルポイントも使える", "3時間を超えて作業するなら、スマホのテザリングなどを用意しておく"] },
+      { h: "ルノアールの電源", icon: "power", points: ["電源サービスあり（今回の18店すべてで公式に記載）", "コンセントのある席の場所は店によって違うので、入店時に店員さんに聞く", "ゆったりした椅子とテーブル席が多く、長めの作業や勉強に向く"] },
+      { h: "使う前に知っておきたいこと", icon: "smoke", points: ["多くの店が分煙。禁煙席と加熱式たばこ専用席が分かれている", "禁煙席が多い店：吉祥寺南口駅前店 74席、品川高輪口店 75席、新宿ハルク横店 72席、横浜西口北幸店 70席", "池袋西武前店は全64席が禁煙（喫煙ブースは別）", "席の予約はできない店がある"] },
+      { h: "朝早く開く店・夜まで使える店", icon: "clock", points: ["朝7:00から：品川港南口店・田町三田口駅前店（平日）", "朝7:30から：池袋西武前店・品川高輪口店・吉祥寺南口駅前店・高田馬場駅前店・秋葉原電気街口店・新宿西口駅前店（毎日）など", "夜はほとんどの店が22:00まで"] },
+      { h: "駅ごとの店", icon: "seat", points: ["新宿：ハルク横店、西口駅前店", "渋谷：宮下公園店、センター街店", "池袋：西武前店、北口駅前店", "東京駅：八重洲1丁目店、八重洲さくら通り店", "品川：高輪口店、港南口店", "秋葉原：昭和通り口店、電気街口店", "吉祥寺：南口駅前店、北口店", "高田馬場：駅前店、2丁目店", "田町：三田口駅前店", "横浜：西口北幸店"] },
+      { h: "今回の18店", listings: ["renoir-shinjuku-halc-yoko", "renoir-shinjuku-nishiguchi-ekimae", "renoir-shibuya-miyashita-park", "renoir-shibuya-centergai", "renoir-ikebukuro-seibu-mae", "renoir-ikebukuro-kitaguchi", "renoir-tokyo-yaesu-1chome", "renoir-tokyo-yaesu-sakura", "renoir-shinagawa-takanawaguchi", "renoir-shinagawa-konanguchi", "renoir-akihabara-showadoriguchi", "renoir-akihabara-denkigaiguchi", "renoir-kichijoji-minamiguchi-ekimae", "renoir-kichijoji-kitaguchi", "renoir-takadanobaba-ekimae", "renoir-takadanobaba-2chome", "renoir-tamachi-mitaguchi", "renoir-yokohama-nishiguchi-kitasaiwai"] },
+      { p: "Wi-Fiや設備、営業時間は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "pronto-wifi-power",
+    title: "PRONTO（プロント）のWi-Fiと電源｜作業に使える時間帯と東京・横浜の15店を公式情報で確認",
+    lead: "プロントは昼はカフェ、夕方からはお酒も出す夜の営業に切り替わる店が多いチェーンです。Wi-Fi・電源と、作業に使いやすい時間帯をまとめました。",
+    publishedAt: "2026-12-09",
+    readMin: 3,
+    body: [
+      { h: "プロントのWi-Fi", icon: "wifi", points: ["「PRONTO FREE Wi-Fi」が使える（今回の15店のうち14店で公式に記載）", "東京駅店だけは公式ページにWi-Fiの記載がない"] },
+      { h: "プロントの電源", icon: "power", points: ["今回確認した15店では、公式ページに電源（コンセント）の記載がない", "充電したいときは、店で使える席があるか聞く", "電源が公式に書かれているチェーンなら、ルノアール・ベローチェ・エクセルシオールが確実"] },
+      { h: "作業に使いやすい時間帯", icon: "clock", points: ["多くの店は17時〜17時半ごろから夜の営業に切り替わる", "夜の営業中はお酒の客が増えるので、作業や勉強は昼のカフェの時間に", "カフェの時間が17時前に終わる店：新宿マインズタワー店（平日16:59まで）、五反田西口店（16:59まで）", "日祝が休みの店：新宿マインズタワー店、品川店（土日祝休み）"] },
+      { h: "席の多い店", icon: "seat", points: ["ISETAN YOKOHAMA店：124席・全席禁煙（喫煙ブースあり）", "新宿駅東口店：110席", "エキア池袋店：107席・全席禁煙（喫煙ブースあり）", "高田馬場店：104席", "ヤエチカ東京駅店：94席・全席禁煙、池袋西口公園店：94席"] },
+      { h: "駅ごとの店", icon: "info", points: ["新宿：新宿駅東口店、新宿マインズタワー店", "渋谷：渋谷店", "池袋：エキア池袋店、池袋西口公園店", "東京駅：ヤエチカ東京駅店、東京駅店", "品川：品川店", "恵比寿：恵比寿東口店", "秋葉原：秋葉原駅北口店", "高田馬場：高田馬場店", "五反田：五反田西口店", "田町：ムスブ田町店", "横浜：ISETAN YOKOHAMA店、横浜京急EXイン店"] },
+      { h: "今回の15店", listings: ["pronto-shinjuku-higashiguchi", "pronto-shinjuku-mines-tower", "pronto-shibuya", "pronto-echika-ikebukuro", "pronto-ikebukuro-nishiguchi-koen", "pronto-yaechika-tokyo", "pronto-tokyo-station", "pronto-shinagawa", "pronto-ebisu-higashiguchi", "pronto-akihabara-kitaguchi", "pronto-takadanobaba", "pronto-gotanda-nishiguchi", "pronto-msb-tamachi", "pronto-isetan-yokohama", "pronto-yokohama-keikyu-ex-inn"] },
+      { p: "Wi-Fiや設備、営業時間は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
+    ],
+  },
+  {
     slug: "veloce-wifi-power",
     title: "カフェ・ベローチェのWi-Fiと電源｜コンセントがある東京・横浜の9店を公式情報で確認",
     lead: "ベローチェは、公式の店舗ページに「Free-WiFi」と「お客様専用コンセント」の有無が書かれています。Third placeで確認した東京・横浜の9店をまとめました。",
@@ -38,11 +70,11 @@ export const articles: Article[] = [
     publishedAt: "2026-12-09",
     readMin: 3,
     body: [
-      { h: "喫茶室ルノアール", icon: "seat", points: ["Wi-Fi：無料Wi-Fi（Renoir Miyama Wi-Fi、1日3時間まで）のほか、Wi2・au Wi-Fi SPOT・BBモバイルポイント", "電源：電源サービスあり（使える席の場所は店で確認）", "向いている人：ゆったりした椅子で長めに作業したい人", "注意：分煙の店が多いので、禁煙席を選ぶ"] },
+      { h: "喫茶室ルノアール", icon: "seat", points: ["Wi-Fi：無料Wi-Fi（Renoir Miyama Wi-Fi、1日3時間まで）のほか、Wi2・au Wi-Fi SPOT・BBモバイルポイント", "電源：電源サービスあり（使える席の場所は店で確認）", "向いている人：ゆったりした椅子で長めに作業したい人", "注意：分煙の店が多いので、禁煙席を選ぶ", "店舗の一覧は「喫茶室ルノアールのWi-Fiと電源」の記事で"] },
       { h: "カフェ・ベローチェ", icon: "power", points: ["Wi-Fi：公式の店舗ページに「Free-WiFi」の記載", "電源：「お客様専用コンセント」と書かれた店がある", "向いている人：セルフ式で安く、さっと座って作業したい人", "店舗の一覧は「カフェ・ベローチェのWi-Fiと電源」の記事で"] },
       { h: "エクセルシオール カフェ", icon: "power", points: ["Wi-Fi：FREE Wi-Fi あり", "電源：公式の設備欄に「コンセント」と書かれた店が多い（横浜エキニア店のように記載がない店もある）", "向いている人：平日の朝6:45から開く店もあり、朝に作業したい人"] },
       { h: "サンマルクカフェ", icon: "wifi", points: ["Wi-Fi：多くの店で公式に記載あり", "電源：コンセントの記載がある店は一部だけ", "向いている人：席数の多い店で待ち合わせや短い作業をしたい人", "店舗の一覧は「サンマルクカフェのWi-Fi・コンセント」の記事で"] },
-      { h: "PRONTO（プロント）", icon: "clock", points: ["Wi-Fi：PRONTO FREE Wi-Fi あり", "電源：今回確認した店では公式に記載なし（店で確認）", "注意：多くの店が夕方から夜の営業（お酒のメニュー）に切り替わる。作業は昼の時間に"] },
+      { h: "PRONTO（プロント）", icon: "clock", points: ["Wi-Fi：PRONTO FREE Wi-Fi あり", "電源：今回確認した店では公式に記載なし（店で確認）", "注意：多くの店が夕方から夜の営業（お酒のメニュー）に切り替わる。作業は昼の時間に", "店舗の一覧は「PRONTO（プロント）のWi-Fiと電源」の記事で"] },
       { h: "ドトール・タリーズ・スターバックス", icon: "info", points: ["ドトール：FREE Wi-Fi あり。コンセントは公式の設備欄に書かれた店がある", "タリーズ：Tully's Wi-Fi あり。電源は公式に記載なし（店で確認）", "スターバックス：電源は公式の店舗ページに記載なし（店で確認）"] },
       { h: "まとめ：電源を確実に使いたいなら", icon: "info", points: ["電源が公式にはっきり書かれているのは、ルノアール・ベローチェ・エクセルシオール（設備欄に記載のある店）", "同じチェーンでも店によって違うので、行く店の公式ページを確認する", "チェーン以外の個人店も、駅ごとのページで電源・Wi-Fiを確認できる"] },
       { p: "各チェーンの設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
