@@ -14,6 +14,7 @@ import { articles } from "@/data/articles";
 import { WorkPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
 import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription } from "@/lib/workSeo";
+import { stationWorkFaq } from "@/lib/workFaq";
 import { SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ purpose: string; station: string }>;
@@ -54,7 +55,7 @@ export default async function Page({ params }: { params: Params }) {
   const items = groups.flatMap((g) => g.items);
   const isWork = p.slug === "work";
   const pageUrl = `${SITE_URL}/${p.slug}/${st.slug}/`;
-  const jsonLd = [
+  const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: [
@@ -70,6 +71,11 @@ export default async function Page({ params }: { params: Params }) {
       itemListElement: items.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
     },
   ];
+  const faq = isWork ? stationWorkFaq(st.name, items) : [];
+  if (faq.length) jsonLd.push({
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  });
   const otherPurposes = readyPurposes.filter((x) => x.slug !== p.slug && stationSlugsFor(x.slug).includes(st.slug));
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
   return (
@@ -118,6 +124,16 @@ export default async function Page({ params }: { params: Params }) {
       </div>
       {isWork && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}
       {isWork && <WorkPicks stationName={st.name} items={items} />}
+      {faq.length > 0 && (
+        <section className="station-faq" aria-label="よくある質問">
+          <h2>{st.name}駅のカフェ よくある質問</h2>
+          <dl>
+            {faq.map((f) => (
+              <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>
+            ))}
+          </dl>
+        </section>
+      )}
       {otherPurposes.length > 0 && (
         <p className="station-also">
           {otherPurposes.map((x) => (

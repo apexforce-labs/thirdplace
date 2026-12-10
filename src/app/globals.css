@@ -808,6 +808,14 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .work-chips > span { font-size: 12px; font-weight: 700; color: var(--ink-3); }
 .work-chips a { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border: 1.5px solid var(--pink); border-radius: 99px; font-size: 13px; font-weight: 700; }
 .work-chips .num { color: var(--ink-3); font-weight: 500; }
+.station-faq { margin-top: 28px; min-width: 0; }
+.station-faq h2 { font-size: 16px; margin-bottom: 10px; }
+.station-faq dl { margin: 0; display: grid; gap: 10px; }
+.station-faq dl > div { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; background: var(--surface); }
+.station-faq dt { font-weight: 800; line-height: 1.5; }
+.station-faq dt::before { content: "Q. "; }
+.station-faq dd { margin: 6px 0 0; color: var(--ink-2); line-height: 1.8; font-size: 14px; overflow-wrap: anywhere; }
+.station-faq dd::before { content: "A. "; font-weight: 800; color: var(--ink); }
 .work-table { margin-top: 24px; min-width: 0; }
 .station-page > * { min-width: 0; }
 .work-table h2 { font-size: 16px; margin-bottom: 8px; }
