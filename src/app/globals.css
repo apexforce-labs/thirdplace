@@ -829,3 +829,17 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .art-links h2 { font-size: 18px; margin: 0 0 10px; }
 .art-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .art-links a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 記事冒頭の駅ごとの早見表 */
+.art-glance { margin-top: 28px; border: 2px solid var(--ink); border-radius: 18px; padding: 18px; background: var(--surface); box-shadow: 5px 5px 0 var(--ink); }
+.glance-station + .glance-station { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--hair); }
+.glance-name { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px !important; font-size: 17px !important; font-family: var(--font-display); font-weight: 800; }
+.glance-name small { font-size: 12px; color: var(--ink-3); font-weight: 700; }
+.glance-line { width: 6px; height: 20px; border-radius: 3px; background: var(--line); flex: none; }
+.art-glance ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.art-glance li { display: grid; gap: 5px; }
+.glance-shop { display: flex; gap: 8px; align-items: flex-start; font-weight: 700; line-height: 1.45; font-size: 15px; }
+.glance-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 30px; }
+.gt { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); background: var(--tint); }
+.gt-on { background: var(--yellow); color: #16204a; border-color: var(--ink); }
+.gt-off { color: var(--ink-3); }

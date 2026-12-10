@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { articleBySlug, articles } from "@/data/articles";
 import { listingById } from "@/data/listings";
 import { ListingList } from "@/components/ListingList";
-import { ArticleBox, ArticleCompare, ArticleSummary, DogCompare, DogSummary } from "@/components/ArticleParts";
+import { ArticleBox, StationGlance } from "@/components/ArticleParts";
 import { PurposeArt } from "@/components/PurposeArt";
 import { stationBySlug } from "@/data/stations";
 
@@ -32,19 +32,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <Link href="/">トップ</Link><span>/</span><Link href="/articles/">読みもの</Link>
         </nav>
         <h1>{a.title}</h1>
+        <p className="lead">{a.lead}</p>
+        <p className="meta num"><span>{a.publishedAt.replaceAll("-", ".")}</span><span>{a.readMin}分で読めます</span></p>
+        <StationGlance purpose={purpose === "dog" ? "dog" : "work"} groups={[...new Set(shops.map((l) => l.station))].map((slug) => {
+          const st = stationBySlug(slug);
+          return { slug, name: st?.name ?? slug, color: st?.lineColor ?? "var(--ink)", items: shops.filter((l) => l.station === slug) };
+        })} />
         {station && (
           <div className="art-hero">
             <PurposeArt slug={purpose} />
             <span className="art-hero-chip">{station.name}駅</span>
           </div>
-        )}
-        <p className="lead">{a.lead}</p>
-        <p className="meta num"><span>{a.publishedAt.replaceAll("-", ".")}</span><span>{a.readMin}分で読めます</span></p>
-        {shops.length > 0 && (
-          <>
-            {purpose === "dog" ? <DogSummary items={shops} /> : <ArticleSummary items={shops} />}
-            {purpose === "dog" ? <DogCompare items={shops} /> : <ArticleCompare items={shops} />}
-          </>
         )}
         {a.body.map((b, i) => {
           if (b.listings) {
