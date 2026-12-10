@@ -84,7 +84,7 @@ function TokyoBackdrop() {
 }
 
 /** トップの舞台：青いパネルの上で、カフェで作業する人と犬と歩く人。スコアのカードが浮かぶ */
-export function HeroStage({ pick, station, count }: { pick: Listing; station: string; count: number }) {
+export function HeroStage({ pick, station, count, dogCount }: { pick: Listing; station: string; count: number; dogCount: number }) {
   return (
     <div className="stage" aria-label="カフェでノートPCを開く人と、犬と散歩する人のイラスト" role="img">
       <div className="stage-panel">
@@ -109,7 +109,7 @@ export function HeroStage({ pick, station, count }: { pick: Listing; station: st
         </span>
       </Link>
       <span className="float-chip fc-wifi" style={{ "--r": "6deg" } as CSSProperties}>電源・Wi-Fiあり</span>
-      <span className="float-chip fc-dog" style={{ "--r": "-4deg" } as CSSProperties}>犬と行く店は準備中</span>
+      <span className="float-chip fc-dog" style={{ "--r": "-4deg" } as CSSProperties}>犬と入れるお店も{dogCount}店</span>
       <svg viewBox="0 0 40 40" className="spark sp1" aria-hidden><path d="M20 2 V14 M20 26 V38 M2 20 H14 M26 20 H38" stroke={INK} strokeWidth="3" strokeLinecap="round" /></svg>
       <svg viewBox="0 0 40 40" className="spark sp2" aria-hidden><path d="M20 4 L24 16 L36 20 L24 24 L20 36 L16 24 L4 20 L16 16 Z" fill="#ffc93c" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" /></svg>
     </div>

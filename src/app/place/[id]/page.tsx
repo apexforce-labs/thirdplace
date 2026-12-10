@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listingById, listings } from "@/data/listings";
 import { stationBySlug } from "@/data/stations";
+import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { ScoreRadar } from "@/components/ScoreRadar";
@@ -103,11 +104,21 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <GoogleMapEmbed name={l.name} address={l.address} />
           <div className="side-card panel">
             <b>行ってみた方へ</b>
-            <span>{isWork ? "電源の場所やWi-Fiの速さ、混み具合を教えてください。確認してスコアに反映します。" : "犬連れのルールが変わっていたら教えてください。公式サイトで確かめて直します。"}</span>
+            <span>{isWork ? "電源の場所やWi-Fiの速さ、混み具合を教えてください。確認してページに反映します。" : "犬連れのルールが変わっていたら教えてください。公式サイトで確かめて直します。"}</span>
             <Link href="/submit/" className="btn white">情報を送る</Link>
           </div>
         </aside>
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": l.kind === "cafe" ? "CafeOrCoffeeShop" : "LocalBusiness",
+          name: l.name, url: `${SITE_URL}/place/${l.id}/`,
+          address: { "@type": "PostalAddress", streetAddress: l.address, addressCountry: "JP" },
+          geo: { "@type": "GeoCoordinates", latitude: l.lat, longitude: l.lng },
+          ...((own) => (own.length ? { sameAs: own } : {}))(l.sources.filter((x) => x.official && !/tabelog\.com/.test(x.url)).map((x) => x.url)),
+        }) }}
+      />
     </div>
   );
 }

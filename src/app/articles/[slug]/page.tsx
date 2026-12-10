@@ -55,9 +55,35 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </div>
             );
           }
+          if (b.links) {
+            return (
+              <section key={i} className="art-links">
+                {b.h && <h2>{b.h}</h2>}
+                <ul>{b.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label} →</Link></li>)}</ul>
+              </section>
+            );
+          }
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
+        {a.slug.endsWith("-wifi-power") && a.slug !== "chain-cafe-wifi-power" && !a.body.some((b) => b.links?.some((l) => l.href === "/articles/chain-cafe-wifi-power/")) && (
+          <section className="art-links">
+            <h2>ほかのチェーンとくらべる</h2>
+            <ul><li><Link href="/articles/chain-cafe-wifi-power/">カフェチェーンのWi-Fi・電源比較 →</Link></li></ul>
+          </section>
+        )}
+        {a.station && purpose === "dog" && (
+          <section className="art-links">
+            <h2>ほかのエリアもくらべる</h2>
+            <ul><li><Link href="/articles/dog-cafe-tokyo/">東京のドッグカフェ34選（大型犬OK・店内OK） →</Link></li></ul>
+          </section>
+        )}
+        {a.station && purpose === "work" && a.title.includes("勉強") && (
+          <section className="art-links">
+            <h2>ほかの駅もくらべる</h2>
+            <ul><li><Link href="/articles/study-cafe-tokyo/">東京で勉強できるカフェ17選（12駅） →</Link></li></ul>
+          </section>
+        )}
         {a.station && (
           <p style={{ marginTop: 36 }}>
             <Link href={`/${purpose}/${a.station}/`} className="btn">

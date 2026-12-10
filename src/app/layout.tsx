@@ -17,10 +17,11 @@ const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "k_1_g5rvHp
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${BRAND.name}｜電源・Wi-Fiを確かめた、東京の作業カフェ案内`, template: `%s｜${BRAND.name}` },
-  description: "電源・Wi-Fi・席数・営業時間を公式情報で確かめた、東京の駅ごとの作業カフェ案内。",
+  title: { default: `${BRAND.name}｜東京の作業カフェと犬と入れるお店を、駅ごとに公式情報で確認`, template: `%s｜${BRAND.name}` },
+  description: "電源・Wi-Fiのある作業カフェと、犬と入れるカフェ・ごはんのお店を、各店の公式情報で確かめて東京の駅ごとにまとめた案内です。",
   alternates: { canonical: "/" },
-  openGraph: { siteName: BRAND.name, locale: "ja_JP", type: "website" },
+  openGraph: { siteName: BRAND.name, locale: "ja_JP", type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: `${BRAND.name}｜東京の作業カフェと犬と入れるお店` }] },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   ...(GSC_VERIFICATION ? { verification: { google: GSC_VERIFICATION } } : {}),
 };
 

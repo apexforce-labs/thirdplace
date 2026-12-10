@@ -786,3 +786,46 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .dog-panel-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--hair); padding-right: 14px; }
 .dog-panel-head h2 { border-bottom: 0 !important; }
 .dog-where-dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+/* 作業カフェの駅ページ：数字の箱と目的別リスト */
+.work-stats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 520px; }
+.work-stats li { display: grid; gap: 2px; padding: 10px 12px; border: 2px solid var(--hair); border-radius: var(--r); background: var(--tint); }
+.work-stats b { font-size: 24px; line-height: 1; }
+.work-stats small { font-size: 12px; margin-left: 2px; }
+.work-stats span { font-size: 13px; font-weight: 700; }
+.work-stats em { font-style: normal; font-size: 11px; color: var(--ink-3); }
+.work-picks { display: grid; gap: 16px; margin-top: 24px; }
+.work-pick { border: 2px solid var(--hair); border-radius: var(--r); padding: 14px 16px; }
+.work-pick h2 { font-size: 16px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+.work-pick h2 .num { font-size: 13px; color: var(--ink-3); }
+.work-pick ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.work-pick li { display: grid; gap: 1px; font-size: 14px; }
+.work-pick li a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.work-pick li span { font-size: 12px; color: var(--ink-3); }
+.work-picks .muted { font-size: 12px; color: var(--ink-3); }
+.station-also { margin-top: 20px; font-size: 14px; }
+.station-also a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.work-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.work-chips > span { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.work-chips a { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border: 1.5px solid var(--pink); border-radius: 99px; font-size: 13px; font-weight: 700; }
+.work-chips .num { color: var(--ink-3); font-weight: 500; }
+.work-table { margin-top: 24px; min-width: 0; }
+.station-page > * { min-width: 0; }
+.work-table h2 { font-size: 16px; margin-bottom: 8px; }
+.work-table-scroll { overflow-x: auto; border: 2px solid var(--hair); border-radius: var(--r); }
+.work-table table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 420px; }
+.work-table th, .work-table td { padding: 8px 10px; border-bottom: 1px solid var(--hair); text-align: left; white-space: nowrap; }
+.work-table td:nth-child(4) { white-space: normal; min-width: 72px; }
+.work-table tbody th { white-space: normal; font-weight: 700; min-width: 140px; }
+.work-table tbody th a { text-decoration: underline; text-underline-offset: 3px; }
+.work-table thead th { font-size: 12px; color: var(--ink-3); background: var(--tint); }
+.work-table td.yes { font-weight: 700; }
+.work-table td.unk { color: var(--ink-3); }
+.work-table .muted { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+
+/* 記事の一覧を作業・勉強と犬で分ける */
+.section-note { margin: -6px 0 16px; font-size: 14px; color: var(--ink-2); }
+.sub-head { margin: 22px 0 12px; font-size: 15px; font-weight: 800; color: var(--ink-2); }
+.art-links { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
+.art-links h2 { font-size: 18px; margin: 0 0 10px; }
+.art-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.art-links a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

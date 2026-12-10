@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { purposeBySlug, readyPurposes } from "@/lib/purposes";
-import { StationGrid } from "@/components/StationGrid";
+import { WorkRouteMap } from "@/components/WorkRouteMap";
+import { DogAreaMap, type DogAreaData } from "@/components/DogAreaMap";
+import { stations } from "@/data/stations";
+import { listingsByStation, stationSlugsFor } from "@/data/listings";
+import { DOG_AREAS } from "@/lib/routes";
 import { PurposeIcon } from "@/components/Icons";
+import { ArticleCards } from "@/components/ArticleCards";
+import { articles, studyArticles } from "@/data/articles";
 
 type Params = Promise<{ purpose: string }>;
 export const dynamicParams = false;
@@ -17,6 +23,25 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ? "犬と入れるカフェ・ランチを、店内OKかテラスのみか、犬用メニュー・駐車場まで、お店が出している情報で確かめて東京の駅ごとにまとめています。"
     : `${p.lead}電源やWi-Fiを公式情報で確かめたお店を、東京の駅ごとにまとめています。`;
   return { title: p.slug === "dog" ? "東京で犬と入れるカフェ・ランチ｜店内OK・テラスのみを駅ごとに" : `東京で${p.name}ならここ`, description, alternates: { canonical: `/${p.slug}/` } };
+}
+
+/** 犬と行くのエリアごとの駅と店数。エリアに書いていない駅は「そのほか」にまとめる */
+function dogAreas(): DogAreaData[] {
+  const slugs = stationSlugsFor("dog");
+  const toStation = (slug: string) => {
+    const s = stations.find((x) => x.slug === slug)!;
+    const ls = listingsByStation(slug, "dog").filter((l) => l.dog);
+    return { slug, name: s.name, kana: s.kana, total: ls.length, inside: ls.filter((l) => l.dog!.where === "inside").length, terrace: ls.filter((l) => l.dog!.where === "terrace").length };
+  };
+  const areas = DOG_AREAS.map((a) => ({ ...a, list: a.stations.filter((s) => slugs.includes(s)) }));
+  const rest = slugs.filter((s) => !DOG_AREAS.some((a) => a.stations.includes(s)));
+  if (rest.length) areas.push({ key: "other", name: "そのほか", x: 300, y: 340, stations: rest, list: rest });
+  return areas
+    .filter((a) => a.list.length)
+    .map(({ key, name, x, y, list }) => {
+      const st = list.map(toStation).sort((p, q) => q.total - p.total);
+      return { key, name, x, y, stations: st, total: st.reduce((n, s) => n + s.total, 0) };
+    });
 }
 
 export default async function PurposePage({ params }: { params: Params }) {
@@ -36,7 +61,25 @@ export default async function PurposePage({ params }: { params: Params }) {
         </div>
       </div>
       <div className="section-head" style={{ marginTop: 32 }}><h2>駅をえらぶ</h2></div>
-      <StationGrid only={p} />
+      {p.slug === "dog" ? (() => {
+        const areas = dogAreas();
+        const first = [...areas].sort((a, b) => b.total - a.total)[0];
+        return <DogAreaMap areas={areas} initial={first.key} />;
+      })() : <WorkRouteMap />}
+      {p.slug === "work" ? (
+        <>
+          <div className="section-head" style={{ marginTop: 48 }}><h2>勉強におすすめのカフェ</h2></div>
+          <p className="section-note">営業時間・席数・時間制限の有無・電源で選んだお店を、記事にまとめています。</p>
+          <ArticleCards items={studyArticles()} />
+          <div className="section-head" style={{ marginTop: 48 }}><h2>Wi-Fi・電源をチェーンごとに</h2></div>
+          <ArticleCards items={articles.filter((a) => (a.purpose ?? "work") === "work" && a.slug.endsWith("wifi-power"))} />
+        </>
+      ) : (
+        <>
+          <div className="section-head" style={{ marginTop: 48 }}><h2>犬と行けるお店の記事</h2></div>
+          <ArticleCards items={articles.filter((a) => a.purpose === "dog")} />
+        </>
+      )}
     </section>
   );
 }

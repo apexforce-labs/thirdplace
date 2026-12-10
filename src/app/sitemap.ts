@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { articles } from "@/data/articles";
 import { listings, stationSlugsFor } from "@/data/listings";
 import { readyPurposes } from "@/lib/purposes";
+import { readyScenes } from "@/lib/scenes";
+import { readyTopics } from "@/data/workTopics";
 
 export const dynamic = "force-static";
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace-japan.com";
@@ -13,7 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/privacy/` },
     { url: `${BASE}/contact/` },
     ...readyPurposes.map((p) => ({ url: `${BASE}/${p.slug}/` })),
+    ...readyScenes().map((sc) => ({ url: `${BASE}/scene/${sc.slug}/` })),
     ...readyPurposes.flatMap((p) => stationSlugsFor(p.slug).map((s) => ({ url: `${BASE}/${p.slug}/${s}/` }))),
+    ...readyTopics().map((t) => ({ url: `${BASE}/work/${t.station}/${t.slug}/` })),
     ...listings.map((l) => ({ url: `${BASE}/place/${l.id}/`, lastModified: l.checkedAt })),
     ...articles.map((a) => ({ url: `${BASE}/articles/${a.slug}/`, lastModified: a.publishedAt })),
   ];
