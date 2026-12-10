@@ -92,6 +92,7 @@ export const articles: Article[] = [
         { href: "/articles/takadanobaba-study-work-cafe/", label: "高田馬場で勉強できるカフェ" },
         { href: "/articles/ochanomizu-study-work-cafe/", label: "御茶ノ水で勉強できるカフェ" },
         { href: "/articles/yokohama-study-work-cafe/", label: "横浜駅で勉強できるカフェ" },
+        { href: "/articles/kichijoji-study-work-cafe/", label: "吉祥寺で勉強できるカフェ" },
         { href: "/articles/cafe-study-how-long/", label: "カフェで勉強は何時間まで？" },
       ] },
       { p: "営業時間や設備、席数は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。静かさや混み具合は、現地で確かめたら追記します。" },
