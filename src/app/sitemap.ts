@@ -6,7 +6,7 @@ import { readyScenes } from "@/lib/scenes";
 import { readyTopics } from "@/data/workTopics";
 
 export const dynamic = "force-static";
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace.apexforce.co";
+const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace-japan.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -10,7 +10,7 @@ import { BRAND } from "@/lib/brand";
 const FONTS_CSS =
   "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace.apexforce.co";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace-japan.com";
 // GA4 測定ID（例: G-XXXXXXXXXX）と、Search Console の確認コード。未設定なら何も出力しない
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-K3XLTN167W";
 const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "k_1_g5rvHpklxTjgnVf6uTAUCRs2sLnIfrzbelse5bc";

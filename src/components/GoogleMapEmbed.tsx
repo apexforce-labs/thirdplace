@@ -3,7 +3,7 @@
  * APIキーは NEXT_PUBLIC_GMAPS_EMBED_KEY（Google Cloudで「Maps Embed API」だけに制限したキー）。
  * キーが未設定のときは「Googleマップで開く」リンクだけ出す。
  */
-// 制限つきの公開キー（Maps Embed API のみ、thirdplace-tokyo.netlify.app からのみ有効）
+// 制限つきの公開キー（Maps Embed API のみ、thirdplace-japan.com などの本番ドメインからのみ有効）
 const KEY = process.env.NEXT_PUBLIC_GMAPS_EMBED_KEY ?? "AIzaSyAQMoGo__sg6OGDWkXKGcSIrNqMgrgpNsQ";
 
 // APIキーは本番ドメインでしか通らない。Netlifyのプレビュー（deploy-preview-N--…）では
