@@ -8,6 +8,7 @@ import type { PurposeSlug } from "@/lib/types";
 import { DogGroupArt, DogHeroArt, DogWhereBadge } from "@/components/DogWhere";
 import { ListingList } from "@/components/ListingList";
 import { ListingMap } from "@/components/ListingMap";
+import { walkRouteFor } from "@/lib/walkRoutes";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
@@ -95,7 +96,7 @@ export default async function Page({ params }: { params: Params }) {
         {isWork && <WorkTopicChips station={st.slug} stationName={st.name} topics={topicsForStation(st.slug).map((t) => ({ slug: t.slug, label: t.label, n: topicItems(t).length }))} />}
       </header>
       <div className="station-layout">
-        <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1 }))} />
+        <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1, route: walkRouteFor(l.id) }))} />
         <div className="listing-groups">
           {groups.map((g, gi) => {
             const start = groups.slice(0, gi).reduce((n, x) => n + x.items.length, 0);
