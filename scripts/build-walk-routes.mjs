@@ -23,9 +23,9 @@ const OSRM = process.env.OSRM_URL ?? "https://routing.openstreetmap.de/routed-fo
 const UA = "thirdplace-routes/0.1";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** curl で JSON を取る（プロキシ・証明書の設定を curl に任せる）。失敗したら null */
-const getJson = (url, form) =>
+const getJson = (url, form, sec = 30) =>
   new Promise((resolve) => {
-    const args = ["-s", "-m", "30", "-A", UA, ...(form ? ["--data-urlencode", form] : []), url];
+    const args = ["-s", "-m", String(sec), "-A", UA, ...(form ? ["--data-urlencode", form] : []), url];
     execFile("curl", args, { maxBuffer: 32 * 1024 * 1024 }, (err, out) => {
       if (err) return resolve(null);
       try { resolve(JSON.parse(out)); } catch { resolve(null); }
@@ -86,32 +86,33 @@ function simplify(pts, tolM = 4) {
 }
 const r5 = (n) => Math.round(n * 1e5) / 1e5;
 
-// --- 駅の出入口 ---
+// --- 駅の出入口：全駅ぶんを1回の Overpass 問い合わせでまとめて取る ---
 const entranceCache = new Map();
-async function entrances(st) {
-  if (entranceCache.has(st.slug)) return entranceCache.get(st.slug);
-  if (process.env.NO_EXITS) return [];
-  const q = `[out:json][timeout:60];
-(
-  node(around:700,${st.lat},${st.lng})["railway"~"^(subway_entrance|train_station_entrance)$"];
-  node(around:700,${st.lat},${st.lng})["entrance"]["name"~"口|出口|改札"];
-  node(around:700,${st.lat},${st.lng})["railway"="station"]["name"~"口"];
-);
-out tags;`;
-  let list = [];
-  // Overpass が混んでいるときは2回であきらめ、駅の中心から引く（あとで npm run build:routes -- --all で引き直せる）
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const json = await getJson(OVERPASS, `data=${q}`);
+async function loadEntrances(slugs) {
+  if (process.env.NO_EXITS) return;
+  const around = (st, f) => `node(around:700,${st.lat},${st.lng})${f};`;
+  const parts = slugs.map((slug) => stations.get(slug)).filter(Boolean).flatMap((st) => [
+    around(st, '["railway"~"^(subway_entrance|train_station_entrance)$"]'),
+    around(st, '["entrance"]["name"~"口|出口|改札"]'),
+  ]);
+  const q = `[out:json][timeout:120];\n(\n${parts.join("\n")}\n);\nout body;`;
+  // Overpass が混んでいるときは数回待ってやり直す。だめなら駅の中心から引く（あとで npm run build:routes -- --all で引き直せる）
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const json = await getJson(OVERPASS, `data=${q}`, 150);
     if (json?.elements) {
-      list = json.elements.map((e) => ({ lat: e.lat, lng: e.lon, name: e.tags?.name ?? "", ref: e.tags?.ref ?? "", local: e.tags?.["local_ref"] ?? "" }));
-      break;
+      const all = json.elements.map((e) => ({ lat: e.lat, lng: e.lon, name: e.tags?.name ?? "", ref: e.tags?.ref ?? "", local: e.tags?.["local_ref"] ?? "" }));
+      for (const slug of slugs) {
+        const st = stations.get(slug);
+        if (st) entranceCache.set(slug, all.filter((e) => dist([st.lng, st.lat], [e.lng, e.lat]) <= 720));
+      }
+      console.log(`駅の出入口: ${all.length}か所`);
+      return;
     }
     await sleep(5000 * (attempt + 1));
   }
-  entranceCache.set(st.slug, list);
-  await sleep(1500);
-  return list;
+  console.warn("Overpass に接続できませんでした。駅の中心から経路を引きます。");
 }
+const entrances = async (st) => entranceCache.get(st.slug) ?? [];
 
 /** アクセス文から出口の手がかりを取り出す：「40番出口」「八重洲北口」「南改札」「昭和通り口」など */
 function exitHint(access) {
@@ -121,7 +122,7 @@ function exitHint(access) {
   if (!name) return null;
   const word = name[1].replace(/^(JR|東京メトロ|都営|京王|小田急|東急|西武|東武|相鉄|京急|駅)+/, "").replace(/^.*駅/, "");
   if (!word || /^(出|入|改)$/.test(word)) return null;
-  return { word };
+  return { word, suffix: name[2] };
 }
 
 async function startFor(l, st) {
@@ -131,9 +132,12 @@ async function startFor(l, st) {
   const hint = exitHint(l.access);
   let pick = null;
   if (hint?.ref) pick = list.filter((e) => e.ref === hint.ref || e.local === hint.ref || e.name.includes(`${hint.ref}番`) || e.name.endsWith(` ${hint.ref}`)).sort(near)[0];
-  if (!pick && hint?.word) pick = list.filter((e) => e.name.includes(hint.word)).sort(near)[0];
+  if (!pick && hint?.word) {
+    const exact = list.filter((e) => e.name.includes(`${hint.word}口`) || e.name.includes(`${hint.word}改札`));
+    pick = (exact.length ? exact : list.filter((e) => e.name.includes(hint.word))).sort(near)[0];
+  }
   if (pick) {
-    const label = hint.ref ? `${hint.ref}番出口` : `${hint.word}${/改札$/.test(l.access.match(new RegExp(`${hint.word}(口|改札)`))?.[0] ?? "") ? "改札" : "口"}`;
+    const label = hint.ref ? `${hint.ref}番出口` : `${hint.word}${hint.suffix}`;
     return { lng: pick.lng, lat: pick.lat, label, matched: true };
   }
   const closest = list.sort(near)[0];
@@ -154,6 +158,7 @@ async function route(a, b) {
 
 const targets = listings.filter((l) => (onlyId ? l.id === onlyId : all || !(l.id in saved)));
 console.log(`経路を引くお店: ${targets.length}店（全${listings.length}店）`);
+await loadEntrances([...new Set(targets.map((l) => l.station))]);
 let ok = 0, skipped = 0;
 for (const l of targets) {
   const st = stations.get(l.station);

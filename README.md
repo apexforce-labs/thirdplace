@@ -39,6 +39,9 @@ npm run dev        # http://localhost:3000
 npm run build      # 本番ビルド
 npm run export     # 静的HTMLを out/ に書き出す
 npm run import:osm # OSMから各駅のカフェ候補を data/osm/ に取得（調査用）
+npm run build:routes              # 新しく足したお店だけ、駅の出口→お店の徒歩ルートを計算
+npm run build:routes -- --all     # 全店を引き直す
+npm run video:route -- <店のid>    # 駅→お店の道順の縦動画（MP4）を out/videos/ に書き出す（SNS・記事用）
 ```
 
 環境変数
@@ -49,6 +52,15 @@ npm run import:osm # OSMから各駅のカフェ候補を data/osm/ に取得（
 - `NEXT_PUBLIC_GSC_VERIFICATION`：Search Console の「HTMLタグ」確認コード（content の値）。未設定ならコード内の既定値を使う
 
 リポジトリは公開（Public）にしているため、Netlify の無料プランでも、どのアカウントのマージでも本番に反映される。
+
+## 地図の道順アニメーション
+
+- 店舗ページ：駅の出口からお店まで、道順の線が地図の上を伸びていく（徒歩◯分・距離つき）。最初はSVGで道順だけ描き、地図に近づいてから MapLibre を読み込む
+- 駅ページ：駅から各店への道を点線で描き、ピンを押すとその店までの道を太線で描き直す
+- 経路は `npm run build:routes` で前もって計算し `src/data/walkRoutes.json` に保存（出口の位置＝Overpass、徒歩経路＝FOSSGISのOSRM）。表示のたびに経路APIを呼ばないので、APIキー・料金はかからない
+- 出口は「アクセス」の文（東口・40番出口・南改札など）から探す。書かれていなければお店に一番近い出入口から引く。駅構内・駅直結のお店は線を描かない
+- お店を足したら `npm run build:routes` を実行してコミットする（経路のないお店は今までどおりGoogleマップの埋め込みを出す）
+- 動画は `npm run video:route` で書き出す。Playwright と ffmpeg が必要（`npm i --no-save playwright && npx playwright install chromium`）
 
 ## データの方針
 

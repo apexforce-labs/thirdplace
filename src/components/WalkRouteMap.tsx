@@ -74,7 +74,8 @@ export function WalkRouteMap({ station, shop, route, googleUrl }: Props) {
           new maplibregl.Marker({ element: st, anchor: "bottom", offset: [0, -8] }).setLngLat(coords[0]).addTo(map);
           const shopEl = document.createElement("div");
           shopEl.className = "pin listing-pin wr-shop-pin";
-          shopEl.textContent = shop.name.length > 12 ? `${shop.name.slice(0, 12)}…` : shop.name;
+          const short = shop.name.split(/[\s　]/)[0];
+          shopEl.textContent = short.length > 10 ? `${short.slice(0, 10)}…` : short;
           new maplibregl.Marker({ element: shopEl, anchor: "bottom", offset: [0, -8] }).setLngLat(coords[coords.length - 1]).addTo(map);
 
           const lineSrc = map.getSource("wr-line") as import("maplibre-gl").GeoJSONSource;
@@ -135,7 +136,7 @@ export function WalkRouteMap({ station, shop, route, googleUrl }: Props) {
         )}
       </div>
       <figcaption>
-        <span className="wr-steps"><i className="wr-dot from" />{fromLabel}<span className="wr-arrow" aria-hidden>→</span><i className="wr-dot to" />{shop.name}</span>
+        <span className="wr-steps"><i className="wr-dot from" />{fromLabel}<span className="wr-arrow" aria-hidden>→</span><span className="wr-to"><i className="wr-dot to" />{shop.name}</span></span>
         <small>道のりは地図データ（OpenStreetMap）から計算した目安です。信号や地下通路で前後します。</small>
       </figcaption>
       <a className="btn white" href={googleUrl} target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く</a>

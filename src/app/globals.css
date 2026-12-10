@@ -884,3 +884,4 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
   .wr-shop-pin, .route-tip { transition: none; animation: none; }
 }
 .route-tip button { flex: none; margin-left: 2px; padding: 4px 10px; border-radius: 99px; border: 0; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 700; cursor: pointer; }
+.wr-to { display: inline-flex; align-items: center; gap: 6px; }
