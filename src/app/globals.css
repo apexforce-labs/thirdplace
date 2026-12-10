@@ -843,3 +843,12 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .gt { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); background: var(--tint); }
 .gt-on { background: var(--yellow); color: #16204a; border-color: var(--ink); }
 .gt-off { color: var(--ink-3); }
+
+/* よくある質問（記事の最後） */
+.art-faq { margin-top: 32px; }
+.art-faq dl { margin: 0; display: grid; gap: 12px; }
+.art-faq dl > div { border: 1.5px solid var(--ink); border-radius: 14px; padding: 14px 16px; background: var(--surface); }
+.art-faq dt { font-weight: 800; line-height: 1.5; }
+.art-faq dt::before { content: "Q. "; color: var(--pink-ink, var(--ink)); }
+.art-faq dd { margin: 6px 0 0; color: var(--ink-2); line-height: 1.8; font-size: 15px; }
+.art-faq dd::before { content: "A. "; font-weight: 800; color: var(--ink); }
