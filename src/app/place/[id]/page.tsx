@@ -116,6 +116,12 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           name: l.name, url: `${SITE_URL}/place/${l.id}/`,
           address: { "@type": "PostalAddress", streetAddress: l.address, addressCountry: "JP" },
           geo: { "@type": "GeoCoordinates", latitude: l.lat, longitude: l.lng },
+          ...(((feats) => (feats.length ? { amenityFeature: feats } : {}))(
+            [["Wi-Fi", "Wi-Fi"], ["電源", "電源（コンセント）"]]
+              .filter(([k]) => { const v = l.facts.find((f) => f.label === k)?.value; return !!v && !/記載なし|紹介記事/.test(v); })
+              .map(([, name]) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+          )),
+          ...(l.dog && l.dog.where !== "ask" ? { petsAllowed: true } : {}),
           ...((own) => (own.length ? { sameAs: own } : {}))(l.sources.filter((x) => x.official && !/tabelog\.com/.test(x.url)).map((x) => x.url)),
         }) }}
       />
