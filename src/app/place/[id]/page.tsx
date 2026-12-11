@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { ScoreRadar } from "@/components/ScoreRadar";
-import { dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
+import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
 import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
 
 export const dynamicParams = false;
@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const st = stationBySlug(l.station)!;
   const isDog = !l.purposes.includes("work") && l.purposes.includes("dog");
   return {
-    title: isDog ? `${l.name}（${st.name}）｜犬連れのルール・営業時間` : `${l.name}（${st.name}）｜電源・Wi-Fi・営業時間`,
+    title: isDog && l.dog ? `${l.name}（${st.name}）は犬連れ${DOG_WHERE[l.dog.where]}｜犬と入れる席・営業時間${l.dog.menu ? "・犬用メニュー" : ""}` : isDog ? `${l.name}（${st.name}）｜犬連れのルール・営業時間` : `${l.name}（${st.name}）｜電源・Wi-Fi・営業時間`,
     description: isDog
-      ? `${l.name}の犬連れのルール（店内・テラス）、営業時間、アクセス。${l.access}。`
+      ? `${l.name}は犬連れ${l.dog ? DOG_WHERE[l.dog.where] : "要確認"}${l.dog?.whereNote ? `（${l.dog.whereNote}）` : ""}。犬と入れる席の条件、営業時間、アクセス（${l.access}）を、お店が出している情報で確かめて載せています。`
       : `${l.name}の電源・Wi-Fi・営業時間・アクセス。${l.access}。`,
     alternates: { canonical: `/place/${l.id}/` },
   };

@@ -2,6 +2,7 @@ import { articles } from "@/data/articles";
 import { stations } from "@/data/stations";
 import { listings, stationSlugsFor } from "@/data/listings";
 import { SITE_URL } from "@/lib/site";
+import { dogRuns } from "@/data/dogruns";
 
 export const dynamic = "force-static";
 
@@ -27,6 +28,10 @@ export function GET() {
     "",
     "## 駅ごとの犬と入れるお店",
     ...dogStations.map((s) => `- [${name(s)}駅で犬と入れるお店](${SITE_URL}/dog/${s}/): ${count(s, "dog")}店。店内OKかテラスのみかをお店の情報で確認`),
+    "",
+    "## 東京の都立公園のドッグラン",
+    `- [東京の都立公園ドッグラン12か所](${SITE_URL}/dogrun/): 都立12公園共通の利用登録（WEB申請）のしかたと、公園ごとの体重の区分・頭数・駐車場`,
+    ...dogRuns.map((r) => `- [${r.park}のドッグラン](${SITE_URL}/dogrun/${r.id}/): ${r.areas}。1人${r.perPerson}。駐車場${r.parking.startsWith("あり") ? "あり" : "は要確認"}。${r.access}`),
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

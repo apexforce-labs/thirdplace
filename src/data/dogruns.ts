@@ -49,6 +49,13 @@ export const DOGRUN_COMMON = [
   "1頭ごとに登録。生後4か月未満の犬は登録できない。有効期限は翌年度の6月30日まで",
   "ヒート中のメス、噛み癖のある犬、病気や外部寄生虫のある犬は入れない",
 ];
+/** 登録の流れ（12公園共通。各公園の利用規約から） */
+export const DOGRUN_STEPS = [
+  { n: 1, title: "注射済票を用意", body: "その年度の狂犬病予防注射済票（自治体が出すプレート）。病院の紙の証明書では登録できない" },
+  { n: 2, title: "WEBで申請", body: "各公園のページの申請フォームから。窓口では受け付けない。1頭ごとに登録" },
+  { n: 3, title: "登録証が届く", body: "1週間〜10日ほど。入口の暗証番号も知らされる。有効期限は翌年度の6月30日まで" },
+  { n: 4, title: "12公園どこでも", body: "1回の登録で都立12公園のドッグランを使える。エリアの区分は公園ごとに違う" },
+];
 export const DOGRUN_SOURCE = { label: "東京都公園協会「公園別ドッグラン利用規約早見表」", url: `${P}/assets/dogrun-riyorule_202604.pdf` };
 
 export const dogRuns: DogRun[] = [
@@ -177,6 +184,10 @@ export const dogRuns: DogRun[] = [
     url: `${P}/oyamadairi/facility/index.html`, rulesUrl: `${P}/oyamadairi/assets/20260303OyamadairiDogRun_RiyouKiyaku.pdf`,
   },
 ];
+
+export const dogRunById = (id: string) => dogRuns.find((r) => r.id === id);
+/** 公園ごとのページのURL */
+export const dogRunPath = (id: string) => `/dogrun/${id}/`;
 
 /** 2点間の直線距離（km） */
 export const distKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {

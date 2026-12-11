@@ -15,6 +15,7 @@ import { WorkPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/Wo
 import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription } from "@/lib/workSeo";
 import { stationWorkFaq } from "@/lib/workFaq";
+import { dogStationDescription, dogStationTitle, stationDogFaq } from "@/lib/dogSeo";
 import { SITE_URL } from "@/lib/site";
 import { dogRunsNear } from "@/data/dogruns";
 import { DogRunMap } from "@/components/DogRunMap";
@@ -34,8 +35,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const n = listingsByStation(st.slug, p.slug as PurposeSlug).length;
   if (p.slug === "dog") {
     return {
-      title: `${st.name}駅で犬と入れるカフェ・ランチ ${n}店｜店内OK・テラスのみを確認`,
-      description: `${st.name}駅の近くで犬連れOKのお店を、店内OKかテラスのみか、犬用メニュー・駐車場まで、お店が出している情報で確かめてまとめました。`,
+      title: dogStationTitle(st.name, n),
+      description: dogStationDescription(st.name, listingsByStation(st.slug, "dog")),
       alternates: { canonical: `/${p.slug}/${st.slug}/` },
     };
   }
@@ -69,12 +70,12 @@ export default async function Page({ params }: { params: Params }) {
     },
     {
       "@context": "https://schema.org", "@type": "ItemList",
-      name: isWork ? `${st.name}駅で作業・勉強できるカフェ` : `${st.name}駅で${p.verb}カフェ`,
+      name: isWork ? `${st.name}駅で作業・勉強できるカフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`,
       numberOfItems: items.length,
       itemListElement: items.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
     },
   ];
-  const faq = isWork ? stationWorkFaq(st.name, items) : [];
+  const faq = isWork ? stationWorkFaq(st.name, items) : p.slug === "dog" ? stationDogFaq(st.name, items) : [];
   if (faq.length) jsonLd.push({
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
@@ -92,7 +93,7 @@ export default async function Page({ params }: { params: Params }) {
         )}
         <div className="title">
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
-          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で${p.verb}カフェ`}</h1>
+          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`}</h1>
         </div>
         <p className="blurb">{st.blurb}</p>
         <p className="muted">
@@ -148,7 +149,7 @@ export default async function Page({ params }: { params: Params }) {
       {isWork && <WorkPicks stationName={st.name} items={items} />}
       {faq.length > 0 && (
         <section className="station-faq" aria-label="よくある質問">
-          <h2>{st.name}駅のカフェ よくある質問</h2>
+          <h2>{isWork ? `${st.name}駅のカフェ よくある質問` : `${st.name}駅で犬連れ よくある質問`}</h2>
           <dl>
             {faq.map((f) => (
               <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>
