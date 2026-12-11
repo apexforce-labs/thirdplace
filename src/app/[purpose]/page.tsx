@@ -31,7 +31,7 @@ function dogAreas(): DogAreaData[] {
   const toStation = (slug: string) => {
     const s = stations.find((x) => x.slug === slug)!;
     const ls = listingsByStation(slug, "dog").filter((l) => l.dog);
-    return { slug, name: s.name, kana: s.kana, total: ls.length, inside: ls.filter((l) => l.dog!.where === "inside").length, terrace: ls.filter((l) => l.dog!.where === "terrace").length };
+    return { slug, name: s.name, kana: s.kana, total: ls.length, inside: ls.filter((l) => l.dog!.where === "inside").length, terrace: ls.filter((l) => l.dog!.where === "terrace").length, parking: ls.filter((l) => l.dog!.parking === "own").length };
   };
   const areas = DOG_AREAS.map((a) => ({ ...a, list: a.stations.filter((s) => slugs.includes(s)) }));
   const rest = slugs.filter((s) => !DOG_AREAS.some((a) => a.stations.includes(s)));
@@ -40,7 +40,7 @@ function dogAreas(): DogAreaData[] {
     .filter((a) => a.list.length)
     .map(({ key, name, x, y, list }) => {
       const st = list.map(toStation).sort((p, q) => q.total - p.total);
-      return { key, name, x, y, stations: st, total: st.reduce((n, s) => n + s.total, 0) };
+      return { key, name, x, y, stations: st, total: st.reduce((n, s) => n + s.total, 0), parking: st.reduce((n, s) => n + s.parking, 0) };
     });
 }
 

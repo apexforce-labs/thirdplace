@@ -28,11 +28,12 @@ export const ROUTES: Route[] = [
  */
 export type Area = { key: string; name: string; x: number; y: number; stations: string[] };
 export const DOG_AREAS: Area[] = [
-  { key: "kichijoji", name: "吉祥寺・練馬", x: 160, y: 92, stations: ["kichijoji", "shakujiikoen", "ekoda", "mitaka"] },
-  { key: "adachi", name: "北千住・足立", x: 318, y: 58, stations: ["kitasenju", "takenotsuka", "rokucho", "daishimae"] },
+  { key: "kichijoji", name: "吉祥寺・杉並", x: 142, y: 130, stations: ["kichijoji", "mitaka", "ogikubo", "koenji", "shimoigusa", "eifukucho"] },
+  { key: "nerima", name: "練馬・板橋", x: 218, y: 58, stations: ["shakujiikoen", "ekoda", "nerima", "oyama", "tokiwadai"] },
+  { key: "adachi", name: "足立・葛飾", x: 328, y: 76, stations: ["kitasenju", "takenotsuka", "rokucho", "daishimae", "kameari", "kanamachi", "shinkoiwa"] },
   { key: "center", name: "都心・渋谷", x: 252, y: 150, stations: ["ebisu", "hiroo", "omotesando", "kitasando", "kokuritsukyogijo", "shinjukugyoenmae", "kagurazaka", "waseda", "higashiikebukuro", "shibuya", "shinjuku", "ikebukuro"] },
-  { key: "east", name: "下町・湾岸", x: 335, y: 222, stations: ["kiyosumishirakawa", "morishita", "monzennakacho", "kuramae", "oshiage", "kameido", "hirai", "nishikasai", "toyosu", "shinkiba"] },
-  { key: "southwest", name: "目黒・世田谷・大田", x: 200, y: 262, stations: ["nakameguro", "daikanyama", "yutenji", "gakugeidaigaku", "jiyugaoka", "kuhombutsu", "denenchofu", "komazawadaigaku", "sangenjaya", "shimokitazawa", "umegaoka", "futakotamagawa", "kamata"] },
+  { key: "east", name: "下町・湾岸", x: 335, y: 222, stations: ["kiyosumishirakawa", "morishita", "monzennakacho", "kuramae", "oshiage", "kameido", "hirai", "nishikasai", "kasai", "toyosu", "shinkiba"] },
+  { key: "southwest", name: "目黒・世田谷・大田", x: 200, y: 262, stations: ["nakameguro", "daikanyama", "yutenji", "gakugeidaigaku", "jiyugaoka", "kuhombutsu", "denenchofu", "komazawadaigaku", "sangenjaya", "shimokitazawa", "umegaoka", "futakotamagawa", "yoga", "sakurashinmachi", "chitosefunabashi", "soshigayaokura", "kamata"] },
   { key: "tama", name: "八王子・多摩", x: 58, y: 178, stations: ["hachioji", "nishihachioji", "takaosanguchi", "hachiojiminamino", "minamiosawa", "seisekisakuragaoka"] },
   { key: "machida", name: "町田・相模原", x: 92, y: 312, stations: ["machida", "minamimachida", "tsurukawa", "kobuchi"] },
 ];
