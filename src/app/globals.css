@@ -923,3 +923,15 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .dogrun-banner b { display: block; font-size: 16px; }
 .dogrun-banner small { color: var(--ink-2); font-size: 12.5px; }
 .dogrun-banner .paw { font-size: 26px; }
+.dogrun-digest { margin-top: 56px; scroll-margin-top: 80px; }
+.dogrun-digest h2 { font-size: 22px; }
+.dogrun-digest .dogrun-map { height: 360px; }
+.dogrun-digest-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.dogrun-digest-region { background: var(--surface); border-radius: 14px; padding: 12px 14px; }
+.dogrun-digest-region h3 { font-size: 14px; margin: 0 0 6px; padding-left: 8px; border-left: 4px solid #2f8f68; }
+.dogrun-digest-region ul { list-style: none; margin: 0; padding: 0; }
+.dogrun-digest-region li + li { border-top: 1px solid #e3ece8; }
+.dogrun-digest-region a { display: grid; padding: 7px 0; color: inherit; }
+.dogrun-digest-region a b { font-size: 15px; }
+.dogrun-digest-region a span { font-size: 12px; color: #1f6b4f; font-weight: 700; }
+.dogrun-digest-region a:hover b { color: #1f6b4f; text-decoration: underline; }

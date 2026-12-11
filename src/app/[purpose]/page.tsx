@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import { WorkRouteMap } from "@/components/WorkRouteMap";
+import { DogRunDigest } from "@/components/DogRunDigest";
 import { DogAreaMap, type DogAreaData } from "@/components/DogAreaMap";
 import { stations } from "@/data/stations";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
@@ -68,9 +69,9 @@ export default async function PurposePage({ params }: { params: Params }) {
         return (
           <>
             <DogAreaMap areas={areas} initial={first.key} />
-            <Link className="dogrun-banner" href="/dogrun/">
+            <Link className="dogrun-banner" href="#dogrun">
               <span className="paw" aria-hidden>🐾</span>
-              <span><b>都立公園のドッグラン12か所</b><small>カフェとは別に、地図と登録のしかたをまとめました</small></span>
+              <span><b>都立公園のドッグラン12か所</b><small>このページの下に、カフェとは別に地図でまとめています</small></span>
             </Link>
           </>
         );
@@ -87,6 +88,7 @@ export default async function PurposePage({ params }: { params: Params }) {
         <>
           <div className="section-head" style={{ marginTop: 48 }}><h2>犬と行けるお店の記事</h2></div>
           <ArticleCards items={articles.filter((a) => a.purpose === "dog")} />
+          <DogRunDigest />
         </>
       )}
     </section>
