@@ -16,6 +16,9 @@ import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription } from "@/lib/workSeo";
 import { stationWorkFaq } from "@/lib/workFaq";
 import { SITE_URL } from "@/lib/site";
+import { dogRunsNear } from "@/data/dogruns";
+import { DogRunMap } from "@/components/DogRunMap";
+import { DogRunCards } from "@/components/DogRunCards";
 
 type Params = Promise<{ purpose: string; station: string }>;
 
@@ -122,6 +125,25 @@ export default async function Page({ params }: { params: Params }) {
           })}
         </div>
       </div>
+      {p.slug === "dog" && (() => {
+        const near = dogRunsNear(st, 5).slice(0, 3);
+        return (
+          <section className="dogrun-section" aria-label={`${st.name}駅の近くのドッグラン`}>
+            <span className="dogrun-kicker">カフェとは別の情報</span>
+            <h2>{st.name}駅の近くのドッグラン</h2>
+            {near.length > 0 ? (
+              <>
+                <p>駅から直線で5km以内にある都立公園のドッグランです。犬を走らせてからカフェへ、という使い方に。都立12公園は共通の利用登録（WEB申請）が必要です。</p>
+                <DogRunMap runs={near.map(({ run: r }) => ({ id: r.id, park: r.park, lat: r.lat, lng: r.lng }))} stations={[{ name: st.name, lat: st.lat, lng: st.lng }]} center={st} zoom={13} />
+                <DogRunCards items={near} />
+              </>
+            ) : (
+              <p>駅から直線で5km以内に都立公園のドッグランはありません。</p>
+            )}
+            <Link className="dogrun-more" href="/dogrun/">都立公園のドッグラン12か所と登録のしかたを見る</Link>
+          </section>
+        );
+      })()}
       {isWork && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}
       {isWork && <WorkPicks stationName={st.name} items={items} />}
       {faq.length > 0 && (

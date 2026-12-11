@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
@@ -64,7 +65,15 @@ export default async function PurposePage({ params }: { params: Params }) {
       {p.slug === "dog" ? (() => {
         const areas = dogAreas();
         const first = [...areas].sort((a, b) => b.total - a.total)[0];
-        return <DogAreaMap areas={areas} initial={first.key} />;
+        return (
+          <>
+            <DogAreaMap areas={areas} initial={first.key} />
+            <Link className="dogrun-banner" href="/dogrun/">
+              <span className="paw" aria-hidden>🐾</span>
+              <span><b>都立公園のドッグラン12か所</b><small>カフェとは別に、地図と登録のしかたをまとめました</small></span>
+            </Link>
+          </>
+        );
       })() : <WorkRouteMap />}
       {p.slug === "work" ? (
         <>
