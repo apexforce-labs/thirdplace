@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DOGRUN_REGIONS, dogRuns } from "@/data/dogruns";
+import { DOGRUN_REGIONS, dogRunPath, dogRuns } from "@/data/dogruns";
 import { DogRunMap } from "@/components/DogRunMap";
 
 /** 犬と行くのまとめページの下に置く、ドッグランの地図と地域別の短い一覧（くわしくは /dogrun/） */
@@ -16,7 +16,7 @@ export function DogRunDigest() {
             <ul>
               {dogRuns.filter((r) => r.region === g.key).map((r) => (
                 <li key={r.id}>
-                  <Link href={`/dogrun/#dogrun-${r.id}`}>
+                  <Link href={dogRunPath(r.id)}>
                     <b>{r.park}</b>
                     <span>{r.zones[0].label} {r.zones[0].rule}・1人{r.perPerson.replace(/（.*）/, "")}</span>
                     <em className={r.registration.required ? "need" : ""}>{r.registration.required ? "事前登録 必要" : "事前登録 不要"}</em>

@@ -2,23 +2,36 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DogRunMap } from "@/components/DogRunMap";
 import { DogRunCards } from "@/components/DogRunCards";
-import { DOGRUN_REGIONS, DOGRUN_SOURCE, dogRuns } from "@/data/dogruns";
+import { FaqSection, faqJsonLd } from "@/components/FaqSection";
+import { dogRunHubFaq } from "@/lib/dogrunFaq";
+import { SITE_URL } from "@/lib/site";
+import { DOGRUN_REGIONS, DOGRUN_SOURCE, DOGRUN_STEPS as STEPS, dogRunPath, dogRuns } from "@/data/dogruns";
 
 export const metadata: Metadata = {
-  title: "東京の都立公園ドッグラン12か所｜地域別・登録のしかた・体重の区分・駐車場",
+  title: "東京のドッグラン｜都立公園12か所の場所・登録のしかた・体重の区分・駐車場",
   description: "都立12公園のドッグランを地域ごとに地図でまとめました。共通の利用登録のしかた、小型犬・中大型犬エリアの体重の区分、1人で連れて入れる頭数、駐車場を、東京都公園協会の利用規約で確かめて載せています。",
   alternates: { canonical: "/dogrun/" },
 };
 
-/** 登録の流れ（12公園共通。各公園の利用規約から） */
-const STEPS = [
-  { n: 1, title: "注射済票を用意", body: "その年度の狂犬病予防注射済票（自治体が出すプレート）。病院の紙の証明書では登録できない" },
-  { n: 2, title: "WEBで申請", body: "各公園のページの申請フォームから。窓口では受け付けない。1頭ごとに登録" },
-  { n: 3, title: "登録証が届く", body: "1週間〜10日ほど。入口の暗証番号も知らされる。有効期限は翌年度の6月30日まで" },
-  { n: 4, title: "12公園どこでも", body: "1回の登録で都立12公園のドッグランを使える。エリアの区分は公園ごとに違う" },
-];
 
 export default function DogRunPage() {
+  const faq = dogRunHubFaq();
+  const jsonLd = [
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "犬と行く", item: `${SITE_URL}/dog/` },
+        { "@type": "ListItem", position: 3, name: "ドッグラン", item: `${SITE_URL}/dogrun/` },
+      ],
+    },
+    {
+      "@context": "https://schema.org", "@type": "ItemList", name: "東京の都立公園のドッグラン",
+      numberOfItems: dogRuns.length,
+      itemListElement: dogRuns.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}${dogRunPath(r.id)}`, name: `${r.park} ドッグラン` })),
+    },
+    faqJsonLd(faq),
+  ];
   return (
     <div className="wrap section dogrun-page">
       <nav className="crumbs" aria-label="パンくず"><Link href="/">トップ</Link> / <Link href="/dog/">犬と行く</Link> / ドッグラン</nav>
@@ -59,6 +72,8 @@ export default function DogRunPage() {
           </section>
         );
       })}
+      <FaqSection title="東京の都立公園ドッグラン よくある質問" items={faq} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );
 }

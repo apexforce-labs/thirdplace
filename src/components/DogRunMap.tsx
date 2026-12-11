@@ -44,7 +44,7 @@ export function DogRunMap({ runs, stations = [], center, zoom = 10 }: Props) {
           el.addEventListener("click", () => {
             const card = document.getElementById(`dogrun-${r.id}`);
             if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.focus({ preventScroll: true }); }
-            else window.location.href = `/dogrun/#dogrun-${r.id}`;
+            else window.location.href = `/dogrun/${r.id}/`;
           });
           new maplibregl.Marker({ element: el }).setLngLat([r.lng, r.lat]).addTo(map!);
           bounds.extend([r.lng, r.lat]);
