@@ -6226,6 +6226,246 @@ export const listings: Listing[] = [
     checkedAt: "2026-12-11",
     dog: { where: "terrace", whereNote: "テラス席のみ", menu: false, parking: "none" },
   },
+  {
+    id: "doutor-gotanda-ekimae", name: "ドトールコーヒーショップ 五反田駅前店", kind: "cafe", station: "gotanda", purposes: ["work"],
+    lat: 35.6262, lng: 139.724, address: "東京都品川区東五反田5-27-5",
+    access: "五反田駅から約1分",
+    hours: "平日 6:45–21:00、土 7:30–21:00、日祝 7:30–20:00",
+    facts: [
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "席数", value: "全85席", src: 0 },
+      { label: "たばこ", value: "禁煙席のみ（喫煙ブースは別）", src: 0 },
+    ],
+    sources: [
+      { label: "ドトールコーヒーショップ 公式 店舗ページ", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=1012492", official: true },
+    ],
+    note: "駅前で朝6時45分から。電源とWi-Fiの記載あり。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "excelsior-gotanda-higashiguchi", name: "エクセルシオール カフェ 五反田東口店", kind: "cafe", station: "gotanda", purposes: ["work"],
+    lat: 35.6268, lng: 139.7253, address: "東京都品川区東五反田1-13-10 さくらビル 1F・2F",
+    access: "五反田駅から約1分",
+    hours: "平日・土 7:00–22:00、日祝 7:00–21:00",
+    facts: [
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "席数", value: "全69席", src: 0 },
+      { label: "たばこ", value: "禁煙席のみ（喫煙ブースは別）", src: 0 },
+    ],
+    sources: [
+      { label: "エクセルシオール カフェ 公式 店舗ページ", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=5000015", official: true },
+    ],
+    note: "東口すぐで22時まで。電源とWi-Fiの記載あり。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "excelsior-gotanda-toc", name: "エクセルシオール カフェ 五反田ＴＯＣ店", kind: "cafe", station: "gotanda", purposes: ["work"],
+    lat: 35.6215, lng: 139.719, address: "東京都品川区西五反田7-22-17 ＴＯＣビル 1F",
+    access: "五反田駅から約9分",
+    hours: "平日 8:00–20:00、土日祝 9:00–18:00",
+    facts: [
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "席数", value: "全40席", src: 0 },
+      { label: "たばこ", value: "禁煙席のみ（喫煙ブースは別）", src: 0 },
+    ],
+    sources: [
+      { label: "エクセルシオール カフェ 公式 店舗ページ", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=5000161", official: true },
+    ],
+    note: "TOCビルの1階。駅から少し歩く。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "starbucks-gotanda-tokyu-square", name: "スターバックス コーヒー 五反田東急スクエア店", kind: "cafe", station: "gotanda", purposes: ["work"],
+    lat: 35.6257, lng: 139.7243, address: "東京都品川区東五反田2-1-2 五反田東急スクエア",
+    access: "五反田駅から徒歩4分（東急池上線改札直結の駅ビル5階）",
+    hours: "7:00–22:30（不定休）",
+    facts: [
+      { label: "Wi-Fi", value: "STARBUCKS Wi-Fi・docomo・Softbank・Wi2 300", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "スターバックス 公式 店舗ページ", url: "https://store.starbucks.co.jp/detail-808/", official: true },
+    ],
+    note: "駅ビルの5階。22時半まで開いている。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "excelsior-mita", name: "エクセルシオール カフェ 三田店", kind: "cafe", station: "tamachi", purposes: ["work"],
+    lat: 35.6468, lng: 139.7457, address: "東京都港区芝5-31-5 ＧＡＴＯ三田ビル 1F",
+    access: "田町駅から約3分",
+    hours: "平日 6:45–22:00、土日祝 7:00–21:00",
+    facts: [
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "席数", value: "全107席", src: 0 },
+      { label: "たばこ", value: "禁煙席のみ（喫煙ブースは別）", src: 0 },
+    ],
+    sources: [
+      { label: "エクセルシオール カフェ 公式 店舗ページ", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=5000044", official: true },
+    ],
+    note: "107席と広く、平日は朝6時45分から22時まで。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "doutor-tamachi-center-bldg", name: "ドトールコーヒーショップ 田町センタービル店", kind: "cafe", station: "tamachi", purposes: ["work"],
+    lat: 35.6459, lng: 139.7465, address: "東京都港区芝5-34-7 田町センタービル",
+    access: "田町駅から約2分",
+    hours: "平日 7:10–20:00、土 7:30–19:00（日祝は公式ページに記載なし）",
+    facts: [
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "席数", value: "全63席", src: 0 },
+      { label: "たばこ", value: "禁煙席のみ（喫煙ブースは別）", src: 0 },
+    ],
+    sources: [
+      { label: "ドトールコーヒーショップ 公式 店舗ページ", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=1010368", official: true },
+    ],
+    note: "田町センタービルの中。電源とWi-Fiの記載あり。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "doutor-shibaura-3chome", name: "ドトールコーヒーショップ 芝浦３丁目店", kind: "cafe", station: "tamachi", purposes: ["work"],
+    lat: 35.643, lng: 139.7495, address: "東京都港区芝浦3-11-7 根本ビル 1F",
+    access: "田町駅から約6分",
+    hours: "平日 7:00–19:00、土日祝 8:00–18:00",
+    facts: [
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "席数", value: "全28席", src: 0 },
+      { label: "たばこ", value: "禁煙席のみ（喫煙ブースは別）", src: 0 },
+    ],
+    sources: [
+      { label: "ドトールコーヒーショップ 公式 店舗ページ", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=1010090", official: true },
+    ],
+    note: "芝浦側の小さめの店。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "tullys-mitamachi-terrace", name: "タリーズコーヒー ミタマチテラス店", kind: "cafe", station: "tamachi", purposes: ["work"],
+    lat: 35.6462, lng: 139.7462, address: "東京都港区芝5-34-2",
+    access: "田町駅の近く（公式ページに道順の記載なし）",
+    hours: "月〜金 7:00–19:00（土日休み）",
+    facts: [
+      { label: "Wi-Fi", value: "Tully's Wi-Fiあり", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "たばこ", value: "禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "タリーズコーヒー 公式 店舗ページ", url: "https://shop.tullys.co.jp/detail/1003352", official: true },
+    ],
+    note: "平日だけ営業。朝7時から。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "freshness-nakameguro-ekimae", name: "フレッシュネスバーガー 中目黒駅前店", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.6438, lng: 139.6985, address: "東京都目黒区上目黒3-2-2 フジビル 1F",
+    access: "中目黒駅から徒歩2分",
+    hours: "毎日 9:00–21:30",
+    facts: [
+      { label: "電源", value: "コンセントあり", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fiあり", src: 0 },
+      { label: "席数", value: "42席", src: 0 },
+      { label: "たばこ", value: "完全禁煙（喫煙専用室あり）", src: 0 },
+    ],
+    sources: [
+      { label: "フレッシュネスバーガー 公式 店舗ページ", url: "https://search.freshnessburger.co.jp/detail/3031323/", official: true },
+    ],
+    note: "駅前のバーガーカフェ。電源とWi-Fiの記載あり。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "freshness-nakameguro", name: "フレッシュネスバーガー 中目黒店", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.6466, lng: 139.695, address: "東京都目黒区東山1-3-12 日神プラザ中目黒 1F",
+    access: "中目黒駅 正面改札から徒歩7分",
+    hours: "毎日 9:00–21:00（L.O. 閉店15分前）",
+    facts: [
+      { label: "電源", value: "コンセントあり", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fiあり", src: 0 },
+      { label: "席数", value: "51席", src: 0 },
+      { label: "たばこ", value: "完全禁煙（喫煙専用室あり）", src: 0 },
+    ],
+    sources: [
+      { label: "フレッシュネスバーガー 公式 店舗ページ", url: "https://search.freshnessburger.co.jp/detail/3031046/", official: true },
+    ],
+    note: "山手通り沿いの東山側。51席。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "starbucks-nakameguro-tsutaya", name: "スターバックス コーヒー 中目黒 蔦屋書店", kind: "cafe", station: "nakameguro", purposes: ["work"],
+    lat: 35.6448, lng: 139.6995, address: "東京都目黒区上目黒1-22-10",
+    access: "中目黒駅 西口1から徒歩2分",
+    hours: "7:00–22:00（不定休）",
+    facts: [
+      { label: "Wi-Fi", value: "施設の無線LANを利用できる", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "スターバックス 公式 店舗ページ", url: "https://store.starbucks.co.jp/detail-2082/", official: true },
+    ],
+    note: "書店と一緒になった店。本を読みながら使える。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "iyemon-cafe-shinagawa", name: "伊右衛門カフェ 品川店", kind: "cafe", station: "shinagawa", purposes: ["work"],
+    lat: 35.6275, lng: 139.7418, address: "東京都港区港南2-3-13 品川フロントビル 1F",
+    access: "JR品川駅から徒歩4分",
+    hours: "平日 10:00–21:00、土日祝 8:00–21:00（L.O. ドリンク20:30）",
+    facts: [
+      { label: "電源", value: "電源あり（席の位置は記載なし）", src: 1 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 1 },
+      { label: "席数", value: "66席（公式サイト。食べログは30席なので店舗で確認）", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 1 },
+    ],
+    sources: [
+      { label: "伊右衛門サロン 公式サイト", url: "http://www.iyemonsalon.jp", official: true },
+      { label: "食べログ（お店が出している公式情報）", url: "https://tabelog.com/tokyo/A1314/A131403/13242170/", official: true },
+    ],
+    note: "日本茶のカフェ。港南口側で、電源とWi-Fiの記載あり。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "aux-bacchanales-takanawa", name: "オーバカナル 高輪店", kind: "cafe", station: "shinagawa", purposes: ["work"],
+    lat: 35.6292, lng: 139.737, address: "東京都港区高輪4-10-8 京急第7ビル 1F",
+    access: "品川駅から約3分",
+    hours: "毎日 11:00–23:00",
+    facts: [
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "全162席", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "オーバカナル 公式 店舗ページ（ドトール・日レスグループ）", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=3005910", official: true },
+    ],
+    note: "パリのカフェ風の店で162席。23時まで開いている。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "taunggyi-cafe-takadanobaba", name: "タウンジー カフェ&バー", kind: "cafe", station: "takadanobaba", purposes: ["work"],
+    lat: 35.713, lng: 139.7046, address: "東京都新宿区高田馬場2-19-7 タックイレブンビル 4F",
+    access: "JR高田馬場駅 早稲田口から徒歩1分",
+    hours: "11:30–21:00（L.O. 20:00）",
+    facts: [
+      { label: "電源", value: "電源あり（席の位置は記載なし）", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "24席（テーブル席）", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ（お店が出している公式情報）", url: "https://tabelog.com/tokyo/A1305/A130503/13264394/", official: true },
+    ],
+    note: "東南アジア料理も出すカフェ。駅から1分で電源とWi-Fiの記載あり。", checkedAt: "2026-12-11",
+  },
+  {
+    id: "luna-cafe-takadanobaba", name: "LUNA CAFE ORGANIC & LAUNDRY", kind: "cafe", station: "takadanobaba", purposes: ["work"],
+    lat: 35.7105, lng: 139.706, address: "東京都新宿区高田馬場1-24-18",
+    access: "高田馬場駅から徒歩3分",
+    hours: "カフェ 10:00–18:00（不定休）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "たばこ", value: "店内全面禁煙", src: 1 },
+    ],
+    sources: [
+      { label: "LUNA CAFE 公式サイト", url: "https://luna-cafe.jp/", official: true },
+      { label: "LUNA CAFE よくある質問（公式）", url: "https://luna-cafe.jp/faq/", official: true },
+    ],
+    note: "コインランドリーと一緒になったオーガニックカフェ。", checkedAt: "2026-12-11",
+  },
 ];
 
 export const listingById = (id: string) => listings.find((l) => l.id === id);
