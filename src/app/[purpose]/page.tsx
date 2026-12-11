@@ -1,8 +1,10 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import { WorkRouteMap } from "@/components/WorkRouteMap";
+import { DogRunDigest } from "@/components/DogRunDigest";
 import { DogAreaMap, type DogAreaData } from "@/components/DogAreaMap";
 import { stations } from "@/data/stations";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
@@ -64,7 +66,11 @@ export default async function PurposePage({ params }: { params: Params }) {
       {p.slug === "dog" ? (() => {
         const areas = dogAreas();
         const first = [...areas].sort((a, b) => b.total - a.total)[0];
-        return <DogAreaMap areas={areas} initial={first.key} />;
+        return (
+          <>
+            <DogAreaMap areas={areas} initial={first.key} />
+          </>
+        );
       })() : <WorkRouteMap />}
       {p.slug === "work" ? (
         <>
@@ -76,7 +82,15 @@ export default async function PurposePage({ params }: { params: Params }) {
         </>
       ) : (
         <>
-          <div className="section-head" style={{ marginTop: 48 }}><h2>犬と行けるお店の記事</h2></div>
+          <div className="dogrun-divider" id="dogrun">
+            <span className="paw" aria-hidden>🐾</span>
+            <div>
+              <h2>ドッグラン情報</h2>
+              <p>ここからはカフェではなく、犬を思いきり走らせられるドッグランの情報です。</p>
+            </div>
+          </div>
+          <DogRunDigest />
+          <div className="section-head" style={{ marginTop: 56 }}><h2>犬と行けるお店の記事</h2></div>
           <ArticleCards items={articles.filter((a) => a.purpose === "dog")} />
         </>
       )}
