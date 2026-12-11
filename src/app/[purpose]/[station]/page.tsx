@@ -20,6 +20,7 @@ import { SITE_URL } from "@/lib/site";
 import { dogRunsNear } from "@/data/dogruns";
 import { DogRunMap } from "@/components/DogRunMap";
 import { DogRunCards } from "@/components/DogRunCards";
+import { fmtDate, latestChecked, stationDogAnswer, stationWorkAnswer } from "@/lib/aiSummary";
 
 type Params = Promise<{ purpose: string; station: string }>;
 
@@ -59,7 +60,17 @@ export default async function Page({ params }: { params: Params }) {
   const items = groups.flatMap((g) => g.items);
   const isWork = p.slug === "work";
   const pageUrl = `${SITE_URL}/${p.slug}/${st.slug}/`;
+  const answer = isWork ? stationWorkAnswer(st.name, items) : stationDogAnswer(st.name, items);
+  const checked = latestChecked(items);
   const jsonLd: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org", "@type": "CollectionPage",
+      name: isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`,
+      url: pageUrl, inLanguage: "ja", description: answer,
+      ...(checked ? { dateModified: checked } : {}),
+      isPartOf: { "@type": "WebSite", name: "Third place", url: `${SITE_URL}/` },
+      about: { "@type": "TrainStation", name: `${st.name}駅`, geo: { "@type": "GeoCoordinates", latitude: st.lat, longitude: st.lng } },
+    },
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: [
@@ -95,6 +106,7 @@ export default async function Page({ params }: { params: Params }) {
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
           <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`}</h1>
         </div>
+        <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         <p className="blurb">{st.blurb}</p>
         <p className="muted">
           {p.slug === "dog"
