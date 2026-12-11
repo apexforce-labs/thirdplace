@@ -47,6 +47,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([
+            {
+              "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE_URL}/#org`,
+              name: BRAND.name, url: `${SITE_URL}/`, logo: `${SITE_URL}/apple-icon.png`,
+              parentOrganization: { "@type": "Organization", name: "apexforce", url: "https://apexforce.co" },
+            },
+            {
+              "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`,
+              name: BRAND.name, url: `${SITE_URL}/`, inLanguage: "ja",
+              description: "東京の駅ごとに、電源・Wi-Fiのある作業カフェと、犬と入れるカフェを、各店の公式情報で確かめてまとめた案内。",
+              publisher: { "@id": `${SITE_URL}/#org` },
+              publishingPrinciples: `${SITE_URL}/about/`,
+            },
+          ]) }}
+        />
         {GA_ID ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
