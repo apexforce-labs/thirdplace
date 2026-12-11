@@ -69,10 +69,6 @@ export default async function PurposePage({ params }: { params: Params }) {
         return (
           <>
             <DogAreaMap areas={areas} initial={first.key} />
-            <Link className="dogrun-banner" href="#dogrun">
-              <span className="paw" aria-hidden>🐾</span>
-              <span><b>都立公園のドッグラン12か所</b><small>このページの下に、カフェとは別に地図でまとめています</small></span>
-            </Link>
           </>
         );
       })() : <WorkRouteMap />}
@@ -86,9 +82,16 @@ export default async function PurposePage({ params }: { params: Params }) {
         </>
       ) : (
         <>
-          <div className="section-head" style={{ marginTop: 48 }}><h2>犬と行けるお店の記事</h2></div>
-          <ArticleCards items={articles.filter((a) => a.purpose === "dog")} />
+          <div className="dogrun-divider" id="dogrun">
+            <span className="paw" aria-hidden>🐾</span>
+            <div>
+              <h2>ドッグラン情報</h2>
+              <p>ここからはカフェではなく、犬を思いきり走らせられるドッグランの情報です。</p>
+            </div>
+          </div>
           <DogRunDigest />
+          <div className="section-head" style={{ marginTop: 56 }}><h2>犬と行けるお店の記事</h2></div>
+          <ArticleCards items={articles.filter((a) => a.purpose === "dog")} />
         </>
       )}
     </section>

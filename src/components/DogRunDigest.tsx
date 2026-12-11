@@ -5,9 +5,8 @@ import { DogRunMap } from "@/components/DogRunMap";
 /** 犬と行くのまとめページの下に置く、ドッグランの地図と地域別の短い一覧（くわしくは /dogrun/） */
 export function DogRunDigest() {
   return (
-    <section id="dogrun" className="dogrun-section dogrun-digest" aria-label="ドッグラン">
-      <span className="dogrun-kicker">カフェとは別の情報</span>
-      <h2>🐾 都立公園のドッグラン</h2>
+    <section className="dogrun-section dogrun-digest" aria-label="都立公園のドッグラン">
+      <h2>都立公園のドッグラン 12か所</h2>
       <p>カフェの前後に犬を走らせられる都立公園のドッグラン12か所。1回の登録（WEB申請）で全部使えます。</p>
       <DogRunMap runs={dogRuns.map(({ id, park, lat, lng }) => ({ id, park, lat, lng }))} center={{ lat: 35.69, lng: 139.62 }} />
       <div className="dogrun-digest-grid">
@@ -20,6 +19,7 @@ export function DogRunDigest() {
                   <Link href={`/dogrun/#dogrun-${r.id}`}>
                     <b>{r.park}</b>
                     <span>{r.zones[0].label} {r.zones[0].rule}・1人{r.perPerson.replace(/（.*）/, "")}</span>
+                    <em className={r.registration.required ? "need" : ""}>{r.registration.required ? "事前登録 必要" : "事前登録 不要"}</em>
                   </Link>
                 </li>
               ))}

@@ -13,6 +13,10 @@ export function DogRunCards({ items }: { items: { run: DogRun; km?: number }[] }
           </div>
           <h3>{r.park}</h3>
           <p className="dogrun-addr">{r.address}</p>
+          <p className={`dogrun-reg${r.registration.required ? " need" : ""}`}>
+            <b>{r.registration.required ? "事前登録 必要" : "事前登録 不要"}</b>
+            <span>{r.registration.how}</span>
+          </p>
           <div className="dogrun-zones" aria-label="エリアと体重の区分">
             {r.zones.map((z) => (
               <span key={z.label} className="zone"><small>{z.label}</small><b>{z.rule}</b></span>

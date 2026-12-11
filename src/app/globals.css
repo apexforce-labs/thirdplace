@@ -923,7 +923,7 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .dogrun-banner b { display: block; font-size: 16px; }
 .dogrun-banner small { color: var(--ink-2); font-size: 12.5px; }
 .dogrun-banner .paw { font-size: 26px; }
-.dogrun-digest { margin-top: 56px; scroll-margin-top: 80px; }
+.dogrun-digest { margin-top: 16px; }
 .dogrun-digest h2 { font-size: 22px; }
 .dogrun-digest .dogrun-map { height: 360px; }
 .dogrun-digest-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
@@ -935,3 +935,12 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .dogrun-digest-region a b { font-size: 15px; }
 .dogrun-digest-region a span { font-size: 12px; color: #1f6b4f; font-weight: 700; }
 .dogrun-digest-region a:hover b { color: #1f6b4f; text-decoration: underline; }
+.dogrun-divider { display: flex; align-items: center; gap: 14px; margin-top: 64px; padding: 16px 18px; border-radius: 16px; background: #2f8f68; color: #fff; scroll-margin-top: 80px; }
+.dogrun-divider .paw { font-size: 30px; line-height: 1; }
+.dogrun-divider h2 { margin: 0; font-size: 24px; color: #fff; }
+.dogrun-divider p { margin: 2px 0 0; font-size: 13px; color: #e3f4ec; }
+.dogrun-reg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 10px; font-size: 12px; color: var(--ink-2); }
+.dogrun-reg b { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: #e3f4ec; color: #1f6b4f; }
+.dogrun-reg.need b { background: #fde8e4; color: #b3361b; }
+.dogrun-digest-region a em { justify-self: start; font-style: normal; font-size: 11px; font-weight: 800; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: #e3f4ec; color: #1f6b4f; }
+.dogrun-digest-region a em.need { background: #fde8e4; color: #b3361b; }

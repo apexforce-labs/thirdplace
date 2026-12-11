@@ -29,12 +29,16 @@ export type DogRun = {
   /** 1人が一緒に入れる頭数 */
   perPerson: string;
   parking: string;
+  /** 事前登録が要るか。required: true なら入る前に登録証が必要 */
+  registration: { required: boolean; how: string };
   note?: string;
   url: string; // 公園の施設ページ（ドッグランの欄）
   rulesUrl: string; // その公園の利用規約PDF
 };
 
 const P = "https://www.tokyo-park.or.jp/park";
+/** 都立12公園は共通の事前登録（各公園の利用規約） */
+const TORITSU_REG = { required: true, how: "WEB申請・都立12公園共通。登録証の発行まで1週間〜10日" };
 const DAYTIME = "24時間（明るい時間の利用をお願い、と案内）";
 
 /** 都立12公園で共通のルール（各公園の利用規約） */
@@ -55,6 +59,7 @@ export const dogRuns: DogRun[] = [
     region: "west", zones: [{ label: "小型犬", rule: "8kg未満" }, { label: "中・大型犬", rule: "6kg以上" }],
     areas: "小型犬（8kg未満）／中・大型犬（6kg以上）", perPerson: "2頭まで",
     parking: "あり（有料）。土日祝は混むので公共交通機関で、と案内",
+    registration: TORITSU_REG,
     url: `${P}/komazawa-olympic/facility/index.html`, rulesUrl: `${P}/komazawa-olympic/assets/20260303KomazawaolympicDogRun_RiyouKiyaku.pdf`,
   },
   {
@@ -64,6 +69,7 @@ export const dogRuns: DogRun[] = [
     region: "west", zones: [{ label: "超小型犬", rule: "5kgまで" }, { label: "小・中型犬", rule: "12kgまで" }, { label: "中・大型犬", rule: "10kg以上" }],
     areas: "超小型犬（5kgまで）／小・中型犬（12kgまで）／中・大型犬（10kg以上）の3エリア", perPerson: "2頭まで（闘犬種は1頭まで）",
     parking: "あり（65台・有料・24時間）",
+    registration: TORITSU_REG,
     url: `${P}/yoyogi/facility/index.html`, rulesUrl: `${P}/yoyogi/assets/20260303YoyogiDogRun_RiyouKiyaku.pdf`,
   },
   {
@@ -73,6 +79,7 @@ export const dogRuns: DogRun[] = [
     region: "east", zones: [{ label: "小型犬", rule: "10kg未満" }, { label: "中・大型犬", rule: "10kg以上" }],
     areas: "小型犬（10kg未満）／中・大型犬（10kg以上）", perPerson: "2頭まで",
     parking: "あり（木場公園第一駐車場）",
+    registration: TORITSU_REG,
     note: "ドッグランの前にテイクアウトもできるカフェがある（公園の案内）",
     url: `${P}/kiba/facility/index.html`, rulesUrl: `${P}/kiba/assets/20260303KibaDogRun_RiyouKiyaku.pdf`,
   },
@@ -83,6 +90,7 @@ export const dogRuns: DogRun[] = [
     region: "east", zones: [{ label: "小型犬", rule: "おおむね8kg未満" }, { label: "中・大型犬", rule: "おおむね6kg以上" }],
     areas: "小型犬（おおむね8kg未満）／中・大型犬（おおむね6kg以上）", perPerson: "3頭まで",
     parking: "あり（有料）",
+    registration: TORITSU_REG,
     note: "改修を終えて2026年7月21日にオープン。申請が混んでいて、登録証の発行に2週間ほどかかることがある",
     url: `${P}/mizumoto/facility/index.html`, rulesUrl: `${P}/mizumoto/assets/mizumoto_dogrun_kiyaku080401.pdf`,
   },
@@ -93,6 +101,7 @@ export const dogRuns: DogRun[] = [
     region: "east", zones: [{ label: "小型犬", rule: "8kg未満" }, { label: "中・大型犬", rule: "体重制限なし" }],
     areas: "小型犬（8kg未満）／中・大型犬（体重制限なし）", perPerson: "制御できる頭数まで",
     parking: "あり（有料）",
+    registration: TORITSU_REG,
     url: `${P}/shinozaki/facility/index.html`, rulesUrl: `${P}/shinozaki/assets/20260303ShinozakiDogRun_RiyouKiyaku.pdf`,
   },
   {
@@ -102,6 +111,7 @@ export const dogRuns: DogRun[] = [
     region: "north", zones: [{ label: "小型犬", rule: "限定犬種" }, { label: "中・大型犬", rule: "小型犬以外" }],
     areas: "小型犬エリア（限定犬種）／中・大型犬エリア", perPerson: "制御できる頭数まで",
     parking: "あり（有料）。土日祝は混むので公共交通機関で、と案内",
+    registration: TORITSU_REG,
     note: "18歳以上の人が利用できる。ボールやおもちゃは使えない",
     url: `${P}/toneri/facility/index.html`, rulesUrl: `${P}/toneri/assets/ToneriDogRun_RiyouKiyaku.pdf`,
   },
@@ -112,6 +122,7 @@ export const dogRuns: DogRun[] = [
     region: "north", zones: [{ label: "小型犬", rule: "8kg未満" }, { label: "中・大型犬", rule: "8kg以上" }],
     areas: "小型犬（8kg未満）／中・大型犬（8kg以上）", perPerson: "2頭まで",
     parking: "あり（有料）。台数が少ないので公共交通機関で、と案内",
+    registration: TORITSU_REG,
     url: `${P}/johoku-chuo/facility/index.html`, rulesUrl: `${P}/johoku-chuo/assets/20260303Johoku-chuoDogRun_RiyouKiyaku.pdf`,
   },
   {
@@ -121,6 +132,7 @@ export const dogRuns: DogRun[] = [
     region: "west", zones: [{ label: "小型犬", rule: "10kg未満" }, { label: "フリー", rule: "火・木は中・大型犬優先" }],
     areas: "小型犬（10kg未満）／フリーエリア（火・木は中・大型犬優先）", perPerson: "2頭まで",
     parking: "あり（有料）",
+    registration: TORITSU_REG,
     url: `${P}/rokakoshun-en/facility/index.html`, rulesUrl: `${P}/rokakoshun-en/assets/20260303Rokakoshun-enDogRun_RiyouKiyaku.pdf`,
   },
   {
@@ -130,6 +142,7 @@ export const dogRuns: DogRun[] = [
     region: "tama", zones: [{ label: "小型犬", rule: "10kg未満" }, { label: "中・大型犬", rule: "10kg以上" }],
     areas: "小型犬（10kg未満）／中・大型犬（10kg以上）", perPerson: "制御できる頭数まで",
     parking: "あり（第一431台・第二126台、有料・24時間）",
+    registration: TORITSU_REG,
     url: `${P}/koganei/facility/index.html`, rulesUrl: `${P}/koganei/assets/20260303KoganeiDogRun_RiyouKiyaku.pdf`,
   },
   {
@@ -139,6 +152,7 @@ export const dogRuns: DogRun[] = [
     region: "tama", zones: [{ label: "小型犬", rule: "9kg以下" }, { label: "中・大型犬", rule: "8kg以上" }],
     areas: "小型犬（9kg以下）／中・大型犬（8kg以上）", perPerson: "1頭まで",
     parking: "あり（有料）。混むので公共交通機関で、と案内",
+    registration: TORITSU_REG,
     url: `${P}/jindai/facility/index.html`, rulesUrl: `${P}/jindai/assets/20260602JindaiDogRun_RiyouKiyaku%20%28003%29.pdf`,
   },
   {
@@ -148,6 +162,7 @@ export const dogRuns: DogRun[] = [
     region: "tama", zones: [{ label: "小型犬", rule: "10kg未満" }, { label: "中・大型犬", rule: "10kg以上" }],
     areas: "小型犬（10kg未満）／中・大型犬（10kg以上）", perPerson: "2頭まで",
     parking: "あり（台数が少ないので土日祝は公共交通機関で、と案内）",
+    registration: TORITSU_REG,
     url: `${P}/sakuragaoka/facility/index.html`, rulesUrl: `${P}/sakuragaoka/assets/20260303SakuragaokaDogRun_RiyouKiyaku.pdf`,
   },
   {
@@ -157,6 +172,7 @@ export const dogRuns: DogRun[] = [
     region: "tama", zones: [{ label: "小型犬", rule: "6kg未満" }, { label: "中・大型犬", rule: "6kg以上" }],
     areas: "小型犬（6kg未満）／中・大型犬（6kg以上）", perPerson: "小・中型犬は2頭まで、大型犬は1頭まで",
     parking: "あり（23台）",
+    registration: TORITSU_REG,
     note: "ドッグランの名前は「わんわんふれあい広場」。作業のため一時閉鎖することがあるので、公園のお知らせを確認",
     url: `${P}/oyamadairi/facility/index.html`, rulesUrl: `${P}/oyamadairi/assets/20260303OyamadairiDogRun_RiyouKiyaku.pdf`,
   },
