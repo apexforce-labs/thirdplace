@@ -862,35 +862,58 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .art-faq dd::before { content: "A. "; font-weight: 800; color: var(--ink); }
 
 /* ---------- ドッグラン（カフェとは別の情報。緑で分ける） ---------- */
+.dogrun-page { --g: #2f8f68; --g-ink: #1f6b4f; --g-soft: #eef8f3; --g-line: #bfe3d1; }
+.dogrun-section { --g: #2f8f68; --g-ink: #1f6b4f; --g-soft: #eef8f3; --g-line: #bfe3d1; }
 .dogrun-hero { margin: 18px 0 20px; }
-.dogrun-hero h1 { margin: 4px 0 8px; }
-.dogrun-hero p { color: var(--ink-2); max-width: 720px; }
+.dogrun-hero h1 { margin: 6px 0 8px; }
+.dogrun-hero > p { color: var(--ink-2); max-width: 640px; margin: 0; }
 .dogrun-kicker { display: inline-block; font-size: 12px; font-weight: 700; color: #1f6b4f; background: #e3f4ec; border-radius: 999px; padding: 3px 10px; margin: 0; }
+.dogrun-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.dogrun-stats span { background: var(--g-soft); border: 1.5px solid var(--g-line); border-radius: 12px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--g-ink); }
+.dogrun-stats b { font-family: var(--font-latin); font-size: 20px; margin-right: 2px; }
 .dogrun-map { position: relative; height: 420px; border-radius: var(--r); border: 2px solid #9fd3bb; overflow: hidden; background: var(--map-block); }
+.dogrun-page .dogrun-map { height: min(62vh, 520px); }
 .dogrun-map.map-failed { display: grid; place-items: center; padding: 20px; font-size: 13px; color: var(--ink-3); background: var(--tint); }
 .pin.dogrun-pin { background: #2f8f68; color: #fff; border-color: #1f6b4f; font-weight: 800; font-size: 11px; height: 24px; padding: 0 7px; gap: 2px; display: inline-flex; align-items: center; white-space: nowrap; }
 .pin.dogrun-pin:hover { background: #1f6b4f; color: #fff; z-index: 3; }
-.dogrun-page .dogrun-map { height: min(70vh, 560px); }
-.dogrun-mapnote { font-size: 12.5px; color: var(--ink-3); margin: 8px 0 20px; }
-.dogrun-common { background: #eef8f3; border: 1.5px solid #bfe3d1; border-radius: var(--r); padding: 16px 20px; margin-bottom: 28px; }
-.dogrun-common h2 { font-size: 18px; margin: 0 0 8px; }
-.dogrun-common ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 14px; }
-.dogrun-common .src, .dogrun-section .src { font-size: 12px; color: var(--ink-3); margin: 10px 0 0; }
-.dogrun-h { font-size: 20px; margin: 0 0 12px; }
-.dogrun-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-.dogrun-card { border: 2px solid #9fd3bb; border-radius: var(--r); padding: 14px 16px; background: var(--surface); scroll-margin-top: 90px; }
+.dogrun-regionnav { position: sticky; top: 64px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin: 4px 0 18px; background: var(--bg); scrollbar-width: none; }
+.dogrun-regionnav a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--g-line); background: var(--surface); font-size: 13px; font-weight: 700; color: var(--g-ink); }
+.dogrun-regionnav a small { background: var(--g); color: #fff; border-radius: 999px; font-size: 11px; min-width: 18px; text-align: center; padding: 0 5px; }
+.dogrun-steps { background: var(--g-soft); border: 1.5px solid var(--g-line); border-radius: 18px; padding: 18px; margin-bottom: 36px; }
+.dogrun-steps h2 { font-size: 18px; margin: 0 0 12px; }
+.dogrun-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.dogrun-steps li { background: var(--surface); border-radius: 12px; padding: 12px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; }
+.dogrun-steps .num { grid-row: span 2; align-self: start; width: 28px; height: 28px; border-radius: 50%; background: var(--g); color: #fff; display: grid; place-items: center; font-family: var(--font-latin); font-weight: 900; }
+.dogrun-steps li b { font-size: 15px; }
+.dogrun-steps li p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.dogrun-steps .src, .dogrun-section .src { font-size: 11.5px; color: var(--ink-3); margin: 12px 0 0; line-height: 1.6; }
+.dogrun-region { margin-bottom: 40px; scroll-margin-top: 120px; }
+.dogrun-region h2 { display: flex; align-items: baseline; gap: 8px; font-size: 21px; margin: 0 0 4px; padding-left: 12px; border-left: 5px solid var(--g); }
+.dogrun-region h2 small { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+.dogrun-region .lead { font-size: 13px; color: var(--ink-2); margin: 0 0 12px; }
+.dogrun-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.dogrun-card { border: 2px solid #9fd3bb; border-radius: 16px; padding: 14px 16px 16px; background: var(--surface); scroll-margin-top: 130px; display: flex; flex-direction: column; }
 .dogrun-card:focus { outline: 3px solid #2f8f68; }
-.dogrun-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 8px; }
-.dogrun-card h3 { margin: 0; font-size: 18px; }
-.dogrun-tag { font-size: 11.5px; font-weight: 800; color: #fff; background: #2f8f68; border-radius: 6px; padding: 2px 8px; }
-.dogrun-km { font-size: 12.5px; color: #1f6b4f; font-weight: 700; }
-.dogrun-card dl { margin: 0; display: grid; gap: 4px; font-size: 13.5px; }
-.dogrun-card dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; }
-.dogrun-card dt { color: var(--ink-3); font-weight: 700; }
-.dogrun-card dd { margin: 0; }
-.dogrun-note { font-size: 13px; background: #f6faf8; border-radius: 8px; padding: 6px 10px; margin: 8px 0 0; }
-.dogrun-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; font-weight: 700; margin: 10px 0 0; }
+.dogrun-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dogrun-tag { font-size: 11px; font-weight: 800; color: #fff; background: #2f8f68; border-radius: 6px; padding: 2px 8px; }
+.dogrun-km { font-size: 12.5px; color: #1f6b4f; font-weight: 800; background: #e3f4ec; border-radius: 999px; padding: 2px 10px; }
+.dogrun-card h3 { margin: 8px 0 0; font-size: 19px; }
+.dogrun-addr { margin: 2px 0 10px; font-size: 12px; color: var(--ink-3); }
+.dogrun-zones { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dogrun-zones .zone { display: grid; gap: 0; padding: 6px 10px; border-radius: 10px; background: #f3f6fb; min-width: 84px; }
+.dogrun-zones .zone small { font-size: 10.5px; color: var(--ink-3); font-weight: 700; }
+.dogrun-zones .zone b { font-size: 14px; }
+.dogrun-zones .zone-per { background: #e3f4ec; }
+.dogrun-zones .zone-per b { color: #1f6b4f; }
+.dogrun-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; line-height: 1.55; }
+.dogrun-facts li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; align-items: start; }
+.dogrun-facts i { font-style: normal; text-align: center; }
+.dogrun-facts i.p { font-family: var(--font-latin); font-size: 10px; font-weight: 800; width: 16px; height: 16px; margin: 2px auto 0; border-radius: 3px; background: #2f5bd3; color: #fff; display: grid; place-items: center; }
+.dogrun-note { font-size: 12.5px; background: #fff7e6; border-radius: 8px; padding: 6px 10px; margin: 10px 0 0; }
+.dogrun-approx { font-size: 11.5px; color: var(--ink-3); margin: 6px 0 0; }
+.dogrun-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; font-weight: 700; margin: auto 0 0; padding-top: 12px; }
 .dogrun-links a { color: #1f6b4f; text-decoration: underline; }
+.dogrun-links a.btn-main { text-decoration: none; background: #2f8f68; color: #fff; padding: 7px 14px; border-radius: 999px; }
 .dogrun-section { margin-top: 40px; padding: 20px; border-radius: 18px; background: #eef8f3; border: 1.5px solid #bfe3d1; }
 .dogrun-section h2 { margin: 6px 0 4px; font-size: 20px; }
 .dogrun-section > p { font-size: 13.5px; color: var(--ink-2); margin: 0 0 12px; }
