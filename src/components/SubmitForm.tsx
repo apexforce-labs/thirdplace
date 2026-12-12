@@ -108,3 +108,49 @@ export function ContactForm() {
     </PostForm>
   );
 }
+
+export const SHOP_INTERESTS = ["掲載内容を直したい", "写真やメニューを載せたい", "有料の掲載プランの案内がほしい", "掲載をやめてほしい"];
+
+/** お店・運営会社の方向けの窓口。情報の更新と、有料掲載の事前案内の受付 */
+export function ShopForm() {
+  return (
+    <PostForm name="shop" done="ありがとうございます。公式情報と照らし合わせて確認し、ご連絡します。">
+      <label>
+        お店の名前
+        <input name="shop" type="text" required placeholder="例：〇〇珈琲 渋谷店" />
+      </label>
+      <label>
+        掲載ページのURL（載っている場合）
+        <input name="page" type="text" inputMode="url" placeholder="https://thirdplace-japan.com/place/..." />
+      </label>
+      <label>
+        ご担当者のお名前
+        <input name="name" type="text" required autoComplete="name" />
+      </label>
+      <label>
+        お店でのお立場
+        <select name="role" defaultValue="店長・スタッフ">
+          <option>オーナー</option>
+          <option>店長・スタッフ</option>
+          <option>本部・運営会社</option>
+          <option>その他</option>
+        </select>
+      </label>
+      <label>
+        メールアドレス
+        <input name="email" type="email" required autoComplete="email" />
+      </label>
+      <fieldset>
+        <legend>ご用件（いくつでも）</legend>
+        {SHOP_INTERESTS.map((t) => (
+          <label key={t}><input type="checkbox" name="interests" value={t} /> {t}</label>
+        ))}
+      </fieldset>
+      <label>
+        内容
+        <textarea name="message" rows={5} placeholder="電源のある席の数、Wi-Fi、時間制限、犬の同伴ルールなど、変わった点をお書きください" />
+        <span className="hint">いただいた内容は、お店の公式サイトやSNSと照らし合わせてから反映します。</span>
+      </label>
+    </PostForm>
+  );
+}

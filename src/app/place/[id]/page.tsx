@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listingById, listings } from "@/data/listings";
+import { isSponsored, listingById, listings } from "@/data/listings";
 import { stationBySlug } from "@/data/stations";
 import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
@@ -9,6 +9,7 @@ import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { WalkRouteMap } from "@/components/WalkRouteMap";
 import { googleWalkUrl, walkRouteFor } from "@/lib/walkRoutes";
 import { ScoreRadar } from "@/components/ScoreRadar";
+import { IndieTag, KeyTiles } from "@/components/KeyInfo";
 import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
 import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
 import { articlesWith, placeAnswer } from "@/lib/aiSummary";
@@ -52,13 +53,17 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
       </nav>
       <header className="spot-head">
         <p className="eyebrow">{st.name}駅・{l.access}</p>
-        <h1>{l.name}</h1>
+        <h1>{isSponsored(l) && <span className="pr-label">PR</span>}{l.name}</h1>
+        {isSponsored(l) && (
+          <p className="pr-note">このページは、お店から掲載料をいただいています。電源・Wi-Fi・犬の同伴ルールなどは公式情報のとおりに載せています（<Link href="/ad-policy/">広告・掲載ポリシー</Link>）。</p>
+        )}
         <p className="sub">
-          <span>営業 {l.hours}</span>
+          <IndieTag l={l} />
           <span>公開情報の確認 {l.checkedAt.replaceAll("-", ".")}</span>
         </p>
         <p className="answer-box"><b>まとめ</b>{answer}</p>
       </header>
+      <KeyTiles l={l} mode={!isWork && l.dog ? "dog" : "work"} />
 
       <div className="spot-layout">
         <div>
@@ -139,6 +144,11 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
             <b>行ってみた方へ</b>
             <span>{isWork ? "電源の場所やWi-Fiの速さ、混み具合を教えてください。確認してページに反映します。" : "犬連れのルールが変わっていたら教えてください。公式サイトで確かめて直します。"}</span>
             <Link href="/submit/" className="btn white">情報を送る</Link>
+          </div>
+          <div className="side-card panel">
+            <b>このお店の方へ</b>
+            <span>掲載情報の更新や、写真・メニューの追加を受け付けています（無料）。</span>
+            <Link href="/for-shops/" className="btn white">お店の方の窓口</Link>
           </div>
         </aside>
       </div>

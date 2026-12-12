@@ -41,6 +41,7 @@ export function SiteFooter() {
         </div>
         <p>地図データ © OpenStreetMap contributors。人物イラスト：Open Peeps by Pablo Stanley（CC0）。店舗情報は各店の公式情報をもとに運営が確認しています。営業時間などは変わることがあるので、お出かけ前に公式情報をご確認ください。</p>
         <p>運営：apexforce（<a href="https://apexforce.co" target="_blank" rel="noopener noreferrer">apexforce.co</a>）</p>
+        <p className="footer-shops">お店・運営会社の方へ：<Link href="/for-shops/">掲載情報の更新・掲載のご相談</Link>・<Link href="/ad-policy/">広告・掲載ポリシー</Link></p>
         <p>© 2026 {BRAND.name}</p>
       </div>
     </footer>

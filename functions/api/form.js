@@ -7,6 +7,7 @@
 const FORMS = {
   "submit-spot": ["shop", "station", "checks", "power", "memo", "email"],
   contact: ["name", "email", "message"],
+  shop: ["shop", "page", "name", "role", "email", "interests", "message"],
 };
 const MAX_LEN = 5000;
 
