@@ -24,7 +24,7 @@
 | 役割 | 使うもの | 費用 |
 |---|---|---|
 | フレームワーク | Next.js 15（App Router、全ページ静的生成） | 0円 |
-| ホスティング | Vercel 無料枠（Cloudflare Pages でも可） | 0円 |
+| ホスティング | Cloudflare Pages 無料枠 | 0円 |
 | 地図 | MapLibre GL ＋ OpenFreeMap のOSMタイル（APIキー不要） | 0円 |
 | 店舗データ | 当面はリポジトリ内のTSファイル → 投稿機能を入れる段階で Supabase（PostGIS） | 0円〜 |
 | フォント | Dela Gothic One／Zen Kaku Gothic New／IBM Plex Mono（next/font で自前配信） | 0円 |
@@ -51,7 +51,7 @@ npm run video:route -- <店のid>    # 駅→お店の道順の縦動画（MP4�
 - `NEXT_PUBLIC_GA_ID`：GA4 の測定ID（G-から始まる）。設定すると全ページで計測
 - `NEXT_PUBLIC_GSC_VERIFICATION`：Search Console の「HTMLタグ」確認コード（content の値）。未設定ならコード内の既定値を使う
 
-リポジトリは公開（Public）にしているため、Netlify の無料プランでも、どのアカウントのマージでも本番に反映される。
+配信は Cloudflare Pages（2026-12-10 に Netlify から移行）。main へのマージで本番に反映され、ほかのブランチは `<ブランチ>.<プロジェクト>.pages.dev` のプレビューになる（検索エンジンには載せない）。ビルドは `npm run export`、出力は `out`。301 転送は `functions/_redirect-rules.js`、フォームの受け口は `functions/api/form.js`（KV バインディング `FORMS` に保存）。
 
 ## 地図の道順アニメーション
 

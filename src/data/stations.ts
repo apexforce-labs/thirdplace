@@ -62,6 +62,21 @@ export const stations: Station[] = [
   { slug: "kuhombutsu", romaji: "Kuhombutsu", lineColor: "#F18C43", name: "九品仏", kana: "くほんぶつ", lines: ["東急大井町線"], lat: 35.6052, lng: 139.6612, blurb: "自由が丘のとなりの静かな住宅地。" },
   { slug: "shinjukugyoenmae", romaji: "Shinjukugyoenmae", lineColor: "#F62E36", name: "新宿御苑前", kana: "しんじゅくぎょえんまえ", lines: ["東京メトロ丸ノ内線"], lat: 35.6886, lng: 139.7106, blurb: "新宿御苑のすぐ北にある駅。新宿の中心より落ち着いている。" },
   { slug: "higashiikebukuro", romaji: "Higashiikebukuro", lineColor: "#C1A470", name: "東池袋", kana: "ひがしいけぶくろ", lines: ["東京メトロ有楽町線", "都電荒川線"], lat: 35.7255, lng: 139.7193, blurb: "池袋の東側。サンシャインシティに近い。" },
+  { slug: "ogikubo", romaji: "Ogikubo", lineColor: "#F15A22", name: "荻窪", kana: "おぎくぼ", lines: ["JR中央線", "東京メトロ丸ノ内線"], lat: 35.7046, lng: 139.62, blurb: "杉並区の中心の街。西口側に小さな飲食店が多い。" },
+  { slug: "koenji", romaji: "Koenji", lineColor: "#F15A22", name: "高円寺", kana: "こうえんじ", lines: ["JR中央線"], lat: 35.7054, lng: 139.6497, blurb: "古着と商店街の街。北口から阿佐ヶ谷方面へ住宅地が続く。" },
+  { slug: "shimoigusa", romaji: "Shimo-igusa", lineColor: "#2288CC", name: "下井草", kana: "しもいぐさ", lines: ["西武新宿線"], lat: 35.7237, lng: 139.6237, blurb: "杉並区の北の住宅地。妙正寺川沿いが散歩道。" },
+  { slug: "eifukucho", romaji: "Eifukucho", lineColor: "#DD0077", name: "永福町", kana: "えいふくちょう", lines: ["京王井の頭線"], lat: 35.6765, lng: 139.6427, blurb: "井の頭線の急行が止まる住宅地。和田堀公園が近い。" },
+  { slug: "nerima", romaji: "Nerima", lineColor: "#E8A31A", name: "練馬", kana: "ねりま", lines: ["西武池袋線", "都営大江戸線"], lat: 35.7378, lng: 139.6541, blurb: "練馬区の中心。南側は豊玉の住宅地が広がる。" },
+  { slug: "oyama", romaji: "Oyama", lineColor: "#0F6CC3", name: "大山", kana: "おおやま", lines: ["東武東上線"], lat: 35.7484, lng: 139.7026, blurb: "長いアーケードのハッピーロード大山商店街がある街。" },
+  { slug: "tokiwadai", romaji: "Tokiwadai", lineColor: "#0F6CC3", name: "ときわ台", kana: "ときわだい", lines: ["東武東上線"], lat: 35.7588, lng: 139.689, blurb: "並木の続く計画住宅地。駅前のロータリーのまわりに店がある。" },
+  { slug: "kameari", romaji: "Kameari", lineColor: "#00B261", name: "亀有", kana: "かめあり", lines: ["JR常磐線"], lat: 35.7665, lng: 139.8476, blurb: "葛飾区の北の街。中川の土手が散歩道。" },
+  { slug: "kanamachi", romaji: "Kanamachi", lineColor: "#00B261", name: "金町", kana: "かなまち", lines: ["JR常磐線", "京成金町線"], lat: 35.7692, lng: 139.8705, blurb: "江戸川と水元公園に近い。犬の散歩をする人が多いエリア。" },
+  { slug: "shinkoiwa", romaji: "Shin-koiwa", lineColor: "#FFD400", name: "新小岩", kana: "しんこいわ", lines: ["JR総武線"], lat: 35.7168, lng: 139.8583, blurb: "葛飾区の南の街。駅の南側にアーケード商店街がある。" },
+  { slug: "yoga", romaji: "Yoga", lineColor: "#20A288", name: "用賀", kana: "ようが", lines: ["東急田園都市線"], lat: 35.6264, lng: 139.6337, blurb: "砧公園の最寄り。公園まで「いらか道」を歩いて行ける。" },
+  { slug: "sakurashinmachi", romaji: "Sakura-shinmachi", lineColor: "#20A288", name: "桜新町", kana: "さくらしんまち", lines: ["東急田園都市線"], lat: 35.6315, lng: 139.6447, blurb: "桜並木とサザエさん通りの住宅地。" },
+  { slug: "chitosefunabashi", romaji: "Chitose-funabashi", lineColor: "#2288CC", name: "千歳船橋", kana: "ちとせふなばし", lines: ["小田急線"], lat: 35.6476, lng: 139.6249, blurb: "世田谷区の住宅地。駅から離れた店はバスか車で。" },
+  { slug: "soshigayaokura", romaji: "Soshigaya-okura", lineColor: "#2288CC", name: "祖師ヶ谷大蔵", kana: "そしがやおおくら", lines: ["小田急線"], lat: 35.6434, lng: 139.6094, blurb: "ウルトラマン商店街のある街。砧公園も遠くない。" },
+  { slug: "kasai", romaji: "Kasai", lineColor: "#009BBF", name: "葛西", kana: "かさい", lines: ["東京メトロ東西線"], lat: 35.6636, lng: 139.8727, blurb: "西葛西の隣駅。行船公園や葛西臨海公園へ足をのばせる。" },
 ];
 
 export const stationBySlug = (slug: string) => stations.find((s) => s.slug === slug);

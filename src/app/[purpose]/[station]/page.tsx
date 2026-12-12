@@ -15,7 +15,13 @@ import { articles } from "@/data/articles";
 import { WorkPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
 import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription } from "@/lib/workSeo";
+import { stationWorkFaq } from "@/lib/workFaq";
+import { dogStationDescription, dogStationTitle, stationDogFaq } from "@/lib/dogSeo";
 import { SITE_URL } from "@/lib/site";
+import { dogRunsNear } from "@/data/dogruns";
+import { DogRunMap } from "@/components/DogRunMap";
+import { DogRunCards } from "@/components/DogRunCards";
+import { fmtDate, latestChecked, stationDogAnswer, stationWorkAnswer } from "@/lib/aiSummary";
 
 type Params = Promise<{ purpose: string; station: string }>;
 
@@ -31,8 +37,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const n = listingsByStation(st.slug, p.slug as PurposeSlug).length;
   if (p.slug === "dog") {
     return {
-      title: `${st.name}駅で犬と入れるカフェ・ランチ ${n}店｜店内OK・テラスのみを確認`,
-      description: `${st.name}駅の近くで犬連れOKのお店を、店内OKかテラスのみか、犬用メニュー・駐車場まで、お店が出している情報で確かめてまとめました。`,
+      title: dogStationTitle(st.name, n),
+      description: dogStationDescription(st.name, listingsByStation(st.slug, "dog")),
       alternates: { canonical: `/${p.slug}/${st.slug}/` },
     };
   }
@@ -55,7 +61,17 @@ export default async function Page({ params }: { params: Params }) {
   const items = groups.flatMap((g) => g.items);
   const isWork = p.slug === "work";
   const pageUrl = `${SITE_URL}/${p.slug}/${st.slug}/`;
-  const jsonLd = [
+  const answer = isWork ? stationWorkAnswer(st.name, items) : stationDogAnswer(st.name, items);
+  const checked = latestChecked(items);
+  const jsonLd: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org", "@type": "CollectionPage",
+      name: isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`,
+      url: pageUrl, inLanguage: "ja", description: answer,
+      ...(checked ? { dateModified: checked } : {}),
+      isPartOf: { "@type": "WebSite", name: "Third place", url: `${SITE_URL}/` },
+      about: { "@type": "TrainStation", name: `${st.name}駅`, geo: { "@type": "GeoCoordinates", latitude: st.lat, longitude: st.lng } },
+    },
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: [
@@ -66,11 +82,16 @@ export default async function Page({ params }: { params: Params }) {
     },
     {
       "@context": "https://schema.org", "@type": "ItemList",
-      name: isWork ? `${st.name}駅で作業・勉強できるカフェ` : `${st.name}駅で${p.verb}カフェ`,
+      name: isWork ? `${st.name}駅で作業・勉強できるカフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`,
       numberOfItems: items.length,
       itemListElement: items.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
     },
   ];
+  const faq = isWork ? stationWorkFaq(st.name, items) : p.slug === "dog" ? stationDogFaq(st.name, items) : [];
+  if (faq.length) jsonLd.push({
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  });
   const otherPurposes = readyPurposes.filter((x) => x.slug !== p.slug && stationSlugsFor(x.slug).includes(st.slug));
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
   return (
@@ -84,8 +105,9 @@ export default async function Page({ params }: { params: Params }) {
         )}
         <div className="title">
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
-          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で${p.verb}カフェ`}</h1>
+          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`}</h1>
         </div>
+        <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         <p className="blurb">{st.blurb}</p>
         <p className="muted">
           {p.slug === "dog"
@@ -117,8 +139,37 @@ export default async function Page({ params }: { params: Params }) {
           })}
         </div>
       </div>
+      {p.slug === "dog" && (() => {
+        const near = dogRunsNear(st, 5).slice(0, 3);
+        return (
+          <section className="dogrun-section" aria-label={`${st.name}駅の近くのドッグラン`}>
+            <span className="dogrun-kicker">カフェとは別の情報</span>
+            <h2>{st.name}駅の近くのドッグラン</h2>
+            {near.length > 0 ? (
+              <>
+                <p>駅から直線で5km以内にある都立公園のドッグランです。犬を走らせてからカフェへ、という使い方に。都立12公園は共通の利用登録（WEB申請）が必要です。</p>
+                <DogRunMap runs={near.map(({ run: r }) => ({ id: r.id, park: r.park, lat: r.lat, lng: r.lng }))} stations={[{ name: st.name, lat: st.lat, lng: st.lng }]} center={st} zoom={13} />
+                <DogRunCards items={near} />
+              </>
+            ) : (
+              <p>駅から直線で5km以内に都立公園のドッグランはありません。</p>
+            )}
+            <Link className="dogrun-more" href="/dogrun/">都立公園のドッグラン12か所と登録のしかたを見る</Link>
+          </section>
+        );
+      })()}
       {isWork && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}
       {isWork && <WorkPicks stationName={st.name} items={items} />}
+      {faq.length > 0 && (
+        <section className="station-faq" aria-label="よくある質問">
+          <h2>{isWork ? `${st.name}駅のカフェ よくある質問` : `${st.name}駅で犬連れ よくある質問`}</h2>
+          <dl>
+            {faq.map((f) => (
+              <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>
+            ))}
+          </dl>
+        </section>
+      )}
       {otherPurposes.length > 0 && (
         <p className="station-also">
           {otherPurposes.map((x) => (

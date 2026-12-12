@@ -7,6 +7,8 @@ import { ListingList } from "@/components/ListingList";
 import { ArticleBox, StationGlance } from "@/components/ArticleParts";
 import { PurposeArt } from "@/components/PurposeArt";
 import { stationBySlug } from "@/data/stations";
+import { buildFaq } from "@/lib/articleFaq";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,6 +27,37 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const purpose = a.purpose ?? "work";
   const shopIds = [...new Set(a.body.flatMap((b) => b.listings ?? []))];
   const shops = shopIds.map((id) => listingById(id)).filter((l) => l !== undefined);
+  const faq = buildFaq(a, shops);
+  const last = a.body[a.body.length - 1];
+  const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
+  const body = foot ? a.body.slice(0, -1) : a.body;
+  const url = `${SITE_URL}/articles/${a.slug}/`;
+  const ld = [
+    {
+      "@context": "https://schema.org", "@type": "Article",
+      headline: a.title, description: a.lead, url, mainEntityOfPage: url, inLanguage: "ja",
+      datePublished: a.publishedAt, dateModified: a.updatedAt ?? a.publishedAt,
+      author: { "@type": "Organization", name: "Third place", url: `${SITE_URL}/about/` },
+      publisher: { "@type": "Organization", name: "Third place", url: `${SITE_URL}/` },
+      image: `${SITE_URL}/og.png`,
+    },
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "読みもの", item: `${SITE_URL}/articles/` },
+        { "@type": "ListItem", position: 3, name: a.title, item: url },
+      ],
+    },
+    ...(shops.length ? [{
+      "@context": "https://schema.org", "@type": "ItemList", name: a.title, numberOfItems: shops.length,
+      itemListElement: shops.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
+    }] : []),
+    ...(faq.length ? [{
+      "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    }] : []),
+  ];
   return (
     <div className="wrap">
       <article className="article">
@@ -44,7 +77,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <span className="art-hero-chip">{station.name}駅</span>
           </div>
         )}
-        {a.body.map((b, i) => {
+        {body.map((b, i) => {
           if (b.listings) {
             return (
               <div key={i}>
@@ -64,6 +97,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
+        {faq.length > 0 && (
+          <section className="art-faq" aria-label="よくある質問">
+            <h2>よくある質問</h2>
+            <dl>
+              {faq.map((f) => (
+                <div key={f.q}>
+                  <dt>{f.q}</dt>
+                  <dd>{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+        {foot && <p className="art-foot">{foot.p}</p>}
         {a.slug.endsWith("-wifi-power") && a.slug !== "chain-cafe-wifi-power" && !a.body.some((b) => b.links?.some((l) => l.href === "/articles/chain-cafe-wifi-power/")) && (
           <section className="art-links">
             <h2>ほかのチェーンとくらべる</h2>
@@ -90,6 +137,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </p>
         )}
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </div>
   );
 }
