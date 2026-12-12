@@ -6836,6 +6836,119 @@ export const listings: Listing[] = [
     ],
     note: "コクヨのビルの開かれたスペースにあるスタンド。平日だけ。", checkedAt: "2026-12-12",
   },
+  {
+    id: "doutor-tokyo-yaesu-chuoguchi", name: "ドトールコーヒーショップ 東京駅八重洲中央口店", kind: "cafe", station: "tokyo", purposes: ["work"],
+    lat: 35.6808, lng: 139.7686, address: "東京都千代田区丸の内1-9-1",
+    access: "東京駅から約1分",
+    hours: "毎日 6:30–22:00",
+    facts: [
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "席数", value: "全108席", src: 0 },
+      { label: "たばこ", value: "禁煙席のみ（喫煙ブースは別）", src: 0 },
+    ],
+    sources: [
+      { label: "ドトールコーヒーショップ 公式 店舗ページ", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=1012508", official: true },
+    ],
+    note: "108席で電源とWi-Fiあり。朝6時半から夜10時まで。", checkedAt: "2026-12-12",
+  },
+  {
+    id: "kanno-coffee-yaechika", name: "神乃珈琲 ヤエチカ店", kind: "cafe", station: "tokyo", purposes: ["work"],
+    lat: 35.68, lng: 139.7695, address: "東京都中央区八重洲2-1 八重洲地下街 中1号",
+    access: "東京駅から約2分",
+    hours: "毎日 7:30–22:00",
+    facts: [
+      { label: "電源", value: "コンセントあり（公式の設備欄に記載）", src: 0 },
+      { label: "Wi-Fi", value: "FREE Wi-Fi あり", src: 0 },
+      { label: "席数", value: "全56席", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "神乃珈琲 公式 店舗ページ（ドトール店舗検索）", url: "https://shop.doutor.co.jp/doutor/spot/detail?code=6010038", official: true },
+    ],
+    note: "八重洲地下街の全席禁煙の店。電源とWi-Fiあり。", checkedAt: "2026-12-12",
+  },
+  {
+    id: "ueshima-kyobashi-2chome", name: "上島珈琲店 京橋2丁目店", kind: "cafe", station: "tokyo", purposes: ["work"],
+    lat: 35.6778, lng: 139.7695, address: "東京都中央区京橋2-8-1 八重洲中央ビル 1F",
+    access: "東京駅の近く（公式ページに道順の記載なし）",
+    hours: "平日 6:45–19:00、土日祝 8:00–18:00",
+    facts: [
+      { label: "電源", value: "コンセント席あり", src: 0 },
+      { label: "Wi-Fi", value: "Wi-Fiフリー", src: 0 },
+      { label: "席数", value: "81席", src: 0 },
+      { label: "たばこ", value: "全席禁煙（喫煙ブースあり）", src: 0 },
+    ],
+    sources: [
+      { label: "上島珈琲店（UCCフードサービス）公式 店舗ページ", url: "https://shop.ufs.co.jp/ufs/spot/detail?code=4012", official: true },
+    ],
+    note: "81席でコンセント席あり。平日は朝6時45分から。", checkedAt: "2026-12-12",
+  },
+  {
+    id: "italian-tomato-yaechika", name: "カッフェ イタリアン・トマト ヤエチカ店", kind: "cafe", station: "tokyo", purposes: ["work"],
+    lat: 35.6815, lng: 139.7697, address: "東京都中央区八重洲2-1 八重洲地下街 北1号",
+    access: "東京駅の近く（八重洲地下街）",
+    hours: "7:00または7:30–22:00（ヤエチカと店の公式で開店時間が違うので店舗で確認）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "Free Wi-Fiあり", src: 0 },
+      { label: "席数", value: "58席", src: 1 },
+      { label: "たばこ", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "イタリアン・トマト 公式 店舗ページ", url: "https://www.italiantomato.co.jp/store/it009/", official: true },
+      { label: "ヤエチカ 公式 店舗ページ", url: "https://www.yaechika.com/shop/sp018/", official: true },
+    ],
+    note: "地下街の58席の店。電源とWi-Fiあり。", checkedAt: "2026-12-12",
+  },
+  {
+    id: "starbucks-sapia-tower", name: "スターバックス コーヒー 東京ステーションシティ サピアタワー店", kind: "cafe", station: "tokyo", purposes: ["work"],
+    lat: 35.6833, lng: 139.768, address: "東京都千代田区丸の内1-7-12 サピアタワー",
+    access: "東京駅 日本橋口から徒歩5分",
+    hours: "平日 7:00–21:00、土日祝 7:00–19:00（不定休）",
+    facts: [
+      { label: "Wi-Fi", value: "STARBUCKS Wi-Fi・docomo・Softbank・Wi2 300", src: 0 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "スターバックス 公式 店舗ページ", url: "https://store.starbucks.co.jp/detail-757/", official: true },
+    ],
+    note: "日本橋口側のビルの中。Wi-Fiが使える。", checkedAt: "2026-12-12",
+  },
+  {
+    id: "ggco-kyobashi", name: "Café & Bakery GGCo.（コートヤード・バイ・マリオット東京ステーション）", kind: "cafe", station: "tokyo", purposes: ["work"],
+    lat: 35.6783, lng: 139.771, address: "東京都中央区京橋2-1-3",
+    access: "JR東京駅 八重洲南口から徒歩約4分",
+    hours: "平日 8:00–18:00、土 10:00–18:00（L.O. 17:30）、日祝休み",
+    facts: [
+      { label: "Wi-Fi", value: "Free Wi-Fiあり（ブランド公式サイトの記載）", src: 2 },
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "GGCo. 東京ステーション 公式サイト", url: "https://ggco.courtyardtokyostation.com/", official: true },
+      { label: "GGCo. 東京ステーション 公式 アクセス", url: "https://ggco.courtyardtokyostation.com/contact-location", official: true },
+      { label: "GGCo. ブランド公式サイト", url: "https://www.mt-restaurant.com/ggco/", official: true },
+    ],
+    note: "ホテル1階のベーカリーカフェ。日祝は休み。", checkedAt: "2026-12-12",
+  },
+  {
+    id: "saza-coffee-kitte-marunouchi", name: "サザコーヒー KITTE丸の内店", kind: "cafe", station: "tokyo", purposes: ["work"],
+    lat: 35.6797, lng: 139.7646, address: "東京都千代田区丸の内2-7-2 KITTE丸の内 1F",
+    access: "JR東京駅 丸の内南口から徒歩2分",
+    hours: "毎日 11:00–21:00",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "KITTE丸の内 公式 店舗ページ", url: "https://marunouchi.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=1020", official: true },
+      { label: "サザコーヒー 公式サイト", url: "https://www.saza.co.jp/index_jp.php", official: true },
+    ],
+    note: "茨城の自家焙煎の店。丸の内南口から近い。", checkedAt: "2026-12-12",
+  },
 ];
 
 export const listingById = (id: string) => listings.find((l) => l.id === id);
