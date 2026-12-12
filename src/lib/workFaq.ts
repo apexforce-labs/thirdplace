@@ -25,7 +25,7 @@ const seatsOf = (l: Listing) => {
   if (!v || /記載なし/.test(v)) return undefined;
   const all = v.match(/全\s*(\d+)\s*席/);
   if (all) return Number(all[1]);
-  const parts = [...v.matchAll(/(\d+)\s*席/g)].map((m) => Number(m[1]));
+  const parts = [...v.replace(/（[^）]*）/g, "").matchAll(/(\d+)\s*席/g)].map((m) => Number(m[1]));
   return parts.length ? parts.reduce((a, b) => a + b, 0) : undefined;
 };
 const names = (ls: Listing[], max = 6) =>

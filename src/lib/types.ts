@@ -54,6 +54,10 @@ export type Article = {
   /** 本文。h＋points（箇条書き）を四角の枠で表示する。p は短い補足だけに使う */
   /** 手で書く「よくある質問」。店舗データから作る分の前に出す */
   faq?: { q: string; a: string }[];
+  /** 冒頭の「結論」：目的ごとのおすすめ（目的・お店のid・選んだ理由） */
+  picks?: { label: string; id: string; why: string }[];
+  /** 結論の見出しの一文（例：「目的別に選ぶなら、この5店」） */
+  conclusion?: string;
   /** 内容を更新した日（構造化データの dateModified） */
   updatedAt?: string;
   body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[] }[];

@@ -971,3 +971,16 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .station-reads { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 6px 0 12px; font-size: 13.5px; }
 .station-reads span { color: var(--ink-3); font-size: 12px; font-weight: 700; margin-right: 2px; }
 .station-reads a { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--edge); color: var(--ink); text-decoration: none; background: var(--surface); }
+
+/* 記事冒頭の「結論」カード（目次は置かず、目的ごとの答えを先に見せる） */
+.art-picks { margin-top: 24px; }
+.picks-head { display: flex; align-items: center; gap: 10px; margin: 0 0 12px !important; font-family: var(--font-display); font-weight: 800; font-size: 19px !important; line-height: 1.4; }
+.picks-badge { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: var(--bg); font-family: var(--font-body); font-size: 12px; letter-spacing: .08em; }
+.picks-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); counter-reset: pick; }
+.pick-card { position: relative; display: grid; gap: 6px; align-content: start; padding: 16px 16px 14px; border: 2px solid var(--ink); border-radius: 16px; background: var(--surface); box-shadow: 4px 4px 0 var(--ink); }
+.pick-card::before { counter-increment: pick; content: counter(pick); position: absolute; top: -12px; right: 14px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--c-power); color: var(--ink); border: 2px solid var(--ink); font-family: var(--font-latin); font-weight: 900; font-size: 13px; }
+.pick-label { justify-self: start; padding: 2px 9px; border-radius: 6px; background: var(--c-wifi-soft); color: var(--ink); font-size: 12.5px; font-weight: 700; }
+.pick-name { font-weight: 800; font-size: 16.5px; line-height: 1.45; color: var(--ink); text-decoration: none; }
+.pick-name::after { content: " →"; color: var(--ink-3); font-weight: 700; }
+.pick-why { font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.pick-tags { padding-left: 0; margin-top: 2px; }

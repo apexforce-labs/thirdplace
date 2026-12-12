@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { articleBySlug, articles } from "@/data/articles";
 import { listingById } from "@/data/listings";
 import { ListingList } from "@/components/ListingList";
-import { ArticleBox, StationGlance } from "@/components/ArticleParts";
+import { ArticleBox, ArticlePicks, StationGlance } from "@/components/ArticleParts";
 import { PurposeArt } from "@/components/PurposeArt";
 import { stationBySlug } from "@/data/stations";
 import { buildFaq, chainName } from "@/lib/articleFaq";
@@ -67,6 +67,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <h1>{a.title}</h1>
         <p className="lead">{a.lead}</p>
         <p className="meta num"><span>{a.publishedAt.replaceAll("-", ".")}</span><span>{a.readMin}分で読めます</span></p>
+        {a.picks && (
+          <ArticlePicks
+            title={a.conclusion ?? `目的別に選ぶなら、この${a.picks.length}店`}
+            picks={a.picks.flatMap((p) => { const l = listingById(p.id); return l ? [{ ...p, l, station: stationBySlug(l.station)?.name ?? "" }] : []; })}
+          />
+        )}
         <StationGlance purpose={purpose === "dog" ? "dog" : "work"} groups={[...new Set(shops.map((l) => l.station))].map((slug) => {
           const st = stationBySlug(slug);
           return { slug, name: st?.name ?? slug, color: st?.lineColor ?? "var(--ink)", items: shops.filter((l) => l.station === slug) };
