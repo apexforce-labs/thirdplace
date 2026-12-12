@@ -960,3 +960,14 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .answer-date { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-3); }
 .place-related { margin-top: 24px; }
 .place-related ul { margin: 0; padding-left: 1.2em; line-height: 1.9; }
+
+/* チェーン記事の「店舗ごとの営業時間」 */
+.art-hours { margin: 28px 0; }
+.art-hours-scroll { overflow-x: auto; }
+.art-hours table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.art-hours th, .art-hours td { padding: 8px 10px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+.art-hours th { font-size: 12px; color: var(--ink-3); font-weight: 700; white-space: nowrap; }
+.art-hours td:nth-child(2) { white-space: nowrap; }
+.station-reads { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 6px 0 12px; font-size: 13.5px; }
+.station-reads span { color: var(--ink-3); font-size: 12px; font-weight: 700; margin-right: 2px; }
+.station-reads a { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--edge); color: var(--ink); text-decoration: none; background: var(--surface); }

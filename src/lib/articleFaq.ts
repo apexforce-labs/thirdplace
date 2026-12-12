@@ -34,6 +34,10 @@ const st = (l: Listing) => stationBySlug(l.station)?.name ?? "";
 const names = (ls: Listing[], max = 6) =>
   ls.slice(0, max).map((l) => `${l.name}（${st(l)}）`).join("、") + (ls.length > max ? ` ほか${ls.length - max}店` : "");
 
+/** チェーンのWi-Fi・電源記事なら、タイトルの先頭からチェーン名を取る（「ドトールのWi-Fiと…」→「ドトール」） */
+export const chainName = (a: Article) =>
+  /-wifi-power$/.test(a.slug) && a.slug !== "chain-cafe-wifi-power" ? a.title.split(/の(?:Wi-Fi|コンセント)/)[0].replace(/（.*?）/g, "") : undefined;
+
 export function buildFaq(a: Article, shops: Listing[]): Faq[] {
   const out: Faq[] = [...(a.faq ?? [])];
   if (shops.length === 0) return out;
@@ -56,10 +60,20 @@ export function buildFaq(a: Article, shops: Listing[]): Faq[] {
   const both = shops.filter((l) => officialYes(fact(l, "電源")) && officialYes(fact(l, "Wi-Fi")));
   if (both.length) out.push({ q: `${where}で、電源とWi-Fiの両方が使えるカフェは？`, a: `公式の店舗情報に電源とWi-Fiの両方が書かれているのは、${names(both)}です。電源の席の場所は店で確認してください。` });
   const withR = shops.filter((l) => ranges(l).length);
+  const chain = chainName(a);
+  if (chain && withR.length >= 2) {
+    const opens = withR.map((l) => Math.min(...ranges(l).map((r) => r.s)));
+    const closes = withR.map((l) => Math.max(...ranges(l).map((r) => r.e)));
+    const hm = (m: number) => `${m >= 24 * 60 ? "翌" : ""}${Math.floor((m % (24 * 60)) / 60)}:${String(m % 60).padStart(2, "0")}`;
+    const e1 = [...withR].sort((x, y) => Math.min(...ranges(x).map((r) => r.s)) - Math.min(...ranges(y).map((r) => r.s))).slice(0, 3);
+    const l1 = [...withR].sort((x, y) => Math.max(...ranges(y).map((r) => r.e)) - Math.max(...ranges(x).map((r) => r.e))).slice(0, 3);
+    out.push({ q: `${chain}は何時から開いている？`, a: `店によって違います。この記事の${withR.length}店では、開店は${hm(Math.min(...opens))}〜${hm(Math.max(...opens))}。早いのは${e1.map((l) => `${l.name}（${ranges(l).sort((p, q) => p.s - q.s)[0].open}）`).join("、")}です（曜日で変わる店があります）。` });
+    out.push({ q: `${chain}は何時まで開いている？`, a: `この記事の${withR.length}店では、閉店は${hm(Math.min(...closes))}〜${hm(Math.max(...closes))}。遅いのは${l1.map((l) => `${l.name}（${ranges(l).sort((p, q) => q.e - p.e)[0].close}）`).join("、")}です（曜日で変わる店があります）。` });
+  }
   const early = [...withR].sort((x, y) => Math.min(...ranges(x).map((r) => r.s)) - Math.min(...ranges(y).map((r) => r.s))).slice(0, 3);
-  if (early.length) out.push({ q: "朝早くから開いているのは？", a: early.map((l) => { const r = ranges(l).sort((p, q) => p.s - q.s)[0]; return `${l.name}（${st(l)}）は${r.open}から`; }).join("、") + "です（曜日によって変わる店があります）。" });
+  if (!chain && early.length) out.push({ q: "朝早くから開いているのは？", a: early.map((l) => { const r = ranges(l).sort((p, q) => p.s - q.s)[0]; return `${l.name}（${st(l)}）は${r.open}から`; }).join("、") + "です（曜日によって変わる店があります）。" });
   const late = [...withR].sort((x, y) => Math.max(...ranges(y).map((r) => r.e)) - Math.max(...ranges(x).map((r) => r.e))).slice(0, 3);
-  if (late.length) out.push({ q: "夜おそくまで開いているのは？", a: late.map((l) => { const r = ranges(l).sort((p, q) => q.e - p.e)[0]; return `${l.name}（${st(l)}）は${r.close}まで`; }).join("、") + "です（曜日によって変わる店があります）。" });
+  if (!chain && late.length) out.push({ q: "夜おそくまで開いているのは？", a: late.map((l) => { const r = ranges(l).sort((p, q) => q.e - p.e)[0]; return `${l.name}（${st(l)}）は${r.close}まで`; }).join("、") + "です（曜日によって変わる店があります）。" });
   const near = shops.filter((l) => /徒歩\s*[1-3１-３]\s*分|改札|駅構内|駅直結|駅ナカ/.test(l.access)).slice(0, 4);
   if (near.length) out.push({ q: "駅から近いのはどこ？（駅から徒歩何分？）", a: near.map((l) => `${l.name}：${l.access}`).join("。") + "。" });
   const seated = shops.filter((l) => seatsOf(l)).sort((x, y) => seatsOf(y)! - seatsOf(x)!).slice(0, 3);
