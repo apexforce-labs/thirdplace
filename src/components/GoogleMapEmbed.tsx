@@ -6,9 +6,11 @@
 // 制限つきの公開キー（Maps Embed API のみ、thirdplace-japan.com などの本番ドメインからのみ有効）
 const KEY = process.env.NEXT_PUBLIC_GMAPS_EMBED_KEY ?? "AIzaSyAQMoGo__sg6OGDWkXKGcSIrNqMgrgpNsQ";
 
-// APIキーは本番ドメインでしか通らない。Netlifyのプレビュー（deploy-preview-N--…）では
+// APIキーは本番ドメインでしか通らない。プレビュー（Cloudflare Pages の main 以外のブランチ）では
 // キーなしの埋め込みに切り替えて、「このAPIキーは使えません」エラーを出さない。
-const IS_PROD = !process.env.CONTEXT || process.env.CONTEXT === "production";
+const IS_PROD = process.env.CF_PAGES_BRANCH
+  ? process.env.CF_PAGES_BRANCH === "main"
+  : !process.env.CONTEXT || process.env.CONTEXT === "production";
 
 export function GoogleMapEmbed({ name, address }: { name: string; address: string }) {
   const q = `${name} ${address}`;

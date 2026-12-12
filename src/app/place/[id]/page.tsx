@@ -7,8 +7,9 @@ import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { ScoreRadar } from "@/components/ScoreRadar";
-import { dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
+import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
 import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
+import { articlesWith, placeAnswer } from "@/lib/aiSummary";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -21,9 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const st = stationBySlug(l.station)!;
   const isDog = !l.purposes.includes("work") && l.purposes.includes("dog");
   return {
-    title: isDog ? `${l.name}（${st.name}）｜犬連れのルール・営業時間` : `${l.name}（${st.name}）｜電源・Wi-Fi・営業時間`,
+    title: isDog && l.dog ? `${l.name}（${st.name}）は犬連れ${DOG_WHERE[l.dog.where]}｜犬と入れる席・営業時間${l.dog.menu ? "・犬用メニュー" : ""}` : isDog ? `${l.name}（${st.name}）｜犬連れのルール・営業時間` : `${l.name}（${st.name}）｜電源・Wi-Fi・営業時間`,
     description: isDog
-      ? `${l.name}の犬連れのルール（店内・テラス）、営業時間、アクセス。${l.access}。`
+      ? `${l.name}は犬連れ${l.dog ? DOG_WHERE[l.dog.where] : "要確認"}${l.dog?.whereNote ? `（${l.dog.whereNote}）` : ""}。犬と入れる席の条件、営業時間、アクセス（${l.access}）を、お店が出している情報で確かめて載せています。`
       : `${l.name}の電源・Wi-Fi・営業時間・アクセス。${l.access}。`,
     alternates: { canonical: `/place/${l.id}/` },
   };
@@ -35,6 +36,10 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
   const st = stationBySlug(l.station)!;
   const purpose = l.purposes[0] ?? "work";
   const isWork = l.purposes.includes("work");
+  const answer = placeAnswer(l);
+  const inArticles = articlesWith(l.id);
+  const sameStation = listings.filter((x) => x.station === l.station && x.id !== l.id && x.purposes.includes(purpose)).slice(0, 6);
+  const pageUrl = `${SITE_URL}/place/${l.id}/`;
   return (
     <div className="wrap place">
       <nav className="crumbs" aria-label="パンくず">
@@ -52,6 +57,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <span>営業 {l.hours}</span>
           <span>公開情報の確認 {l.checkedAt.replaceAll("-", ".")}</span>
         </p>
+        <p className="answer-box"><b>まとめ</b>{answer}</p>
       </header>
 
       <div className="spot-layout">
@@ -102,6 +108,21 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
             </ol>
             <p className="muted">営業時間や料金は変わることがあります。お出かけ前に公式情報を確認してください。</p>
           </section>
+          <section className="place-related" aria-labelledby="rel-h">
+            <h2 id="rel-h">あわせて見る</h2>
+            <ul>
+              <li><Link href={`/${purpose}/${st.slug}/`}>{purpose === "dog" ? `${st.name}駅で犬と入れるお店の一覧` : `${st.name}駅で作業できるカフェの一覧`}</Link></li>
+              {inArticles.map((a) => <li key={a.slug}><Link href={`/articles/${a.slug}/`}>{a.title}</Link></li>)}
+            </ul>
+            {sameStation.length > 0 && (
+              <>
+                <p className="sub-head">{st.name}駅のほかのお店</p>
+                <ul>
+                  {sameStation.map((x) => <li key={x.id}><Link href={`/place/${x.id}/`}>{x.name}</Link></li>)}
+                </ul>
+              </>
+            )}
+          </section>
         </div>
         <aside>
           <GoogleMapEmbed name={l.name} address={l.address} />
@@ -120,10 +141,27 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: `${st.name}駅`, item: `${SITE_URL}/${purpose}/${st.slug}/` },
+            { "@type": "ListItem", position: 3, name: l.name, item: pageUrl },
+          ],
+        }) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": l.kind === "cafe" ? "CafeOrCoffeeShop" : "LocalBusiness",
-          name: l.name, url: `${SITE_URL}/place/${l.id}/`,
+          name: l.name, url: pageUrl, description: answer,
           address: { "@type": "PostalAddress", streetAddress: l.address, addressCountry: "JP" },
           geo: { "@type": "GeoCoordinates", latitude: l.lat, longitude: l.lng },
+          ...(((feats) => (feats.length ? { amenityFeature: feats } : {}))(
+            [["Wi-Fi", "Wi-Fi"], ["電源", "電源（コンセント）"]]
+              .filter(([k]) => { const v = l.facts.find((f) => f.label === k)?.value; return !!v && !/記載なし|紹介記事/.test(v); })
+              .map(([, name]) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+          )),
+          ...(l.dog && l.dog.where !== "ask" ? { petsAllowed: true } : {}),
           ...((own) => (own.length ? { sameAs: own } : {}))(l.sources.filter((x) => x.official && !/tabelog\.com/.test(x.url)).map((x) => x.url)),
         }) }}
       />

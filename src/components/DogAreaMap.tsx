@@ -3,8 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 
 export type DogAreaData = {
-  key: string; name: string; x: number; y: number; total: number;
-  stations: { slug: string; name: string; kana: string; total: number; inside: number; terrace: number }[];
+  key: string; name: string; x: number; y: number; total: number; parking: number;
+  stations: { slug: string; name: string; kana: string; total: number; inside: number; terrace: number; parking: number }[];
 };
 
 /** 犬と行くのまとめページの駅えらび：エリアの丸をタップすると、そのエリアの駅が下に出る。
@@ -32,10 +32,10 @@ export function DogAreaMap({ areas, initial }: { areas: DogAreaData[]; initial: 
           );
         })}
       </svg>
-      <p className="area-hint">丸の数字はエリアの掲載店数。タップすると駅が出ます。</p>
+      <p className="area-hint">丸の数字はエリアの掲載店数。タップすると駅が出ます。<span className="pk"><i aria-hidden>P</i>駐車場あり</span>は、お店に駐車場がある店の数です。</p>
       {areas.map((a) => (
         <section key={a.key} className="area-sheet" hidden={a.key !== sel} aria-label={a.name}>
-          <h3>{a.name}<small>{a.stations.length}駅・{a.total}店</small></h3>
+          <h3>{a.name}<small>{a.stations.length}駅・{a.total}店{a.parking > 0 && `・駐車場あり${a.parking}店`}</small></h3>
           <ul>
             {a.stations.map((s) => (
               <li key={s.slug}>
@@ -46,6 +46,7 @@ export function DogAreaMap({ areas, initial }: { areas: DogAreaData[]; initial: 
                     {s.inside > 0 && <span className="in">店内OK {s.inside}</span>}
                     {s.terrace > 0 && <span className="te">テラス {s.terrace}</span>}
                     {s.total - s.inside - s.terrace > 0 && <span>要確認 {s.total - s.inside - s.terrace}</span>}
+                    {s.parking > 0 && <span className="pk"><i aria-hidden>P</i>駐車場あり {s.parking}</span>}
                   </span>
                 </Link>
               </li>

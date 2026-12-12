@@ -5,15 +5,14 @@ import Link from "next/link";
 import { stations } from "@/data/stations";
 
 /**
- * フォームは Netlify Forms で受け取る。
- * 静的書き出しでは Netlify がフォームを見つけられないため、同じ項目を public/__forms.html に置いている。
- * 項目を変えたら、そちらも合わせて直すこと。
+ * フォームは Cloudflare Pages Functions（functions/api/form.js）で受け取る。
+ * 項目を変えたら、functions/api/form.js の FORMS も合わせて直すこと。
  */
 async function send(e: FormEvent<HTMLFormElement>) {
   const data = new FormData(e.currentTarget);
   const body = new URLSearchParams();
   data.forEach((v, k) => body.append(k, String(v)));
-  const res = await fetch("/__forms.html", {
+  const res = await fetch("/api/form", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: body.toString(),
@@ -21,7 +20,7 @@ async function send(e: FormEvent<HTMLFormElement>) {
   if (!res.ok) throw new Error(String(res.status));
 }
 
-function NetlifyForm({ name, done, children }: { name: string; done: ReactNode; children: ReactNode }) {
+function PostForm({ name, done, children }: { name: string; done: ReactNode; children: ReactNode }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   if (state === "sent") return <p className="done" role="status">{done}</p>;
   return (
@@ -56,7 +55,7 @@ export const SUBMIT_CHECKS = ["電源がある", "無料Wi-Fiがある", "時間
 
 export function SubmitForm() {
   return (
-    <NetlifyForm name="submit-spot" done="ありがとうございます。内容を確認してから反映します。">
+    <PostForm name="submit-spot" done="ありがとうございます。内容を確認してから反映します。">
       <label>
         お店・施設の名前
         <input name="shop" type="text" required placeholder="例：〇〇珈琲 渋谷店" />
@@ -87,13 +86,13 @@ export function SubmitForm() {
         メールアドレス（任意・返信が必要なとき）
         <input name="email" type="email" autoComplete="email" />
       </label>
-    </NetlifyForm>
+    </PostForm>
   );
 }
 
 export function ContactForm() {
   return (
-    <NetlifyForm name="contact" done="お問い合わせを受け付けました。返信が必要な内容には、いただいたメールアドレスにお送りします。">
+    <PostForm name="contact" done="お問い合わせを受け付けました。返信が必要な内容には、いただいたメールアドレスにお送りします。">
       <label>
         お名前（任意）
         <input name="name" type="text" autoComplete="name" />
@@ -106,7 +105,7 @@ export function ContactForm() {
         内容
         <textarea name="message" rows={6} required />
       </label>
-    </NetlifyForm>
+    </PostForm>
   );
 }
 
@@ -115,7 +114,7 @@ export const SHOP_INTERESTS = ["掲載内容を直したい", "写真やメニ�
 /** お店・運営会社の方向けの窓口。情報の更新と、有料掲載の事前案内の受付 */
 export function ShopForm() {
   return (
-    <NetlifyForm name="shop" done="ありがとうございます。公式情報と照らし合わせて確認し、ご連絡します。">
+    <PostForm name="shop" done="ありがとうございます。公式情報と照らし合わせて確認し、ご連絡します。">
       <label>
         お店の名前
         <input name="shop" type="text" required placeholder="例：〇〇珈琲 渋谷店" />
@@ -152,6 +151,6 @@ export function ShopForm() {
         <textarea name="message" rows={5} placeholder="電源のある席の数、Wi-Fi、時間制限、犬の同伴ルールなど、変わった点をお書きください" />
         <span className="hint">いただいた内容は、お店の公式サイトやSNSと照らし合わせてから反映します。</span>
       </label>
-    </NetlifyForm>
+    </PostForm>
   );
 }

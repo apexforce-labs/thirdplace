@@ -1,3 +1,4 @@
+import type React from "react";
 import type { ArticleIcon } from "@/lib/types";
 import type { Listing } from "@/data/listings";
 import { DOG_WHERE } from "@/lib/dog";
@@ -174,6 +175,62 @@ export function DogCompare({ items }: { items: Listing[] }) {
         </table>
       </div>
       <p className="art-note">お店の公式サイトや、お店が予約サイトに載せている店舗情報に書かれている内容です。✓＝あり　—＝記載なし。「要確認」は、犬と座れる席が書かれていないなど、行く前にお店へ確認したいお店です。近くのコインパーキングは各店のページの地図から探せます。</p>
+    </section>
+  );
+}
+
+/** 営業時間の短い表記。最初の時間帯だけを出し、曜日などで変わるときは「ほか」をつける */
+const shortHours = (h: string) => {
+  const ranges = [...h.matchAll(/(\d{1,2}:\d{2})\s*[–-]\s*(翌?\d{1,2}:\d{2})/g)];
+  if (ranges.length === 0) return undefined;
+  return `${ranges[0][1]}–${ranges[0][2]}${ranges.length > 1 ? " ほか" : ""}`;
+};
+
+type StationGroup = { slug: string; name: string; color: string; items: Listing[] };
+
+/** 記事冒頭の「駅ごとの早見表」。どの駅にどのお店があるかを一目で */
+export function StationGlance({ groups, purpose }: { groups: StationGroup[]; purpose: "work" | "dog" }) {
+  if (groups.length === 0) return null;
+  let n = 0;
+  return (
+    <section className="art-glance" aria-label="駅ごとのお店">
+      <p className="art-summary-title">駅ごとのお店</p>
+      {groups.map((g) => (
+        <div key={g.slug} className="glance-station">
+          <p className="glance-name" style={{ "--line": g.color } as React.CSSProperties}>
+            <span className="glance-line" aria-hidden />{g.name}駅<small>{g.items.length}店</small>
+          </p>
+          <ul>
+            {g.items.map((l) => {
+              n += 1;
+              const hours = shortHours(l.hours);
+              const seats = seatsOf(l);
+              return (
+                <li key={l.id}>
+                  <a href={`#listing-${l.id}`} className="glance-shop"><span className="art-no num">{n}</span>{l.name}</a>
+                  <span className="glance-tags">
+                    {purpose === "dog" ? (
+                      <>
+                        {l.dog && <DogWhereBadge where={l.dog.where} size="sm" />}
+                        {l.dog?.menu && <span className="gt gt-on">犬ごはん</span>}
+                        {l.dog?.parking === "own" && <span className="gt gt-on">駐車場</span>}
+                      </>
+                    ) : (
+                      <>
+                        <span className={`gt ${officialYes(fact(l, "電源")) ? "gt-on" : "gt-off"}`}>電源{officialYes(fact(l, "電源")) ? "あり" : "—"}</span>
+                        <span className={`gt ${officialYes(fact(l, "Wi-Fi")) ? "gt-on" : "gt-off"}`}>Wi-Fi{officialYes(fact(l, "Wi-Fi")) ? "あり" : "—"}</span>
+                        {seats && <span className="gt num">{seats}席</span>}
+                      </>
+                    )}
+                    {hours && <span className="gt num">{hours}</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      <p className="art-note">{purpose === "dog" ? "犬連れのルールは、お店の公式サイトや予約サイトの店舗情報に書かれている内容です。" : "電源・Wi-Fiは公式ページに記載があるもの。「—」は記載なし（店舗で確認）。営業時間は代表的な時間帯で、曜日で変わる店は「ほか」。"}お店の名前を押すと、くわしい情報へ移動します。</p>
     </section>
   );
 }
