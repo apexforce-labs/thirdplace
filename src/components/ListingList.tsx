@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Listing } from "@/data/listings";
+import { isSponsored, type Listing } from "@/data/listings";
 import { dogMenuText, dogParkingText } from "@/lib/dog";
 import { DogWhereBadge } from "./DogWhere";
 import { IndieTag, KeyChips } from "@/components/KeyInfo";
@@ -35,7 +35,7 @@ export function ListingList({ items, start = 0, mode = "work" }: { items: Listin
                   <span className="dog-where-note">{l.dog.whereNote}</span>
                 </span>
               )}
-              <h3>{l.name}</h3>
+              <h3>{isSponsored(l) && <span className="pr-label" title="掲載料をいただいているお店です">PR</span>}{l.name}</h3>
               <p className="sub"><IndieTag l={l} />{KIND[l.kind]}・{l.access}</p>
               {dogView ? (
                 <ul className="facts">
