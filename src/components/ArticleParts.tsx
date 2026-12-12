@@ -13,7 +13,7 @@ const seatsOf = (l: Listing) => {
   if (!v) return undefined;
   const all = v.match(/全\s*(\d+)\s*席/);
   if (all) return Number(all[1]);
-  const parts = [...v.matchAll(/(\d+)\s*席/g)].map((m) => Number(m[1]));
+  const parts = [...v.replace(/（[^）]*）/g, "").matchAll(/(\d+)\s*席/g)].map((m) => Number(m[1]));
   return parts.length ? parts.reduce((a, b) => a + b, 0) : undefined;
 };
 
@@ -231,6 +231,37 @@ export function StationGlance({ groups, purpose }: { groups: StationGroup[]; pur
         </div>
       ))}
       <p className="art-note">{purpose === "dog" ? "犬連れのルールは、お店の公式サイトや予約サイトの店舗情報に書かれている内容です。" : "電源・Wi-Fiは公式ページに記載があるもの。「—」は記載なし（店舗で確認）。営業時間は代表的な時間帯で、曜日で変わる店は「ほか」。"}お店の名前を押すと、くわしい情報へ移動します。</p>
+    </section>
+  );
+}
+
+/** 記事の冒頭の「結論」。目的ごとに1店ずつ、理由と確かめた設備をカードで見せる（目次は置かない） */
+export function ArticlePicks({ title, picks }: { title: string; picks: { label: string; why: string; l: Listing; station: string }[] }) {
+  if (picks.length === 0) return null;
+  const oneStation = new Set(picks.map((p) => p.station)).size === 1;
+  return (
+    <section className="art-picks" aria-label="結論">
+      <p className="picks-head"><span className="picks-badge">結論</span>{title}</p>
+      <ol className="picks-grid">
+        {picks.map(({ label, why, l, station }) => {
+          const hours = shortHours(l.hours);
+          const seats = seatsOf(l);
+          return (
+            <li key={l.id} className="pick-card">
+              <span className="pick-label">{label}</span>
+              <a href={`#listing-${l.id}`} className="pick-name">{l.name}</a>
+              <span className="pick-why">{why}</span>
+              <span className="glance-tags pick-tags">
+                <span className={`gt ${officialYes(fact(l, "電源")) ? "gt-on" : "gt-off"}`}>電源{officialYes(fact(l, "電源")) ? "あり" : "—"}</span>
+                <span className={`gt ${officialYes(fact(l, "Wi-Fi")) ? "gt-on" : "gt-off"}`}>Wi-Fi{officialYes(fact(l, "Wi-Fi")) ? "あり" : "—"}</span>
+                {seats && <span className="gt num">{seats}席</span>}
+                {hours && <span className="gt num">{hours}</span>}
+                {!oneStation && <span className="gt">{station}駅</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

@@ -268,7 +268,15 @@ export const articles: Article[] = [
   {
     slug: "shibuya-quiet-work-cafe",
     title: "渋谷で静かに作業できるカフェ6選｜駅前の混雑を避けて座れる店を公式情報で確認",
-    lead: "ハチ公口やセンター街のにぎわいから少し離れた、宮益坂の上・松濤・桜丘・鶯谷町などの店を中心に選びました。席数が少ない店や個室のある店もあります。混み具合は時間で変わるので、選んだ理由もあわせて書いています。",
+    lead: "ハチ公口やセンター街から少し離れた、宮益坂の上・松濤・桜丘・鶯谷町の店を中心に選びました。静かさは時間で変わるので、個室・席数・禁煙・営業時間など、公式情報で確かめられる条件で選んでいます。",
+    conclusion: "目的別に選ぶなら、この5店",
+    picks: [
+      { label: "個室で集中・通話もしたい", id: "kissa-satella-shibuya", why: "16席の小さな喫茶店で、個室が6席（1組1時間まで）。電源・Wi-Fiあり" },
+      { label: "朝いちばんに作業したい", id: "doutor-shibuya-shin-minamiguchi", why: "平日6:45から。駅の南側で、全33席が禁煙" },
+      { label: "駅前の人混みを避けたい", id: "veloce-shibuya-shoto", why: "松濤側で7:00〜22:00。お客様用コンセントと全席禁煙が公式に記載" },
+      { label: "夜おそくまで作業したい", id: "beans-garage-coffee-shibuya", why: "住宅街側で24:00まで（18時以降はサービス料10%）" },
+      { label: "席が多いほうが安心", id: "renoir-shibuya-miyashita-park", why: "禁煙席だけで64席。ゆったりした椅子で、無料Wi-Fiは1日3時間まで" },
+    ],
     station: "shibuya",
     publishedAt: "2026-12-09",
     readMin: 3,
