@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { ScoreRadar } from "@/components/ScoreRadar";
+import { IndieTag, KeyTiles } from "@/components/KeyInfo";
 import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
 import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
 import { articlesWith, placeAnswer } from "@/lib/aiSummary";
@@ -51,11 +52,12 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
         <p className="eyebrow">{st.name}駅・{l.access}</p>
         <h1>{l.name}</h1>
         <p className="sub">
-          <span>営業 {l.hours}</span>
+          <IndieTag l={l} />
           <span>公開情報の確認 {l.checkedAt.replaceAll("-", ".")}</span>
         </p>
         <p className="answer-box"><b>まとめ</b>{answer}</p>
       </header>
+      <KeyTiles l={l} mode={!isWork && l.dog ? "dog" : "work"} />
 
       <div className="spot-layout">
         <div>

@@ -727,6 +727,49 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
   .dog-home-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ---------- ひと目でわかる設備（電源・Wi-Fi・時間制限・犬の入店） ---------- */
+.key-chips { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.kc { display: grid; justify-items: center; gap: 1px; padding: 8px 4px 7px; border-radius: 12px; border: 1.5px solid transparent; text-align: center; line-height: 1.25; }
+.kc svg { width: 18px; height: 18px; }
+.kc .kc-l { font-size: 10.5px; font-weight: 700; color: var(--ink-2); }
+.kc b { font-size: 13px; font-weight: 800; }
+.lv-yes { background: var(--c-work-soft); color: var(--ink); }
+.lv-yes svg { color: var(--c-work); }
+.lv-some { background: var(--c-power-soft); color: var(--ink); }
+.lv-some svg { color: #b8860b; }
+.lv-no { background: var(--tint); color: var(--ink-3); }
+.lv-unknown { background: transparent; border-color: var(--hair); border-style: dashed; color: var(--ink-3); }
+.lv-unknown b { font-weight: 600; font-size: 12px; color: var(--ink-3); }
+.lv-unknown svg { color: var(--ink-3); opacity: .7; }
+.hours-line { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.hours-line b { font-weight: 700; margin-right: 6px; color: var(--ink); }
+.indie-tag { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 800; background: var(--p-party-soft); color: var(--ink); border: 1px solid var(--p-party); vertical-align: 1px; }
+
+.key-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+@media (min-width: 720px) { .key-tiles { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+.kt { display: grid; align-content: start; gap: 4px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid transparent; }
+.kt-hours { grid-column: 1 / -1; background: var(--surface); border-color: var(--hair); }
+.kt-h { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.kt-h svg { width: 18px; height: 18px; }
+.kt-v { font-size: 18px; font-weight: 800; line-height: 1.35; }
+.kt-hours .kt-v { font-size: 16px; }
+.kt.lv-unknown { background: var(--tint); border-style: solid; border-color: transparent; }
+.kt.lv-unknown .kt-v { font-size: 15px; }
+.kt-d { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.key-tiles.mode-dog .kt:nth-child(2) { grid-column: 1 / -1; }
+.key-tiles.mode-dog .kt:nth-child(2) .kt-v { font-size: 22px; }
+
+/* 一覧の絞り込み */
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.fchip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fchip .num { color: var(--ink-3); font-weight: 500; }
+.fchip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.fchip.on .num { color: inherit; opacity: .75; }
+.listing-filter.f-power li[data-power="no"], .listing-filter.f-power li[data-power="unknown"],
+.listing-filter.f-wifi li[data-wifi]:not([data-wifi="yes"]),
+.listing-filter.f-indie li[data-indie="0"] { display: none; }
+.filter-empty { font-size: 13px; color: var(--ink-3); }
+
 /* ---------- 犬と行く：店内OK／テラスのみのバッジとイラスト ---------- */
 :root {
   --dog-in: #1f8a5b; --dog-in-bg: #e2f5eb;

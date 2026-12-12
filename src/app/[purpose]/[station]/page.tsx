@@ -8,6 +8,8 @@ import type { PurposeSlug } from "@/lib/types";
 import { DogGroupArt, DogHeroArt, DogWhereBadge } from "@/components/DogWhere";
 import { ListingList } from "@/components/ListingList";
 import { ListingMap } from "@/components/ListingMap";
+import { ListingFilter } from "@/components/ListingFilter";
+import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
@@ -58,6 +60,7 @@ export default async function Page({ params }: { params: Params }) {
     ? DOG_GROUPS.map((g) => ({ ...g, items: raw.filter((l) => l.dog?.where === g.where) })).filter((g) => g.items.length > 0)
     : [{ where: null, title: "", lead: "", items: raw }];
   const items = groups.flatMap((g) => g.items);
+  const flags = items.map((l) => ({ power: ["yes", "some"].includes(powerInfo(l).level), wifi: wifiInfo(l).level === "yes", indie: isIndie(l) }));
   const isWork = p.slug === "work";
   const pageUrl = `${SITE_URL}/${p.slug}/${st.slug}/`;
   const answer = isWork ? stationWorkAnswer(st.name, items) : stationDogAnswer(st.name, items);
@@ -130,10 +133,12 @@ export default async function Page({ params }: { params: Params }) {
                     <p className="group-lead">{g.lead}</p>
                   </div>
                 </div>
-                <ListingList items={g.items} start={start} />
+                <ListingList items={g.items} start={start} mode={p.slug === "dog" ? "dog" : "work"} />
               </section>
             ) : (
-              <ListingList key="all" items={g.items} />
+              <ListingFilter key="all" flags={flags}>
+                <ListingList items={g.items} mode="work" />
+              </ListingFilter>
             );
           })}
         </div>

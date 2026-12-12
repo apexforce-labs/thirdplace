@@ -1,5 +1,6 @@
 import type { PurposeSlug } from "@/lib/types";
 import { stations } from "./stations";
+import { independentListings } from "./listings-independent";
 
 /**
  * 実在のお店（公開情報で確認したもの）。
@@ -36,6 +37,8 @@ export type Listing = {
   /** お店の公式Instagramの投稿URL（埋め込み表示。画像はこちらに保存しない） */
   instagram?: string[];
   checkedAt: string; // 公開情報を確認した日 YYYY-MM-DD
+  /** チェーンではないお店（個人店や1〜数店舗だけのお店）。一覧に「チェーン以外」と出す */
+  indie?: boolean;
   /** 現地で測った作業スコア（各1〜5）。測っていない項目は書かない。仮の値は入れない */
   scores?: Partial<Record<ScoreKey, number>>;
   /** 犬と行くページ用。公式サイトに書かれている犬の同伴ルールだけを入れる */
@@ -69,6 +72,7 @@ const HP = (id: string) => ({ label: "ホットペッパーグルメ 店舗ペ�
 const SBUX_NOTE = "セルフ式のチェーン。電源の有無は公式に書かれていないので、使えるかは店で確認を。";
 
 export const listings: Listing[] = [
+  ...independentListings,
   {
     id: "blue-bottle-shibuya",
     name: "ブルーボトルコーヒー 渋谷カフェ",
@@ -2866,7 +2870,7 @@ export const listings: Listing[] = [
       { label: "席", value: "座席の間隔は広め", src: 0 },
     ],
     sources: [ { label: "BILLY's CAFE 公式サイト", url: "https://www.billys-cafe.com/", official: true } ],
-    note: "個人経営のカフェ。営業時間が日ごとに違うので、行く前に公式のスケジュールを見る。", checkedAt: "2026-11-29",
+    note: "個人経営のカフェ。営業時間が日ごとに違うので、行く前に公式のスケジュールを見る。", checkedAt: "2026-11-29", indie: true,
   },
   {
     id: "cafe-insquare-ikebukuro", name: "Cafe insquare", kind: "cafe", station: "ikebukuro", purposes: ["work"],
@@ -2879,7 +2883,7 @@ export const listings: Listing[] = [
       { label: "席", value: "全席自由席。混雑時は2時間制になる場合あり", src: 0 },
     ],
     sources: [ { label: "Cafe insquare 公式サイト", url: "https://www.cafe-insquare.jp/", official: true } ],
-    note: "ビルの上の階にある個人店。夜は貸切やイベントに使われることがある。", checkedAt: "2026-11-29",
+    note: "ビルの上の階にある個人店。夜は貸切やイベントに使われることがある。", checkedAt: "2026-11-29", indie: true,
   },
   {
     id: "smart-cafe-akihabara", name: "スマートカフェ 秋葉原店", kind: "cafe", station: "akihabara", purposes: ["work"],
@@ -2924,7 +2928,7 @@ export const listings: Listing[] = [
       { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
     ],
     sources: [ { label: "カプチェット・ロッソ 公式サイト", url: "https://cappuccettorosso.tenpo-lp.com/", official: true } ],
-    note: "食事もできる個人経営のカフェ。平日は夜22時まで開いている。", checkedAt: "2026-11-29",
+    note: "食事もできる個人経営のカフェ。平日は夜22時まで開いている。", checkedAt: "2026-11-29", indie: true,
   },
   {
     id: "becks-marunouchi-minamiguchi", name: "ベックスコーヒーショップ 丸の内南口", kind: "cafe", station: "tokyo", purposes: ["work"],
@@ -3046,7 +3050,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "喫煙席あり。完全分煙ではなく、20歳未満は入店できない", src: 0 },
     ],
     sources: [ { label: "珈琲貴族エジンバラ 公式 店舗情報", url: "https://edinburgh.jp/shop/", official: true } ],
-    note: "新宿の老舗喫茶店。公式に「パソコンの利用は可能」と書かれている。たばこを吸う席があるので、20歳未満は入れない。", checkedAt: "2026-11-29",
+    note: "新宿の老舗喫茶店。公式に「パソコンの利用は可能」と書かれている。たばこを吸う席があるので、20歳未満は入れない。", checkedAt: "2026-11-29", indie: true,
   },
   {
     id: "tajimaya-coffee-honten", name: "但馬屋珈琲店 本店", kind: "cafe", station: "shinjuku", purposes: ["work"],
@@ -3059,7 +3063,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席喫煙", src: 0 },
     ],
     sources: [ { label: "但馬屋珈琲店 公式 店舗情報", url: "https://tajimaya-coffeeten.com/locations", official: true } ],
-    note: "1987年開店の自家焙煎の喫茶店。全席喫煙なので、読書や考えごと向き。予約はできない。", checkedAt: "2026-11-29",
+    note: "1987年開店の自家焙煎の喫茶店。全席喫煙なので、読書や考えごと向き。予約はできない。", checkedAt: "2026-11-29", indie: true,
   },
   {
     id: "brooklyn-parlor-shinjuku", name: "ブルックリンパーラー新宿", kind: "cafe", station: "shinjuku", purposes: ["work"],
@@ -3115,7 +3119,7 @@ export const listings: Listing[] = [
       { label: "受付", value: "開店の1時間前から受付", src: 0 },
     ],
     sources: [ { label: "預言CAFE 公式 アクセス", url: "https://yogencafe.com/access/yogencafe-takadanobaba/", official: true } ],
-    note: "珈琲専門の個人店。午後から夕方の営業で、受付の時間が決まっている。", checkedAt: "2026-11-29",
+    note: "珈琲専門の個人店。午後から夕方の営業で、受付の時間が決まっている。", checkedAt: "2026-11-29", indie: true,
   },
   {
     id: "cohaze-coffee-waseda", name: "こはぜ珈琲 早稲田店", kind: "cafe", station: "takadanobaba", purposes: ["work"],
@@ -3127,7 +3131,7 @@ export const listings: Listing[] = [
       { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
     ],
     sources: [ { label: "こはぜ珈琲 公式サイト", url: "https://www.cohaze-coffee.com/", official: true } ],
-    note: "自家焙煎の小さなコーヒー店。早稲田の学生街にあり、夜21時まで開いている。", checkedAt: "2026-11-29",
+    note: "自家焙煎の小さなコーヒー店。早稲田の学生街にあり、夜21時まで開いている。", checkedAt: "2026-11-29", indie: true,
   },
   {
     id: "pronto-shinagawa", name: "PRONTO 品川店", kind: "cafe", station: "shinagawa", purposes: ["work"],
@@ -3319,7 +3323,7 @@ export const listings: Listing[] = [
     sources: [
       { label: "麻よしやす 公式サイト", url: "https://r.goope.jp/asa44/", official: true },
     ],
-    note: "ハンモックやロッキングチェアに座って作業できる個人店。全席に電源がある。", checkedAt: "2026-11-30",
+    note: "ハンモックやロッキングチェアに座って作業できる個人店。全席に電源がある。", checkedAt: "2026-11-30", indie: true,
   },
   {
     id: "musashino-coffee-kichijoji", name: "武蔵野珈琲店", kind: "cafe", station: "kichijoji", purposes: ["work"],
@@ -3379,7 +3383,7 @@ export const listings: Listing[] = [
     sources: [
       { label: "TOKYO CIRCUS 公式サイト", url: "https://tokyo-circus.com/", official: true },
     ],
-    note: "田町の個人経営のカフェ。毎日夜22時まで開いている。", checkedAt: "2026-11-30",
+    note: "田町の個人経営のカフェ。毎日夜22時まで開いている。", checkedAt: "2026-11-30", indie: true,
   },
   {
     id: "wendys-firstkitchen-gotanda", name: "ウェンディーズ・ファーストキッチン 五反田東口店", kind: "cafe", station: "gotanda", purposes: ["work"],
@@ -3586,7 +3590,7 @@ export const listings: Listing[] = [
       { label: "Time Out Café & Diner 公式サイト", url: "https://www.timeoutcafe.jp/", official: true },
       { label: "Time Out Café & Diner 公式 アクセス", url: "https://www.timeoutcafe.jp/about-access", official: true },
     ],
-    note: "ライブハウスの2階にある個人経営のカフェ。日曜と月曜は休み。", checkedAt: "2026-12-01",
+    note: "ライブハウスの2階にある個人経営のカフェ。日曜と月曜は休み。", checkedAt: "2026-12-01", indie: true,
   },
   {
     id: "ginger-and-star-ikebukuro", name: "Ginger&Star（ジンジャーアンドスター）", kind: "cafe", station: "ikebukuro", purposes: ["work"],
@@ -3600,7 +3604,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全面禁煙", src: 0 },
     ],
     sources: [ { label: "Ginger&Star 公式サイト", url: "http://gingerandstar.info/", official: true } ],
-    note: "電源とWi-Fiが公式に書かれた小さな個人店。臨時休業はお店のXで案内。", checkedAt: "2026-12-03",
+    note: "電源とWi-Fiが公式に書かれた小さな個人店。臨時休業はお店のXで案内。", checkedAt: "2026-12-03", indie: true,
   },
   {
     id: "global-ring-cafe-ikebukuro", name: "グローバルリングカフェ（GLOBAL RING CAFÉ）", kind: "cafe", station: "ikebukuro", purposes: ["work"],
@@ -5770,7 +5774,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [ { label: "食べログ（お店が出している公式情報）", url: "https://tabelog.com/tokyo/A1316/A131603/13235249/", official: true } ],
-    note: "パーク24グループの本社ビルにあるカフェ。77席と広い。", checkedAt: "2026-12-10",
+    note: "パーク24グループの本社ビルにあるカフェ。77席と広い。", checkedAt: "2026-12-10", indie: true,
   },
   {
     id: "kanno-coffee-gotanda", name: "神乃珈琲 五反田駅前店", kind: "cafe", station: "gotanda", purposes: ["work"],
