@@ -38,7 +38,7 @@ export default async function ScenePage({ params }: { params: Params }) {
         return (
           <section key={st.slug} className="scene-station">
             <h2><Link href={`/${s.purpose}/${st.slug}/`}>{st.name}駅</Link>（{items.length}店）</h2>
-            <ListingList items={items} start={start} />
+            <ListingList items={items} start={start} mode={s.purpose === "dog" ? "dog" : "work"} />
           </section>
         );
       })}

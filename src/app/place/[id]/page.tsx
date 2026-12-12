@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { ScoreRadar } from "@/components/ScoreRadar";
+import { IndieTag, KeyTiles } from "@/components/KeyInfo";
 import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
 import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
 import { articlesWith, placeAnswer } from "@/lib/aiSummary";
@@ -54,11 +55,12 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <p className="pr-note">このページは、お店から掲載料をいただいています。電源・Wi-Fi・犬の同伴ルールなどは公式情報のとおりに載せています（<Link href="/ad-policy/">広告・掲載ポリシー</Link>）。</p>
         )}
         <p className="sub">
-          <span>営業 {l.hours}</span>
+          <IndieTag l={l} />
           <span>公開情報の確認 {l.checkedAt.replaceAll("-", ".")}</span>
         </p>
         <p className="answer-box"><b>まとめ</b>{answer}</p>
       </header>
+      <KeyTiles l={l} mode={!isWork && l.dog ? "dog" : "work"} />
 
       <div className="spot-layout">
         <div>

@@ -2,11 +2,12 @@ import Link from "next/link";
 import { isSponsored, type Listing } from "@/data/listings";
 import { dogMenuText, dogParkingText } from "@/lib/dog";
 import { DogWhereBadge } from "./DogWhere";
+import { IndieTag, KeyChips } from "@/components/KeyInfo";
+import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 
 const KIND: Record<Listing["kind"], string> = { cafe: "カフェ", lounge: "ラウンジ", coworking: "コワーキング" };
-const pickFact = (l: Listing, label: string) => l.facts.find((f) => f.label === label)?.value;
 
-export function ListingList({ items, start = 0 }: { items: Listing[]; start?: number }) {
+export function ListingList({ items, start = 0, mode = "work" }: { items: Listing[]; start?: number; mode?: "work" | "dog" }) {
   if (items.length === 0) {
     return (
       <p className="empty">
@@ -17,12 +18,15 @@ export function ListingList({ items, start = 0 }: { items: Listing[]; start?: nu
   return (
     <ol className="listing-grid">
       {items.map((l, i) => {
-        const power = pickFact(l, "電源");
-        const wifi = pickFact(l, "Wi-Fi");
-        const dog = pickFact(l, "犬の同伴");
-        const isWork = l.purposes.includes("work");
+        // 犬のページ、または作業向けでないお店は犬の情報を、それ以外は電源・Wi-Fi・時間制限のチップを出す
+        const dogView = !!l.dog && (mode === "dog" || !l.purposes.includes("work"));
         return (
-          <li key={l.id}>
+          <li
+            key={l.id}
+            data-power={powerInfo(l).level}
+            data-wifi={wifiInfo(l).level}
+            data-indie={isIndie(l) ? "1" : "0"}
+          >
             <Link href={`/place/${l.id}/`} className={`listing-card${l.dog ? ` is-dog dog-${l.dog.where}` : ""}`} id={`listing-${l.id}`}>
               <span className="listing-no" aria-hidden>{start + i + 1}</span>
               {l.dog && (
@@ -32,20 +36,19 @@ export function ListingList({ items, start = 0 }: { items: Listing[]; start?: nu
                 </span>
               )}
               <h3>{isSponsored(l) && <span className="pr-label" title="掲載料をいただいているお店です">PR</span>}{l.name}</h3>
-              <p className="sub">{KIND[l.kind]}・{l.access}</p>
-              <ul className="facts">
-                <li><b>営業</b>{l.hours}</li>
-                {l.dog ? (
-                  <>
-                    <li><b>犬ごはん</b>{dogMenuText(l.dog)}</li>
-                    <li><b>駐車場</b>{dogParkingText(l.dog)}</li>
-                  </>
-                ) : (
-                  dog && <li><b>犬</b>{dog}</li>
-                )}
-                {isWork && power && <li><b>電源</b>{power}</li>}
-                {isWork && wifi && <li><b>Wi-Fi</b>{wifi}</li>}
-              </ul>
+              <p className="sub"><IndieTag l={l} />{KIND[l.kind]}・{l.access}</p>
+              {dogView ? (
+                <ul className="facts">
+                  <li><b>営業</b>{l.hours}</li>
+                  <li><b>犬ごはん</b>{dogMenuText(l.dog!)}</li>
+                  <li><b>駐車場</b>{dogParkingText(l.dog!)}</li>
+                </ul>
+              ) : (
+                <>
+                  <KeyChips l={l} />
+                  <p className="hours-line"><b>営業</b>{l.hours}</p>
+                </>
+              )}
             </Link>
           </li>
         );
