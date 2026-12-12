@@ -252,9 +252,19 @@ export function ArticlePicks({ title, picks }: { title: string; picks: { label: 
               <a href={`#listing-${l.id}`} className="pick-name">{l.name}</a>
               <span className="pick-why">{why}</span>
               <span className="glance-tags pick-tags">
-                <span className={`gt ${officialYes(fact(l, "電源")) ? "gt-on" : "gt-off"}`}>電源{officialYes(fact(l, "電源")) ? "あり" : "—"}</span>
-                <span className={`gt ${officialYes(fact(l, "Wi-Fi")) ? "gt-on" : "gt-off"}`}>Wi-Fi{officialYes(fact(l, "Wi-Fi")) ? "あり" : "—"}</span>
-                {seats && <span className="gt num">{seats}席</span>}
+                {l.dog ? (
+                  <>
+                    <DogWhereBadge where={l.dog.where} size="sm" />
+                    {l.dog.menu && <span className="gt gt-on">犬ごはん</span>}
+                    {l.dog.parking === "own" && <span className="gt gt-on">駐車場</span>}
+                  </>
+                ) : (
+                  <>
+                    <span className={`gt ${officialYes(fact(l, "電源")) ? "gt-on" : "gt-off"}`}>電源{officialYes(fact(l, "電源")) ? "あり" : "—"}</span>
+                    <span className={`gt ${officialYes(fact(l, "Wi-Fi")) ? "gt-on" : "gt-off"}`}>Wi-Fi{officialYes(fact(l, "Wi-Fi")) ? "あり" : "—"}</span>
+                    {seats && <span className="gt num">{seats}席</span>}
+                  </>
+                )}
                 {hours && <span className="gt num">{hours}</span>}
                 {!oneStation && <span className="gt">{station}駅</span>}
               </span>
