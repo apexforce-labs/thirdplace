@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { stationBySlug, stations } from "@/data/stations";
 import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import type { PurposeSlug } from "@/lib/types";
+import { DogGroupArt, DogHeroArt, DogWhereBadge } from "@/components/DogWhere";
 import { ListingList } from "@/components/ListingList";
 import { ListingMap } from "@/components/ListingMap";
 import { ListingFilter } from "@/components/ListingFilter";
@@ -12,6 +13,16 @@ import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
+import { WorkPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
+import { topicItems, topicsForStation } from "@/data/workTopics";
+import { workDescription } from "@/lib/workSeo";
+import { stationWorkFaq } from "@/lib/workFaq";
+import { dogStationDescription, dogStationTitle, stationDogFaq } from "@/lib/dogSeo";
+import { SITE_URL } from "@/lib/site";
+import { dogRunsNear } from "@/data/dogruns";
+import { DogRunMap } from "@/components/DogRunMap";
+import { DogRunCards } from "@/components/DogRunCards";
+import { fmtDate, latestChecked, stationDogAnswer, stationWorkAnswer } from "@/lib/aiSummary";
 
 type Params = Promise<{ purpose: string; station: string }>;
 
@@ -27,14 +38,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const n = listingsByStation(st.slug, p.slug as PurposeSlug).length;
   if (p.slug === "dog") {
     return {
-      title: `${st.name}駅で犬と入れるカフェ・ランチ ${n}店｜店内OK・テラスのみを確認`,
-      description: `${st.name}駅の近くで犬連れOKのお店を、店内OKかテラスのみか、犬用メニュー・駐車場まで、お店が出している情報で確かめてまとめました。`,
+      title: dogStationTitle(st.name, n),
+      description: dogStationDescription(st.name, listingsByStation(st.slug, "dog")),
       alternates: { canonical: `/${p.slug}/${st.slug}/` },
     };
   }
   return {
-    title: `${st.name}駅で勉強・作業できる電源カフェ${n > 0 ? ` ${n}店` : ""}｜公式情報で確認`,
-    description: `${st.name}駅周辺で作業できるカフェを、電源・Wi-Fi・席数・営業時間を公式情報で確かめてまとめました。`,
+    title: `${st.name}駅の電源・Wi-Fiカフェ${n > 0 ? `${n}選` : ""}｜作業・勉強できる店を公式情報で確認`,
+    description: workDescription(st.name, listingsByStation(st.slug, p.slug as PurposeSlug)),
     alternates: { canonical: `/${p.slug}/${st.slug}/` },
   };
 }
@@ -50,23 +61,63 @@ export default async function Page({ params }: { params: Params }) {
     : [{ where: null, title: "", lead: "", items: raw }];
   const items = groups.flatMap((g) => g.items);
   const flags = items.map((l) => ({ power: ["yes", "some"].includes(powerInfo(l).level), wifi: wifiInfo(l).level === "yes", indie: isIndie(l) }));
+  const isWork = p.slug === "work";
+  const pageUrl = `${SITE_URL}/${p.slug}/${st.slug}/`;
+  const answer = isWork ? stationWorkAnswer(st.name, items) : stationDogAnswer(st.name, items);
+  const checked = latestChecked(items);
+  const jsonLd: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org", "@type": "CollectionPage",
+      name: isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`,
+      url: pageUrl, inLanguage: "ja", description: answer,
+      ...(checked ? { dateModified: checked } : {}),
+      isPartOf: { "@type": "WebSite", name: "Third place", url: `${SITE_URL}/` },
+      about: { "@type": "TrainStation", name: `${st.name}駅`, geo: { "@type": "GeoCoordinates", latitude: st.lat, longitude: st.lng } },
+    },
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: p.name, item: `${SITE_URL}/${p.slug}/` },
+        { "@type": "ListItem", position: 3, name: `${st.name}駅`, item: pageUrl },
+      ],
+    },
+    {
+      "@context": "https://schema.org", "@type": "ItemList",
+      name: isWork ? `${st.name}駅で作業・勉強できるカフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`,
+      numberOfItems: items.length,
+      itemListElement: items.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
+    },
+  ];
+  const faq = isWork ? stationWorkFaq(st.name, items) : p.slug === "dog" ? stationDogFaq(st.name, items) : [];
+  if (faq.length) jsonLd.push({
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  });
+  const otherPurposes = readyPurposes.filter((x) => x.slug !== p.slug && stationSlugsFor(x.slug).includes(st.slug));
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
   return (
     <div className="wrap station-page">
       <nav className="crumbs" aria-label="パンくず">
         <Link href="/">トップ</Link><span>/</span><Link href={`/${p.slug}/`}>{p.name}</Link><span>/</span><span>{st.name}駅</span>
       </nav>
-      <header className="station-head">
+      <header className={`station-head${p.slug === "dog" ? " station-head-dog" : ""}`}>
+        {p.slug === "dog" && (
+          <div className="station-head-art" aria-hidden><DogHeroArt /></div>
+        )}
         <div className="title">
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
-          <h1>{st.name}駅で{p.verb}カフェ</h1>
+          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`}</h1>
         </div>
+        <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         <p className="blurb">{st.blurb}</p>
         <p className="muted">
           {p.slug === "dog"
             ? `${items.length}店。犬連れのルール（店内OK・テラスのみ・要確認）は、各店の公式サイトやお店の掲載情報で確かめたものです（出典は各店のページに）。`
             : `${items.length}店。電源・Wi-Fi・席数・営業時間は各店の公式情報で確かめたものです。`}
         </p>
+        {isWork && <WorkStats items={items} />}
+        {isWork && <WorkTopicChips station={st.slug} stationName={st.name} topics={topicsForStation(st.slug).map((t) => ({ slug: t.slug, label: t.label, n: topicItems(t).length }))} />}
       </header>
       <div className="station-layout">
         <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1 }))} />
@@ -75,8 +126,13 @@ export default async function Page({ params }: { params: Params }) {
             const start = groups.slice(0, gi).reduce((n, x) => n + x.items.length, 0);
             return g.title ? (
               <section key={g.title} className="listing-group" aria-label={g.title}>
-                <h2 className="group-h">{g.title}<span className="num">{g.items.length}店</span></h2>
-                <p className="group-lead">{g.lead}</p>
+                <div className={`group-head group-head-${g.where}`}>
+                  {g.where && <DogGroupArt where={g.where} />}
+                  <div>
+                    <h2 className="group-h">{g.where && <DogWhereBadge where={g.where} size="lg" />}<span className="group-title">{g.title}</span><span className="num">{g.items.length}店</span></h2>
+                    <p className="group-lead">{g.lead}</p>
+                  </div>
+                </div>
                 <ListingList items={g.items} start={start} mode={p.slug === "dog" ? "dog" : "work"} />
               </section>
             ) : (
@@ -87,6 +143,46 @@ export default async function Page({ params }: { params: Params }) {
           })}
         </div>
       </div>
+      {p.slug === "dog" && (() => {
+        const near = dogRunsNear(st, 5).slice(0, 3);
+        return (
+          <section className="dogrun-section" aria-label={`${st.name}駅の近くのドッグラン`}>
+            <span className="dogrun-kicker">カフェとは別の情報</span>
+            <h2>{st.name}駅の近くのドッグラン</h2>
+            {near.length > 0 ? (
+              <>
+                <p>駅から直線で5km以内にある都立公園のドッグランです。犬を走らせてからカフェへ、という使い方に。都立12公園は共通の利用登録（WEB申請）が必要です。</p>
+                <DogRunMap runs={near.map(({ run: r }) => ({ id: r.id, park: r.park, lat: r.lat, lng: r.lng }))} stations={[{ name: st.name, lat: st.lat, lng: st.lng }]} center={st} zoom={13} />
+                <DogRunCards items={near} />
+              </>
+            ) : (
+              <p>駅から直線で5km以内に都立公園のドッグランはありません。</p>
+            )}
+            <Link className="dogrun-more" href="/dogrun/">都立公園のドッグラン12か所と登録のしかたを見る</Link>
+          </section>
+        );
+      })()}
+      {isWork && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}
+      {isWork && <WorkPicks stationName={st.name} items={items} />}
+      {faq.length > 0 && (
+        <section className="station-faq" aria-label="よくある質問">
+          <h2>{isWork ? `${st.name}駅のカフェ よくある質問` : `${st.name}駅で犬連れ よくある質問`}</h2>
+          <dl>
+            {faq.map((f) => (
+              <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>
+            ))}
+          </dl>
+        </section>
+      )}
+      {otherPurposes.length > 0 && (
+        <p className="station-also">
+          {otherPurposes.map((x) => (
+            <Link key={x.slug} href={`/${x.slug}/${st.slug}/`}>{st.name}駅で{x.verb}カフェ</Link>
+          ))}
+          もあります。
+        </p>
+      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {related.length > 0 && (
         <nav className="station-articles" aria-label={`${st.name}駅の読みもの`}>
           <h2>{st.name}駅の読みもの</h2>

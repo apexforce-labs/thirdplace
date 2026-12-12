@@ -84,24 +84,6 @@ export const independentListings: Listing[] = [
     note: "朝8時から開いている駅近のカフェ。営業時間の変更はお店のInstagramで案内。",
     checkedAt: "2026-12-03", indie: true,
   },
-  {
-    id: "times-cafe-gotanda", name: "Times CAFÉ 五反田", kind: "cafe", station: "gotanda", purposes: ["work"],
-    lat: 35.6260, lng: 139.7221, address: "東京都品川区西五反田2-20-4 パーク24グループ本社ビル 2F",
-    access: "JR五反田駅 西口から徒歩2〜3分",
-    hours: "平日 8:00–19:00、土日祝 11:00–18:00（夏季・年末年始は休み）",
-    facts: [
-      { label: "電源", value: "電源あり", src: 0 },
-      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
-      { label: "席数", value: "46席（テラス席あり）", src: 0 },
-      { label: "たばこ", value: "喫煙スペースなし", src: 0 },
-    ],
-    sources: [
-      { label: "タイムズクラブ「Wi-Fi・電源あり！五反田のおしゃれカフェ」（運営会社のサイト）", url: "https://www.timesclub.jp/sp/tanomachi_ex/tokyo/gotanda/003.html", official: true },
-      { label: "タイムズクラブ Times CAFÉ 店舗情報", url: "https://www.timesclub.jp/benefit/shop/gourmet/detail.jsp?shop=S000044796", official: true },
-    ],
-    note: "駐車場のタイムズを運営する会社の本社ビルにある1店だけのカフェ。土日は11時から。",
-    checkedAt: "2026-12-03", indie: true,
-  },
   // ---- 秋葉原 ----
   {
     id: "cafe-menu-akihabara", name: "cafe MENU（カフェ メニュー）", kind: "cafe", station: "akihabara", purposes: ["work"],

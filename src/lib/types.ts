@@ -52,7 +52,11 @@ export type Article = {
   publishedAt: string;
   readMin: number;
   /** 本文。h＋points（箇条書き）を四角の枠で表示する。p は短い補足だけに使う */
-  body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[] }[];
+  /** 手で書く「よくある質問」。店舗データから作る分の前に出す */
+  faq?: { q: string; a: string }[];
+  /** 内容を更新した日（構造化データの dateModified） */
+  updatedAt?: string;
+  body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[] }[];
 };
 
 export type ArticleIcon = "power" | "wifi" | "clock" | "seat" | "smoke" | "info" | "dog" | "terrace" | "food";

@@ -21,16 +21,6 @@ export function KeyChips({ l }: { l: Listing }) {
   );
 }
 
-/** 一覧カード用：犬の入店ルールを大きなバッジで */
-export function DogBadge({ d }: { d: NonNullable<Listing["dog"]> }) {
-  return (
-    <span className={`dog-badge dw-${d.where}`}>
-      <ArtIcon name={d.where === "terrace" ? "terrace" : "dog"} />
-      {DOG_WHERE[d.where]}
-    </span>
-  );
-}
-
 export function IndieTag({ l }: { l: Listing }) {
   return isIndie(l) ? <span className="indie-tag">チェーン以外</span> : null;
 }

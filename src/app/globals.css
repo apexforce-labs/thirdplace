@@ -744,15 +744,6 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .hours-line { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 .hours-line b { font-weight: 700; margin-right: 6px; color: var(--ink); }
 .indie-tag { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 800; background: var(--p-party-soft); color: var(--ink); border: 1px solid var(--p-party); vertical-align: 1px; }
-.dog-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; }
-.dog-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 99px; font-size: 14px; font-weight: 800; }
-.dog-badge svg { width: 18px; height: 18px; }
-.dog-badge.dw-inside { background: var(--c-dog); color: #fff; }
-.dog-badge.dw-terrace { background: var(--p-dog-soft); color: var(--ink); border: 1.5px solid var(--c-dog); }
-.dog-badge.dw-ask { background: transparent; color: var(--ink-2); border: 1.5px dashed var(--ink-3); }
-.dog-note { font-size: 12.5px; color: var(--ink-2); }
-:root[data-theme="dark"] .dog-badge.dw-inside { color: #1a1208; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dog-badge.dw-inside { color: #1a1208; } }
 
 .key-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
 @media (min-width: 720px) { .key-tiles { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
@@ -778,3 +769,237 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .listing-filter.f-wifi li[data-wifi]:not([data-wifi="yes"]),
 .listing-filter.f-indie li[data-indie="0"] { display: none; }
 .filter-empty { font-size: 13px; color: var(--ink-3); }
+
+/* ---------- 犬と行く：店内OK／テラスのみのバッジとイラスト ---------- */
+:root {
+  --dog-in: #1f8a5b; --dog-in-bg: #e2f5eb;
+  --dog-te: #c4601a; --dog-te-bg: #fdecd9;
+  --dog-ask: #4f5d7e; --dog-ask-bg: #e8ecf4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --dog-in: #5fd59e; --dog-in-bg: #143326; --dog-te: #ffa766; --dog-te-bg: #3a2414; --dog-ask: #a9b6d6; --dog-ask-bg: #222a3a; }
+}
+:root[data-theme="dark"] { --dog-in: #5fd59e; --dog-in-bg: #143326; --dog-te: #ffa766; --dog-te-bg: #3a2414; --dog-ask: #a9b6d6; --dog-ask-bg: #222a3a; }
+
+.dog-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; border-radius: 99px; white-space: nowrap; line-height: 1; border: 2px solid currentColor; }
+.dog-badge-ic { display: inline-grid; place-items: center; }
+.dog-badge-ic svg { width: 100%; height: 100%; }
+.dog-badge-inside { color: var(--dog-in); background: var(--dog-in-bg); }
+.dog-badge-terrace { color: var(--dog-te); background: var(--dog-te-bg); }
+.dog-badge-ask { color: var(--dog-ask); background: var(--dog-ask-bg); }
+.dog-badge-sm { font-size: 12.5px; padding: 4px 10px 4px 7px; border-width: 1.5px; }
+.dog-badge-sm .dog-badge-ic { width: 15px; height: 15px; }
+.dog-badge-md { font-size: 17px; padding: 7px 14px 7px 10px; }
+.dog-badge-md .dog-badge-ic { width: 22px; height: 22px; }
+.dog-badge-lg { font-size: 21px; padding: 9px 18px 9px 12px; }
+.dog-badge-lg .dog-badge-ic { width: 26px; height: 26px; }
+
+/* お店カード */
+.listing-card.is-dog { border-width: 2px; }
+.listing-card.dog-inside { border-top: 6px solid var(--dog-in); }
+.listing-card.dog-terrace { border-top: 6px solid var(--dog-te); }
+.listing-card.dog-ask { border-top: 6px solid var(--dog-ask); }
+.dog-where-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-right: 32px; margin-bottom: 2px; }
+.dog-where-note { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+
+/* グループ見出し */
+.group-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 12px 16px 12px 10px; border-radius: var(--r); }
+.group-head-inside { background: var(--dog-in-bg); }
+.group-head-terrace { background: var(--dog-te-bg); }
+.group-head-ask { background: var(--dog-ask-bg); }
+.group-head .group-h { flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+.group-head .group-title { font-size: 16px; }
+.group-head .group-lead { margin: 0; color: var(--ink-2); }
+
+.dog-group-art { flex: none; width: 112px; height: 84px; border-radius: 16px; display: block; }
+
+/* 駅ページの見出しイラスト */
+.station-head-dog { position: relative; }
+.station-head-art { position: absolute; right: 0; top: -12px; width: 180px; height: 117px; pointer-events: none; }
+.station-head-art .dog-hero-art { width: 100%; height: 100%; display: block; }
+.station-head-dog .title, .station-head-dog .blurb, .station-head-dog .muted { padding-right: 190px; }
+@media (max-width: 640px) {
+  .station-head-art { position: relative; top: 0; order: 5; justify-self: end; margin-top: -8px; width: 140px; height: 91px; }
+  .station-head-dog .title, .station-head-dog .blurb, .station-head-dog .muted { padding-right: 0; }
+  .dog-badge-lg { font-size: 18px; }
+  .dog-group-art { width: 88px; height: 66px; }
+}
+
+/* 店舗ページの「犬と行く前に」 */
+.dog-panel-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--hair); padding-right: 14px; }
+.dog-panel-head h2 { border-bottom: 0 !important; }
+.dog-where-dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+/* 作業カフェの駅ページ：数字の箱と目的別リスト */
+.work-stats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 520px; }
+.work-stats li { display: grid; gap: 2px; padding: 10px 12px; border: 2px solid var(--hair); border-radius: var(--r); background: var(--tint); }
+.work-stats b { font-size: 24px; line-height: 1; }
+.work-stats small { font-size: 12px; margin-left: 2px; }
+.work-stats span { font-size: 13px; font-weight: 700; }
+.work-stats em { font-style: normal; font-size: 11px; color: var(--ink-3); }
+.work-picks { display: grid; gap: 16px; margin-top: 24px; }
+.work-pick { border: 2px solid var(--hair); border-radius: var(--r); padding: 14px 16px; }
+.work-pick h2 { font-size: 16px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+.work-pick h2 .num { font-size: 13px; color: var(--ink-3); }
+.work-pick ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.work-pick li { display: grid; gap: 1px; font-size: 14px; }
+.work-pick li a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.work-pick li span { font-size: 12px; color: var(--ink-3); }
+.work-picks .muted { font-size: 12px; color: var(--ink-3); }
+.station-also { margin-top: 20px; font-size: 14px; }
+.station-also a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.work-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.work-chips > span { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.work-chips a { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border: 1.5px solid var(--pink); border-radius: 99px; font-size: 13px; font-weight: 700; }
+.work-chips .num { color: var(--ink-3); font-weight: 500; }
+.station-faq { margin-top: 28px; min-width: 0; }
+.station-faq h2 { font-size: 16px; margin-bottom: 10px; }
+.station-faq dl { margin: 0; display: grid; gap: 10px; }
+.station-faq dl > div { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; background: var(--surface); }
+.station-faq dt { font-weight: 800; line-height: 1.5; }
+.station-faq dt::before { content: "Q. "; }
+.station-faq dd { margin: 6px 0 0; color: var(--ink-2); line-height: 1.8; font-size: 14px; overflow-wrap: anywhere; }
+.station-faq dd::before { content: "A. "; font-weight: 800; color: var(--ink); }
+.work-table { margin-top: 24px; min-width: 0; }
+.station-page > * { min-width: 0; }
+.work-table h2 { font-size: 16px; margin-bottom: 8px; }
+.work-table-scroll { overflow-x: auto; border: 2px solid var(--hair); border-radius: var(--r); }
+.work-table table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 420px; }
+.work-table th, .work-table td { padding: 8px 10px; border-bottom: 1px solid var(--hair); text-align: left; white-space: nowrap; }
+.work-table td:nth-child(4) { white-space: normal; min-width: 72px; }
+.work-table tbody th { white-space: normal; font-weight: 700; min-width: 140px; }
+.work-table tbody th a { text-decoration: underline; text-underline-offset: 3px; }
+.work-table thead th { font-size: 12px; color: var(--ink-3); background: var(--tint); }
+.work-table td.yes { font-weight: 700; }
+.work-table td.unk { color: var(--ink-3); }
+.work-table .muted { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+
+/* 記事の一覧を作業・勉強と犬で分ける */
+.section-note { margin: -6px 0 16px; font-size: 14px; color: var(--ink-2); }
+.sub-head { margin: 22px 0 12px; font-size: 15px; font-weight: 800; color: var(--ink-2); }
+.art-links { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
+.art-links h2 { font-size: 18px; margin: 0 0 10px; }
+.art-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.art-links a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 記事冒頭の駅ごとの早見表 */
+.art-glance { margin-top: 28px; border: 2px solid var(--ink); border-radius: 18px; padding: 18px; background: var(--surface); box-shadow: 5px 5px 0 var(--ink); }
+.glance-station + .glance-station { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--hair); }
+.glance-name { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px !important; font-size: 17px !important; font-family: var(--font-display); font-weight: 800; }
+.glance-name small { font-size: 12px; color: var(--ink-3); font-weight: 700; }
+.glance-line { width: 6px; height: 20px; border-radius: 3px; background: var(--line); flex: none; }
+.art-glance ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.art-glance li { display: grid; gap: 5px; }
+.glance-shop { display: flex; gap: 8px; align-items: flex-start; font-weight: 700; line-height: 1.45; font-size: 15px; }
+.glance-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 30px; }
+.gt { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); background: var(--tint); }
+.gt-on { background: var(--yellow); color: #16204a; border-color: var(--ink); }
+.gt-off { color: var(--ink-3); }
+
+/* よくある質問（記事の最後） */
+.art-faq { margin-top: 32px; }
+.art-faq dl { margin: 0; display: grid; gap: 12px; }
+.art-faq dl > div { border: 1.5px solid var(--ink); border-radius: 14px; padding: 14px 16px; background: var(--surface); }
+.art-faq dt { font-weight: 800; line-height: 1.5; }
+.art-faq dt::before { content: "Q. "; color: var(--pink-ink, var(--ink)); }
+.art-faq dd { margin: 6px 0 0; color: var(--ink-2); line-height: 1.8; font-size: 15px; }
+.art-faq dd::before { content: "A. "; font-weight: 800; color: var(--ink); }
+
+/* ---------- ドッグラン（カフェとは別の情報。緑で分ける） ---------- */
+.dogrun-page { --g: #2f8f68; --g-ink: #1f6b4f; --g-soft: #eef8f3; --g-line: #bfe3d1; }
+.dogrun-section { --g: #2f8f68; --g-ink: #1f6b4f; --g-soft: #eef8f3; --g-line: #bfe3d1; }
+.dogrun-hero { margin: 18px 0 20px; }
+.dogrun-hero h1 { margin: 6px 0 8px; }
+.dogrun-hero > p { color: var(--ink-2); max-width: 640px; margin: 0; }
+.dogrun-kicker { display: inline-block; font-size: 12px; font-weight: 700; color: #1f6b4f; background: #e3f4ec; border-radius: 999px; padding: 3px 10px; margin: 0; }
+.dogrun-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.dogrun-stats span { background: var(--g-soft); border: 1.5px solid var(--g-line); border-radius: 12px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--g-ink); }
+.dogrun-stats b { font-family: var(--font-latin); font-size: 20px; margin-right: 2px; }
+.dogrun-map { position: relative; height: 420px; border-radius: var(--r); border: 2px solid #9fd3bb; overflow: hidden; background: var(--map-block); }
+.dogrun-page .dogrun-map { height: min(62vh, 520px); }
+.dogrun-map.map-failed { display: grid; place-items: center; padding: 20px; font-size: 13px; color: var(--ink-3); background: var(--tint); }
+.pin.dogrun-pin { background: #2f8f68; color: #fff; border-color: #1f6b4f; font-weight: 800; font-size: 11px; height: 24px; padding: 0 7px; gap: 2px; display: inline-flex; align-items: center; white-space: nowrap; }
+.pin.dogrun-pin:hover { background: #1f6b4f; color: #fff; z-index: 3; }
+.dogrun-regionnav { position: sticky; top: 64px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin: 4px 0 18px; background: var(--bg); scrollbar-width: none; }
+.dogrun-regionnav a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--g-line); background: var(--surface); font-size: 13px; font-weight: 700; color: var(--g-ink); }
+.dogrun-regionnav a small { background: var(--g); color: #fff; border-radius: 999px; font-size: 11px; min-width: 18px; text-align: center; padding: 0 5px; }
+.dogrun-steps { background: var(--g-soft); border: 1.5px solid var(--g-line); border-radius: 18px; padding: 18px; margin-bottom: 36px; }
+.dogrun-steps h2 { font-size: 18px; margin: 0 0 12px; }
+.dogrun-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.dogrun-steps li { background: var(--surface); border-radius: 12px; padding: 12px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; }
+.dogrun-steps .num { grid-row: span 2; align-self: start; width: 28px; height: 28px; border-radius: 50%; background: var(--g); color: #fff; display: grid; place-items: center; font-family: var(--font-latin); font-weight: 900; }
+.dogrun-steps li b { font-size: 15px; }
+.dogrun-steps li p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.dogrun-steps .src, .dogrun-section .src { font-size: 11.5px; color: var(--ink-3); margin: 12px 0 0; line-height: 1.6; }
+.dogrun-region { margin-bottom: 40px; scroll-margin-top: 120px; }
+.dogrun-region h2 { display: flex; align-items: baseline; gap: 8px; font-size: 21px; margin: 0 0 4px; padding-left: 12px; border-left: 5px solid var(--g); }
+.dogrun-region h2 small { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+.dogrun-region .lead { font-size: 13px; color: var(--ink-2); margin: 0 0 12px; }
+.dogrun-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.dogrun-card { border: 2px solid #9fd3bb; border-radius: 16px; padding: 14px 16px 16px; background: var(--surface); scroll-margin-top: 130px; display: flex; flex-direction: column; }
+.dogrun-card:focus { outline: 3px solid #2f8f68; }
+.dogrun-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dogrun-tag { font-size: 11px; font-weight: 800; color: #fff; background: #2f8f68; border-radius: 6px; padding: 2px 8px; }
+.dogrun-km { font-size: 12.5px; color: #1f6b4f; font-weight: 800; background: #e3f4ec; border-radius: 999px; padding: 2px 10px; }
+.dogrun-card h3 { margin: 8px 0 0; font-size: 19px; }
+.dogrun-addr { margin: 2px 0 10px; font-size: 12px; color: var(--ink-3); }
+.dogrun-zones { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dogrun-zones .zone { display: grid; gap: 0; padding: 6px 10px; border-radius: 10px; background: #f3f6fb; min-width: 84px; }
+.dogrun-zones .zone small { font-size: 10.5px; color: var(--ink-3); font-weight: 700; }
+.dogrun-zones .zone b { font-size: 14px; }
+.dogrun-zones .zone-per { background: #e3f4ec; }
+.dogrun-zones .zone-per b { color: #1f6b4f; }
+.dogrun-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; line-height: 1.55; }
+.dogrun-facts li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; align-items: start; }
+.dogrun-facts i { font-style: normal; text-align: center; }
+.dogrun-facts i.p { font-family: var(--font-latin); font-size: 10px; font-weight: 800; width: 16px; height: 16px; margin: 2px auto 0; border-radius: 3px; background: #2f5bd3; color: #fff; display: grid; place-items: center; }
+.dogrun-note { font-size: 12.5px; background: #fff7e6; border-radius: 8px; padding: 6px 10px; margin: 10px 0 0; }
+.dogrun-approx { font-size: 11.5px; color: var(--ink-3); margin: 6px 0 0; }
+.dogrun-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; font-weight: 700; margin: auto 0 0; padding-top: 12px; }
+.dogrun-links a { color: #1f6b4f; text-decoration: underline; }
+.dogrun-links a.btn-main { text-decoration: none; background: #2f8f68; color: #fff; padding: 7px 14px; border-radius: 999px; }
+.dogrun-section { margin-top: 40px; padding: 20px; border-radius: 18px; background: #eef8f3; border: 1.5px solid #bfe3d1; }
+.dogrun-section h2 { margin: 6px 0 4px; font-size: 20px; }
+.dogrun-section > p { font-size: 13.5px; color: var(--ink-2); margin: 0 0 12px; }
+.dogrun-section .dogrun-map { height: 300px; margin-bottom: 12px; }
+.dogrun-more { display: inline-block; margin-top: 12px; font-weight: 700; color: #1f6b4f; text-decoration: underline; }
+.dogrun-banner { display: flex; align-items: center; gap: 12px; margin: 28px auto 0; max-width: 520px; padding: 14px 16px; border-radius: 14px; background: #eef8f3; border: 1.5px solid #bfe3d1; color: inherit; }
+.dogrun-banner b { display: block; font-size: 16px; }
+.dogrun-banner small { color: var(--ink-2); font-size: 12.5px; }
+.dogrun-banner .paw { font-size: 26px; }
+.dogrun-digest { margin-top: 16px; }
+.dogrun-digest h2 { font-size: 22px; }
+.dogrun-digest .dogrun-map { height: 360px; }
+.dogrun-digest-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.dogrun-digest-region { background: var(--surface); border-radius: 14px; padding: 12px 14px; }
+.dogrun-digest-region h3 { font-size: 14px; margin: 0 0 6px; padding-left: 8px; border-left: 4px solid #2f8f68; }
+.dogrun-digest-region ul { list-style: none; margin: 0; padding: 0; }
+.dogrun-digest-region li + li { border-top: 1px solid #e3ece8; }
+.dogrun-digest-region a { display: grid; padding: 7px 0; color: inherit; }
+.dogrun-digest-region a b { font-size: 15px; }
+.dogrun-digest-region a span { font-size: 12px; color: #1f6b4f; font-weight: 700; }
+.dogrun-digest-region a:hover b { color: #1f6b4f; text-decoration: underline; }
+.dogrun-divider { display: flex; align-items: center; gap: 14px; margin-top: 64px; padding: 16px 18px; border-radius: 16px; background: #2f8f68; color: #fff; scroll-margin-top: 80px; }
+.dogrun-divider .paw { font-size: 30px; line-height: 1; }
+.dogrun-divider h2 { margin: 0; font-size: 24px; color: #fff; }
+.dogrun-divider p { margin: 2px 0 0; font-size: 13px; color: #e3f4ec; }
+.dogrun-reg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 10px; font-size: 12px; color: var(--ink-2); }
+.dogrun-reg b { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: #e3f4ec; color: #1f6b4f; }
+.dogrun-reg.need b { background: #fde8e4; color: #b3361b; }
+.dogrun-digest-region a em { justify-self: start; font-style: normal; font-size: 11px; font-weight: 800; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: #e3f4ec; color: #1f6b4f; }
+.dogrun-digest-region a em.need { background: #fde8e4; color: #b3361b; }
+/* ドッグランの公園別ページ */
+.dogrun-cafes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.dogrun-cafes a { display: grid; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface); color: inherit; }
+.dogrun-cafes b { font-size: 15px; }
+.dogrun-cafes span { font-size: 12.5px; color: var(--ink-2); }
+.dogrun-cafes small { font-size: 12px; color: #1f6b4f; font-weight: 700; }
+.dogrun-near-st { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; margin: 12px 0 0; }
+.dogrun-near-st a { color: #1f6b4f; text-decoration: underline; font-weight: 700; }
+.dogrun-card h3 a { color: inherit; text-decoration: underline; text-decoration-color: #9fd3bb; text-underline-offset: 3px; }
+
+/* ページ冒頭の「まとめ」（結論の一文。AIの要約や検索結果に引用されやすいよう、本文より先に置く） */
+.answer-box { margin: 12px 0 10px; padding: 12px 14px; border-radius: 12px; background: var(--tint); border: 1px solid var(--hair); font-size: 14.5px; line-height: 1.75; color: var(--ink); }
+.answer-box b { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 12px; vertical-align: 1px; }
+.answer-date { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+.place-related { margin-top: 24px; }
+.place-related ul { margin: 0; padding-left: 1.2em; line-height: 1.9; }

@@ -5,6 +5,26 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# 本番ドメインを thirdplace-japan.com に一本化（2026-12-08）
+# 旧ドメイン・www・netlify.app からのアクセスは 301 で新ドメインの同じページへ
+[[redirects]]
+  from = "https://thirdplace.apexforce.co/*"
+  to = "https://thirdplace-japan.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.thirdplace-japan.com/*"
+  to = "https://thirdplace-japan.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://thirdplace-tokyo.netlify.app/*"
+  to = "https://thirdplace-japan.com/:splat"
+  status = 301
+  force = true
+
 # 駅ページと内容が重なる記事は駅ページにまとめる（2026-11-29）
 [[redirects]]
   from = "/articles/shibuya-power-wifi-cafe/*"
@@ -27,5 +47,30 @@
 [[redirects]]
   from = "/articles/shinjuku-power-wifi-cafe"
   to = "/work/shinjuku/"
+  status = 301
+  force = true
+
+# 駅ページと狙う検索語が重なる記事を駅ページにまとめる（2026-12-09）
+[[redirects]]
+  from = "/articles/yokohama-power-wifi-cafe/*"
+  to = "/work/yokohama/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/yokohama-power-wifi-cafe"
+  to = "/work/yokohama/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/ebisu-power-wifi-cafe/*"
+  to = "/work/ebisu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/ebisu-power-wifi-cafe"
+  to = "/work/ebisu/"
   status = 301
   force = true

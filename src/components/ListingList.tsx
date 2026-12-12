@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Listing } from "@/data/listings";
 import { dogMenuText, dogParkingText } from "@/lib/dog";
-import { DogBadge, IndieTag, KeyChips } from "@/components/KeyInfo";
+import { DogWhereBadge } from "./DogWhere";
+import { IndieTag, KeyChips } from "@/components/KeyInfo";
 import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 
 const KIND: Record<Listing["kind"], string> = { cafe: "カフェ", lounge: "ラウンジ", coworking: "コワーキング" };
@@ -17,7 +18,8 @@ export function ListingList({ items, start = 0, mode = "work" }: { items: Listin
   return (
     <ol className="listing-grid">
       {items.map((l, i) => {
-        const showDog = mode === "dog" && l.dog;
+        // 犬のページ、または作業向けでないお店は犬の情報を、それ以外は電源・Wi-Fi・時間制限のチップを出す
+        const dogView = !!l.dog && (mode === "dog" || !l.purposes.includes("work"));
         return (
           <li
             key={l.id}
@@ -25,22 +27,22 @@ export function ListingList({ items, start = 0, mode = "work" }: { items: Listin
             data-wifi={wifiInfo(l).level}
             data-indie={isIndie(l) ? "1" : "0"}
           >
-            <Link href={`/place/${l.id}/`} className="listing-card" id={`listing-${l.id}`}>
+            <Link href={`/place/${l.id}/`} className={`listing-card${l.dog ? ` is-dog dog-${l.dog.where}` : ""}`} id={`listing-${l.id}`}>
               <span className="listing-no" aria-hidden>{start + i + 1}</span>
+              {l.dog && (
+                <span className="dog-where-row">
+                  <DogWhereBadge where={l.dog.where} />
+                  <span className="dog-where-note">{l.dog.whereNote}</span>
+                </span>
+              )}
               <h3>{l.name}</h3>
               <p className="sub"><IndieTag l={l} />{KIND[l.kind]}・{l.access}</p>
-              {showDog ? (
-                <>
-                  <div className="dog-line">
-                    <DogBadge d={l.dog!} />
-                    <span className="dog-note">{l.dog!.whereNote}</span>
-                  </div>
-                  <ul className="facts">
-                    <li><b>犬ごはん</b>{dogMenuText(l.dog!)}</li>
-                    <li><b>駐車場</b>{dogParkingText(l.dog!)}</li>
-                    <li><b>営業</b>{l.hours}</li>
-                  </ul>
-                </>
+              {dogView ? (
+                <ul className="facts">
+                  <li><b>営業</b>{l.hours}</li>
+                  <li><b>犬ごはん</b>{dogMenuText(l.dog!)}</li>
+                  <li><b>駐車場</b>{dogParkingText(l.dog!)}</li>
+                </ul>
               ) : (
                 <>
                   <KeyChips l={l} />

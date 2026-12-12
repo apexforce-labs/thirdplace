@@ -35,6 +35,8 @@ export function SiteFooter() {
           <Link href="/submit/">情報の追加・修正</Link>
           <Link href="/articles/">読みもの</Link>
           <Link href="/privacy/">プライバシーポリシー</Link>
+          <Link href="/operator/">運営者情報</Link>
+          <Link href="/disclaimer/">免責事項</Link>
           <Link href="/contact/">お問い合わせ</Link>
         </div>
         <p>地図データ © OpenStreetMap contributors。人物イラスト：Open Peeps by Pablo Stanley（CC0）。店舗情報は各店の公式情報をもとに運営が確認しています。営業時間などは変わることがあるので、お出かけ前に公式情報をご確認ください。</p>
