@@ -6,6 +6,8 @@ import { stationBySlug } from "@/data/stations";
 import { SITE_URL } from "@/lib/site";
 import { PlacePhotos } from "@/components/PlacePhotos";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
+import { WalkRouteMap } from "@/components/WalkRouteMap";
+import { googleWalkUrl, walkRouteFor } from "@/lib/walkRoutes";
 import { ScoreRadar } from "@/components/ScoreRadar";
 import { IndieTag, KeyTiles } from "@/components/KeyInfo";
 import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
@@ -37,6 +39,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
   const st = stationBySlug(l.station)!;
   const purpose = l.purposes[0] ?? "work";
   const isWork = l.purposes.includes("work");
+  const route = walkRouteFor(l.id);
   const answer = placeAnswer(l);
   const inArticles = articlesWith(l.id);
   const sameStation = listings.filter((x) => x.station === l.station && x.id !== l.id && x.purposes.includes(purpose)).slice(0, 6);
@@ -127,7 +130,16 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           </section>
         </div>
         <aside>
-          <GoogleMapEmbed name={l.name} address={l.address} />
+          {route ? (
+            <WalkRouteMap
+              station={{ name: st.name, lat: st.lat, lng: st.lng }}
+              shop={{ name: l.name, lat: l.lat, lng: l.lng }}
+              route={route}
+              googleUrl={googleWalkUrl(l, { lat: route.coords[0][1], lng: route.coords[0][0] })}
+            />
+          ) : (
+            <GoogleMapEmbed name={l.name} address={l.address} />
+          )}
           <div className="side-card panel">
             <b>行ってみた方へ</b>
             <span>{isWork ? "電源の場所やWi-Fiの速さ、混み具合を教えてください。確認してページに反映します。" : "犬連れのルールが変わっていたら教えてください。公式サイトで確かめて直します。"}</span>

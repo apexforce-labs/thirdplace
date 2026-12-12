@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { animate, cssColor, cumulative, drawDuration, sliceLine } from "@/lib/routeAnim";
 
-type Point = { id: string; name: string; lat: number; lng: number; n: number };
+type Point = { id: string; name: string; lat: number; lng: number; n: number; route?: { m: number; coords: [number, number][] } | null };
 type Props = { center: { lat: number; lng: number; label: string }; points: Point[]; zoom?: number };
 
 // 無料・APIキー不要のOpenStreetMapベクタータイル
@@ -12,16 +13,50 @@ const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 export function ListingMap({ center, points, zoom = 15 }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const [tip, setTip] = useState<{ id: string; n: number; name: string; min: number } | null>(null);
 
   useEffect(() => {
     let map: import("maplibre-gl").Map | undefined;
     let cancelled = false;
     let loaded = false;
+    let stopAnim = () => {};
     const timer = window.setTimeout(() => { if (!loaded) setFailed(true); }, 7000);
     (async () => {
       try {
         const maplibregl = (await import("maplibre-gl")).default;
         if (cancelled || !box.current) return;
+        const withRoute = points.filter((p) => p.route && p.route.coords.length > 1);
+        type GJ = import("maplibre-gl").GeoJSONSource;
+        const fc = (lines: [number, number][][]) => ({
+          type: "FeatureCollection" as const,
+          features: lines.map((c) => ({ type: "Feature" as const, properties: {}, geometry: { type: "LineString" as const, coordinates: c } })),
+        });
+        // 地図が開いたら、駅から各店への道を少しずつずらして描く（うすい線）
+        const addRoutes = (m: import("maplibre-gl").Map, el: HTMLElement) => {
+          if (withRoute.length === 0) return;
+          const color = cssColor(el, "--pink", "#2f5fae");
+          m.addSource("routes-all", { type: "geojson", data: fc([]) });
+          m.addSource("route-one", { type: "geojson", data: fc([]) });
+          m.addLayer({ id: "routes-all", type: "line", source: "routes-all", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": color, "line-opacity": 0.35, "line-width": 3, "line-dasharray": [0.5, 1.8] } });
+          m.addLayer({ id: "route-one-casing", type: "line", source: "route-one", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 8 } });
+          m.addLayer({ id: "route-one", type: "line", source: "route-one", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": color, "line-width": 4.5 } });
+          const cums = withRoute.map((p) => cumulative(p.route!.coords));
+          const stagger = 0.5 / Math.max(1, withRoute.length);
+          stopAnim = animate(2200, (t) => {
+            const src = m.getSource("routes-all") as GJ | undefined;
+            src?.setData(fc(withRoute.map((p, i) => sliceLine(p.route!.coords, cums[i], Math.min(1, Math.max(0, (t - i * stagger) / 0.5))))));
+          });
+        };
+        // ピンを押した店までの道を濃い線で描き直す
+        const showRoute = (p: Point) => {
+          if (!map || !p.route || !map.getSource("route-one")) return;
+          const coords = p.route.coords;
+          const cum = cumulative(coords);
+          const src = map.getSource("route-one") as GJ;
+          stopAnim();
+          setTip({ id: p.id, n: p.n, name: p.name, min: Math.max(1, Math.ceil(p.route.m / 80)) });
+          stopAnim = animate(drawDuration(p.route.m) * 0.7, (t) => src.setData(fc([sliceLine(coords, cum, t)])));
+        };
         map = new maplibregl.Map({
           container: box.current,
           style: STYLE_URL,
@@ -31,7 +66,10 @@ export function ListingMap({ center, points, zoom = 15 }: Props) {
         });
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
         map.on("error", () => { if (!loaded) setFailed(true); });
-        map.on("load", () => { loaded = true; });
+        map.on("load", () => {
+          loaded = true;
+          if (map && box.current) addRoutes(map, box.current);
+        });
 
         const st = document.createElement("div");
         st.className = "pin station";
@@ -46,9 +84,10 @@ export function ListingMap({ center, points, zoom = 15 }: Props) {
           el.textContent = String(p.n);
           el.setAttribute("aria-label", `${p.n}. ${p.name}`);
           el.addEventListener("click", () => {
-            const card = document.getElementById(`listing-${p.id}`);
-            card?.scrollIntoView({ behavior: "smooth", block: "center" });
-            card?.focus({ preventScroll: true });
+            // スマホ（地図が一覧の上にある幅）では、まず地図の上で道を描き、カードへは「お店を見る」で移る
+            if (p.route && !window.matchMedia("(min-width: 960px)").matches) { showRoute(p); return; }
+            showRoute(p);
+            goCard(p.id);
           });
           new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(map!);
           bounds.extend([p.lng, p.lat]);
@@ -60,13 +99,31 @@ export function ListingMap({ center, points, zoom = 15 }: Props) {
     })();
     return () => {
       cancelled = true;
+      setTip(null);
+      stopAnim();
       window.clearTimeout(timer);
       map?.remove();
     };
   }, [center.lat, center.lng, center.label, points, zoom]);
 
   if (failed) return <RingMap center={center} points={points} />;
-  return <div ref={box} className="map listing-map" aria-label={`${center.label}駅周辺の地図`} />;
+  return (
+    <div ref={box} className="map listing-map" aria-label={`${center.label}駅周辺の地図`}>
+      {tip && (
+        <p className="route-tip" role="status">
+          <span className="n">{tip.n}</span>
+          <span className="t"><em>{tip.name}</em><small>駅から徒歩約{tip.min}分</small></span>
+          <button type="button" onClick={() => goCard(tip.id)}>お店を見る</button>
+        </p>
+      )}
+    </div>
+  );
+}
+
+function goCard(id: string) {
+  const card = document.getElementById(`listing-${id}`);
+  card?.scrollIntoView({ behavior: "smooth", block: "center" });
+  card?.focus({ preventScroll: true });
 }
 
 /* ---------- 予備の地図：駅を中心に徒歩圏の同心円を描く（地図タイルを読み込めないとき） ---------- */

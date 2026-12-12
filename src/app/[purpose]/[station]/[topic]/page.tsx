@@ -6,6 +6,7 @@ import { stationBySlug } from "@/data/stations";
 import { readyTopics, topicBySlug, topicItems, topicsForStation } from "@/data/workTopics";
 import { ListingList } from "@/components/ListingList";
 import { ListingMap } from "@/components/ListingMap";
+import { walkRouteFor } from "@/lib/walkRoutes";
 import { WorkStats, WorkTable } from "@/components/WorkStationGuide";
 import { workDescription } from "@/lib/workSeo";
 import { SITE_URL } from "@/lib/site";
@@ -68,7 +69,7 @@ export default async function TopicPage({ params }: { params: Params }) {
       </header>
       <WorkTable items={items} caption={`${t.h1(st.name)}の早見表`} />
       <div className="station-layout" style={{ marginTop: 24 }}>
-        <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1 }))} />
+        <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1, route: walkRouteFor(l.id) }))} />
         <div className="listing-groups"><ListingList items={items} /></div>
       </div>
       <nav className="other-stations" aria-label="ほかの絞り込み" style={{ marginTop: 24 }}>
