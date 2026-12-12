@@ -107,6 +107,9 @@ export default async function Page({ params }: { params: Params }) {
           <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`}</h1>
         </div>
         <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
+        {related.length > 0 && (
+          <p className="station-reads"><span>この駅の読みもの</span>{related.map((a) => <Link key={a.slug} href={`/articles/${a.slug}/`}>{a.title.split("｜")[0]}</Link>)}</p>
+        )}
         <p className="blurb">{st.blurb}</p>
         <p className="muted">
           {p.slug === "dog"

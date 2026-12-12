@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { articleBySlug, articles } from "@/data/articles";
 import { listingById } from "@/data/listings";
 import { ListingList } from "@/components/ListingList";
-import { ArticleBox, StationGlance } from "@/components/ArticleParts";
+import { ArticleBox, ArticlePicks, StationGlance } from "@/components/ArticleParts";
 import { PurposeArt } from "@/components/PurposeArt";
 import { stationBySlug } from "@/data/stations";
-import { buildFaq } from "@/lib/articleFaq";
+import { buildFaq, chainName } from "@/lib/articleFaq";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -67,6 +67,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <h1>{a.title}</h1>
         <p className="lead">{a.lead}</p>
         <p className="meta num"><span>{a.publishedAt.replaceAll("-", ".")}</span><span>{a.readMin}分で読めます</span></p>
+        {a.picks && (
+          <ArticlePicks
+            title={a.conclusion ?? `目的別に選ぶなら、この${a.picks.length}店`}
+            picks={a.picks.flatMap((p) => { const l = listingById(p.id); return l ? [{ ...p, l, station: stationBySlug(l.station)?.name ?? "" }] : []; })}
+          />
+        )}
         <StationGlance purpose={purpose === "dog" ? "dog" : "work"} groups={[...new Set(shops.map((l) => l.station))].map((slug) => {
           const st = stationBySlug(slug);
           return { slug, name: st?.name ?? slug, color: st?.lineColor ?? "var(--ink)", items: shops.filter((l) => l.station === slug) };
@@ -97,6 +103,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
+        {chainName(a) && shops.length > 1 && (
+          <section className="art-hours" aria-label={`${chainName(a)}の店舗ごとの営業時間`}>
+            <h2>{chainName(a)}の営業時間（店舗ごと）</h2>
+            <div className="art-hours-scroll">
+              <table>
+                <thead><tr><th>お店</th><th>駅</th><th>営業時間</th></tr></thead>
+                <tbody>
+                  {shops.map((l) => (
+                    <tr key={l.id}><td><Link href={`/place/${l.id}/`}>{l.name}</Link></td><td>{stationBySlug(l.station)?.name}</td><td>{l.hours}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="section-note">各店の公式の店舗ページで確かめた営業時間です。祝日や施設の休館日で変わることがあります。</p>
+          </section>
+        )}
         {faq.length > 0 && (
           <section className="art-faq" aria-label="よくある質問">
             <h2>よくある質問</h2>
