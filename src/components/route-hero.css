@@ -1,0 +1,50 @@
+/* トップのヒーロー（B案：駅から歩くルート動画） */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rh { background: var(--lav); overflow: hidden; margin: 0 0 8px; }
+.rh-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 30px; align-items: end; padding-top: 38px; }
+.rh-eyebrow { font-weight: 800; font-size: 13px; color: var(--p-work); margin: 0; }
+.rh h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.25; margin: 8px 0 12px; }
+.rh h1 em { font-style: normal; color: var(--p-work); }
+.rh-lead { color: var(--ink-2); margin: 0 0 18px; font-size: 15px; }
+.rh-search { position: relative; display: flex; flex-wrap: wrap; background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 4px 4px 0 var(--ink); max-width: 520px; }
+.rh-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 500 16px var(--font-body); padding: 14px 16px; outline: 0; }
+.rh-search input:focus-visible { box-shadow: inset 0 0 0 3px var(--yellow); }
+.rh-search button { border: 0; background: var(--p-work); color: var(--bg); font: 800 15px var(--font-body); padding: 0 22px; cursor: pointer; min-height: 50px; }
+.rh-err { flex-basis: 100%; margin: 0; padding: 8px 16px; font-size: 13px; border-top: 1.5px solid var(--hair); }
+.rh-err a { color: var(--p-work); font-weight: 700; }
+.rh-quick { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 22px; }
+.rh-quick a { font-size: 13px; font-weight: 700; background: var(--surface); border-radius: 999px; padding: 5px 13px; border: 1.5px solid var(--edge); color: var(--ink); }
+.rh-quick a.dog { color: #b8582a; }
+.rh-now { max-width: 520px; margin-bottom: 36px; }
+.rh-now-lbl { font-size: 12px; font-weight: 800; color: var(--ink-3); margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.rh-bar { flex: 1; height: 4px; background: var(--edge); border-radius: 2px; overflow: hidden; }
+.rh-bar i { display: block; height: 100%; width: 100%; background: var(--p-work); transform-origin: left; animation: rh-prog 9.4s linear infinite; }
+@keyframes rh-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rh-card { display: grid; gap: 8px; background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; padding: 14px 16px; box-shadow: 4px 4px 0 var(--ink); color: var(--ink); }
+.rh-card-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.rh-st { display: inline-flex; align-items: center; gap: 6px; }
+.rh-st::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--line); border: 1.5px solid var(--ink); }
+.rh-card b { font-size: 16px; line-height: 1.4; }
+.rh-spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.rh-spec span { background: var(--tint, #f6f7fb); border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 11px; color: var(--ink-3); font-weight: 700; line-height: 1.3; }
+.rh-spec strong { display: block; font-size: 14px; color: var(--ink); }
+.rh-spec .ok strong { color: var(--p-work); }
+.rh-stage { position: relative; justify-self: center; width: 300px; height: 520px; }
+.rh-phone { position: absolute; inset: 0 0 auto 0; height: 560px; border: 10px solid #16204a; border-bottom: 0; border-radius: 42px 42px 0 0; overflow: hidden; background: #dfe3ea; }
+.rh-phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rh-float { position: absolute; z-index: 2; background: #fff; color: #16204a; border: 2px solid #16204a; border-radius: 14px; padding: 8px 12px; font-weight: 800; font-size: 13px; line-height: 1.4; box-shadow: 3px 3px 0 #16204a; animation: rh-bob 4s ease-in-out infinite; }
+.rh-float small { display: block; font-size: 10.5px; color: #6b7390; font-weight: 700; }
+.rh-float.f1 { left: -84px; top: 90px; }
+.rh-float.f2 { right: -70px; top: 210px; animation-delay: -1.3s; background: var(--yellow); }
+.rh-float.f3 { left: -60px; top: 330px; animation-delay: -2.6s; }
+@keyframes rh-bob { 50% { transform: translateY(-8px); } }
+@media (max-width: 860px) {
+  .rh-in { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: 26px; }
+  .rh-now { margin-bottom: 18px; }
+  .rh-stage { width: 230px; height: 380px; margin-left: -20px; }
+  .rh-phone { height: 420px; border-width: 8px; border-radius: 34px 34px 0 0; }
+  .rh-float.f1 { left: -56px; top: 50px; }
+  .rh-float.f2 { right: -60px; top: 150px; }
+  .rh-float.f3 { left: -64px; top: 270px; }
+}
+@media (prefers-reduced-motion: reduce) { .rh-bar i, .rh-float { animation: none; } }

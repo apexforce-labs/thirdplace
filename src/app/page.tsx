@@ -3,7 +3,7 @@ import Link from "next/link";
 import { listings } from "@/data/listings";
 import { articles } from "@/data/articles";
 import { ArticleCards } from "@/components/ArticleCards";
-import { CupMark } from "@/components/Illustrations";
+import { RouteHero } from "@/components/RouteHero";
 import { SceneIcon, ShopCard } from "@/components/SceneParts";
 import { GROUPS, readyScenes, sceneShops, spread } from "@/lib/scenes";
 
@@ -14,17 +14,14 @@ export default function Home() {
   const dogCount = listings.filter((l) => l.purposes.includes("dog") && l.dog).length;
   const groups = GROUPS.map((g) => ({ ...g, items: scenes.filter((s) => s.group === g.key) })).filter((g) => g.items.length);
   return (
+    <>
+    <RouteHero workCount={workCount} dogCount={dogCount} />
     <div className="wrap">
-      <section className="scene-hero">
-        <p className="hero2-eyebrow"><CupMark size={26} /> 東京の作業カフェと、犬と入れるお店の案内</p>
-        <h1>きょうは、<br />どこで<em>過ごそう</em>。</h1>
-        <p>やりたいことから選べます。作業できるカフェ{workCount}店と、犬と入れるお店{dogCount}店を、各店の公式情報で確かめて載せています。</p>
-        <nav className="scene-tabs" aria-label="目的からさがす">
-          {groups.map((g) => (
-            <a key={g.key} href={`#g-${g.key}`} className={g.key === "dog" ? "dog" : ""}><SceneIcon icon={g.icon} />{g.label}</a>
-          ))}
-        </nav>
-      </section>
+      <nav className="scene-tabs" aria-label="目的からさがす">
+        {groups.map((g) => (
+          <a key={g.key} href={`#g-${g.key}`} className={g.key === "dog" ? "dog" : ""}><SceneIcon icon={g.icon} />{g.label}</a>
+        ))}
+      </nav>
 
       {groups.map((g) => (
         <section key={g.key} id={`g-${g.key}`} className="scene-group">
@@ -76,5 +73,6 @@ export default function Home() {
         <ArticleCards items={[...articles].filter((a) => a.purpose === "dog").sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3)} />
       </section>
     </div>
+    </>
   );
 }
