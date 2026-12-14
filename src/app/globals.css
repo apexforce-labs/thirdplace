@@ -1149,3 +1149,16 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .art-about { margin-top: 32px !important; font-size: 13px !important; line-height: 1.8 !important; color: var(--ink-3); }
 .art-links { border: 0; padding: 0; background: none; margin-top: 30px; }
 .art-links h2 { font-size: 15px !important; border: 0 !important; padding: 0 !important; }
+
+/* 犬の記事の一覧：列に分けず、1店1行（店名を広く、あるものだけタグで） */
+.al { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--edge); }
+.al-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 13px 4px; border-bottom: 1px solid var(--hair); }
+.al-row.at-more { display: none; }
+.al-main { min-width: 0; }
+.al-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.al-tags:empty { display: none; }
+.al-tag { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--c-work-soft, #dff3ea); color: var(--c-work, #3ea57c); }
+.al-hours { font-size: 13px; font-weight: 700; white-space: nowrap; text-align: right; }
+.al-hours small { display: block; font-size: 10px; color: var(--ink-3); font-weight: 500; font-family: var(--font-body); }
+.at-pick.al-row { background: color-mix(in srgb, var(--yellow, #ffc93c) 9%, transparent); }
+.at-hours { font-weight: 700; }

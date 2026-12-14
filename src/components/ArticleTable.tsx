@@ -43,6 +43,9 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
   const [st, setSt] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const hasSeats = all.some((r) => r.seats !== undefined);
+  // 犬の記事で全店が同じ（全店テラスのみなど）なら、行ごとには出さず表の上に一度だけ書く
+  const wheres = new Set(all.map((r) => r.dog?.where));
+  const sameWhere = mode === "dog" && wheres.size === 1 ? all[0]?.dog?.where : undefined;
   // 「あと◯店」で畳む行を先に決める（すべて表示のときだけ、上からSHOW店まで出す）
   let count = 0;
   const visible = groups.map((g) => g.rows.filter((r) => !st || r.station === st).map((r) => {
@@ -71,13 +74,33 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
         return (
           <div key={gi} className={`at-group${allOver ? " at-more" : ""}`}>
             {g.h && groups.length > 1 && <h2 className="at-h">{g.h}</h2>}
+            {mode === "dog" ? (
+              <ul className="al">
+                {rows.map(({ r, over }) => {
+                  const first = !seen.has(r.id);
+                  seen.add(r.id);
+                  return (
+                    <li key={r.id} id={first ? `listing-${r.id}` : undefined} className={`al-row${r.pick ? " at-pick" : ""}${over ? " at-more" : ""}`}>
+                      <div className="al-main">
+                        {r.pick && <span className="at-label">{r.pick.label}</span>}
+                        <a href={`/place/${r.id}/`} className="at-name">{r.name}</a>
+                        <span className="at-sub">{r.access}</span>
+                        <span className="al-tags">
+                          {r.dog && !sameWhere && <span className={`at-dog at-dog-${r.dog.where}`}>{DOG_SHORT[r.dog.where]}</span>}
+                          {r.dog?.menu && <span className="al-tag">犬ごはん</span>}
+                          {r.dog?.parking && <span className="al-tag">駐車場</span>}
+                        </span>
+                        {r.pick && <span className="at-why">{r.pick.why}</span>}
+                      </div>
+                      <span className="al-hours num">{r.hours ?? "—"}{r.hoursMore && <small>曜日で変わる</small>}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
             <table>
               <thead>
-                {mode === "dog" ? (
-                  <tr><th scope="col">お店</th><th scope="col">犬</th><th scope="col">ごはん</th><th scope="col">駐車場</th><th scope="col">営業</th></tr>
-                ) : (
-                  <tr><th scope="col">お店</th><th scope="col">電源</th><th scope="col">Wi-Fi</th>{hasSeats && <th scope="col">席</th>}<th scope="col">営業</th></tr>
-                )}
+                <tr><th scope="col">お店</th><th scope="col">電源</th><th scope="col">Wi-Fi</th>{hasSeats && <th scope="col">席</th>}<th scope="col">営業</th></tr>
               </thead>
               <tbody>
                 {rows.map(({ r, over }) => {
@@ -88,28 +111,19 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
                       <th scope="row">
                         {r.pick && <span className="at-label">{r.pick.label}</span>}
                         <a href={`/place/${r.id}/`} className="at-name">{r.name}</a>
-                        <span className="at-sub">{stations.length > 1 ? `${r.stationName}駅・` : ""}{r.access}</span>
+                        <span className="at-sub">{r.access}</span>
                         {r.pick && <span className="at-why">{r.pick.why}</span>}
                       </th>
-                      {mode === "dog" && r.dog ? (
-                        <>
-                          <td><span className={`at-dog at-dog-${r.dog.where}`}>{DOG_SHORT[r.dog.where]}</span></td>
-                          <td><Dot level={r.dog.menu ? "yes" : "unknown"} /></td>
-                          <td><Dot level={r.dog.parking ? "yes" : "unknown"} /></td>
-                        </>
-                      ) : (
-                        <>
-                          <td><Dot level={r.power} /></td>
-                          <td><Dot level={r.wifi} /></td>
-                          {hasSeats && <td className="num">{r.seats ?? <span className="at-unk">—</span>}</td>}
-                        </>
-                      )}
+                      <td><Dot level={r.power} /></td>
+                      <td><Dot level={r.wifi} /></td>
+                      {hasSeats && <td className="num">{r.seats ?? <span className="at-unk">—</span>}</td>}
                       <td className="at-hours num">{r.hours ?? "—"}{r.hoursMore && <small>ほか</small>}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
+            )}
           </div>
         );
       })}
@@ -118,7 +132,7 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
       )}
       <p className="at-legend">
         {mode === "dog"
-          ? "●＝お店の公式サイトや予約サイトの店舗情報に記載あり　—＝記載なし"
+          ? `${sameWhere ? `${total}店とも${sameWhere === "inside" ? "犬と店内OK" : sameWhere === "terrace" ? "犬はテラス席のみ" : "犬連れは事前に確認"}。` : ""}犬ごはん・駐車場は、お店の公式サイトや予約サイトに書かれている店だけに表示`
           : "●＝公式ページに記載あり　—＝記載なし（店で確認）"}
         。営業時間は代表的な時間帯で、曜日で変わる店は「ほか」。店名を押すと詳しい情報へ。
       </p>

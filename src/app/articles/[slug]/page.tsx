@@ -40,7 +40,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       name: chain && l.name.startsWith(chain) ? l.name.slice(l.name.indexOf(" ") + 1) || l.name : l.name,
       station: l.station,
       stationName: stationBySlug(l.station)?.name ?? "",
-      access: l.access.split(/[、。]/)[0],
+      access: shortAccess(l.access),
       hours: h?.replace(/ ほか$/, ""),
       hoursMore: !!h?.endsWith(" ほか"),
       seats: seatsOf(l),
@@ -59,7 +59,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops);
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
-  const body = (foot ? a.body.slice(0, -1) : a.body).filter((b) => !b.listings);
+  // 店の一覧は表にまとめるので、本文の店リストと「駅ごとの店」の箇条書き（表の駅チップと同じ内容）は出さない
+  const body = (foot ? a.body.slice(0, -1) : a.body).filter((b) => !b.listings && !(b.points && b.h && /^(駅ごとの\d*店|エリアで探す)$/.test(b.h)));
   const url = `${SITE_URL}/articles/${a.slug}/`;
   const ld = [
     {
@@ -167,6 +168,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   );
 }
 
+/** 「東京メトロ東西線 神楽坂駅から徒歩3分」→「神楽坂駅 徒歩3分」。読み取れなければ最初の区切りまで */
+function shortAccess(access: string) {
+  const m = access.match(/([^\s、・／]+駅)[^、／]*?(徒歩約?[\d〜~]+分|すぐ|直結)/);
+  return m ? `${m[1]} ${m[2]}` : access.split(/[、。／]/)[0];
+}
+
 /** 答えの一文を店舗データから数えて作る（公式に書かれている数だけ） */
 function autoAnswer(dog: boolean, shops: Listing[]) {
   const n = shops.length;
@@ -175,7 +182,12 @@ function autoAnswer(dog: boolean, shops: Listing[]) {
     const inside = shops.filter((l) => l.dog?.where === "inside").length;
     const terrace = shops.filter((l) => l.dog?.where === "terrace").length;
     const menu = shops.filter((l) => l.dog?.menu).length;
-    return `${n}店のうち、犬と店内に入れるのは${inside}店${terrace ? `（テラス席のみ${terrace}店）` : ""}。${menu ? `犬ごはんがあるのは${menu}店。` : ""}`;
+    const parking = shops.filter((l) => l.dog?.parking === "own").length;
+    const where = inside === n ? `${n}店すべて犬と店内に入れる。`
+      : terrace === n ? `${n}店すべてテラス席で犬と過ごせる。`
+      : `${n}店のうち、犬と店内に入れるのは${inside}店${terrace ? `、テラス席のみは${terrace}店` : ""}。`;
+    const extra = [menu ? `犬ごはんあり${menu}店` : "", parking ? `お店の駐車場あり${parking}店` : ""].filter(Boolean).join("、");
+    return where + (extra ? `${extra}。` : "");
   }
   const power = shops.filter((l) => powerInfo(l).level === "yes" || powerInfo(l).level === "some").length;
   const wifi = shops.filter((l) => wifiInfo(l).level === "yes").length;
