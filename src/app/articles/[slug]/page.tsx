@@ -7,6 +7,7 @@ import type { Listing } from "@/data/listings";
 import { ArticleBox, seatsOf, shortHours } from "@/components/ArticleParts";
 import { ArticleTable, type TableGroup, type TableRow } from "@/components/ArticleTable";
 import { powerInfo, wifiInfo } from "@/lib/keyinfo";
+import { dogParkingText } from "@/lib/dog";
 import { stationBySlug } from "@/data/stations";
 import { buildFaq, chainName } from "@/lib/articleFaq";
 import { SITE_URL } from "@/lib/site";
@@ -28,6 +29,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const purpose = a.purpose ?? "work";
   const shopIds = [...new Set(a.body.flatMap((b) => b.listings ?? []))];
   const shops = shopIds.map((id) => listingById(id)).filter((l) => l !== undefined);
+  // よくある質問は質問だけを見せて、答えは開くと出る（検索語を含む質問は全部残す）
   const faq = buildFaq(a, shops);
   const chain = chainName(a);
   const pickOf = new Map((a.picks ?? []).map((p) => [p.id, p]));
@@ -40,13 +42,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       name: chain && l.name.startsWith(chain) ? l.name.slice(l.name.indexOf(" ") + 1) || l.name : l.name,
       station: l.station,
       stationName: stationBySlug(l.station)?.name ?? "",
-      access: l.access.split(/[、。]/)[0],
+      access: shortAccess(l.access),
       hours: h?.replace(/ ほか$/, ""),
       hoursMore: !!h?.endsWith(" ほか"),
       seats: seatsOf(l),
       power: powerInfo(l).level,
       wifi: wifiInfo(l).level,
-      dog: l.dog ? { where: l.dog.where, menu: !!l.dog.menu, parking: l.dog.parking === "own" } : undefined,
+      dog: l.dog ? { where: l.dog.where, menu: !!l.dog.menu, parking: l.dog.parking === "own", whereNote: l.dog.whereNote, parkingText: dogParkingText(l.dog) } : undefined,
+      lat: l.lat,
+      lng: l.lng,
+      note: l.note,
+      closed: l.facts.find((f) => f.label === "定休日")?.value,
+      hoursFull: l.hours,
       pick: pk ? { label: pk.label, why: pk.why } : undefined,
       photo: !!l.photos?.length,
     };
@@ -59,7 +66,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops);
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
-  const body = (foot ? a.body.slice(0, -1) : a.body).filter((b) => !b.listings);
+  // 店の一覧は表にまとめるので、本文の店リストと「駅ごとの店」の箇条書き（表の駅チップと同じ内容）は出さない
+  const body = (foot ? a.body.slice(0, -1) : a.body).filter((b) => !b.listings && !(b.points && b.h && /^(駅ごとの\d*店|エリアで探す)$/.test(b.h)));
   const url = `${SITE_URL}/articles/${a.slug}/`;
   const ld = [
     {
@@ -95,6 +103,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </nav>
         <h1>{a.title}</h1>
         {answer && <p className="art-answer">{answer}</p>}
+        {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{(a.updatedAt ?? a.publishedAt).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} />}
         {a.voices && a.voices.length > 0 && (
@@ -121,6 +130,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             );
           }
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
+          // 店の一覧がある記事では、見出しだけを見せて中身は開くと出る（検索語を含む見出しと本文は残す）
+          if (groups.length > 0) {
+            return (
+              <details key={i} className="art-fold">
+                <summary><h2>{b.h}</h2></summary>
+                {b.points && <ul>{b.points.map((t, j) => <li key={j}>{t}</li>)}</ul>}
+                {b.p && <p>{b.p}</p>}
+              </details>
+            );
+          }
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
         {faq.length > 0 && (
@@ -134,7 +153,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </section>
         )}
-        {groups.length > 0 && <p className="art-about">{a.lead}</p>}
         {foot && <p className="art-foot">{foot.p}</p>}
         {a.slug.endsWith("-wifi-power") && a.slug !== "chain-cafe-wifi-power" && !a.body.some((b) => b.links?.some((l) => l.href === "/articles/chain-cafe-wifi-power/")) && (
           <section className="art-links">
@@ -167,6 +185,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   );
 }
 
+/** 「東京メトロ東西線 神楽坂駅から徒歩3分」→「神楽坂駅 徒歩3分」。読み取れなければ最初の区切りまで */
+function shortAccess(access: string) {
+  const m = access.match(/([^\s、・／]+駅)[^、／]*?(徒歩約?[\d〜~]+分|すぐ|直結)/);
+  return m ? `${m[1]} ${m[2]}` : access.split(/[、。／]/)[0];
+}
+
 /** 答えの一文を店舗データから数えて作る（公式に書かれている数だけ） */
 function autoAnswer(dog: boolean, shops: Listing[]) {
   const n = shops.length;
@@ -175,7 +199,12 @@ function autoAnswer(dog: boolean, shops: Listing[]) {
     const inside = shops.filter((l) => l.dog?.where === "inside").length;
     const terrace = shops.filter((l) => l.dog?.where === "terrace").length;
     const menu = shops.filter((l) => l.dog?.menu).length;
-    return `${n}店のうち、犬と店内に入れるのは${inside}店${terrace ? `（テラス席のみ${terrace}店）` : ""}。${menu ? `犬ごはんがあるのは${menu}店。` : ""}`;
+    const parking = shops.filter((l) => l.dog?.parking === "own").length;
+    const where = inside === n ? `${n}店すべて犬と店内に入れる。`
+      : terrace === n ? `${n}店すべてテラス席で犬と過ごせる。`
+      : `${n}店のうち、犬と店内に入れるのは${inside}店${terrace ? `、テラス席のみは${terrace}店` : ""}。`;
+    const extra = [menu ? `犬ごはんあり${menu}店` : "", parking ? `お店の駐車場あり${parking}店` : ""].filter(Boolean).join("、");
+    return where + (extra ? `${extra}。` : "");
   }
   const power = shops.filter((l) => powerInfo(l).level === "yes" || powerInfo(l).level === "some").length;
   const wifi = shops.filter((l) => wifiInfo(l).level === "yes").length;
