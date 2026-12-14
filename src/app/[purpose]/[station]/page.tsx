@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // 検索結果で「件数」と「いつ確かめたか」が見えるように、確認した年月を title の末尾に入れる（海外ガイドの Updated 表記にならう）
   const ym = checkedMonth(latestChecked(listingsByStation(st.slug, p.slug as PurposeSlug)));
   return {
-    title: `${st.name}駅の作業・電源カフェ${n > 0 ? `${n}選` : ""}｜Wi-Fiあり・勉強にも${ym ? `【${ym}確認】` : ""}`,
+    title: `${st.name}駅の作業・電源カフェ${n > 0 ? `${n}選` : ""}｜Wi-Fi・営業時間を比較${ym ? `【${ym}確認】` : ""}`,
     description: workDescription(st.name, listingsByStation(st.slug, p.slug as PurposeSlug)),
     alternates: { canonical: `/${p.slug}/${st.slug}/` },
   };
