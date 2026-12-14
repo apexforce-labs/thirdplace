@@ -1075,3 +1075,77 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .pick-name::after { content: " →"; color: var(--ink-3); font-weight: 700; }
 .pick-why { font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
 .pick-tags { padding-left: 0; margin-top: 2px; }
+
+/* ===== 記事：ひと目表＋ひとこと（2026-12） =====
+   答え1行 → 駅で絞れる表 → 行った人のひとこと。箱で囲むのをやめ、線と余白で区切る */
+.article h1 { font-size: clamp(24px, 3.6vw, 34px); }
+.art-answer { margin-top: 14px !important; font-size: 16.5px !important; line-height: 1.8 !important; font-weight: 700; }
+.art-answer { background: linear-gradient(transparent 62%, #ffe39a 62%); display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.art-date { margin-top: 12px !important; font-size: 12px !important; line-height: 1.5 !important; color: var(--ink-3); font-weight: 500; display: flex; gap: 12px; }
+.art-date span { font-family: var(--font-body); font-weight: 500; }
+
+.at { margin-top: 18px; }
+.at-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; scrollbar-width: none; }
+.at-chips::-webkit-scrollbar { display: none; }
+.at-chip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); font: 700 13px/1.2 var(--font-body); cursor: pointer; }
+.at-chip .num { font-size: 12px; color: var(--ink-3); margin-left: 2px; }
+.at-chip.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.at-chip.on .num { color: inherit; opacity: .75; }
+.at-group + .at-group { margin-top: 18px; }
+.article .at-h { margin: 20px 0 4px; padding: 0; border: 0; font-size: 14px; font-family: var(--font-body); font-weight: 800; color: var(--ink-2); }
+.at table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.at thead th { font-size: 11px; color: var(--ink-3); font-weight: 700; text-align: center; padding: 8px 4px; border-bottom: 1px solid var(--edge); white-space: nowrap; }
+.at thead th:first-child { text-align: left; }
+.at tbody th, .at tbody td { padding: 11px 4px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.at tbody td { text-align: center; white-space: nowrap; }
+.at tbody th { text-align: left; font-weight: 400; width: 100%; }
+.at-name { display: block; font-weight: 800; font-size: 14.5px; line-height: 1.4; color: var(--ink); }
+.at-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.at-sub { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+.at-why { display: block; margin-top: 5px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.at-label { display: inline-block; margin-bottom: 4px; font-size: 10.5px; font-weight: 800; line-height: 1.5; background: var(--yellow, #ffc93c); color: #16204a; border-radius: 4px; padding: 0 6px; }
+.at-pick th, .at-pick td { background: color-mix(in srgb, var(--yellow, #ffc93c) 9%, transparent); }
+.at-more { display: none; }
+.at-dot { font-size: 13px; font-weight: 800; }
+.at-yes { color: var(--c-work, #3ea57c); }
+.at-some { color: #b8860b; font-size: 11px; }
+.at-no { color: #c4505a; }
+.at-unk { color: var(--edge); }
+.at-hours { font-size: 12.5px; }
+.at-hours small { display: block; font-size: 10px; color: var(--ink-3); font-weight: 500; }
+.at-dog { font-size: 11.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+.at-dog-inside { color: var(--dog-in, #c56a2d); background: var(--dog-in-bg, #fbeadc); }
+.at-dog-terrace { color: var(--dog-te, #3a7d5c); background: var(--dog-te-bg, #e3f2ea); }
+.at-dog-ask { color: var(--ink-2); background: var(--tint); }
+.at-open { margin-top: 10px; width: 100%; padding: 11px; border-radius: 12px; border: 1px dashed var(--edge); background: transparent; color: var(--ink); font: 700 14px/1 var(--font-body); cursor: pointer; }
+.at-legend { margin-top: 10px !important; font-size: 11.5px !important; line-height: 1.6 !important; color: var(--ink-3); }
+
+.art-voices { margin-top: 26px; display: grid; gap: 14px; }
+.art-voice { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--yellow, #ffc93c); }
+.art-voice figcaption { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.art-voice figcaption span:last-child { font-weight: 500; color: var(--ink-3); }
+.art-voice-av { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: #d48a5c; color: #fff; font-size: 11px; }
+.art-voice blockquote { margin: 6px 0 0; font-size: 15px; line-height: 1.85; }
+
+/* 見出し＋箇条書き：太枠の箱をやめて、ふつうの文章の段落に */
+.art-box { margin-top: 34px; border: 0; border-radius: 0; padding: 0; background: none; box-shadow: none; }
+.article .art-box h2 { font-size: 17px; gap: 8px; }
+.art-box .art-ic { width: 26px; height: 26px; border: 0; background: var(--tint); }
+.art-box .art-ic svg { width: 16px; height: 16px; }
+.art-box ul { gap: 4px; margin-top: 10px; }
+.art-box li { font-size: 15px; line-height: 1.85; padding-left: 16px; }
+.art-box li::before { width: 5px; height: 5px; border: 0; background: var(--ink-3); top: .8em; left: 3px; }
+
+/* よくある質問：折りたたみ */
+.art-faq { margin-top: 40px; }
+.article .art-faq h2 { font-size: 17px; border: 0; padding: 0; margin: 0 0 6px; }
+.art-faq details { border-bottom: 1px solid var(--hair); }
+.art-faq summary { cursor: pointer; padding: 12px 24px 12px 0; font-weight: 700; font-size: 14.5px; line-height: 1.6; list-style: none; position: relative; }
+.art-faq summary::-webkit-details-marker { display: none; }
+.art-faq summary::after { content: "+"; position: absolute; right: 4px; top: 10px; font-size: 18px; color: var(--ink-3); }
+.art-faq details[open] summary::after { content: "−"; }
+.art-faq details p { margin: 0 0 14px !important; font-size: 14.5px !important; line-height: 1.85 !important; color: var(--ink-2); }
+
+.art-about { margin-top: 32px !important; font-size: 13px !important; line-height: 1.8 !important; color: var(--ink-3); }
+.art-links { border: 0; padding: 0; background: none; margin-top: 30px; }
+.art-links h2 { font-size: 15px !important; border: 0 !important; padding: 0 !important; }

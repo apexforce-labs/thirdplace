@@ -58,6 +58,10 @@ export type Article = {
   picks?: { label: string; id: string; why: string }[];
   /** 結論の見出しの一文（例：「目的別に選ぶなら、この5店」） */
   conclusion?: string;
+  /** タイトル直下の「答え」の一文。なければ店舗データから数えて作る */
+  answer?: string;
+  /** 実際に行った人のひとこと（一次情報）。行った日と、どの店かを書く。行っていない店のことは書かない */
+  voices?: { id?: string; when: string; text: string; by?: string }[];
   /** 内容を更新した日（構造化データの dateModified） */
   updatedAt?: string;
   body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[] }[];

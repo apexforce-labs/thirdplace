@@ -8,7 +8,7 @@ const fact = (l: Listing, label: string) => l.facts.find((f) => f.label === labe
 /** 公式に「ある」と書かれているか（記載なし・紹介記事だけの情報は数えない） */
 const officialYes = (v?: string) => !!v && !/記載なし|紹介記事/.test(v);
 /** 席数。「全N席」があればそれ、なければ「禁煙64席・加熱式たばこ専用30席」のような内訳を合計する */
-const seatsOf = (l: Listing) => {
+export const seatsOf = (l: Listing) => {
   const v = fact(l, "席数");
   if (!v) return undefined;
   const all = v.match(/全\s*(\d+)\s*席/);
@@ -180,8 +180,8 @@ export function DogCompare({ items }: { items: Listing[] }) {
 }
 
 /** 営業時間の短い表記。最初の時間帯だけを出し、曜日などで変わるときは「ほか」をつける */
-const shortHours = (h: string) => {
-  const ranges = [...h.matchAll(/(\d{1,2}:\d{2})\s*[–-]\s*(翌?\d{1,2}:\d{2})/g)];
+export const shortHours = (h: string) => {
+  const ranges = [...h.matchAll(/(\d{1,2}:\d{2})\s*[–\-〜～~]\s*(翌?\d{1,2}:\d{2})/g)];
   if (ranges.length === 0) return undefined;
   return `${ranges[0][1]}–${ranges[0][2]}${ranges.length > 1 ? " ほか" : ""}`;
 };
