@@ -27,6 +27,23 @@ import { fmtDate, latestChecked, stationDogAnswer, stationWorkAnswer } from "@/l
 
 type Params = Promise<{ purpose: string; station: string }>;
 
+const CONDITION_ARTICLES: Record<string, { slug: string; label: string }[]> = {
+  work: [
+    { slug: "early-morning-work-cafe-tokyo", label: "朝早くから作業できるカフェ" },
+    { slug: "late-night-work-cafe-tokyo", label: "夜おそくまで作業できるカフェ" },
+    { slug: "non-smoking-work-cafe-tokyo", label: "全席禁煙で作業できるカフェ" },
+    { slug: "komeda-wifi-power", label: "コメダ珈琲のWi-Fiとコンセント" },
+    { slug: "chain-cafe-wifi-power", label: "カフェチェーンのWi-Fi・電源比較" },
+  ],
+  dog: [
+    { slug: "rainy-day-dog-cafe-tokyo", label: "雨の日も犬と店内で過ごせる店" },
+    { slug: "dog-terrace-cafe-tokyo", label: "犬とテラス席で過ごせる店" },
+    { slug: "large-dog-cafe-tokyo", label: "大型犬と店内に入れる店" },
+    { slug: "dog-cafe-parking-tokyo", label: "駐車場がある犬連れOKの店" },
+    { slug: "dog-menu-cafe-tokyo", label: "犬用メニューがある店" },
+  ],
+};
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return readyPurposes.flatMap((p) => stationSlugsFor(p.slug).map((station) => ({ purpose: p.slug, station })));
@@ -193,6 +210,16 @@ export default async function Page({ params }: { params: Params }) {
           <ul>
             {related.map((a) => (
               <li key={a.slug}><Link href={`/articles/${a.slug}/`}>{a.title}</Link></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {(CONDITION_ARTICLES[p.slug] ?? []).length > 0 && (
+        <nav className="station-articles" aria-label="条件でさがす">
+          <h2>条件でさがす</h2>
+          <ul>
+            {(CONDITION_ARTICLES[p.slug] ?? []).map((c) => (
+              <li key={c.slug}><Link href={`/articles/${c.slug}/`}>{c.label}</Link></li>
             ))}
           </ul>
         </nav>
