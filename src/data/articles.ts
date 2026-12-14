@@ -242,6 +242,15 @@ export const articles: Article[] = [
     purpose: "work",
     publishedAt: "2026-12-09",
     readMin: 3,
+    updatedAt: "2026-12-14",
+    conclusion: "コンセントがあるコメダ、駅ごとに選ぶならこの5店",
+    picks: [
+      { label: "新宿・週末は朝まで", id: "komeda-shinjuku-yasukuni-dori", why: "コンセントあり・全席禁煙。土日祝と祝前日は翌5:00まで（当面の営業時間）" },
+      { label: "池袋で23時まで", id: "komeda-ikebukuro-nishiguchi", why: "コンセントあり。毎日7:00〜23:00で、Komeda_Wi-Fiのほか FREE_Wi-Fi_PASSPORT も使える" },
+      { label: "渋谷で", id: "komeda-shibuya-miyamasuzaka-ue", why: "コンセントあり・全席禁煙。毎日7:00〜22:30" },
+      { label: "吉祥寺で", id: "komeda-kichijoji-diagai", why: "コンセントあり・全席禁煙。毎日7:00〜23:00" },
+      { label: "秋葉原・駅直結", id: "komeda-atre-akihabara", why: "JR秋葉原駅のアトレ2・2階。コンセントあり・全席禁煙、毎日7:00〜23:00" },
+    ],
     faq: [
       { q: "コメダ珈琲のWi-Fiはどうやって使う？", a: "「Komeda_Wi-Fi」に、メールアドレスの登録かSNSアカウントの認証でつなぐ（公式の案内）。店によっては「.FREE_Wi-Fi_PASSPORT_J」も使える。" },
       { q: "コメダ珈琲にコンセントはある？", a: "店舗によって違う。公式の店舗情報に店ごとの記載があり、この記事で調べた東京・横浜の13店では11店に「コンセント」の記載があった。" },
