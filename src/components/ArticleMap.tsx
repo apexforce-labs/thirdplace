@@ -14,7 +14,7 @@ export function ArticleMap({ points }: { points: MapPoint[] }) {
   useEffect(() => {
     let map: import("maplibre-gl").Map | undefined;
     let cancelled = false;
-    (async () => {
+    const start = async () => {
       try {
         const maplibregl = (await import("maplibre-gl")).default;
         if (cancelled || !box.current || points.length === 0) return;
@@ -47,8 +47,14 @@ export function ArticleMap({ points }: { points: MapPoint[] }) {
       } catch {
         setFailed(true);
       }
-    })();
+    };
+    // 地図は画面に入りそうになってから読み込む（本文の表示を遅らせない）
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+    }, { rootMargin: "200px" });
+    if (box.current) io.observe(box.current);
     return () => {
+      io.disconnect();
       cancelled = true;
       map?.remove();
     };

@@ -91,7 +91,7 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
                     <span className="ed-no" aria-hidden>{n}</span>
                     <div className="ed-body">
                       {r.pick && <span className="ed-label">{r.pick.label}</span>}
-                      <a href={`/place/${r.id}/`} className="ed-name">{r.name}</a>
+                      <h3 className="ed-h"><a href={`/place/${r.id}/`} className="ed-name">{r.name}</a></h3>
                       <span className="ed-loc">{Ico.pin}{r.access}</span>
                       {line && <p className="ed-note">{line}</p>}
                       <ul className="ed-icons">
@@ -100,13 +100,13 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
                         {mode === "dog" && r.dog ? (
                           <>
                             {!sameWhere && <li><span className={`at-dog at-dog-${r.dog.where}`}>{DOG_SHORT[r.dog.where]}</span></li>}
-                            <li className={r.dog.parking ? "" : "off"}>{Ico.park}駐車場</li>
-                            <li className={r.dog.menu ? "" : "off"}>{Ico.food}犬ごはん</li>
+                            <li className={r.dog.parking ? "" : "off"}>{Ico.park}駐車場{!r.dog.parking && <span className="visually-hidden">（記載なし）</span>}</li>
+                            <li className={r.dog.menu ? "" : "off"}>{Ico.food}犬ごはん{!r.dog.menu && <span className="visually-hidden">（記載なし）</span>}</li>
                           </>
                         ) : (
                           <>
-                            <li className={r.power === "yes" || r.power === "some" ? "" : "off"}>{Ico.power}電源{r.power === "some" ? "（一部）" : ""}</li>
-                            <li className={r.wifi === "yes" || r.wifi === "some" ? "" : "off"}>{Ico.wifi}Wi-Fi</li>
+                            <li className={r.power === "yes" || r.power === "some" ? "" : "off"}>{Ico.power}電源{r.power === "some" ? "（一部）" : r.power === "yes" ? "" : <span className="visually-hidden">（記載なし）</span>}</li>
+                            <li className={r.wifi === "yes" || r.wifi === "some" ? "" : "off"}>{Ico.wifi}Wi-Fi{r.wifi === "yes" || r.wifi === "some" ? "" : <span className="visually-hidden">（記載なし）</span>}</li>
                           </>
                         )}
                       </ul>
