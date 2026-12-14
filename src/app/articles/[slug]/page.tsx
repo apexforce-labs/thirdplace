@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articleBySlug, articles } from "@/data/articles";
 import { listingById } from "@/data/listings";
-import { ListingList } from "@/components/ListingList";
-import { ArticleBox, ArticlePicks, StationGlance } from "@/components/ArticleParts";
-import { PurposeArt } from "@/components/PurposeArt";
+import type { Listing } from "@/data/listings";
+import { ArticleBox, seatsOf, shortHours } from "@/components/ArticleParts";
+import { ArticleTable, type TableGroup, type TableRow } from "@/components/ArticleTable";
+import { powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { stationBySlug } from "@/data/stations";
 import { buildFaq, chainName } from "@/lib/articleFaq";
 import { SITE_URL } from "@/lib/site";
@@ -28,9 +29,37 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const shopIds = [...new Set(a.body.flatMap((b) => b.listings ?? []))];
   const shops = shopIds.map((id) => listingById(id)).filter((l) => l !== undefined);
   const faq = buildFaq(a, shops);
+  const chain = chainName(a);
+  const pickOf = new Map((a.picks ?? []).map((p) => [p.id, p]));
+  const toRow = (l: Listing): TableRow => {
+    const h = shortHours(l.hours);
+    const pk = pickOf.get(l.id);
+    return {
+      id: l.id,
+      // チェーンの記事では「コメダ珈琲店」などの共通の頭を省いて短くする
+      name: chain && l.name.startsWith(chain) ? l.name.slice(l.name.indexOf(" ") + 1) || l.name : l.name,
+      station: l.station,
+      stationName: stationBySlug(l.station)?.name ?? "",
+      access: l.access.split(/[、。]/)[0],
+      hours: h?.replace(/ ほか$/, ""),
+      hoursMore: !!h?.endsWith(" ほか"),
+      seats: seatsOf(l),
+      power: powerInfo(l).level,
+      wifi: wifiInfo(l).level,
+      dog: l.dog ? { where: l.dog.where, menu: !!l.dog.menu, parking: l.dog.parking === "own" } : undefined,
+      pick: pk ? { label: pk.label, why: pk.why } : undefined,
+      photo: !!l.photos?.length,
+    };
+  };
+  const groups: TableGroup[] = a.body
+    .filter((b) => b.listings)
+    .map((b) => ({ h: b.h, rows: b.listings!.map((id) => listingById(id)).filter((l) => l !== undefined).map(toRow) }));
+  // 結論に選んだ店は、表の中でも上に出す
+  for (const g of groups) g.rows.sort((x, y) => (y.pick ? 1 : 0) - (x.pick ? 1 : 0));
+  const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops);
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
-  const body = foot ? a.body.slice(0, -1) : a.body;
+  const body = (foot ? a.body.slice(0, -1) : a.body).filter((b) => !b.listings);
   const url = `${SITE_URL}/articles/${a.slug}/`;
   const ld = [
     {
@@ -65,33 +94,24 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <Link href="/">トップ</Link><span>/</span><Link href="/articles/">読みもの</Link>
         </nav>
         <h1>{a.title}</h1>
-        <p className="lead">{a.lead}</p>
-        <p className="meta num"><span>{a.publishedAt.replaceAll("-", ".")}</span><span>{a.readMin}分で読めます</span></p>
-        {a.picks && (
-          <ArticlePicks
-            title={a.conclusion ?? `目的別に選ぶなら、この${a.picks.length}店`}
-            picks={a.picks.flatMap((p) => { const l = listingById(p.id); return l ? [{ ...p, l, station: stationBySlug(l.station)?.name ?? "" }] : []; })}
-          />
+        {answer && <p className="art-answer">{answer}</p>}
+        <p className="art-date num">{(a.updatedAt ?? a.publishedAt).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
+        {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} />}
+        {a.voices && a.voices.length > 0 && (
+          <section className="art-voices" aria-label="行ってみたひとこと">
+            {a.voices.map((v, i) => {
+              const l = v.id ? listingById(v.id) : undefined;
+              return (
+                <figure key={i} className="art-voice">
+                  <figcaption><span className="art-voice-av" aria-hidden>{(v.by ?? "kohh").slice(0, 1)}</span>{v.by ?? "kohh"}<span>{v.when}{l ? `・${l.name}` : ""}</span></figcaption>
+                  <blockquote>{v.text}</blockquote>
+                </figure>
+              );
+            })}
+          </section>
         )}
-        <StationGlance purpose={purpose === "dog" ? "dog" : "work"} groups={[...new Set(shops.map((l) => l.station))].map((slug) => {
-          const st = stationBySlug(slug);
-          return { slug, name: st?.name ?? slug, color: st?.lineColor ?? "var(--ink)", items: shops.filter((l) => l.station === slug) };
-        })} />
-        {station && (
-          <div className="art-hero">
-            <PurposeArt slug={purpose} />
-            <span className="art-hero-chip">{station.name}駅</span>
-          </div>
-        )}
+        {groups.length === 0 && <p className="lead">{a.lead}</p>}
         {body.map((b, i) => {
-          if (b.listings) {
-            return (
-              <div key={i}>
-                {b.h && <h2>{b.h}</h2>}
-                <ListingList items={b.listings.map((id) => listingById(id)).filter((l) => l !== undefined)} mode={purpose === "dog" ? "dog" : "work"} />
-              </div>
-            );
-          }
           if (b.links) {
             return (
               <section key={i} className="art-links">
@@ -103,35 +123,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
-        {chainName(a) && shops.length > 1 && (
-          <section className="art-hours" aria-label={`${chainName(a)}の店舗ごとの営業時間`}>
-            <h2>{chainName(a)}の営業時間（店舗ごと）</h2>
-            <div className="art-hours-scroll">
-              <table>
-                <thead><tr><th>お店</th><th>駅</th><th>営業時間</th></tr></thead>
-                <tbody>
-                  {shops.map((l) => (
-                    <tr key={l.id}><td><Link href={`/place/${l.id}/`}>{l.name}</Link></td><td>{stationBySlug(l.station)?.name}</td><td>{l.hours}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="section-note">各店の公式の店舗ページで確かめた営業時間です。祝日や施設の休館日で変わることがあります。</p>
-          </section>
-        )}
         {faq.length > 0 && (
           <section className="art-faq" aria-label="よくある質問">
             <h2>よくある質問</h2>
-            <dl>
-              {faq.map((f) => (
-                <div key={f.q}>
-                  <dt>{f.q}</dt>
-                  <dd>{f.a}</dd>
-                </div>
-              ))}
-            </dl>
+            {faq.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </section>
         )}
+        {groups.length > 0 && <p className="art-about">{a.lead}</p>}
         {foot && <p className="art-foot">{foot.p}</p>}
         {a.slug.endsWith("-wifi-power") && a.slug !== "chain-cafe-wifi-power" && !a.body.some((b) => b.links?.some((l) => l.href === "/articles/chain-cafe-wifi-power/")) && (
           <section className="art-links">
@@ -162,4 +165,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </div>
   );
+}
+
+/** 答えの一文を店舗データから数えて作る（公式に書かれている数だけ） */
+function autoAnswer(dog: boolean, shops: Listing[]) {
+  const n = shops.length;
+  if (n === 0) return undefined;
+  if (dog) {
+    const inside = shops.filter((l) => l.dog?.where === "inside").length;
+    const terrace = shops.filter((l) => l.dog?.where === "terrace").length;
+    const menu = shops.filter((l) => l.dog?.menu).length;
+    return `${n}店のうち、犬と店内に入れるのは${inside}店${terrace ? `（テラス席のみ${terrace}店）` : ""}。${menu ? `犬ごはんがあるのは${menu}店。` : ""}`;
+  }
+  const power = shops.filter((l) => powerInfo(l).level === "yes" || powerInfo(l).level === "some").length;
+  const wifi = shops.filter((l) => wifiInfo(l).level === "yes").length;
+  return `${n}店中${power}店に電源あり。Wi-Fiは${wifi === n ? "全店" : `${wifi}店`}。`;
 }
