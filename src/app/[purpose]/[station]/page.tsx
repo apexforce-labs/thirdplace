@@ -23,7 +23,7 @@ import { SITE_URL } from "@/lib/site";
 import { dogRunsNear } from "@/data/dogruns";
 import { DogRunMap } from "@/components/DogRunMap";
 import { DogRunCards } from "@/components/DogRunCards";
-import { fmtDate, latestChecked, stationDogAnswer, stationWorkAnswer } from "@/lib/aiSummary";
+import { checkedMonth, fmtDate, latestChecked, stationDogAnswer, stationWorkAnswer } from "@/lib/aiSummary";
 
 type Params = Promise<{ purpose: string; station: string }>;
 
@@ -61,8 +61,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       alternates: { canonical: `/${p.slug}/${st.slug}/` },
     };
   }
+  // 検索結果で「件数」と「いつ確かめたか」が見えるように、確認した年月を title の末尾に入れる（海外ガイドの Updated 表記にならう）
+  const ym = checkedMonth(latestChecked(listingsByStation(st.slug, p.slug as PurposeSlug)));
   return {
-    title: `${st.name}駅の電源・Wi-Fiカフェ${n > 0 ? `${n}選` : ""}｜作業・勉強できる店を公式情報で確認`,
+    title: `${st.name}駅の作業・電源カフェ${n > 0 ? `${n}選` : ""}｜Wi-Fi・営業時間を比較${ym ? `【${ym}確認】` : ""}`,
     description: workDescription(st.name, listingsByStation(st.slug, p.slug as PurposeSlug)),
     alternates: { canonical: `/${p.slug}/${st.slug}/` },
   };
@@ -125,7 +127,7 @@ export default async function Page({ params }: { params: Params }) {
         )}
         <div className="title">
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
-          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`}</h1>
+          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ${items.length > 0 ? `${items.length}選` : ""}` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店${items.length >= 3 ? `${items.length}選` : ""}`}</h1>
         </div>
         <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         {related.length > 0 && (

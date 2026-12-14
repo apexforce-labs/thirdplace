@@ -66,3 +66,6 @@ export function placeAnswer(l: Listing) {
 export const articlesWith = (id: string) => articles.filter((a) => a.body.some((b) => b.listings?.includes(id)));
 
 export { fmtDate };
+
+/** "2026-12-03" → "2026年12月"（title に入れる確認年月） */
+export const checkedMonth = (d: string) => (d ? `${d.slice(0, 4)}年${Number(d.slice(5, 7))}月` : "");
