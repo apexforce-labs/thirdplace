@@ -134,7 +134,7 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
         {mode === "dog"
           ? `${sameWhere ? `${total}店とも${sameWhere === "inside" ? "犬と店内OK" : sameWhere === "terrace" ? "犬はテラス席のみ" : "犬連れは事前に確認"}。` : ""}犬ごはん・駐車場は、お店の公式サイトや予約サイトに書かれている店だけに表示`
           : "●＝公式ページに記載あり　—＝記載なし（店で確認）"}
-        。営業時間は代表的な時間帯で、曜日で変わる店は「ほか」。店名を押すと詳しい情報へ。
+        。営業時間は代表的な時間帯{mode === "dog" ? "" : "で、曜日で変わる店は「ほか」"}。店名を押すと詳しい情報へ。
       </p>
     </section>
   );
