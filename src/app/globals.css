@@ -1198,6 +1198,6 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .ed-label { margin: 0 0 4px; display: table; }
 .ed-name { display: block; }
 .article .ed-note { margin-top: 6px; font-size: 14px; line-height: 1.7; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ed-icons { margin-top: 8px; }
+.ed-icons { margin-top: 8px; gap: 4px 11px; }
 .ed-item { padding: 16px 0; }
 .at-legend { margin-top: 8px !important; }

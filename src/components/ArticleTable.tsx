@@ -95,6 +95,8 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
                       <span className="ed-loc">{Ico.pin}{r.access}</span>
                       {line && <p className="ed-note">{line}</p>}
                       <ul className="ed-icons">
+                        <li>{Ico.clock}{r.hours ?? "—"}{r.hoursMore && <small>ほか</small>}</li>
+                        {r.seats !== undefined && <li>{Ico.seat}{r.seats}席</li>}
                         {mode === "dog" && r.dog ? (
                           <>
                             {!sameWhere && <li><span className={`at-dog at-dog-${r.dog.where}`}>{DOG_SHORT[r.dog.where]}</span></li>}
@@ -107,8 +109,6 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
                             <li className={r.wifi === "yes" || r.wifi === "some" ? "" : "off"}>{Ico.wifi}Wi-Fi</li>
                           </>
                         )}
-                        {r.seats !== undefined && <li>{Ico.seat}{r.seats}席</li>}
-                        <li>{Ico.clock}{r.hours ?? "—"}{r.hoursMore && <small>ほか</small>}</li>
                       </ul>
                     </div>
                   </li>
@@ -134,7 +134,8 @@ function oneLine(text?: string) {
   if (!text) return "";
   const t = text.replace(/^[^。]*?駅から(?:歩いて|徒歩)約?[\d〜~]+分(?:の、?|。|、)?/, "").trim();
   const first = t.split("。").filter(Boolean)[0];
-  return first ? `${first}。` : "";
+  // 「コメダ珈琲店。」のような、店名をくり返すだけの短い文は出さない
+  return first && first.length >= 10 ? `${first}。` : "";
 }
 
 /** 地図は points が変わらない限り作り直さない */
