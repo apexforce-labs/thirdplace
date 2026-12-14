@@ -7,6 +7,7 @@ import type { Listing } from "@/data/listings";
 import { ArticleBox, seatsOf, shortHours } from "@/components/ArticleParts";
 import { ArticleTable, type TableGroup, type TableRow } from "@/components/ArticleTable";
 import { powerInfo, wifiInfo } from "@/lib/keyinfo";
+import { dogParkingText } from "@/lib/dog";
 import { stationBySlug } from "@/data/stations";
 import { buildFaq, chainName } from "@/lib/articleFaq";
 import { SITE_URL } from "@/lib/site";
@@ -46,7 +47,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       seats: seatsOf(l),
       power: powerInfo(l).level,
       wifi: wifiInfo(l).level,
-      dog: l.dog ? { where: l.dog.where, menu: !!l.dog.menu, parking: l.dog.parking === "own" } : undefined,
+      dog: l.dog ? { where: l.dog.where, menu: !!l.dog.menu, parking: l.dog.parking === "own", whereNote: l.dog.whereNote, parkingText: dogParkingText(l.dog) } : undefined,
+      lat: l.lat,
+      lng: l.lng,
+      note: l.note,
+      closed: l.facts.find((f) => f.label === "定休日")?.value,
+      hoursFull: l.hours,
       pick: pk ? { label: pk.label, why: pk.why } : undefined,
       photo: !!l.photos?.length,
     };
@@ -96,6 +102,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </nav>
         <h1>{a.title}</h1>
         {answer && <p className="art-answer">{answer}</p>}
+        {purpose === "dog" && groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{(a.updatedAt ?? a.publishedAt).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} />}
         {a.voices && a.voices.length > 0 && (
@@ -135,7 +142,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </section>
         )}
-        {groups.length > 0 && <p className="art-about">{a.lead}</p>}
+        {groups.length > 0 && purpose !== "dog" && <p className="art-about">{a.lead}</p>}
         {foot && <p className="art-foot">{foot.p}</p>}
         {a.slug.endsWith("-wifi-power") && a.slug !== "chain-cafe-wifi-power" && !a.body.some((b) => b.links?.some((l) => l.href === "/articles/chain-cafe-wifi-power/")) && (
           <section className="art-links">

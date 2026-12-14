@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
+import { ArticleMap } from "./ArticleMap";
 
 /** 表の1行。サーバー側で店舗データから作って渡す（公式に書かれていることだけ） */
 export type TableRow = {
@@ -14,13 +15,30 @@ export type TableRow = {
   seats?: number;
   power: "yes" | "some" | "no" | "unknown";
   wifi: "yes" | "some" | "no" | "unknown";
-  dog?: { where: "inside" | "terrace" | "ask"; menu: boolean; parking: boolean };
+  dog?: { where: "inside" | "terrace" | "ask"; menu: boolean; parking: boolean; whereNote: string; parkingText: string };
+  lat: number;
+  lng: number;
+  /** お店の紹介（店舗データの note。公式情報の範囲で書いたもの） */
+  note: string;
+  /** 定休日（公式に書かれていれば） */
+  closed?: string;
+  /** 営業時間の全文 */
+  hoursFull: string;
   pick?: { label: string; why: string };
   photo: boolean;
 };
 export type TableGroup = { h?: string; rows: TableRow[] };
 
 const SHOW = 8;
+const SHOW_DOG = 12;
+const ic = { width: 15, height: 15, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+const Ico = {
+  clock: <svg {...ic}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>,
+  seat: <svg {...ic}><path d="M7 4v8h10M5 12h14M7 12v8M17 12v8" /></svg>,
+  park: <svg {...ic}><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M9 17V7h4a3 3 0 0 1 0 6H9" /></svg>,
+  food: <svg {...ic}><path d="M4 12h16a8 8 0 0 1-16 0z" /><path d="M9 8c0-2 1.5-2 1.5-4M14 8c0-2 1.5-2 1.5-4" /></svg>,
+  pin: <svg {...ic}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.3" /></svg>,
+};
 const DOG_SHORT = { inside: "店内", terrace: "テラス", ask: "要確認" } as const;
 
 function Dot({ level }: { level: TableRow["power"] }) {
@@ -50,14 +68,22 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
   let count = 0;
   const visible = groups.map((g) => g.rows.filter((r) => !st || r.station === st).map((r) => {
     count += 1;
-    return { r, over: !st && !open && count > SHOW };
+    return { r, over: !st && !open && count > (mode === "dog" ? SHOW_DOG : SHOW) };
   }));
   const hidden = visible.flat().filter((x) => x.over).length;
+  // 地図のピンと一覧で同じ番号を使う（表に出る順）
+  const numOf = new Map<string, number>();
+  for (const r of all) if (!numOf.has(r.id)) numOf.set(r.id, numOf.size + 1);
+  const points = mode === "dog" ? [...numOf.entries()].map(([id, n]) => {
+    const r = all.find((x) => x.id === id)!;
+    return { id, n, name: r.name, lat: r.lat, lng: r.lng, pick: !!r.pick };
+  }) : [];
   const seen = new Set<string>();
 
   return (
-    <section className="at" aria-label="お店の一覧表">
-      {stations.length > 1 && (
+    <section className={`at${mode === "dog" ? " at-ed" : ""}`} aria-label="お店の一覧">
+      {mode === "dog" && <ArticleMapMemo points={points} />}
+      {mode !== "dog" && stations.length > 1 && (
         <div className="at-chips" role="group" aria-label="駅でしぼる">
           <button type="button" className={`at-chip${st === null ? " on" : ""}`} aria-pressed={st === null} onClick={() => setSt(null)}>すべて <span className="num">{total}</span></button>
           {stations.map((s) => (
@@ -75,28 +101,36 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
           <div key={gi} className={`at-group${allOver ? " at-more" : ""}`}>
             {g.h && groups.length > 1 && <h2 className="at-h">{g.h}</h2>}
             {mode === "dog" ? (
-              <ul className="al">
+              <ol className="ed">
                 {rows.map(({ r, over }) => {
                   const first = !seen.has(r.id);
                   seen.add(r.id);
+                  const n = numOf.get(r.id)!;
                   return (
-                    <li key={r.id} id={first ? `listing-${r.id}` : undefined} className={`al-row${r.pick ? " at-pick" : ""}${over ? " at-more" : ""}`}>
-                      <div className="al-main">
-                        {r.pick && <span className="at-label">{r.pick.label}</span>}
-                        <a href={`/place/${r.id}/`} className="at-name">{r.name}</a>
-                        <span className="at-sub">{r.access}</span>
-                        <span className="al-tags">
-                          {r.dog && !sameWhere && <span className={`at-dog at-dog-${r.dog.where}`}>{DOG_SHORT[r.dog.where]}</span>}
-                          {r.dog?.menu && <span className="al-tag">犬ごはん</span>}
-                          {r.dog?.parking && <span className="al-tag">駐車場</span>}
-                        </span>
-                        {r.pick && <span className="at-why">{r.pick.why}</span>}
+                    <li key={r.id} id={first ? `listing-${r.id}` : undefined} className={`ed-item${r.pick ? " ed-pick" : ""}${over ? " at-more" : ""}`}>
+                      <span className="ed-no" aria-hidden>{n}</span>
+                      <div className="ed-body">
+                        <a href={`/place/${r.id}/`} className="ed-name">{r.name}</a>
+                        {r.pick && <span className="ed-label">{r.pick.label}</span>}
+                        <span className="ed-loc">{Ico.pin}{r.access}</span>
+                        <p className="ed-note">{r.note}</p>
+                        <ul className="ed-icons">
+                          <li>{Ico.clock}{r.hours ?? "—"}{r.hoursMore && <small>ほか</small>}</li>
+                          {r.seats !== undefined && <li>{Ico.seat}{r.seats}席</li>}
+                          <li className={r.dog?.parking ? "" : "off"}>{Ico.park}駐車場</li>
+                          <li className={r.dog?.menu ? "" : "off"}>{Ico.food}犬ごはん</li>
+                        </ul>
+                        <dl className="ed-dl">
+                          {r.dog && <div><dt>犬と座れる席</dt><dd>{!sameWhere && <span className={`at-dog at-dog-${r.dog.where}`}>{DOG_SHORT[r.dog.where]}</span>}{r.dog.whereNote}</dd></div>}
+                          <div><dt>営業時間</dt><dd>{r.hoursFull}{r.closed ? `（定休日：${r.closed}）` : ""}</dd></div>
+                          {r.dog && <div><dt>駐車場</dt><dd>{r.dog.parkingText}</dd></div>}
+                        </dl>
+                        {r.pick && <p className="ed-why"><b>ここを選んだ理由</b>{r.pick.why}</p>}
                       </div>
-                      <span className="al-hours num">{r.hours ?? "—"}{r.hoursMore && <small>曜日で変わる</small>}</span>
                     </li>
                   );
                 })}
-              </ul>
+              </ol>
             ) : (
             <table>
               <thead>
@@ -139,3 +173,6 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
     </section>
   );
 }
+
+/** 地図は points が変わらない限り作り直さない */
+const ArticleMapMemo = memo(ArticleMap, (a, b) => a.points.map((p) => p.id).join() === b.points.map((p) => p.id).join());
