@@ -29,7 +29,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const purpose = a.purpose ?? "work";
   const shopIds = [...new Set(a.body.flatMap((b) => b.listings ?? []))];
   const shops = shopIds.map((id) => listingById(id)).filter((l) => l !== undefined);
-  const faq = buildFaq(a, shops);
+  // よくある質問は3問まで（文字を増やしすぎない。構造化データも表示と同じ3問）
+  const faq = buildFaq(a, shops).slice(0, 3);
   const chain = chainName(a);
   const pickOf = new Map((a.picks ?? []).map((p) => [p.id, p]));
   const toRow = (l: Listing): TableRow => {
@@ -102,7 +103,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </nav>
         <h1>{a.title}</h1>
         {answer && <p className="art-answer">{answer}</p>}
-        {purpose === "dog" && groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{(a.updatedAt ?? a.publishedAt).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} />}
         {a.voices && a.voices.length > 0 && (
@@ -129,6 +129,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             );
           }
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
+          // 店の一覧がある記事は、地図とアイコンで見せるので「選び方」などの文章の見出しは出さない
+          if (groups.length > 0) return null;
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
         {faq.length > 0 && (
@@ -142,7 +144,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </section>
         )}
-        {groups.length > 0 && purpose !== "dog" && <p className="art-about">{a.lead}</p>}
         {foot && <p className="art-foot">{foot.p}</p>}
         {a.slug.endsWith("-wifi-power") && a.slug !== "chain-cafe-wifi-power" && !a.body.some((b) => b.links?.some((l) => l.href === "/articles/chain-cafe-wifi-power/")) && (
           <section className="art-links">
