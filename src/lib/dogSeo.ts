@@ -33,7 +33,7 @@ export function dogStats(items: Listing[]) {
 
 /** 駅ページの title。「吉祥寺 犬 カフェ」「吉祥寺 ドッグカフェ」のどちらの検索にも合うように */
 export const dogStationTitle = (stationName: string, n: number) =>
-  `${stationName}で犬と入れるカフェ${n > 0 ? `${n}選` : ""}｜店内OK・テラス席のドッグカフェと犬連れランチ`;
+  `${stationName}で犬と入れるカフェ${n >= 3 ? `${n}選` : ""}｜ペット可・店内OK・テラス席の犬連れランチ`;
 
 /** 駅ページの description。件数の内訳と、店内OKの店の名前を入れる */
 export function dogStationDescription(stationName: string, items: Listing[]) {

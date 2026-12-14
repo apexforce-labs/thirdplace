@@ -808,7 +808,7 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .group-head-terrace { background: var(--dog-te-bg); }
 .group-head-ask { background: var(--dog-ask-bg); }
 .group-head .group-h { flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
-.group-head .group-title { font-size: 16px; }
+.group-head .group-title { font-size: 16px; margin: 0; }
 .group-head .group-lead { margin: 0; color: var(--ink-2); }
 
 .dog-group-art { flex: none; width: 112px; height: 84px; border-radius: 16px; display: block; }

@@ -150,7 +150,7 @@ export default async function Page({ params }: { params: Params }) {
                 <div className={`group-head group-head-${g.where}`}>
                   {g.where && <DogGroupArt where={g.where} />}
                   <div>
-                    <h2 className="group-h">{g.where && <DogWhereBadge where={g.where} size="lg" />}<span className="group-title">{g.title}</span><span className="num">{g.items.length}店</span></h2>
+                    <div className="group-h">{g.where && <DogWhereBadge where={g.where} size="lg" />}<h2 className="group-title">{st.name}駅で{g.title}</h2><span className="num">{g.items.length}店</span></div>
                     <p className="group-lead">{g.lead}</p>
                   </div>
                 </div>
