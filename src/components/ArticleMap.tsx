@@ -27,6 +27,8 @@ export function ArticleMap({ points }: { points: MapPoint[] }) {
           cooperativeGestures: true,
         });
         map.on("error", () => setFailed(true));
+        // 出典表示は小さな「i」にたたんでおく（押すと開く）
+        map.once("load", () => box.current?.querySelector(".maplibregl-compact-show")?.classList.remove("maplibregl-compact-show"));
         const bounds = new maplibregl.LngLatBounds();
         // 番号の大きい順に置いて、小さい番号が上に重なるようにする
         [...points].reverse().forEach((p) => {
