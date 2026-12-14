@@ -17,7 +17,7 @@ export const nearbyParkingUrl = (l: Pick<Listing, "lat" | "lng">) =>
 
 /** 駅ページで分ける順番と見出し */
 export const DOG_GROUPS: { where: Dog["where"]; title: string; lead: string }[] = [
-  { where: "inside", title: "店内OKのお店", lead: "犬と一緒に店内の席に座れるお店。席や犬の大きさに条件がある店は、カードに書いています。" },
-  { where: "terrace", title: "テラス席のみのお店", lead: "犬と座れるのはテラス席だけのお店。雨や寒い日は向きません。" },
-  { where: "ask", title: "行く前に確認したいお店", lead: "「相談可」とだけ書かれていたり、犬と座れる席が書かれていなかったりするお店。行く前に電話などで確認を。" },
+  { where: "inside", title: "犬と店内に入れるお店", lead: "犬と一緒に店内の席に座れるお店。席や犬の大きさに条件がある店は、カードに書いています。" },
+  { where: "terrace", title: "テラス席なら犬OKのお店", lead: "犬と座れるのはテラス席だけのお店。雨や寒い日は向きません。" },
+  { where: "ask", title: "犬連れの条件を行く前に確認したいお店", lead: "「相談可」とだけ書かれていたり、犬と座れる席が書かれていなかったりするお店。行く前に電話などで確認を。" },
 ];
