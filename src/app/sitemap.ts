@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/data/articles";
-import { listings, stationSlugsFor } from "@/data/listings";
+import { listingById, listings, stationSlugsFor } from "@/data/listings";
 import { readyPurposes } from "@/lib/purposes";
 import { readyScenes } from "@/lib/scenes";
 import { readyTopics } from "@/data/workTopics";
 import { dogRuns } from "@/data/dogruns";
+import { articleModified, latestChecked } from "@/lib/aiSummary";
 
 export const dynamic = "force-static";
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace-japan.com";
@@ -23,9 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/dogrun/` },
     ...dogRuns.map((r) => ({ url: `${BASE}/dogrun/${r.id}/` })),
     ...readyScenes().map((sc) => ({ url: `${BASE}/scene/${sc.slug}/` })),
-    ...readyPurposes.flatMap((p) => stationSlugsFor(p.slug).map((s) => ({ url: `${BASE}/${p.slug}/${s}/` }))),
+    ...readyPurposes.flatMap((p) => stationSlugsFor(p.slug).map((s) => ({ url: `${BASE}/${p.slug}/${s}/`, lastModified: latestChecked(listings.filter((l) => l.station === s && l.purposes.includes(p.slug))) || undefined }))),
     ...readyTopics().map((t) => ({ url: `${BASE}/work/${t.station}/${t.slug}/` })),
     ...listings.map((l) => ({ url: `${BASE}/place/${l.id}/`, lastModified: l.checkedAt })),
-    ...articles.map((a) => ({ url: `${BASE}/articles/${a.slug}/`, lastModified: a.publishedAt })),
+    ...articles.map((a) => ({ url: `${BASE}/articles/${a.slug}/`, lastModified: articleModified(a, [...new Set(a.body.flatMap((b) => b.listings ?? []))].map(listingById).filter((l) => l !== undefined)) })),
   ];
 }

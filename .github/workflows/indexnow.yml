@@ -1,0 +1,19 @@
+name: IndexNow
+
+# main に反映されたら、Cloudflare Pages の公開を待ってから Bing などに更新を知らせる
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 公開を待つ
+        run: sleep 300
+      - run: node scripts/indexnow.mjs

@@ -69,3 +69,7 @@ export { fmtDate };
 
 /** "2026-12-03" → "2026年12月"（title に入れる確認年月） */
 export const checkedMonth = (d: string) => (d ? `${d.slice(0, 4)}年${Number(d.slice(5, 7))}月` : "");
+
+/** 記事の更新日：手で書いた更新日と、載せている店の公式情報を確かめた日の新しい方 */
+export const articleModified = (a: { publishedAt: string; updatedAt?: string }, shops: Listing[]) =>
+  [a.updatedAt ?? a.publishedAt, latestChecked(shops)].filter(Boolean).sort().at(-1)!;

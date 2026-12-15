@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "import:osm": "node scripts/import-osm.mjs",
     "build:routes": "node scripts/build-walk-routes.mjs",
-    "video:route": "node scripts/route-video/render.mjs"
+    "video:route": "node scripts/route-video/render.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "maplibre-gl": "5.6.2",
