@@ -13,6 +13,8 @@ import { IndieTag, KeyTiles } from "@/components/KeyInfo";
 import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
 import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
 import { articlesWith, placeAnswer } from "@/lib/aiSummary";
+import { FavoriteButton } from "@/components/Favorites";
+import { VisitReport } from "@/components/VisitReport";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -60,6 +62,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
         <p className="sub">
           <IndieTag l={l} />
           <span>公開情報の確認 {l.checkedAt.replaceAll("-", ".")}</span>
+          <FavoriteButton id={l.id} name={l.name} station={st.slug} stationName={st.name} />
         </p>
         <p className="answer-box"><b>まとめ</b>{answer}</p>
       </header>
@@ -97,6 +100,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
               ))}
             </dl>
           </section>
+          <VisitReport placeId={l.id} placeName={l.name} station={st.slug} stationName={st.name} isWork={isWork} hasDog={!!l.dog} />
           <section className="note-box">
             <h2>編集部メモ</h2>
             <p>{l.note}</p>

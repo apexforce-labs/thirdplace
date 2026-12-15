@@ -8,6 +8,8 @@ const FORMS = {
   "submit-spot": ["shop", "station", "checks", "power", "memo", "email"],
   contact: ["name", "email", "message"],
   shop: ["shop", "page", "name", "role", "email", "interests", "message"],
+  // 行った報告（お店ページ）。個人情報は受け取らない
+  visit: ["place", "power", "crowd", "dog", "when", "weekday", "hour"],
 };
 const MAX_LEN = 5000;
 

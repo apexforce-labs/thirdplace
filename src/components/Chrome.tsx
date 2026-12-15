@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CupMark, SkylineStrip } from "./Illustrations";
 import { BRAND } from "@/lib/brand";
+import { FavoritesNavLink } from "./Favorites";
 
 export function SiteHeader() {
   return (
@@ -16,6 +17,7 @@ export function SiteHeader() {
             <Link href="/work/" className="hide-sm">カフェ作業</Link>
             <Link href="/dog/" className="hide-sm">犬と行く</Link>
             <Link href="/articles/" className="hide-sm">読みもの</Link>
+            <FavoritesNavLink />
             <Link href="/submit/" className="btn">お店を教える</Link>
           </nav>
         </div>
