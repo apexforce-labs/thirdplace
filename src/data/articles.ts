@@ -528,12 +528,12 @@ export const articles: Article[] = [
   },
   {
     slug: "komeda-wifi-power",
-    title: "コメダ珈琲のWi-Fiとコンセント｜電源がある店を公式の店舗情報で確認（東京・横浜13店）",
+    title: "コメダ珈琲にコンセント・Wi-Fiはある？電源が使える店舗を公式情報で確認（東京・横浜13店）",
     lead: "コメダ珈琲店は、公式の店舗情報に「Free Wi-Fi」と「電源（コンセント）」の有無が店ごとに載っています。新宿・渋谷・池袋・吉祥寺・秋葉原・横浜・高田馬場の駅近くの13店を調べ、コンセントがある店とない店に分けました。",
     purpose: "work",
     publishedAt: "2026-12-09",
     readMin: 3,
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-15",
     conclusion: "コンセントがあるコメダ、駅ごとに選ぶならこの5店",
     picks: [
       { label: "新宿・週末は朝まで", id: "komeda-shinjuku-yasukuni-dori", why: "コンセントあり・全席禁煙。土日祝と祝前日は翌5:00まで（当面の営業時間）" },
@@ -617,9 +617,10 @@ export const articles: Article[] = [
   },
   {
     slug: "doutor-wifi-power",
-    title: "ドトールのWi-Fiとコンセント｜電源がある店・ない店を公式の設備欄で確認",
+    title: "ドトールにコンセント・Wi-Fiはある？充電できる店舗を公式の設備欄で確認（東京・横浜8店）",
     lead: "ドトールコーヒーショップは、公式の店舗ページの設備欄に「FREE Wi-Fi」と「コンセント」の有無が載っています。東京・横浜の8店を、コンセントの記載がある店とない店に分けました。",
     publishedAt: "2026-12-09",
+    updatedAt: "2026-12-15",
     readMin: 2,
     faq: [
       { q: "ドトールにコンセントはある？", a: "一部の店だけ。公式の店舗ページの設備欄に「コンセント」と書かれている店にある。この記事で調べた8店では3店に記載があった。" },
@@ -637,9 +638,10 @@ export const articles: Article[] = [
   },
   {
     slug: "starbucks-wifi-power",
-    title: "スタバのWi-Fiとコンセント｜使えるWi-Fiの種類と、電源の公式情報を確認",
+    title: "スタバにコンセント・Wi-Fiはある？使えるWi-Fiの種類と電源の公式情報（東京8店）",
     lead: "スターバックスの公式の店舗ページには、使えるWi-Fiの種類が載っています。一方で、コンセントの有無は書かれていません。東京の8店で確認した内容をまとめました。",
     publishedAt: "2026-12-09",
+    updatedAt: "2026-12-15",
     readMin: 2,
     faq: [
       { q: "スタバにコンセントはある？", a: "公式の店舗ページにはコンセントの記載がない（この記事で調べた8店）。使えるかは店で確認する。" },
@@ -655,9 +657,10 @@ export const articles: Article[] = [
   },
   {
     slug: "tullys-wifi-power",
-    title: "タリーズのWi-Fiとコンセント｜Tully's Wi-Fiが使える店と電源の公式情報を確認",
+    title: "タリーズにコンセント・Wi-Fiはある？Tully's Wi-Fiが使える店舗と電源（東京8店）",
     lead: "タリーズコーヒーの公式の店舗ページには「Tully's Wi-Fi」の有無が載っています。コンセントの有無は書かれていません。東京の8店で確認した内容をまとめました。",
     publishedAt: "2026-12-09",
+    updatedAt: "2026-12-15",
     readMin: 2,
     faq: [
       { q: "タリーズにコンセントはある？", a: "公式の店舗ページにはコンセントの記載がない（この記事で調べた8店）。使えるかは店で確認する。" },
@@ -690,10 +693,15 @@ export const articles: Article[] = [
   },
   {
     slug: "renoir-wifi-power",
-    title: "喫茶室ルノアールのWi-Fiと電源｜1日3時間の無料Wi-Fiと、東京・横浜の18店を公式情報で確認",
+    title: "喫茶室ルノアールにWi-Fi・コンセントはある？1日3時間の無料Wi-Fiと電源（東京・横浜18店）",
     lead: "ルノアールは、無料Wi-Fiと電源サービスが公式に案内されている喫茶店チェーンです。Wi-Fiの使える時間や、駅ごとの店をまとめました。",
     publishedAt: "2026-12-09",
+    updatedAt: "2026-12-15",
     readMin: 3,
+    faq: [
+      { q: "ルノアールにコンセントはある？", a: "電源サービスがある。この記事で調べた18店すべてで公式に記載がある。コンセントのある席の場所は、入店時に店員さんに聞く。" },
+      { q: "ルノアールのWi-Fiは何時間使える？", a: "無料Wi-Fi「Renoir Miyama Wi-Fi」は1日3時間まで。ほかにWi2・au Wi-Fi SPOT・BBモバイルポイントも使える。" },
+    ],
     body: [
       { h: "ルノアールのWi-Fi", icon: "wifi", points: ["無料Wi-Fi「Renoir Miyama Wi-Fi」が使える（1日3時間まで）", "ほかに Wi2・au Wi-Fi SPOT・BBモバイルポイントも使える", "3時間を超えて作業するなら、スマホのテザリングなどを用意しておく"] },
       { h: "ルノアールの電源", icon: "power", points: ["電源サービスあり（今回の18店すべてで公式に記載）", "コンセントのある席の場所は店によって違うので、入店時に店員さんに聞く", "ゆったりした椅子とテーブル席が多く、長めの作業や勉強に向く"] },
@@ -706,10 +714,15 @@ export const articles: Article[] = [
   },
   {
     slug: "pronto-wifi-power",
-    title: "PRONTO（プロント）のWi-Fiと電源｜作業に使える時間帯と東京・横浜の15店を公式情報で確認",
+    title: "PRONTO（プロント）にWi-Fi・コンセントはある？充電と作業に使える時間帯（東京・横浜15店）",
     lead: "プロントは昼はカフェ、夕方からはお酒も出す夜の営業に切り替わる店が多いチェーンです。Wi-Fi・電源と、作業に使いやすい時間帯をまとめました。",
     publishedAt: "2026-12-09",
+    updatedAt: "2026-12-15",
     readMin: 3,
+    faq: [
+      { q: "プロント（PRONTO）にコンセントはある？充電できる？", a: "この記事で調べた東京・横浜の15店では、公式ページに電源（コンセント）の記載がない。充電したいときは、店で使える席があるか聞く。" },
+      { q: "プロントのWi-Fiは使える？", a: "「PRONTO FREE Wi-Fi」が使える。この記事の15店のうち14店で公式に記載がある（東京駅店は記載なし）。" },
+    ],
     body: [
       { h: "プロントのWi-Fi", icon: "wifi", points: ["「PRONTO FREE Wi-Fi」が使える（今回の15店のうち14店で公式に記載）", "東京駅店だけは公式ページにWi-Fiの記載がない"] },
       { h: "プロントの電源", icon: "power", points: ["今回確認した15店では、公式ページに電源（コンセント）の記載がない", "充電したいときは、店で使える席があるか聞く", "電源が公式に書かれているチェーンなら、ルノアール・ベローチェ・エクセルシオールが確実"] },
@@ -722,12 +735,12 @@ export const articles: Article[] = [
   },
   {
     slug: "veloce-wifi-power",
-    title: "カフェ・ベローチェのWi-Fiと電源｜コンセントがある東京・横浜の9店を公式情報で確認",
+    title: "ベローチェにコンセント・Wi-Fiはある？充電できる東京・横浜の9店を公式情報で確認",
     lead: "ベローチェは、公式の店舗ページに「Free-WiFi」と「お客様専用コンセント」の有無が書かれています。Third placeで確認した東京・横浜の9店をまとめました。",
     publishedAt: "2026-12-09",
     readMin: 2,
     purpose: "work",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-15",
     conclusion: "コンセントもWi-Fiもあるベローチェ、駅ごとに選ぶならこの5店",
     picks: [
       { label: "新宿・朝6:45から", id: "veloce-nishi-shinjuku", why: "新宿西口駅D4出口から徒歩1分。平日6:45から毎日22:00まで、全席禁煙" },
@@ -752,11 +765,11 @@ export const articles: Article[] = [
   },
   {
     slug: "saint-marc-wifi-power",
-    title: "サンマルクカフェのWi-Fi・コンセント｜充電できる店・できない店を公式情報で確認（東京9店）",
+    title: "サンマルクカフェにコンセント・Wi-Fiはある？充電できる店舗・できない店舗（東京9店）",
     lead: "サンマルクカフェは、店によってコンセントの有無が違います。公式の店舗ページで確認した東京の9店のうち、コンセントの記載があるのは4店でした。Wi-Fi（ワイファイ）は9店中8店で記載があります。",
     purpose: "work",
     publishedAt: "2026-12-09",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-15",
     readMin: 2,
     conclusion: "充電しながら作業するなら、コンセントがあるこの4店",
     picks: [
@@ -785,15 +798,71 @@ export const articles: Article[] = [
     ],
   },
   {
+    slug: "excelsior-wifi-power",
+    title: "エクセルシオールカフェにコンセント・Wi-Fiはある？電源が使える東京・横浜の15店を公式情報で確認",
+    lead: "エクセルシオール カフェは、公式の店舗ページの設備欄に「FREE Wi-Fi」と「コンセント」の有無が載っています。東京・横浜の15店を調べると、13店にコンセントの記載がありました。",
+    purpose: "work",
+    publishedAt: "2026-12-15",
+    readMin: 2,
+    conclusion: "コンセントもWi-Fiもあるエクセルシオール、駅ごとに選ぶならこの5店",
+    picks: [
+      { label: "渋谷・朝6:45から", id: "excelsior-shibuya-miyamasuzaka", why: "宮益坂の店。平日6:45から22:00まで、全53席が禁煙" },
+      { label: "御茶ノ水で勉強", id: "excelsior-ochanomizu", why: "平日6:45〜22:00。全82席が禁煙（喫煙ブースは別）" },
+      { label: "秋葉原・席が多い", id: "excelsior-akihabara-chuo-dori", why: "全111席が禁煙。平日7:00〜22:00" },
+      { label: "東京駅・八重洲", id: "excelsior-yaesu-1chome", why: "全102席。平日6:45から（禁煙61席）" },
+      { label: "田町・三田で朝から", id: "excelsior-tamachi-higashiguchi", why: "全104席、平日6:45〜22:00" },
+    ],
+    faq: [
+      { q: "エクセルシオールカフェにコンセントはある？", a: "多くの店にある。公式の店舗ページの設備欄に「コンセント」と書かれた店で使える。この記事で調べた15店では13店に記載があり、横浜エキニア店と秋葉原ダイビル店は記載がなかった。" },
+      { q: "エクセルシオールカフェのWi-Fiは使える？", a: "この記事の15店はすべて、公式の設備欄に「FREE Wi-Fi」の記載がある。" },
+    ],
+    body: [
+      { h: "エクセルシオールのWi-Fi・電源の基本", icon: "wifi", points: ["Wi-Fi：今回の15店すべてで、公式の設備欄に「FREE Wi-Fi」の記載がある", "電源：15店中13店で、公式の設備欄に「コンセント」の記載がある", "コンセントのある席の場所は公式に書かれていないので、店で確認する"] },
+      { h: "朝6:45から開く店", icon: "clock", points: ["渋谷宮益坂店・八重洲一丁目店・お茶の水店・三田店・田町東口店（いずれも平日）"] },
+      { h: "コンセントがある13店", listings: ["excelsior-shibuya-miyamasuzaka", "excelsior-shinjuku-3chome", "excelsior-minami-ikebukuro-1chome", "excelsior-yaesu-1chome", "excelsior-shinagawa-east-one-tower", "excelsior-akihabara-chuo-dori", "excelsior-ochanomizu", "excelsior-kichijoji-minamiguchi-ekimae", "excelsior-takadanobaba-ekimae", "excelsior-gotanda-higashiguchi", "excelsior-gotanda-toc", "excelsior-mita", "excelsior-tamachi-higashiguchi"] },
+      { h: "コンセントの記載がない2店", listings: ["excelsior-yokohama-ekinia", "excelsior-akihabara-daibiru"] },
+      { h: "ほかのチェーンとくらべる", links: [
+        { href: "/articles/veloce-wifi-power/", label: "ベローチェのWi-Fiとコンセント" },
+        { href: "/articles/komeda-wifi-power/", label: "コメダ珈琲のWi-Fiとコンセント" },
+        { href: "/articles/ueshima-wifi-power/", label: "上島珈琲店のWi-Fiとコンセント" },
+        { href: "/articles/chain-cafe-wifi-power/", label: "カフェチェーンのWi-Fi・電源比較" },
+      ] },
+      { p: "設備や営業時間は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "ueshima-wifi-power",
+    title: "上島珈琲店にコンセント・Wi-Fiはある？電源席がある東京・横浜の4店を公式情報で確認",
+    lead: "上島珈琲店は、公式の店舗ページに「コンセント席」と「Wi-Fi」の有無が載っています。御茶ノ水・中目黒・横浜・東京駅（京橋）の4店を確認すると、4店ともコンセント席とWi-Fiがありました。",
+    purpose: "work",
+    publishedAt: "2026-12-15",
+    readMin: 2,
+    faq: [
+      { q: "上島珈琲店にコンセントはある？", a: "公式の店舗ページに「コンセント席あり」と書かれた店で使える。この記事で調べた4店はすべて記載がある。席の場所は店で確認を。" },
+      { q: "上島珈琲店のWi-Fiは使える？", a: "この記事の4店はすべて、公式の店舗ページにWi-Fiの記載がある。横浜北幸店はdocomo・SoftBankのWi-Fiも使える。" },
+    ],
+    body: [
+      { h: "上島珈琲店のWi-Fi・電源の基本", icon: "power", points: ["電源：今回の4店すべてで、公式の店舗ページに「コンセント席」の記載がある", "Wi-Fi：4店すべてで記載がある", "京橋2丁目店は平日6:45から、19:00まで（土日祝は18:00まで）"] },
+      { h: "今回の4店", listings: ["ueshima-ochanomizu-waterras", "ueshima-nakameguro", "ueshima-yokohama-kitasaiwai", "ueshima-kyobashi-2chome"] },
+      { h: "ほかのチェーンとくらべる", links: [
+        { href: "/articles/excelsior-wifi-power/", label: "エクセルシオールカフェのWi-Fiとコンセント" },
+        { href: "/articles/komeda-wifi-power/", label: "コメダ珈琲のWi-Fiとコンセント" },
+        { href: "/articles/chain-cafe-wifi-power/", label: "カフェチェーンのWi-Fi・電源比較" },
+      ] },
+      { p: "設備や営業時間は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
+    ],
+  },
+  {
     slug: "chain-cafe-wifi-power",
-    title: "カフェチェーンのWi-Fi・電源比較｜コメダ・ベローチェ・サンマルク・ドトール・スタバ・ルノアールほか",
+    title: "カフェチェーンのWi-Fi・電源比較｜コメダ・ベローチェ・エクセルシオール・サンマルク・ドトール・スタバ・ルノアールほか",
     lead: "作業に使われることが多いカフェチェーンについて、Wi-Fiと電源が公式にどう書かれているかを比べました。チェーンでも、電源は店ごとに違うことが多いです。",
     publishedAt: "2026-12-09",
     readMin: 3,
     body: [
       { h: "喫茶室ルノアール", icon: "seat", points: ["Wi-Fi：無料Wi-Fi（Renoir Miyama Wi-Fi、1日3時間まで）のほか、Wi2・au Wi-Fi SPOT・BBモバイルポイント", "電源：電源サービスあり（使える席の場所は店で確認）", "向いている人：ゆったりした椅子で長めに作業したい人", "注意：分煙の店が多いので、禁煙席を選ぶ", "店舗の一覧は「喫茶室ルノアールのWi-Fiと電源」の記事で"] },
       { h: "カフェ・ベローチェ", icon: "power", points: ["Wi-Fi：公式の店舗ページに「Free-WiFi」の記載", "電源：「お客様専用コンセント」と書かれた店がある", "向いている人：セルフ式で安く、さっと座って作業したい人", "店舗の一覧は「カフェ・ベローチェのWi-Fiと電源」の記事で"] },
-      { h: "エクセルシオール カフェ", icon: "power", points: ["Wi-Fi：FREE Wi-Fi あり", "電源：公式の設備欄に「コンセント」と書かれた店が多い（横浜エキニア店のように記載がない店もある）", "向いている人：平日の朝6:45から開く店もあり、朝に作業したい人"] },
+      { h: "エクセルシオール カフェ", icon: "power", points: ["Wi-Fi：FREE Wi-Fi あり", "電源：公式の設備欄に「コンセント」と書かれた店が多い（横浜エキニア店のように記載がない店もある）", "向いている人：平日の朝6:45から開く店もあり、朝に作業したい人", "店舗の一覧は「エクセルシオールカフェのWi-Fiとコンセント」の記事で"] },
+      { h: "上島珈琲店", icon: "power", points: ["Wi-Fi：今回の4店すべてで公式に記載あり", "電源：公式の店舗ページに「コンセント席」と書かれた店がある（4店すべて）", "向いている人：落ち着いた喫茶の雰囲気で作業したい人", "店舗の一覧は「上島珈琲店のWi-Fiとコンセント」の記事で"] },
       { h: "サンマルクカフェ", icon: "wifi", points: ["Wi-Fi：多くの店で公式に記載あり", "電源：コンセントの記載がある店は一部だけ", "向いている人：席数の多い店で待ち合わせや短い作業をしたい人", "店舗の一覧は「サンマルクカフェのWi-Fi・コンセント」の記事で"] },
       { h: "PRONTO（プロント）", icon: "clock", points: ["Wi-Fi：PRONTO FREE Wi-Fi あり", "電源：今回確認した店では公式に記載なし（店で確認）", "注意：多くの店が夕方から夜の営業（お酒のメニュー）に切り替わる。作業は昼の時間に", "店舗の一覧は「PRONTO（プロント）のWi-Fiと電源」の記事で"] },
       { h: "コメダ珈琲店", icon: "power", points: ["Wi-Fi：Komeda_Wi-Fi（メール登録かSNS認証で使える）", "電源：公式の店舗情報に「コンセント」の有無が店ごとに載っている。今回の13店では11店に記載あり", "向いている人：ゆったりした席で、朝7:00から夜遅めまで作業したい人", "店舗の一覧は「コメダ珈琲のWi-Fiとコンセント」の記事で"] },
@@ -808,6 +877,8 @@ export const articles: Article[] = [
         { href: "/articles/doutor-wifi-power/", label: "ドトールのWi-Fiとコンセント" },
         { href: "/articles/starbucks-wifi-power/", label: "スタバのWi-Fiとコンセント" },
         { href: "/articles/tullys-wifi-power/", label: "タリーズのWi-Fiとコンセント" },
+        { href: "/articles/excelsior-wifi-power/", label: "エクセルシオールカフェのWi-Fiとコンセント" },
+        { href: "/articles/ueshima-wifi-power/", label: "上島珈琲店のWi-Fiとコンセント" },
       ] },
       { p: "各チェーンの設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
     ],

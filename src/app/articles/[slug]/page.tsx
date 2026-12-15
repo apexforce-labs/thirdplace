@@ -11,6 +11,7 @@ import { dogParkingText } from "@/lib/dog";
 import { stationBySlug } from "@/data/stations";
 import { buildFaq, chainName } from "@/lib/articleFaq";
 import { SITE_URL } from "@/lib/site";
+import { articleModified } from "@/lib/aiSummary";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -39,7 +40,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     return {
       id: l.id,
       // チェーンの記事では「コメダ珈琲店」などの共通の頭を省いて短くする
-      name: chain && l.name.startsWith(chain) ? l.name.slice(l.name.indexOf(" ") + 1) || l.name : l.name,
+      name: chain && l.name.includes(chain) ? l.name.slice(l.name.indexOf(" ") + 1) || l.name : l.name,
       station: l.station,
       stationName: stationBySlug(l.station)?.name ?? "",
       access: shortAccess(l.access),
@@ -63,7 +64,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     .map((b) => ({ h: b.h, rows: b.listings!.map((id) => listingById(id)).filter((l) => l !== undefined).map(toRow) }));
   // 結論に選んだ店は、表の中でも上に出す
   for (const g of groups) g.rows.sort((x, y) => (y.pick ? 1 : 0) - (x.pick ? 1 : 0));
-  const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops);
+  const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops, chain);
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
   // 店の一覧は表にまとめるので、本文の店リストと「駅ごとの店」の箇条書き（表の駅チップと同じ内容）は出さない
@@ -73,7 +74,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     {
       "@context": "https://schema.org", "@type": "Article",
       headline: a.title, description: a.lead, url, mainEntityOfPage: url, inLanguage: "ja",
-      datePublished: a.publishedAt, dateModified: a.updatedAt ?? a.publishedAt,
+      datePublished: a.publishedAt, dateModified: articleModified(a, shops),
       author: { "@type": "Organization", name: "Third place", url: `${SITE_URL}/about/` },
       publisher: { "@type": "Organization", name: "Third place", url: `${SITE_URL}/` },
       image: `${SITE_URL}/og.png`,
@@ -104,7 +105,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <h1>{a.title}</h1>
         {answer && <p className="art-answer">{answer}</p>}
         {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
-        <p className="art-date num">{(a.updatedAt ?? a.publishedAt).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
+        <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} />}
         {a.voices && a.voices.length > 0 && (
           <section className="art-voices" aria-label="行ってみたひとこと">
@@ -192,7 +193,7 @@ function shortAccess(access: string) {
 }
 
 /** 答えの一文を店舗データから数えて作る（公式に書かれている数だけ） */
-function autoAnswer(dog: boolean, shops: Listing[]) {
+function autoAnswer(dog: boolean, shops: Listing[], chain?: string) {
   const n = shops.length;
   if (n === 0) return undefined;
   if (dog) {
@@ -208,5 +209,12 @@ function autoAnswer(dog: boolean, shops: Listing[]) {
   }
   const power = shops.filter((l) => powerInfo(l).level === "yes" || powerInfo(l).level === "some").length;
   const wifi = shops.filter((l) => wifiInfo(l).level === "yes").length;
+  const wifiText = `Wi-Fiは${wifi === n ? `${n}店すべて` : `${n}店中${wifi}店`}で公式に記載あり。`;
+  // チェーンの記事は「〜にコンセントはある？」と聞かれるので、はい・いいえを先に言う
+  if (chain) {
+    if (power === 0) return `${chain}の公式の店舗ページには、コンセントの記載がありません（${n}店で確認）。${wifiText}`;
+    if (power === n) return `${chain}は、公式情報で確認した${n}店すべてにコンセントの記載があります。${wifiText}`;
+    return `${chain}のコンセントは店によって違います。公式情報で確認した${n}店中${power}店に電源の記載あり。${wifiText}`;
+  }
   return `${n}店中${power}店に電源あり。Wi-Fiは${wifi === n ? "全店" : `${wifi}店`}。`;
 }
