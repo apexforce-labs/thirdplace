@@ -64,7 +64,7 @@ export type Article = {
   voices?: { id?: string; when: string; text: string; by?: string }[];
   /** 内容を更新した日（構造化データの dateModified） */
   updatedAt?: string;
-  body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[] }[];
+  body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string } }[];
 };
 
 export type ArticleIcon = "power" | "wifi" | "clock" | "seat" | "smoke" | "info" | "dog" | "terrace" | "food";

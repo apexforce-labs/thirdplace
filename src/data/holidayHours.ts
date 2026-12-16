@@ -35,10 +35,70 @@ const range = (from: string, to: string, hours: string | null): HolidayDay[] => 
   return out;
 };
 
+import { RENOIR_DATES, RENOIR_SRC, renoirNewYear } from "./renoirNewYear";
+
+/** このサイトに載せているルノアール系の店と、公式の年末年始営業日程表の行 */
+const RENOIR_IDS: [string, string, string][] = [
+  ["renoir-shibuya-miyashita-park", "喫茶室ルノアール", "渋谷宮下公園店"],
+  ["renoir-shibuya-centergai", "喫茶室ルノアール", "渋谷センター街店"],
+  ["renoir-ikebukuro-seibu-mae", "喫茶室ルノアール", "池袋西武前店"],
+  ["renoir-ikebukuro-kitaguchi", "喫茶室ルノアール", "池袋北口駅前店"],
+  ["renoir-tokyo-yaesu-1chome", "喫茶室ルノアール", "東京駅八重洲1丁目店"],
+  ["renoir-tokyo-yaesu-sakura", "喫茶室ルノアール", "東京駅八重洲さくら通り店"],
+  ["renoir-shinagawa-takanawaguchi", "喫茶室ルノアール", "品川高輪口店"],
+  ["renoir-shinagawa-konanguchi", "喫茶室ルノアール", "品川港南口店"],
+  ["renoir-tamachi-mitaguchi", "喫茶室ルノアール", "田町三田口駅前店"],
+  ["renoir-akihabara-showadoriguchi", "喫茶室ルノアール", "秋葉原昭和通り口店"],
+  ["renoir-akihabara-denkigaiguchi", "喫茶室ルノアール", "秋葉原電気街口店"],
+  ["renoir-kichijoji-minamiguchi-ekimae", "喫茶室ルノアール", "吉祥寺南口駅前店"],
+  ["renoir-kichijoji-kitaguchi", "喫茶室ルノアール", "吉祥寺北口店"],
+  ["renoir-yokohama-nishiguchi-kitasaiwai", "喫茶室ルノアール", "横浜西口北幸店"],
+  ["renoir-shinjuku-halc-yoko", "喫茶室ルノアール", "新宿ハルク横店"],
+  ["renoir-shinjuku-nishiguchi-ekimae", "喫茶室ルノアール", "新宿西口駅前店"],
+  ["renoir-takadanobaba-ekimae", "喫茶室ルノアール", "高田馬場駅前店"],
+  ["renoir-takadanobaba-2chome", "喫茶室ルノアール", "高田馬場2丁目店"],
+  ["nyc-takadanobaba-1chome", "NEW YORKER'S Cafe", "高田馬場1丁目店"],
+  ["nyc-surugadai-4chome", "NEW YORKER'S Cafe", "駿河台4丁目店"],
+];
+
+/** 日ごとの営業から短い一文を作る（12/31・1/1・1/2〜1/3 を中心に） */
+export function summarize(days: HolidayDay[]): string {
+  const at = (date: string) => days.find((x) => x.date === date);
+  const fmt = (x?: HolidayDay) => (!x ? "?" : x.hours ?? "休み");
+  const hours = new Set(days.map((x) => x.hours));
+  if (hours.size === 1 && !hours.has(null)) return `年末年始も毎日 ${days[0].hours}`;
+  const nye = at("2026-12-31"), nyd = at("2027-01-01"), d2 = at("2027-01-02"), d3 = at("2027-01-03");
+  const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
+  // 元日をふくむ休みが2日以上続くときは「12/31〜1/3は休み。1/4から…」の形にする
+  const i = days.findIndex((x) => x.date === "2027-01-01");
+  if (i >= 0 && !days[i].hours) {
+    let a = i, b = i;
+    while (a > 0 && !days[a - 1].hours && days[a - 1].date >= "2026-12-28") a--;
+    while (b < days.length - 1 && !days[b + 1].hours) b++;
+    if (b > a) {
+      const back = days[b + 1];
+      const pre = nye?.hours && a > 0 && days[a - 1].date === "2026-12-31" ? `12/31は${nye.hours}、` : "";
+      const span = b - a === 1 ? `${md(days[a].date)}・${md(days[b].date)}` : `${md(days[a].date)}〜${md(days[b].date)}`;
+      return `${pre}${span}は休み${back ? `。${md(back.date)}から${back.hours}` : ""}`;
+    }
+  }
+  const head = nyd?.hours ? `元日も営業（${nyd.hours}）` : "元日は休み";
+  const rest = [`12/31は${fmt(nye)}`, d2 && d3 && d2.hours === d3.hours ? `1/2・1/3は${fmt(d2)}` : `1/2は${fmt(d2)}、1/3は${fmt(d3)}`];
+  return `${head}。${rest.join("、")}`;
+}
+
+const renoirEntries: HolidayHours[] = RENOIR_IDS.flatMap(([id, brand, name]) => {
+  const row = renoirNewYear.find((r) => r.brand === brand && r.name === name);
+  if (!row) return [];
+  const days = RENOIR_DATES.map((date, i) => ({ date, hours: row.v[i] }));
+  return [{ id, summary: summarize(days), days, newYearsDay: row.v[4] ? "open" : "closed", src: { label: RENOIR_SRC.label, url: RENOIR_SRC.url }, checkedAt: "2026-12-16" } satisfies HolidayHours];
+});
+
 const FRESHNESS = "フレッシュネスバーガー 公式 店舗ページ（年末年始営業時間）";
 const SBUX = "スターバックス 公式 店舗ページ（臨時営業のお知らせ）";
 
 export const holidayHours: HolidayHours[] = [
+  ...renoirEntries,
   // ── 日にちごとの営業が公式に出ている店 ──
   {
     id: "freshness-nakameguro-ekimae",

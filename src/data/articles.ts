@@ -1,6 +1,8 @@
 import type { Article } from "@/lib/types";
+import { newYearAnswer, newYearGroups, renoirNewYearArticle } from "./newYearArticles";
 
 export const articles: Article[] = [
+  renoirNewYearArticle,
   {
     slug: "new-year-cafe-hours-tokyo",
     title: "年末年始・元日に開いているカフェ｜作業・勉強に使える店の営業時間を公式情報で確認（2026→2027・東京）",
@@ -8,25 +10,26 @@ export const articles: Article[] = [
     purpose: "work",
     publishedAt: "2026-12-16",
     readMin: 3,
-    answer: "12/16時点で、年末年始の営業を公式に確認できた掲載店は21店。元日（1/1）も開くと出ているのは1店（フレッシュネスバーガー 中目黒駅前店）で、元日休みは17店。スターバックス3店は12/30の時間だけ発表済みです。",
+    answer: newYearAnswer(),
+    updatedAt: "2026-12-16",
     conclusion: "日にち別に選ぶなら、この5店",
     picks: [
-      { label: "元日に作業したい", id: "freshness-nakameguro-ekimae", why: "中目黒駅前。12/30〜1/2は10:00–20:00で、元日も営業（公式の年末年始営業時間）。42席・電源とWi-Fiあり" },
+      { label: "元日に新宿で", id: "renoir-shinjuku-nishiguchi-ekimae", why: "新宿西口駅前のルノアール。元日も8:00–22:00で、1/2・1/3も同じ（公式の年末年始営業日程）。電源サービスと無料Wi-Fiあり" },
+      { label: "元日に中目黒で", id: "freshness-nakameguro-ekimae", why: "中目黒駅前。12/30〜1/2は10:00–20:00で、元日も営業（公式の年末年始営業時間）。42席・電源とWi-Fiあり" },
       { label: "大晦日の日中に", id: "flying-scotsman-akihabara", why: "秋葉原。12/31は10:00–18:00（1/1〜1/4は休み、1/5から通常）" },
       { label: "12/30の朝から夜まで", id: "starbucks-gotanda-tokyu-square", why: "五反田東急スクエア。12/30は7:00–22:00と公式に発表" },
       { label: "東京駅で1/2から", id: "aroma-coffee-yaesu", why: "八重洲。公式に「年中無休（1/1元旦を除く）」。休みは元日だけ" },
-      { label: "1/3から朝9時に", id: "freshness-nakameguro", why: "中目黒。1/3〜1/5は9:00–21:00（12/31は10:00–20:00、1/1・1/2は休み）。51席・電源とWi-Fiあり" },
     ],
     body: [
       { h: "年末年始に出かける前に", icon: "info", points: ["このページに載せているのは、お店の公式ページや、お店が予約サイトに載せている情報で、年末年始の営業を確認できた店だけ", "チェーン店は店ごとに違う。同じスターバックスでも、恵比寿ファーストスクエア店は12/29〜1/3が臨時休業、恵比寿ユニオンビル店は12/30に7:00–22:00で営業（12/16時点）", "まだ年末年始の案内を出していない店が多い。出たら順に足していく（最終確認：2026年12月16日）"] },
-      { h: "チェーン店の年末年始の調べ方", icon: "clock", points: ["スターバックス：公式の店舗ページの上に「臨時営業時間のお知らせ」「臨時休業のお知らせ」が日付つきで出る", "フレッシュネスバーガー：公式の店舗ページに「年末年始営業時間」が日ごとに出る", "ドトール・エクセルシオール：12/16時点では、公式の店舗ページに年末年始の記載はなかった。行く前にお店に確認を", "駅ビルや商業施設の中の店は、施設の営業時間に合わせる店もある（例：24/7 coffee&roaster 横浜は「年末年始はルミネの営業時間に準ずる」と公式に記載）"] },
+      { h: "チェーン店の年末年始の調べ方", icon: "clock", points: ["ルノアール：銀座ルノアールが全店の年末年始の営業日程を公式に発表済み（12/11）。元日も開く店が多い。全店の表は「ルノアールの年末年始の営業時間」に", "スターバックス：公式の店舗ページの上に「臨時営業時間のお知らせ」「臨時休業のお知らせ」が日付つきで出る", "フレッシュネスバーガー：公式の店舗ページに「年末年始営業時間」が日ごとに出る", "ドトール・エクセルシオール：12/16時点では、公式の店舗ページに年末年始の記載はなかった。行く前にお店に確認を", "駅ビルや商業施設の中の店は、施設の営業時間に合わせる店もある（例：24/7 coffee&roaster 横浜は「年末年始はルミネの営業時間に準ずる」と公式に記載）"] },
       { h: "図書館は12/29ごろから休館", icon: "info", points: ["横浜市立図書館：12/29〜1/3は全館休館。12/28は17時まで、1/4は12時〜17時（横浜市の公式ページ）", "目黒区立図書館：12/28または12/29から1/4まで休館（目黒区の公式ページ）", "板橋区立図書館：年末年始（12/29〜1/4）は休館（板橋区の公式ページ）", "勉強の場所を探しているなら、下の「冬休みの受験勉強に使えるカフェ」も見てください"] },
       { h: "犬と出かける人へ", icon: "dog", points: ["年末年始は休みとお店が書いている犬連れOKの店：BONDI CAFE（広尾）・Rue Favart（恵比寿）・アクイーユ（恵比寿）・L for You（表参道）・UPMARKET PIZZA&CAFE（練馬）・VANSAN 葛西店・green bean to bar CHOCOLATE（中目黒）", "武相庵（町田）は1/1が休み", "ほかの犬連れOKの店は、年末年始の案内がまだ出ていない。行く前にお店に確認を"] },
-      { h: "元日（1/1）も開く店", listings: ["freshness-nakameguro-ekimae"] },
-      { h: "年末年始の時間が出ている店", listings: ["freshness-nakameguro", "flying-scotsman-akihabara", "starbucks-ebisu-union-bldg", "starbucks-gotanda-tokyu-square", "starbucks-nishigotanda"] },
-      { h: "元日だけ休みの店", listings: ["aroma-coffee-yaesu", "tajimaya-coffee-honten", "freeman-cafe-shibuya"] },
-      { h: "年末年始は休みの店", listings: ["starbucks-ebisu-first-square", "asa-yoshiyasu-kichijoji", "moja-shibuya", "bread-coffee-ikedayama-gotanda", "over-coffee-hub-kichijoji", "mijinco-coffee-yushima", "point-et-ligne-kanda-square", "attic-room-shinjuku", "cafe-accueil-ebisu", "cafe-eve-kichijoji", "dining-1045-ochanomizu", "peak-s-peak-cafe-nihonbashi"] },
+      { h: "元日（1/1）も開く店", listings: newYearGroups.open },
+      { h: "元日は休み・年末年始の時間が出ている店", listings: newYearGroups.dated },
+      { h: "元日は休みの店（休みの日は各店の案内のとおり）", listings: newYearGroups.closed },
       { h: "あわせて見る", links: [
+        { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始の営業時間（全店の日別一覧）" },
         { href: "/articles/winter-break-study-cafe-tokyo/", label: "冬休みの受験勉強に使えるカフェ12選（全席禁煙・電源あり）" },
         { href: "/articles/early-morning-work-cafe-tokyo/", label: "朝7時前に開く作業カフェ（仕事始めの朝に）" },
         { href: "/articles/late-night-work-cafe-tokyo/", label: "夜23時まで開いている作業カフェ" },
@@ -35,14 +38,14 @@ export const articles: Article[] = [
       { p: "年末年始の営業は、お店の都合で変わることがあります。お出かけ前に、各店のページの出典から最新の案内を確認してください。" },
     ],
     faq: [
-      { q: "元日（1/1）に開いているカフェはある？", a: "12/16時点で、このサイトの掲載店で元日の営業が公式に出ているのは、フレッシュネスバーガー 中目黒駅前店（10:00–20:00）です。ほかの店は、年末年始の案内が出たら足していきます。" },
+      { q: "元日（1/1）に開いているカフェはある？", a: "あります。このサイトの掲載店では、ルノアールの新宿西口駅前店・池袋西武前店・東京駅八重洲1丁目店・秋葉原電気街口店・吉祥寺南口駅前店・横浜西口北幸店など、公式に元日の営業が出ている店をまとめています。フレッシュネスバーガー 中目黒駅前店も元日は10:00–20:00です。" },
       { q: "スターバックスは年末年始も営業している？", a: "店によって違います。12/16時点で、恵比寿ファーストスクエア店は12/29〜1/3が臨時休業、恵比寿ユニオンビル店と五反田東急スクエア店は12/30が7:00–22:00、西五反田店は12/30が7:00–20:00と公式の店舗ページに出ています。" },
       { q: "図書館が休みの日に勉強できる場所は？", a: "横浜市立図書館は12/29〜1/3、目黒区立・板橋区立の図書館は1/4まで休館します。カフェで勉強するなら、全席禁煙で電源とWi-Fiがあり、時間制限の記載がない店をまとめた「冬休みの受験勉強に使えるカフェ」を見てください。" },
     ],
   },
   {
     slug: "winter-break-study-cafe-tokyo",
-    title: "冬休みの受験勉強に使えるカフェ12選｜全席禁煙・電源あり・時間制限の記載なし（東京・横浜）",
+    title: "年末年始・冬休みの勉強場所｜受験勉強に使えるカフェ12選（全席禁煙・電源あり・東京・横浜）",
     lead: "共通テスト（2027年1月16日・17日）前の冬休みに、たばこのにおいを気にせず長めに勉強したい人向けに、全席禁煙（喫煙ブースは別）で、電源とWi-Fiが公式に書かれていて、時間制限の記載がないカフェを12店、駅ごとにまとめました。",
     purpose: "work",
     publishedAt: "2026-12-16",
@@ -57,7 +60,7 @@ export const articles: Article[] = [
     ],
     body: [
       { h: "選んだ基準", icon: "info", points: ["全席禁煙：席はすべて禁煙（喫煙ブースが別にある店は含む）", "電源とWi-Fi：両方が公式に書かれている店だけ", "時間制限：公式に時間制限の記載がない店だけ。記載がないことは「何時間でもいい」という意味ではないので、混んでいる時間は長居を控えて", "静かさ・混み具合：まだ現地で測っていないので点数はつけていない"] },
-      { h: "冬休みの予定と合わせて", icon: "clock", points: ["図書館は12/29ごろから休館が多い：横浜市立は12/29〜1/3、目黒区立・板橋区立は1/4まで", "12/29〜1/3は、カフェも営業時間が変わることが多い。行く前に「年末年始・元日に開いているカフェ」で確認を", "共通テストは2027年1月16日（土）・17日（日）"] },
+      { h: "冬休みの予定と合わせて", icon: "clock", points: ["図書館は12/29ごろから休館が多い：横浜市立は12/29〜1/3、目黒区立・板橋区立は1/4まで", "12/29〜1/3は、カフェも営業時間が変わることが多い。行く前に「年末年始・元日に開いているカフェ」で確認を", "元日・三が日に勉強したいなら、ルノアールは元日も開く店が多い（喫煙席のある店もあるので、禁煙席の数は各店のページで確認を）", "共通テストは2027年1月16日（土）・17日（日）"] },
       { h: "新宿", listings: ["veloce-nishi-shinjuku"] },
       { h: "渋谷", listings: ["veloce-shibuya-shoto"] },
       { h: "東京駅", listings: ["kanno-coffee-yaechika", "ueshima-kyobashi-2chome"] },
@@ -71,6 +74,7 @@ export const articles: Article[] = [
       { h: "横浜", listings: ["veloce-yokohama-nishiguchi"] },
       { h: "あわせて見る", links: [
         { href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（公式情報で確認）" },
+        { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始（元日も開く店の一覧）" },
         { href: "/articles/study-cafe-tokyo/", label: "東京で勉強できるカフェ17選（12駅）" },
         { href: "/articles/cafe-study-how-long/", label: "カフェで勉強は何時間まで？" },
       ] },
