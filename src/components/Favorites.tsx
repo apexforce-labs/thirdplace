@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { type Favorite, isFavorite, onFavoritesChange, readFavorites, removeFavorite, toggleFavorite } from "@/lib/favorites";
+import { type Favorite, type MyReport, type Seen, clearHistory, isFavorite, onFavoritesChange, readFavorites, readHistory, readMyReports, removeFavorite, toggleFavorite } from "@/lib/favorites";
 
 /** お店ページの「保存」ボタン。状態はこの端末にだけ残る。 */
 export function FavoriteButton({ id, name, station, stationName }: Omit<Favorite, "savedAt">) {
@@ -73,5 +73,53 @@ export function FavoritesList() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** /favorites/ の「あなたの報告」と「最近見たお店」 */
+export function MyActivity() {
+  const [seen, setSeen] = useState<Seen[] | null>(null);
+  const [mine, setMine] = useState<MyReport[]>([]);
+  useEffect(() => {
+    const load = () => { setSeen(readHistory()); setMine(readMyReports()); };
+    load();
+    return onFavoritesChange(load);
+  }, []);
+  if (seen === null) return null;
+  const shops = new Set(mine.map((m) => m.id)).size;
+  return (
+    <>
+      <section className="my-stats panel" aria-labelledby="my-h">
+        <h2 id="my-h">あなたの報告</h2>
+        {mine.length ? (
+          <>
+            <p className="my-num"><b className="num">{mine.length}</b>件<span>（{shops}店）</span></p>
+            <p className="muted">お店のページの「みんなの報告」に加わっています。ありがとうございます。</p>
+          </>
+        ) : (
+          <p className="muted">お店のページの「あなたも報告する」から、電源の空きや混み具合を送れます。</p>
+        )}
+      </section>
+      <section className="my-history" aria-labelledby="hist-h">
+        <div className="my-history-head">
+          <h2 id="hist-h">最近見たお店</h2>
+          {seen.length > 0 && <button type="button" className="fav-remove" onClick={clearHistory}>履歴を消す</button>}
+        </div>
+        {seen.length ? (
+          <ul className="fav-list">
+            {seen.map((f) => (
+              <li key={f.id} className="panel">
+                <Link href={`/place/${f.id}/`}>
+                  <b>{f.name}</b>
+                  <span className="muted">{f.stationName}駅</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">お店のページを見ると、ここに並びます。</p>
+        )}
+      </section>
+    </>
   );
 }
