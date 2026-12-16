@@ -1,0 +1,25 @@
+/**
+ * GA4 のイベントを送る。運営者本人の端末（?ga_owner=1）や広告ブロックで gtag が無いときは何もしない。
+ * イベント名を変えたら、KPIダッシュボードの「ユーザーの投稿・保存」の集計も合わせて直すこと。
+ *
+ * 送っているイベント
+ * - visit_section_view   お店ページの「みんなの報告」が画面に入った（1ページ1回）
+ * - visit_start          報告の選択肢を初めて押した（1ページ1回）
+ * - visit_comment_open   「ひとこと添える」を開いた（1ページ1回）
+ * - visit_submit         報告を送れた（has_comment: 1/0）
+ * - visit_submit_error   報告を送れなかった
+ * - favorite_add / favorite_remove   保存・外す（where: place_header / after_report / favorites_list）
+ * - form_submit          お店の情報提供・問い合わせなどのフォームを送れた（form_name）
+ */
+type Params = Record<string, string | number>;
+
+export function track(event: string, params: Params = {}) {
+  if (typeof window === "undefined") return;
+  const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+  if (typeof gtag !== "function") return;
+  try {
+    gtag("event", event, params);
+  } catch {
+    // 計測の失敗で画面を止めない
+  }
+}

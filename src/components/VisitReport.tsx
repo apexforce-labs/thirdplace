@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { addMyReport, isFavorite, recordSeen, toggleFavorite } from "@/lib/favorites";
+import { track } from "@/lib/track";
 
 /**
  * 「みんなの報告」と「行った報告」。
@@ -140,6 +141,25 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [saved, setSaved] = useState(false);
   const picked = qs.filter((q) => ans[q.key]).length;
+  const sectionRef = useRef<HTMLElement>(null);
+  const sent = useRef<Set<string>>(new Set());
+  /** 1ページ1回だけ送るイベント */
+  const once = (event: string) => {
+    if (sent.current.has(event)) return;
+    sent.current.add(event);
+    track(event, { place: placeId });
+  };
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { once("visit_section_view"); io.disconnect(); }
+    }, { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placeId]);
 
   useEffect(() => {
     recordSeen({ id: placeId, name: placeName, stationName });
@@ -164,13 +184,15 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
       setAgg((a) => addLocal(a ?? { n: 0, last: null, totals: {}, bands: {}, recent: [] }, ans, when));
       setSaved(isFavorite(placeId));
       setState("sent");
+      track("visit_submit", { place: placeId, has_comment: comment.trim() ? 1 : 0, answers: picked });
     } catch {
       setState("error");
+      track("visit_submit_error", { place: placeId });
     }
   }
 
   return (
-    <section className="visit panel" aria-labelledby="visit-h">
+    <section className="visit panel" aria-labelledby="visit-h" ref={sectionRef}>
       <header className="visit-head">
         <h2 id="visit-h">みんなの報告</h2>
         {agg && agg.n > 0 && <span className="visit-meta">{agg.n}件{agg.last ? `・最終 ${mmdd(agg.last)}` : ""}</span>}
@@ -197,7 +219,7 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
             {saved ? (
               <Link href="/favorites/" className="visit-next">保存したお店・あなたの報告を見る →</Link>
             ) : (
-              <button type="button" className="fav-btn" onClick={() => { toggleFavorite({ id: placeId, name: placeName, station, stationName }); setSaved(true); }}>
+              <button type="button" className="fav-btn" onClick={() => { toggleFavorite({ id: placeId, name: placeName, station, stationName }); setSaved(true); track("favorite_add", { place: placeId, where: "after_report" }); }}>
                 <span className="fav-star" aria-hidden="true">☆</span>このお店を保存しておく
               </button>
             )}
@@ -216,7 +238,7 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
                     const on = ans[q.key] === o.label;
                     return (
                       <button key={o.label} type="button" className={`visit-opt tone-${o.tone}${on ? " on" : ""}`} aria-pressed={on}
-                        onClick={() => setAns((a) => ({ ...a, [q.key]: a[q.key] === o.label ? "" : o.label }))}>
+                        onClick={() => { once("visit_start"); setAns((a) => ({ ...a, [q.key]: a[q.key] === o.label ? "" : o.label })); }}>
                         <span className="dot" aria-hidden="true" />{o.label}
                       </button>
                     );
@@ -232,7 +254,7 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
                 ))}
               </div>
             </div>
-            <details className="visit-comment">
+            <details className="visit-comment" onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) once("visit_comment_open"); }}>
               <summary>ひとこと添える（任意）</summary>
               <label>
                 <span className="visually-hidden">ひとこと</span>

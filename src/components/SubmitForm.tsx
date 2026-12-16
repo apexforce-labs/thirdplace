@@ -3,6 +3,7 @@
 import { type FormEvent, type ReactNode, useState } from "react";
 import Link from "next/link";
 import { stations } from "@/data/stations";
+import { track } from "@/lib/track";
 
 /**
  * フォームは Cloudflare Pages Functions（functions/api/form.js）で受け取る。
@@ -34,6 +35,7 @@ function PostForm({ name, done, children }: { name: string; done: ReactNode; chi
         try {
           await send(e);
           setState("sent");
+          track("form_submit", { form_name: name });
         } catch {
           setState("error");
         }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { type Favorite, type MyReport, type Seen, clearHistory, isFavorite, onFavoritesChange, readFavorites, readHistory, readMyReports, removeFavorite, toggleFavorite } from "@/lib/favorites";
+import { track } from "@/lib/track";
 
 /** お店ページの「保存」ボタン。状態はこの端末にだけ残る。 */
 export function FavoriteButton({ id, name, station, stationName }: Omit<Favorite, "savedAt">) {
@@ -18,7 +19,7 @@ export function FavoriteButton({ id, name, station, stationName }: Omit<Favorite
         type="button"
         className={`fav-btn${saved ? " on" : ""}${justSaved ? " pop" : ""}`}
         aria-pressed={saved}
-        onClick={() => { const now = toggleFavorite({ id, name, station, stationName }); setSaved(now); setJustSaved(now); }}
+        onClick={() => { const now = toggleFavorite({ id, name, station, stationName }); setSaved(now); setJustSaved(now); track(now ? "favorite_add" : "favorite_remove", { place: id, where: "place_header" }); }}
       >
         <span className="fav-star" aria-hidden="true">{saved ? "★" : "☆"}</span>
         {saved ? "保存済み" : "保存"}
@@ -69,7 +70,7 @@ export function FavoritesList() {
             <b>{f.name}</b>
             <span className="muted">{f.stationName}駅</span>
           </Link>
-          <button type="button" className="fav-remove" onClick={() => removeFavorite(f.id)} aria-label={`${f.name}を保存から外す`}>外す</button>
+          <button type="button" className="fav-remove" onClick={() => { removeFavorite(f.id); track("favorite_remove", { place: f.id, where: "favorites_list" }); }} aria-label={`${f.name}を保存から外す`}>外す</button>
         </li>
       ))}
     </ul>
