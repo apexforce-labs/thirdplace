@@ -9,6 +9,7 @@ import { ListingMap } from "@/components/ListingMap";
 import { walkRouteFor } from "@/lib/walkRoutes";
 import { WorkStats, WorkTable } from "@/components/WorkStationGuide";
 import { workDescription } from "@/lib/workSeo";
+import { placeItemListLd } from "@/lib/placeLd";
 import { SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ purpose: string; station: string; topic: string }>;
@@ -47,10 +48,7 @@ export default async function TopicPage({ params }: { params: Params }) {
         { "@type": "ListItem", position: 4, name: t.label, item: url },
       ],
     },
-    {
-      "@context": "https://schema.org", "@type": "ItemList", name: t.h1(st.name), numberOfItems: items.length,
-      itemListElement: items.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
-    },
+    placeItemListLd(t.h1(st.name), items),
   ];
   return (
     <div className="wrap station-page">
