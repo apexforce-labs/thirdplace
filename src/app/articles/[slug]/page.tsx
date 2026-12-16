@@ -12,6 +12,7 @@ import { stationBySlug } from "@/data/stations";
 import { buildFaq, chainName } from "@/lib/articleFaq";
 import { SITE_URL } from "@/lib/site";
 import { articleModified } from "@/lib/aiSummary";
+import { holidayFor } from "@/data/holidayHours";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -57,6 +58,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       hoursFull: l.hours,
       pick: pk ? { label: pk.label, why: pk.why } : undefined,
       photo: !!l.photos?.length,
+      holiday: holidayFor(l.id)?.summary,
     };
   };
   const groups: TableGroup[] = a.body

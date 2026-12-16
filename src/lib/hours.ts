@@ -113,8 +113,26 @@ export function parseWeek(hours: string): Week | null {
 /** 日本時間の曜日（0=日）と、0時からの分 */
 export function jstNow(date = new Date()) {
   const j = new Date(date.getTime() + 9 * 60 * 60 * 1000);
-  return { day: j.getUTCDay(), min: j.getUTCHours() * 60 + j.getUTCMinutes(), month: j.getUTCMonth() + 1, date: j.getUTCDate() };
+  return { day: j.getUTCDay(), min: j.getUTCHours() * 60 + j.getUTCMinutes(), month: j.getUTCMonth() + 1, date: j.getUTCDate(), ymd: j.toISOString().slice(0, 10) };
 }
+
+/**
+ * 年末年始の営業（data-hol="2026-12-31=600-1200;2027-01-01=x"）から、今日の分を読む。
+ * 今日の分が公式に出ていれば { open: 閉店時刻 or null }、出ていなければ undefined（通常の時間では言い切らない）
+ */
+export function holidayToday(hol: string | undefined, now = jstNow()): { until: string | null; dayOff: boolean; hours?: string } | undefined {
+  if (!hol) return undefined;
+  const hit = hol.split(";").find((x) => x.startsWith(`${now.ymd}=`));
+  if (!hit) return undefined;
+  const v = hit.split("=")[1];
+  if (v === "x") return { until: null, dayOff: true };
+  const [s, e] = v.split("-").map(Number);
+  const fmt = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  return { until: now.min >= s && now.min < e ? fmt(e) : null, dayOff: false, hours: `${fmt(s)}–${fmt(e)}` };
+}
+
+/** 年末年始（12/28〜1/5）か。この期間は通常の営業時間だけで「営業中」と言い切らない */
+export const inNewYearSeason = (now = jstNow()) => (now.month === 12 && now.date >= 28) || (now.month === 1 && now.date <= 5);
 
 /** いま開いているか。開いていれば閉店時刻（「22:00」）を返す。閉まっていれば null */
 export function openUntil(week: Week, now = jstNow()): string | null {
