@@ -4,6 +4,7 @@ import { dogMenuText, dogParkingText } from "@/lib/dog";
 import { DogWhereBadge } from "./DogWhere";
 import { IndieTag, KeyChips } from "@/components/KeyInfo";
 import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
+import { encodeWeek, listingWeek } from "@/lib/hours";
 
 const KIND: Record<Listing["kind"], string> = { cafe: "カフェ", lounge: "ラウンジ", coworking: "コワーキング" };
 
@@ -26,6 +27,7 @@ export function ListingList({ items, start = 0, mode = "work" }: { items: Listin
             data-power={powerInfo(l).level}
             data-wifi={wifiInfo(l).level}
             data-indie={isIndie(l) ? "1" : "0"}
+            data-week={encodeWeek(listingWeek(l)) || undefined}
           >
             <Link href={`/place/${l.id}/`} className={`listing-card${l.dog ? ` is-dog dog-${l.dog.where}` : ""}`} id={`listing-${l.id}`}>
               <span className="listing-no" aria-hidden>{start + i + 1}</span>
@@ -39,14 +41,14 @@ export function ListingList({ items, start = 0, mode = "work" }: { items: Listin
               <p className="sub"><IndieTag l={l} />{KIND[l.kind]}・{l.access}</p>
               {dogView ? (
                 <ul className="facts">
-                  <li><b>営業</b>{l.hours}</li>
+                  <li><b>営業</b>{l.hours}<span className="open-pill" /></li>
                   <li><b>犬ごはん</b>{dogMenuText(l.dog!)}</li>
                   <li><b>駐車場</b>{dogParkingText(l.dog!)}</li>
                 </ul>
               ) : (
                 <>
                   <KeyChips l={l} />
-                  <p className="hours-line"><b>営業</b>{l.hours}</p>
+                  <p className="hours-line"><b>営業</b>{l.hours}<span className="open-pill" /></p>
                 </>
               )}
             </Link>
