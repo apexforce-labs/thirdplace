@@ -7,6 +7,7 @@
  * - visit_start          報告の選択肢を初めて押した（1ページ1回）
  * - visit_comment_open   「ひとこと添える」を開いた（1ページ1回）
  * - visit_submit         報告を送れた（has_comment: 1/0）
+ * - visit_comment_submit ひとこと付きで報告を送れた
  * - visit_submit_error   報告を送れなかった
  * - favorite_add / favorite_remove   保存・外す（where: place_header / after_report / favorites_list）
  * - form_submit          お店の情報提供・問い合わせなどのフォームを送れた（form_name）

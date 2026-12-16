@@ -185,6 +185,8 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
       setSaved(isFavorite(placeId));
       setState("sent");
       track("visit_submit", { place: placeId, has_comment: comment.trim() ? 1 : 0, answers: picked });
+      // ひとこと付きの件数を GA4 の設定（カスタムディメンション）なしで数えられるよう、別のイベントでも送る
+      if (comment.trim()) track("visit_comment_submit", { place: placeId });
     } catch {
       setState("error");
       track("visit_submit_error", { place: placeId });
