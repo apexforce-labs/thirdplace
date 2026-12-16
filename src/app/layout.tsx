@@ -66,9 +66,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {GA_ID ? (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            {/* 運営者本人の閲覧は GA4 に送らない。
+                どのページでも URL の末尾に ?ga_owner=1 を付けて一度開くと、その端末・ブラウザでは
+                GA4 を読み込まなくなる（?ga_owner=0 で元に戻す）。IP が変わるスマホでも効く。 */}
             <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+              {`(function(){var owner=false;try{var q=location.search;if(/[?&]ga_owner=1(&|$)/.test(q)){localStorage.setItem('tp_ga_owner','1');document.cookie='tp_ga_owner=1;path=/;max-age=63072000;SameSite=Lax';showNote('この端末の閲覧はアクセス解析に記録しません');}else if(/[?&]ga_owner=0(&|$)/.test(q)){localStorage.removeItem('tp_ga_owner');document.cookie='tp_ga_owner=;path=/;max-age=0';showNote('この端末の閲覧をアクセス解析に記録します');}owner=localStorage.getItem('tp_ga_owner')==='1'||/(^|; )tp_ga_owner=1/.test(document.cookie);}catch(e){}function showNote(t){try{var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px';document.body.appendChild(d);setTimeout(function(){d.remove();},4000);}catch(e){}}if(owner)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','${GA_ID}');})();`}
             </Script>
           </>
         ) : null}
