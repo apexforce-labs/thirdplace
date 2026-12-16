@@ -1,11 +1,15 @@
 import type { Article } from "@/lib/types";
+import { listings } from "./listings";
+import { DOG_AREAS } from "@/lib/routes";
+import { dogItems, matchDog, parseDogQuery, type DogItem } from "@/lib/dogFinder";
 
-export const articles: Article[] = [
+const rawArticles: Article[] = [
   {
     slug: "dog-cafe-tokyo",
     title: "東京のドッグカフェ34選｜犬と店内に入れる店・大型犬OKの店をお店の情報で確認",
     lead: "東京で犬と一緒に入れるカフェを、大型犬まで店内OKの店、店内OKの店、大型犬もテラス席でOKの店に分けて34店まとめました。犬連れのルールは、お店の公式サイトや、お店が予約サイトに載せている情報で確かめています。",
     purpose: "dog",
+    dogQuery: "",
     publishedAt: "2026-12-09",
     readMin: 4,
     picks: [
@@ -53,6 +57,8 @@ export const articles: Article[] = [
     title: "大型犬と店内に入れるカフェ・ごはん14選｜東京で「大型犬OK」とお店が書いている店",
     lead: "東京で、大型犬でも店内の席に一緒に入れるとお店が書いている14店をまとめました。テラス席だけの店は入れていないので、雨の日や暑い日にも使えます。",
     purpose: "dog",
+    dogQuery: "size=3&seat=inside",
+    answer: "東京で大型犬と一緒に店内に入れるのは、お店が「大型犬OK」と書いている{n}店（2026年12月時点）。駅から近いのは BONDI CAFE 広尾本店（広尾駅 徒歩1分）、駐車場と犬用メニューもあるのは 田園茶房（田園調布）。",
     publishedAt: "2026-12-13",
     readMin: 3,
     conclusion: "目的別に選ぶなら、この5店",
@@ -81,6 +87,8 @@ export const articles: Article[] = [
     title: "駐車場がある犬連れOKのカフェ・ごはん17選｜東京で車で行ける店をお店の情報で確認",
     lead: "犬と車で出かけるときに使える、お店の駐車場（専用・提携を含む）があって犬連れOKの17店をまとめました。台数や条件はお店の情報に書かれている分だけ載せています。",
     purpose: "dog",
+    dogQuery: "x=parking",
+    answer: "東京で犬連れOKかつお店の駐車場があるのは{n}店（2026年12月時点）。犬と店内に入れるのは{n:seat=inside&x=parking}店、テラス席で過ごせるのは{n:seat=terrace&x=parking}店。台数がいちばん多いのは用賀倶楽部（11台）。",
     publishedAt: "2026-12-13",
     readMin: 3,
     conclusion: "目的別に選ぶなら、この5店",
@@ -110,6 +118,8 @@ export const articles: Article[] = [
     title: "犬用メニューがあるカフェ・ごはん14選｜東京で犬ごはん・おやつを頼める店をお店の情報で確認",
     lead: "東京で、犬用のごはんやおやつがあるとお店が書いている14店をまとめました。犬と一緒に入れる場所（店内かテラスか）もあわせて載せています。",
     purpose: "dog",
+    dogQuery: "x=menu",
+    answer: "東京で犬用のごはん・おやつがあるとお店が書いているのは{n}店（2026年12月時点）。そのうち犬と店内で食べられるのは{n:seat=inside&x=menu}店。",
     publishedAt: "2026-12-13",
     readMin: 3,
     conclusion: "目的別に選ぶなら、この5店",
@@ -318,23 +328,67 @@ export const articles: Article[] = [
   },
   {
     slug: "dog-terrace-cafe-tokyo",
-    title: "犬とテラス席で過ごせるカフェ｜大型犬OK・駅近・駐車場ありで選ぶ（東京）",
-    lead: "テラス席なら犬と一緒に座れる東京の店を、目的ごとの3つの記事に分けました。まずは目的に近い記事から選んでください。",
+    title: "犬とテラス席で過ごせるカフェ{n}選｜東京で大型犬OK・駅近・駐車場ありのお店も",
+    lead: "東京で、テラス席なら犬と一緒に座れるとお店が書いている{n}店をエリアごとにまとめました。テラス席だけの店と、店内もテラスもOKの店の両方を入れています。",
     purpose: "dog",
+    dogQuery: "seat=terrace",
+    dogAuto: "area",
     publishedAt: "2026-12-14",
-    readMin: 1,
-    conclusion: "目的別に、まずこの3店",
+    updatedAt: "2026-12-16",
+    readMin: 3,
+    answer: "東京で犬とテラス席に座れるカフェ・ごはんは、お店の公式情報で確かめた{n}店（2026年12月時点）。大型犬までテラスOKは{n:size=3&seat=terrace}店、お店の駐車場があるのは{n:seat=terrace&x=parking}店、犬用メニューがあるのは{n:seat=terrace&x=menu}店。",
+    conclusion: "目的別に、まずこの4店",
     picks: [
       { label: "大型犬と", id: "unplan-kagurazaka-cafe", why: "神楽坂駅から徒歩3分。大型犬までテラスOKで、朝8:00から" },
       { label: "駅から近い", id: "pizzeria-8-nakameguro", why: "中目黒駅 東口1から徒歩約1分。毎日11:00〜23:00" },
       { label: "車で", id: "denenchofu-club", why: "専用・無料の駐車場3台。大型犬までテラスOK" },
+      { label: "店内もテラスも", id: "denen-sabo", why: "小型犬〜大型犬まで店内OKで、テラス席もOK。犬用メニューあり" },
+    ],
+    faq: [
+      { q: "東京で犬とテラス席に座れるカフェは何店ある？", a: "Third place がお店の公式情報で確かめた範囲では{n}店です（2026年12月時点）。テラス席だけの店と、店内もテラスもOKの店を合わせた数です。" },
+      { q: "テラス席だけの店は、雨の日でも使える？", a: "屋根のないテラスが多いので、雨や寒い日は向きません。雨の日は、犬と店内に入れるお店をまとめた記事から選んでください。" },
     ],
     body: [
-      { h: "目的別の3店", listings: ["unplan-kagurazaka-cafe", "pizzeria-8-nakameguro", "denenchofu-club"] },
+      { h: "テラス席で犬と過ごす前に", icon: "terrace", points: ["テラス席だけの店は、雨・強い風・真夏の昼は使いにくい。季節と天気を見て選ぶ", "大型犬はテラスのみ、という店もある（店内は小型犬だけなど）。犬の大きさの条件は各店のページで確認できる", "テラスの席数は2〜8席ほどの店が多い。混む時間は早めに"] },
       { h: "目的で選ぶ", links: [
         { href: "/articles/large-dog-terrace-cafe-tokyo/", label: "大型犬とテラス席で過ごせるカフェ" },
         { href: "/articles/station-dog-terrace-cafe-tokyo/", label: "駅から近い、犬とテラス席で過ごせるカフェ" },
         { href: "/articles/parking-dog-terrace-cafe-tokyo/", label: "車で行ける、犬とテラス席で過ごせるカフェ" },
+        { href: "/articles/dog-inside-cafe-tokyo/", label: "雨の日は：犬と店内に入れるカフェ" },
+      ] },
+      { p: "犬連れのルールや営業時間は変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "dog-inside-cafe-tokyo",
+    title: "犬と店内に入れるカフェ{n}選｜東京でテラスだけでなく店内もOKのお店（大型犬・小型犬別）",
+    lead: "東京で、犬と一緒に店内の席に座れるとお店が書いている{n}店を、入れる犬の大きさごとにまとめました。テラス席だけの店は入れていないので、雨の日や暑い日・寒い日にも使えます。",
+    purpose: "dog",
+    dogQuery: "seat=inside",
+    dogAuto: "size",
+    publishedAt: "2026-12-16",
+    readMin: 3,
+    answer: "東京で犬と店内に入れるカフェ・ごはんは、お店の公式情報で確かめた{n}店（2026年12月時点）。大型犬まで店内OKは{n:size=3&seat=inside}店、犬用メニューもあるのは{n:seat=inside&x=menu}店、22時以降も開いているのは{n:seat=inside&x=late}店。",
+    conclusion: "目的別に選ぶなら、この5店",
+    picks: [
+      { label: "駅から近く・大型犬も", id: "bondi-cafe-hiroo", why: "広尾駅から徒歩1分。大型犬まで店内OKで、9:00〜23:00" },
+      { label: "全席で犬と", id: "ps-coffee-gakugeidaigaku", why: "学芸大学駅から徒歩約4分。1階は奥の席も含めて全席OK、ペット用のごはんあり" },
+      { label: "車で・犬ごはんも", id: "denen-sabo", why: "田園調布駅から徒歩2分。大型犬まで店内OK、ペット用メニュー、隣の駐車場が利用で1時間無料" },
+      { label: "朝から", id: "f-bulls-cafe-nakameguro", why: "中目黒で8:00から。わんちゃんメニューあり（1人2頭まで）" },
+      { label: "小さなお店で", id: "at-home-kichijoji", why: "吉祥寺駅から徒歩約6分。全11席すべて犬連れOK" },
+    ],
+    faq: [
+      { q: "東京で犬と店内に入れるカフェは何店ある？", a: "Third place がお店の公式情報で確かめた範囲では{n}店です（2026年12月時点）。そのうち大型犬まで店内OKは{n:size=3&seat=inside}店です。" },
+      { q: "「店内OK」と「テラス席のみ」はどう違う？", a: "店内OKは、犬と一緒に店内の席に座れるお店です。テラス席のみは、犬と座れるのが屋外の席だけのお店で、雨や寒い日は向きません。この記事は店内OKのお店だけを載せています。" },
+      { q: "小型犬しか店内に入れないお店はある？", a: "あります。「店内は小型犬のみ。中型犬・大型犬はテラス」のように大きさで分けているお店があるので、各店の「入れる場所のくわしい条件」を確認してください。" },
+    ],
+    body: [
+      { h: "犬と店内に入る前に", icon: "dog", points: ["「店内OK」でも、座れる席が決まっている店がある（ソファー席のみ、1階のみ、前方の席のみ など）", "マナーパンツ・リード・キャリーなど、入店の条件は店ごとに違う。各店のページの出典で確認できる", "犬の大きさが書かれていない店は、行く前に電話などで確認するのが安心"] },
+      { h: "あわせて見る", links: [
+        { href: "/articles/large-dog-cafe-tokyo/", label: "大型犬と店内に入れるカフェ・ごはん" },
+        { href: "/articles/dog-menu-cafe-tokyo/", label: "犬用メニューがあるカフェ・ごはん" },
+        { href: "/articles/night-dog-cafe-tokyo/", label: "夜も犬と店内に入れるカフェ・ごはん" },
+        { href: "/articles/dog-terrace-cafe-tokyo/", label: "犬とテラス席で過ごせるカフェ" },
       ] },
       { p: "犬連れのルールや営業時間は変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
     ],
@@ -344,6 +398,7 @@ export const articles: Article[] = [
     title: "雨の日に犬と行けるカフェ｜駅近・店内だけの店・朝から開く店で選ぶ（東京）",
     lead: "雨の日でも犬と一緒に店内の席に座れる東京の店を、目的ごとの3つの記事に分けました。まずは目的に近い記事から選んでください。",
     purpose: "dog",
+    dogQuery: "seat=inside",
     publishedAt: "2026-12-14",
     readMin: 1,
     conclusion: "目的別に、まずこの3店",
@@ -358,6 +413,7 @@ export const articles: Article[] = [
         { href: "/articles/station-dog-cafe-rainy-day-tokyo/", label: "雨の日も駅から近い、犬と店内に入れるカフェ" },
         { href: "/articles/indoor-dog-cafe-tokyo/", label: "テラス席がなく、犬と店内で過ごすカフェ" },
         { href: "/articles/morning-dog-cafe-tokyo/", label: "朝から犬と店内に入れるカフェ" },
+        { href: "/articles/dog-inside-cafe-tokyo/", label: "すべて見る：犬と店内に入れるカフェ" },
       ] },
       { p: "犬連れのルールや営業時間は変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
     ],
@@ -367,6 +423,7 @@ export const articles: Article[] = [
     title: "大型犬とテラス席で過ごせるカフェ8選｜東京で「大型犬までテラスOK」の店",
     lead: "東京で、小型犬から大型犬までテラス席OKとお店が書いている8店を選びました。駅から歩ける店を中心に、朝から開く店や駐車場がある店も入れています。",
     purpose: "dog",
+    dogQuery: "size=3&seat=terrace",
     publishedAt: "2026-12-14",
     readMin: 2,
     conclusion: "大型犬と行くなら、まずこの3店",
@@ -395,6 +452,7 @@ export const articles: Article[] = [
     title: "駅から近い、犬とテラス席で過ごせるカフェ7選｜東京で駅から徒歩2分以内の店",
     lead: "駅から徒歩1〜2分で、テラス席なら犬と一緒に座れるとお店が書いている東京の7店を選びました。散歩の途中や、電車で出かけた日に寄りやすい店です。",
     purpose: "dog",
+    dogQuery: "seat=terrace",
     publishedAt: "2026-12-14",
     readMin: 2,
     conclusion: "駅から近い店なら、この3店",
@@ -423,6 +481,7 @@ export const articles: Article[] = [
     title: "車で行ける、犬とテラス席で過ごせるカフェ8選｜東京で駐車場がある店",
     lead: "お店の駐車場があって、テラス席なら犬と一緒に座れるとお店が書いている東京の8店を選びました。台数はお店の情報に書かれている分だけ載せています。",
     purpose: "dog",
+    dogQuery: "seat=terrace&x=parking",
     publishedAt: "2026-12-14",
     readMin: 2,
     conclusion: "車で行くなら、まずこの3店",
@@ -451,6 +510,7 @@ export const articles: Article[] = [
     title: "雨の日も駅から近い、犬と店内に入れるカフェ8選｜東京で駅から徒歩2分以内",
     lead: "雨の日でも濡れる時間が短くてすむ、駅から徒歩1〜2分の店を選びました。どれも犬と一緒に店内の席に座れるとお店が書いている、東京の8店です。",
     purpose: "dog",
+    dogQuery: "seat=inside",
     publishedAt: "2026-12-14",
     readMin: 2,
     conclusion: "雨の日に行くなら、まずこの3店",
@@ -479,6 +539,7 @@ export const articles: Article[] = [
     title: "テラス席がなく、犬と店内で過ごすカフェ8選｜雨の日も使える東京の店",
     lead: "テラス席がなく、犬と一緒に店内の席で過ごすとお店が書いている東京の8店を選びました。天気に左右されないので、雨の日や暑い日、寒い日にも使えます。",
     purpose: "dog",
+    dogQuery: "seat=inside",
     publishedAt: "2026-12-14",
     readMin: 2,
     conclusion: "店内でゆっくりするなら、まずこの3店",
@@ -506,6 +567,7 @@ export const articles: Article[] = [
     title: "朝から犬と店内に入れるカフェ8選｜東京で朝9時までに開く店",
     lead: "朝の散歩のあとに寄れる、朝9時までに開いて、犬と一緒に店内の席に座れるとお店が書いている東京の8店を選びました。",
     purpose: "dog",
+    dogQuery: "seat=inside&x=morning",
     publishedAt: "2026-12-14",
     readMin: 2,
     conclusion: "朝に行くなら、まずこの3店",
@@ -533,6 +595,7 @@ export const articles: Article[] = [
     title: "夜も犬と店内に入れるカフェ・ごはん20選｜東京で22時以降まで開いている店",
     lead: "仕事帰りや夕方の散歩のあとに寄れる、22時以降まで開いていて、犬と一緒に店内の席に座れるとお店が書いている東京の20店をまとめました。寒い夜や雨の夜にも使えます。",
     purpose: "dog",
+    dogQuery: "seat=inside&x=late",
     publishedAt: "2026-12-16",
     readMin: 3,
     conclusion: "夜に行くなら、まずこの5店",
@@ -582,6 +645,7 @@ export const articles: Article[] = [
     title: "犬連れで作業できるカフェ19選｜Wi-Fiがあって犬と入れる東京の店（電源ありも）",
     lead: "犬と一緒に出かけて、そのままPCやスマホで少し作業したいときのために、Wi-Fiがあって犬と一緒に入れるとお店が書いている東京の19店をまとめました。店内で過ごせる15店と、電源もあるテラスの4店です。",
     purpose: "dog",
+    dogQuery: "x=wifi",
     publishedAt: "2026-12-16",
     readMin: 3,
     conclusion: "作業するなら、まずこの5店",
@@ -1450,6 +1514,48 @@ export const articles: Article[] = [
 ];
 
 /** 勉強向けの記事（作業カフェページの「勉強におすすめ」に出す）。総まとめを先頭に */
+/* ---------- 犬と行くの「条件ごとの記事」：店の数と一覧を店舗データから作る ---------- */
+const DOG_ITEMS = dogItems(listings);
+const dogCount = (q: string) => DOG_ITEMS.filter((d) => matchDog(d, parseDogQuery(q))).length;
+/** 店内に入れる犬の大きさ（「大型犬はテラス」「店内は小型犬のみ」の店は、店内に入れる大きさで分ける） */
+const insideSize = (d: DogItem): DogItem["size"] =>
+  d.smallOnlyInside ? 1 : d.bigTerraceOnly ? (/中型犬/.test(d.whereNote) ? 2 : 1) : d.size;
+const SIZE_GROUPS: { h: string; test: (d: DogItem) => boolean }[] = [
+  { h: "大型犬まで店内OKのお店", test: (d) => insideSize(d) === 3 },
+  { h: "中型犬まで店内OKのお店", test: (d) => insideSize(d) === 2 },
+  { h: "小型犬だけ店内OKのお店", test: (d) => insideSize(d) === 1 },
+  { h: "犬の大きさが書かれていないお店（行く前に確認を）", test: (d) => insideSize(d) === null },
+];
+const WHERE_GROUPS: { h: string; test: (d: DogItem) => boolean }[] = [
+  { h: "犬と店内に入れるお店", test: (d) => d.where === "inside" },
+  { h: "テラス席なら犬OKのお店", test: (d) => d.where === "terrace" },
+  { h: "犬連れの条件を行く前に確認したいお店", test: (d) => d.where === "ask" },
+];
+function dogGroups(a: Article): Article["body"] {
+  const hits = DOG_ITEMS.filter((d) => matchDog(d, parseDogQuery(a.dogQuery!))).sort((x, y) => (x.walk ?? 99) - (y.walk ?? 99));
+  const groups = a.dogAuto === "area"
+    ? [...DOG_AREAS.map((r) => ({ h: `${r.name}エリア`, test: (d: DogItem) => r.stations.includes(d.station) })), { h: "そのほかのエリア", test: (d: DogItem) => !DOG_AREAS.some((r) => r.stations.includes(d.station)) }]
+    : a.dogAuto === "size" ? SIZE_GROUPS : WHERE_GROUPS;
+  return groups
+    .map((g) => {
+      const ids = hits.filter(g.test).map((d) => d.id);
+      return { h: `${g.h}（${ids.length}店）`, listings: ids };
+    })
+    .filter((g) => g.listings.length > 0);
+}
+function resolveDog(a: Article): Article {
+  if (!a.dogQuery) return a;
+  const fill = (t?: string) => t?.replace(/\{n(?::([^}]+))?\}/g, (_, q?: string) => String(dogCount(q ?? a.dogQuery!)));
+  // 自動の一覧は、最初の「あわせて見る」などのリンクの前（なければ最後の注意書きの前）に入れる
+  const body: Article["body"] = a.body.map((b) => ({ ...b, h: fill(b.h), p: fill(b.p), points: b.points?.map((t) => fill(t)!) }));
+  if (a.dogAuto) {
+    const at = body.findIndex((b) => b.links || (!b.h && b.p));
+    body.splice(at < 0 ? body.length : at, 0, ...dogGroups(a));
+  }
+  return { ...a, title: fill(a.title)!, lead: fill(a.lead)!, answer: fill(a.answer), conclusion: fill(a.conclusion), faq: a.faq?.map((f) => ({ q: fill(f.q)!, a: fill(f.a)! })), body };
+}
+export const articles: Article[] = rawArticles.map(resolveDog);
+
 export const studyArticles = () =>
   articles
     .filter((a) => (a.purpose ?? "work") === "work" && a.title.includes("勉強"))

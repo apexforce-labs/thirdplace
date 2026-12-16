@@ -21,6 +21,10 @@ export type DogItem = {
   size: 1 | 2 | 3 | null;
   /** 大型犬は店内に入れず、テラスだけと書かれている */
   bigTerraceOnly: boolean;
+  /** 店内は小型犬だけと書かれている（中型犬・大型犬はテラス） */
+  smallOnlyInside: boolean;
+  /** テラス席で犬と座れる（テラス席のみの店と、店内もテラスもOKと書いている店） */
+  terraceOk: boolean;
   walk: number | null;
   hours: string;
   /** 22時以降まで開いている日がある */
@@ -62,6 +66,8 @@ export function dogItems(items: Listing[]): DogItem[] {
         parking: l.dog.parking,
         size: dogSize(l),
         bigTerraceOnly: bigDogOk(l) && (l.dog.where === "terrace" || /大型犬[^。]*テラス/.test(l.dog.whereNote)),
+        smallOnlyInside: /店内は[^。]*小型犬のみ/.test(l.dog.whereNote),
+        terraceOk: l.dog.where === "terrace" || (l.dog.where === "inside" && /テラス|デッキ/.test(l.dog.whereNote) && !/テラス(席)?(は|が)?なく|テラスなし/.test(l.dog.whereNote)),
         walk: walkMin(l.access),
         hours: l.hours,
         late: (latestHour(l.hours) ?? 0) >= 22,
@@ -70,3 +76,75 @@ export function dogItems(items: Listing[]): DogItem[] {
       };
     });
 }
+
+/* ---------- 条件（/dog/ の「条件でえらぶ」と、条件ごとの記事で共通） ---------- */
+export type DogSize = 0 | 1 | 2 | 3;
+export type DogSeat = "any" | "inside" | "terrace";
+export type DogExtra = "menu" | "parking" | "late" | "morning" | "wifi";
+export type DogQuery = { st: string; size: DogSize; seat: DogSeat; x: DogExtra[] };
+export const EMPTY_QUERY: DogQuery = { st: "", size: 0, seat: "any", x: [] };
+export const DOG_EXTRAS: { k: DogExtra; label: string }[] = [
+  { k: "menu", label: "犬用メニュー" },
+  { k: "parking", label: "駐車場" },
+  { k: "late", label: "22時以降も" },
+  { k: "morning", label: "朝9時前から" },
+  { k: "wifi", label: "Wi-Fi" },
+];
+
+/** ?st=&size=&seat=&x= を読む（URL・記事の設定で共通） */
+export function parseDogQuery(qs: string): DogQuery {
+  const q = new URLSearchParams(qs);
+  const size = Number(q.get("size"));
+  const seat = q.get("seat");
+  return {
+    st: q.get("st") ?? "",
+    size: (size >= 1 && size <= 3 ? size : 0) as DogSize,
+    seat: seat === "inside" || seat === "terrace" ? seat : "any",
+    x: (q.get("x") ?? "").split(",").filter((k): k is DogExtra => DOG_EXTRAS.some((e) => e.k === k)),
+  };
+}
+export function dogQueryString(s: DogQuery) {
+  const q = new URLSearchParams();
+  if (s.st) q.set("st", s.st);
+  if (s.size) q.set("size", String(s.size));
+  if (s.seat !== "any") q.set("seat", s.seat);
+  if (s.x.length) q.set("x", s.x.join(","));
+  return q.toString().replace(/%2C/g, ",");
+}
+
+export function matchDog(d: DogItem, s: DogQuery) {
+  if (s.st && d.station !== s.st) return false;
+  if (s.size === 3 && (d.size !== 3 || (s.seat === "inside" && d.bigTerraceOnly))) return false;
+  if (s.size === 2 && d.size !== null && d.size < 2) return false;
+  if (s.size >= 2 && s.seat === "inside" && d.smallOnlyInside) return false;
+  if (s.seat === "inside" && d.where !== "inside") return false;
+  if (s.seat === "terrace" && !d.terraceOk) return false;
+  for (const k of s.x) {
+    if (k === "menu" && !d.menu) return false;
+    if (k === "parking" && d.parking !== "own") return false;
+    if (k === "late" && !d.late) return false;
+    if (k === "morning" && !d.morning) return false;
+    if (k === "wifi" && !d.wifi) return false;
+  }
+  return true;
+}
+
+/**
+ * 条件ひとつだけの記事。/dog/ でその条件だけを選んだときに「この条件のまとめ記事」として出し、
+ * 記事からは同じ条件を選んだ /dog/ に戻れるようにする（どちらも同じ query で結ぶ）
+ */
+export const DOG_AXIS_ARTICLES: { q: string; slug: string; label: string }[] = [
+  { q: "seat=inside", slug: "dog-inside-cafe-tokyo", label: "犬と店内に入れるカフェ" },
+  { q: "seat=terrace", slug: "dog-terrace-cafe-tokyo", label: "犬とテラス席で過ごせるカフェ" },
+  { q: "size=3", slug: "large-dog-cafe-tokyo", label: "大型犬と入れるカフェ" },
+  { q: "size=3&seat=inside", slug: "large-dog-cafe-tokyo", label: "大型犬と店内に入れるカフェ" },
+  { q: "size=3&seat=terrace", slug: "large-dog-terrace-cafe-tokyo", label: "大型犬とテラス席で過ごせるカフェ" },
+  { q: "x=menu", slug: "dog-menu-cafe-tokyo", label: "犬用メニューがあるカフェ" },
+  { q: "x=parking", slug: "dog-cafe-parking-tokyo", label: "駐車場がある犬連れOKのカフェ" },
+  { q: "seat=terrace&x=parking", slug: "parking-dog-terrace-cafe-tokyo", label: "車で行ける、犬とテラス席で過ごせるカフェ" },
+  { q: "x=late", slug: "night-dog-cafe-tokyo", label: "夜も犬と入れるカフェ・ごはん" },
+  { q: "seat=inside&x=late", slug: "night-dog-cafe-tokyo", label: "夜も犬と店内に入れるカフェ・ごはん" },
+  { q: "x=morning", slug: "morning-dog-cafe-tokyo", label: "朝から犬と入れるカフェ" },
+  { q: "seat=inside&x=morning", slug: "morning-dog-cafe-tokyo", label: "朝から犬と店内に入れるカフェ" },
+  { q: "x=wifi", slug: "dog-cafe-wifi-tokyo", label: "犬連れで作業できるカフェ（Wi-Fiあり）" },
+];

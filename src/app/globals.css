@@ -879,6 +879,11 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .art-links { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
 .art-links h2 { font-size: 18px; margin: 0 0 10px; }
 .art-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.art-finder { display: grid; gap: 2px; margin: 14px 0 18px; padding: 14px 16px 14px 18px; border-radius: 14px; background: var(--p-dog-soft); border: 1.5px solid color-mix(in srgb, var(--p-dog) 45%, transparent); color: var(--ink); position: relative; }
+.art-finder::after { content: "→"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-weight: 900; color: #a8613a; font-size: 18px; }
+.art-finder .k { font-size: 11.5px; font-weight: 700; color: #a8613a; }
+.art-finder b { font-size: 15.5px; padding-right: 24px; }
+.art-finder .d { font-size: 12px; color: var(--ink-2); }
 .art-links a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* 有料掲載の表示（/ad-policy/） */
