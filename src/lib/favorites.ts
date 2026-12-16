@@ -50,3 +50,34 @@ export function onFavoritesChange(fn: () => void): () => void {
   window.addEventListener("storage", h);
   return () => { window.removeEventListener(EVENT, h); window.removeEventListener("storage", h); };
 }
+
+/* ---------- 最近見たお店・あなたの報告（どちらもこの端末にだけ保存） ---------- */
+export type Seen = { id: string; name: string; stationName: string; at: string };
+const HISTORY_KEY = "tp_history_v1";
+const MY_REPORTS_KEY = "tp_my_reports_v1";
+
+function readList<T>(key: string): T[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const v = JSON.parse(window.localStorage.getItem(key) ?? "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+function writeList(key: string, v: unknown[]) {
+  try { window.localStorage.setItem(key, JSON.stringify(v)); } catch { /* 保存できない環境では何もしない */ }
+  window.dispatchEvent(new Event(EVENT));
+}
+
+export function readHistory(): Seen[] { return readList<Seen>(HISTORY_KEY); }
+export function recordSeen(s: Omit<Seen, "at">) {
+  writeList(HISTORY_KEY, [{ ...s, at: new Date().toISOString() }, ...readHistory().filter((x) => x.id !== s.id)].slice(0, 12));
+}
+export function clearHistory() { writeList(HISTORY_KEY, []); }
+
+export type MyReport = { id: string; name: string; at: string };
+export function readMyReports(): MyReport[] { return readList<MyReport>(MY_REPORTS_KEY); }
+export function addMyReport(r: Omit<MyReport, "at">) {
+  writeList(MY_REPORTS_KEY, [{ ...r, at: new Date().toISOString() }, ...readMyReports()].slice(0, 500));
+}
