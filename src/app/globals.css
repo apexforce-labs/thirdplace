@@ -1337,6 +1337,24 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
   .near-card .open-pill { white-space: normal; }
 }
 
+/* 年末年始の営業（公式に出ている分だけ） */
+.hol-line b { color: #b0362f; }
+.hol-dd b { display: block; color: #b0362f; }
+.hol-days { list-style: none; margin: 6px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 12.5px; }
+.hol-days li { background: var(--tint); border-radius: 6px; padding: 1px 7px; }
+.hol-days li .num { font-weight: 700; margin-right: 5px; }
+.hol-rule, .hol-src { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+[data-open="?"] .open-pill { background: #fbf0d9; color: #8a5a00; }
+.ed-hol { margin: 4px 0 0; font-size: 12.5px; color: #b0362f; font-weight: 700; }
+.ed-hol span { color: var(--ink-3); font-weight: 400; margin-left: 4px; }
+.season-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 4px; padding: 12px 16px; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--surface); }
+.season-strip b { font-size: 14px; }
+.season-strip a { font-size: 13.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hol-line b, :root:not([data-theme="light"]) .hol-dd b, :root:not([data-theme="light"]) .ed-hol { color: #f0948c; }
+  :root:not([data-theme="light"]) [data-open="?"] .open-pill { background: rgba(200, 140, 20, .2); color: #f0c46c; }
+}
+:root[data-theme="dark"] .hol-line b, :root[data-theme="dark"] .hol-dd b, :root[data-theme="dark"] .ed-hol { color: #f0948c; }
 /* ---------- みんなの報告（集計） ---------- */
 .visit-meta { font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
 .visit h3 { margin: 0; font-size: 16px; }
@@ -1385,3 +1403,16 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
   .crowd-recent li { display: grid; gap: 0; }
   .crowd-top { margin-left: 38px; width: 100%; }
 }
+
+/* 日にち別の一覧表（年末年始の営業など） */
+.art-dtable { margin-top: 28px; }
+.art-dtable h2 { font-size: 18px; margin: 0 0 6px; }
+.art-dtable > p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
+.art-dtable-scroll { overflow-x: auto; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
+.art-dtable table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.art-dtable th, .art-dtable td { padding: 5px 7px; border-bottom: 1px solid var(--hair); text-align: center; white-space: nowrap; }
+.art-dtable thead th { position: sticky; top: 0; background: var(--tint); font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.art-dtable tbody th { text-align: left; font-weight: 500; white-space: normal; min-width: 7em; line-height: 1.35; }
+.art-dtable tbody tr:last-child > * { border-bottom: 0; }
+.art-dtable td.off { color: var(--ink-3); }
+.art-dtable-note { margin: 8px 0 0; font-size: 12px; color: var(--ink-3); }

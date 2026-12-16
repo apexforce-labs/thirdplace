@@ -12,6 +12,7 @@ import { walkRouteFor } from "@/lib/walkRoutes";
 import { ListingFilter } from "@/components/ListingFilter";
 import { OpenMarks, OpenNowSummary } from "@/components/OpenNow";
 import { encodeWeek, listingWeek } from "@/lib/hours";
+import { encodeHoliday } from "@/data/holidayHours";
 import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
@@ -134,7 +135,7 @@ export default async function Page({ params }: { params: Params }) {
           <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ${items.length > 0 ? `${items.length}選` : ""}` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店${items.length >= 3 ? `${items.length}選` : ""}`}</h1>
         </div>
         <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
-        <OpenNowSummary items={items.map((l) => ({ id: l.id, name: l.name, week: encodeWeek(listingWeek(l)) }))} filterable={isWork} />
+        <OpenNowSummary items={items.map((l) => ({ id: l.id, name: l.name, week: encodeWeek(listingWeek(l)), hol: encodeHoliday(l.id) }))} filterable={isWork} />
         <OpenMarks />
         {related.length > 0 && (
           <p className="station-reads"><span>この駅の読みもの</span>{related.map((a) => <Link key={a.slug} href={`/articles/${a.slug}/`}>{a.title.split("｜")[0]}</Link>)}</p>

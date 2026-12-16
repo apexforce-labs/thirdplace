@@ -26,6 +26,8 @@ export type TableRow = {
   hoursFull: string;
   pick?: { label: string; why: string };
   photo: boolean;
+  /** 年末年始の営業（公式に出ている分だけ。ひと言） */
+  holiday?: string;
 };
 export type TableGroup = { h?: string; rows: TableRow[] };
 
@@ -94,6 +96,7 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
                       <h3 className="ed-h"><a href={`/place/${r.id}/`} className="ed-name">{r.name}</a></h3>
                       <span className="ed-loc">{Ico.pin}{r.access}</span>
                       {line && <p className="ed-note">{line}</p>}
+                      {r.holiday && <p className="ed-hol">年末年始：{r.holiday}</p>}
                       <ul className="ed-icons">
                         <li>{Ico.clock}{r.hours ?? "—"}{r.hoursMore && <small>ほか</small>}</li>
                         {r.seats !== undefined && <li>{Ico.seat}{r.seats}席</li>}

@@ -18,6 +18,7 @@ import { VisitReport } from "@/components/VisitReport";
 import { NearbyPlaces } from "@/components/NearbyPlaces";
 import { OpenMarks } from "@/components/OpenNow";
 import { encodeWeek, listingWeek } from "@/lib/hours";
+import { encodeHoliday, groupDays, holidayFor } from "@/data/holidayHours";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -47,6 +48,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
   const route = walkRouteFor(l.id);
   const answer = placeAnswer(l);
   const inArticles = articlesWith(l.id);
+  const hol = holidayFor(l.id);
   const pageUrl = `${SITE_URL}/place/${l.id}/`;
   return (
     <div className="wrap place">
@@ -96,7 +98,22 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
             <dl>
               <dt>住所</dt><dd>{l.address}</dd>
               <dt>アクセス</dt><dd>{l.access}</dd>
-              <dt>営業時間</dt><dd data-week={encodeWeek(listingWeek(l)) || undefined}>{l.hours}<span className="open-pill" /></dd>
+              <dt>営業時間</dt><dd data-week={encodeWeek(listingWeek(l)) || undefined} data-hol={encodeHoliday(l.id)}>{l.hours}<span className="open-pill" /></dd>
+              {hol && (
+                <>
+                  <dt>年末年始</dt>
+                  <dd className="hol-dd">
+                    <b>{hol.summary}</b>
+                    {hol.days && hol.days.length > 1 && (
+                      <ul className="hol-days">
+                        {groupDays(hol.days).map((g) => <li key={g.label}><span className="num">{g.label}</span>{g.hours}</li>)}
+                      </ul>
+                    )}
+                    {hol.rule && <span className="hol-rule">お店の記載：「{hol.rule}」</span>}
+                    <span className="hol-src"><a href={hol.src.url} target="_blank" rel="noopener noreferrer">{hol.src.label}</a>・{hol.checkedAt.replaceAll("-", ".")} 確認</span>
+                  </dd>
+                </>
+              )}
               {l.facts.map((f) => (
                 <FactRow key={f.label} label={f.label} value={f.value} n={f.src + 1} />
               ))}

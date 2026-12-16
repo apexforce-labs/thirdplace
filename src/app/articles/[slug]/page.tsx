@@ -13,8 +13,10 @@ import { buildFaq, chainName } from "@/lib/articleFaq";
 import { SITE_URL } from "@/lib/site";
 import { articleModified } from "@/lib/aiSummary";
 import { DOG_EXTRAS, parseDogQuery } from "@/lib/dogFinder";
+import { holidayActive, holidayFor } from "@/data/holidayHours";
 
 export const dynamicParams = false;
+const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours"];
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
 }
@@ -58,6 +60,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       hoursFull: l.hours,
       pick: pk ? { label: pk.label, why: pk.why } : undefined,
       photo: !!l.photos?.length,
+      holiday: holidayFor(l.id)?.summary,
     };
   };
   const groups: TableGroup[] = a.body
@@ -138,6 +141,29 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </section>
             );
           }
+          if (b.table) {
+            // 日にち別の一覧表（1列目が店名）。表そのものが記事の中身なので、たたまずに出す
+            return (
+              <section key={i} className="art-dtable">
+                {b.h && <h2>{b.h}</h2>}
+                {b.p && <p>{b.p}</p>}
+                <div className="art-dtable-scroll">
+                  <table>
+                    <thead><tr>{b.table.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                    <tbody>
+                      {b.table.rows.map((r) => (
+                        <tr key={r[0]}>
+                          <th scope="row">{r[0]}</th>
+                          {r.slice(1).map((v, j) => <td key={j} className={v === "休" ? "off" : undefined}>{v}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {b.table.note && <p className="art-dtable-note">{b.table.note}</p>}
+              </section>
+            );
+          }
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           // 店の一覧がある記事では、見出しだけを見せて中身は開くと出る（検索語を含む見出しと本文は残す）
           if (groups.length > 0) {
@@ -151,6 +177,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           }
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
+        {holidayActive() && !NEW_YEAR_SLUGS.includes(a.slug) && shops.some((l) => holidayFor(l.id)) && (
+          <section className="art-links">
+            <h2>年末年始（12/29〜1/3）に行くなら</h2>
+            <ul>
+              <li><Link href="/articles/new-year-cafe-hours-tokyo/">元日に開いているカフェ・休む店 →</Link></li>
+              {shops.some((l) => /^(renoir|nyc)-/.test(l.id)) && <li><Link href="/articles/renoir-new-year-hours/">ルノアールの年末年始（全店の日別一覧） →</Link></li>}
+            </ul>
+          </section>
+        )}
         {faq.length > 0 && (
           <section className="art-faq" aria-label="よくある質問">
             <h2>よくある質問</h2>

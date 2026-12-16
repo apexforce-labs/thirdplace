@@ -72,7 +72,7 @@ export type Article = {
   dogQuery?: string;
   /** dogQuery に合う店を、店舗データから自動で一覧にする（分け方：席・犬の大きさ・エリア） */
   dogAuto?: "where" | "size" | "area";
-  body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[] }[];
+  body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string } }[];
 };
 
 export type ArticleIcon = "power" | "wifi" | "clock" | "seat" | "smoke" | "info" | "dog" | "terrace" | "food";
