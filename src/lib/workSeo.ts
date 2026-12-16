@@ -1,4 +1,5 @@
 import type { Listing } from "@/data/listings";
+import { latestHour as latestHourOf } from "@/lib/hours";
 
 /**
  * 作業カフェの駅ページで、検索の言葉（電源・Wi-Fi・夜・勉強）に合わせた見出しや要約を作るための判定。
@@ -12,11 +13,7 @@ export const hasPower = (l: Listing) => stated(factValue(l, "電源"));
 export const hasWifi = (l: Listing) => stated(factValue(l, "Wi-Fi"));
 
 /** 営業時間の文に出てくる一番遅い時刻（時）。24時間営業は 24。読み取れなければ null */
-export const latestHour = (l: Listing): number | null => {
-  if (/24時間/.test(l.hours)) return 24;
-  const hs = [...l.hours.matchAll(/[–〜~-]\s*(\d{1,2}):\d{2}/g)].map((m) => Number(m[1]));
-  return hs.length ? Math.max(...hs) : null;
-};
+export const latestHour = (l: Listing): number | null => latestHourOf(l.hours);
 /** 22時以降に閉まる店（＝夜遅くまで開いている店） */
 export const opensLate = (l: Listing) => (latestHour(l) ?? 0) >= 22;
 

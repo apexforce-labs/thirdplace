@@ -14,7 +14,7 @@ const toMin = (t: string) => {
   return (next ? 24 * 60 : 0) + h * 60 + m;
 };
 const ranges = (l: Listing) =>
-  [...l.hours.matchAll(/(\d{1,2}:\d{2})\s*[–〜~-]\s*(翌?\d{1,2}:\d{2})/g)].map((m) => {
+  [...l.hours.matchAll(/(\d{1,2}:\d{2})\s*[–〜～~-]\s*(翌?\d{1,2}:\d{2})/g)].map((m) => {
     const s = toMin(m[1]);
     let e = toMin(m[2]);
     if (e <= s) e += 24 * 60;

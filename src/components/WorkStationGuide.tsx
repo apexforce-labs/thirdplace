@@ -49,7 +49,7 @@ export function WorkPicks({ stationName, items }: { stationName: string; items: 
 const seatText = (l: Listing) => l.facts.find((f) => f.label === "席数")?.value.replace(/（.*?）/g, "") ?? "—";
 const closeText = (l: Listing) => {
   if (/24時間/.test(l.hours)) return "24時間";
-  const ends = [...l.hours.matchAll(/[–〜~-]\s*(\d{1,2}):(\d{2})/g)].map((m) => ({ h: Number(m[1]), m: m[2] }));
+  const ends = [...l.hours.matchAll(/[–〜～~-]\s*(\d{1,2}):(\d{2})/g)].map((m) => ({ h: Number(m[1]), m: m[2] }));
   if (ends.length === 0) return "—";
   const last = ends.reduce((a, b) => (b.h * 60 + Number(b.m) > a.h * 60 + Number(a.m) ? b : a));
   return last.h >= 24 ? `翌${last.h - 24}:${last.m}` : `${last.h}:${last.m}`;

@@ -1,22 +1,37 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-type Key = "power" | "wifi" | "indie";
-const LABEL: Record<Key, string> = { power: "電源あり", wifi: "Wi-Fiあり", indie: "チェーン以外" };
+type Key = "open" | "power" | "wifi" | "indie";
+const LABEL: Record<Key, string> = { open: "いま営業中", power: "電源あり", wifi: "Wi-Fiあり", indie: "チェーン以外" };
+type Flags = Record<Exclude<Key, "open">, boolean>;
 
-/** 作業カフェの一覧を「電源あり」「Wi-Fiあり」「チェーン以外」で絞り込む。カードは全件HTMLに出したまま、CSSで隠す */
-export function ListingFilter({ flags, children }: { flags: Record<Key, boolean>[]; children: ReactNode }) {
-  const counts = { power: 0, wifi: 0, indie: 0 } as Record<Key, number>;
-  for (const f of flags) for (const k of Object.keys(counts) as Key[]) if (f[k]) counts[k]++;
-  const [on, setOn] = useState<Record<Key, boolean>>({ power: false, wifi: false, indie: false });
-  const visible = flags.filter((f) => (Object.keys(on) as Key[]).every((k) => !on[k] || f[k])).length;
-  const keys = (Object.keys(LABEL) as Key[]).filter((k) => counts[k] > 0);
+/**
+ * 作業カフェの一覧を「いま営業中」「電源あり」「Wi-Fiあり」「チェーン以外」で絞り込む。カードは全件HTMLに出したまま、CSSで隠す。
+ * 「いま営業中」は OpenMarks がカードに付ける data-open を数える（見る人の時刻で決まるのでブラウザで判定）
+ */
+export function ListingFilter({ flags, children }: { flags: Flags[]; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState<boolean[] | null>(null);
+  const [on, setOn] = useState<Record<Key, boolean>>({ open: false, power: false, wifi: false, indie: false });
+  useEffect(() => {
+    const read = () => setOpen([...(box.current?.querySelectorAll<HTMLElement>("li[data-indie]") ?? [])].map((li) => li.dataset.open === "1"));
+    const only = () => setOn((s) => ({ ...s, open: true }));
+    read();
+    window.addEventListener("tp:open-marked", read);
+    window.addEventListener("tp:open-only", only);
+    return () => { window.removeEventListener("tp:open-marked", read); window.removeEventListener("tp:open-only", only); };
+  }, []);
+  const rows = flags.map((f, i) => ({ ...f, open: !!open?.[i] }));
+  const counts = { open: 0, power: 0, wifi: 0, indie: 0 } as Record<Key, number>;
+  for (const f of rows) for (const k of Object.keys(counts) as Key[]) if (f[k]) counts[k]++;
+  const visible = rows.filter((f) => (Object.keys(on) as Key[]).every((k) => !on[k] || f[k])).length;
+  const keys = (Object.keys(LABEL) as Key[]).filter((k) => counts[k] > 0 || (k === "open" && on.open));
   return (
-    <div className={`listing-filter${on.power ? " f-power" : ""}${on.wifi ? " f-wifi" : ""}${on.indie ? " f-indie" : ""}`}>
+    <div ref={box} className={`listing-filter${(Object.keys(on) as Key[]).filter((k) => on[k]).map((k) => ` f-${k}`).join("")}`}>
       {keys.length > 0 && (
         <div className="filter-row" role="group" aria-label="絞り込み">
           {keys.map((k) => (
-            <button key={k} type="button" className={`fchip${on[k] ? " on" : ""}`} aria-pressed={on[k]} onClick={() => setOn((s) => ({ ...s, [k]: !s[k] }))}>
+            <button key={k} type="button" className={`fchip${k === "open" ? " fchip-open" : ""}${on[k] ? " on" : ""}`} aria-pressed={on[k]} onClick={() => setOn((s) => ({ ...s, [k]: !s[k] }))}>
               {LABEL[k]}<span className="num">{counts[k]}</span>
             </button>
           ))}

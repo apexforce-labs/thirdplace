@@ -15,6 +15,9 @@ import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
 import { articlesWith, placeAnswer } from "@/lib/aiSummary";
 import { FavoriteButton } from "@/components/Favorites";
 import { VisitReport } from "@/components/VisitReport";
+import { NearbyPlaces } from "@/components/NearbyPlaces";
+import { OpenMarks } from "@/components/OpenNow";
+import { encodeWeek, listingWeek } from "@/lib/hours";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -44,7 +47,6 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
   const route = walkRouteFor(l.id);
   const answer = placeAnswer(l);
   const inArticles = articlesWith(l.id);
-  const sameStation = listings.filter((x) => x.station === l.station && x.id !== l.id && x.purposes.includes(purpose)).slice(0, 6);
   const pageUrl = `${SITE_URL}/place/${l.id}/`;
   return (
     <div className="wrap place">
@@ -94,12 +96,14 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
             <dl>
               <dt>住所</dt><dd>{l.address}</dd>
               <dt>アクセス</dt><dd>{l.access}</dd>
-              <dt>営業時間</dt><dd>{l.hours}</dd>
+              <dt>営業時間</dt><dd data-week={encodeWeek(listingWeek(l)) || undefined}>{l.hours}<span className="open-pill" /></dd>
               {l.facts.map((f) => (
                 <FactRow key={f.label} label={f.label} value={f.value} n={f.src + 1} />
               ))}
             </dl>
           </section>
+          <NearbyPlaces l={l} />
+          <OpenMarks />
           <VisitReport placeId={l.id} placeName={l.name} station={st.slug} stationName={st.name} isWork={isWork} hasDog={!!l.dog} />
           <section className="note-box">
             <h2>編集部メモ</h2>
@@ -123,14 +127,6 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
               <li><Link href={`/${purpose}/${st.slug}/`}>{purpose === "dog" ? `${st.name}駅で犬と入れるお店の一覧` : `${st.name}駅で作業できるカフェの一覧`}</Link></li>
               {inArticles.map((a) => <li key={a.slug}><Link href={`/articles/${a.slug}/`}>{a.title}</Link></li>)}
             </ul>
-            {sameStation.length > 0 && (
-              <>
-                <p className="sub-head">{st.name}駅のほかのお店</p>
-                <ul>
-                  {sameStation.map((x) => <li key={x.id}><Link href={`/place/${x.id}/`}>{x.name}</Link></li>)}
-                </ul>
-              </>
-            )}
           </section>
         </div>
         <aside>

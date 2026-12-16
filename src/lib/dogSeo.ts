@@ -17,7 +17,7 @@ export const bigDogOk = (l: Listing) => !!l.dog && /大型犬/.test(l.dog.whereN
 const bigWhere = (l: Listing) => (/大型犬[^。]*テラス/.test(l.dog!.whereNote) || l.dog!.where === "terrace" ? "テラス" : "店内");
 /** 昼（12〜13時）に開いている時間帯が営業時間に書かれている店 */
 const isLunchy = (l: Listing) =>
-  [...l.hours.matchAll(/(\d{1,2}):(\d{2})\s*[–〜~-]\s*翌?(\d{1,2}):(\d{2})/g)].some((m) => Number(m[1]) <= 12 && (Number(m[3]) >= 14 || Number(m[3]) < Number(m[1])));
+  [...l.hours.matchAll(/(\d{1,2}):(\d{2})\s*[–〜～~-]\s*翌?(\d{1,2}):(\d{2})/g)].some((m) => Number(m[1]) <= 12 && (Number(m[3]) >= 14 || Number(m[3]) < Number(m[1])));
 
 export function dogStats(items: Listing[]) {
   const ds = withDog(items);
