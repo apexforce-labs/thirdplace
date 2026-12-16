@@ -107,7 +107,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <Link href="/">トップ</Link><span>/</span><Link href="/articles/">読みもの</Link>
         </nav>
         <h1>{a.title}</h1>
-        {answer && <p className="art-answer">{answer}</p>}
+        {answer && (
+          <div className="art-lede">
+            <p className="art-answer">{answer}</p>
+            {a.dogStats && a.dogStats.length > 0 && (
+              <ul className="art-stats" aria-label="内訳">
+                {a.dogStats.map((x) => (
+                  <li key={x.q}>
+                    <Link href={`/dog/?${x.q}`}><b className="num">{x.n}<span>店</span></b><small>{x.label}</small></Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
         {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
         {a.dogQuery !== undefined && (

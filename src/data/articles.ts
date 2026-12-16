@@ -144,7 +144,12 @@ const rawArticles: Article[] = [
     lead: "東京で、大型犬でも店内の席に一緒に入れるとお店が書いている14店をまとめました。テラス席だけの店は入れていないので、雨の日や暑い日にも使えます。",
     purpose: "dog",
     dogQuery: "size=3&seat=inside",
-    answer: "東京で大型犬と一緒に店内に入れるのは、お店が「大型犬OK」と書いている{n}店（2026年12月時点）。駅から近いのは BONDI CAFE 広尾本店（広尾駅 徒歩1分）、駐車場と犬用メニューもあるのは 田園茶房（田園調布）。",
+    answer: "東京で大型犬と店内に入れるのは、お店が「大型犬OK」と書いている{n}店（2026年12月時点）。",
+    dogStats: [
+      { label: "犬用メニュー", q: "size=3&seat=inside&x=menu" },
+      { label: "駐車場あり", q: "size=3&seat=inside&x=parking" },
+      { label: "22時以降も", q: "size=3&seat=inside&x=late" },
+    ],
     publishedAt: "2026-12-13",
     readMin: 3,
     conclusion: "目的別に選ぶなら、この5店",
@@ -174,7 +179,12 @@ const rawArticles: Article[] = [
     lead: "犬と車で出かけるときに使える、お店の駐車場（専用・提携を含む）があって犬連れOKの17店をまとめました。台数や条件はお店の情報に書かれている分だけ載せています。",
     purpose: "dog",
     dogQuery: "x=parking",
-    answer: "東京で犬連れOKかつお店の駐車場があるのは{n}店（2026年12月時点）。犬と店内に入れるのは{n:seat=inside&x=parking}店、テラス席で過ごせるのは{n:seat=terrace&x=parking}店。台数がいちばん多いのは用賀倶楽部（11台）。",
+    answer: "東京で犬連れOKかつお店の駐車場があるのは{n}店（2026年12月時点）。台数がいちばん多いのは用賀倶楽部（11台）。",
+    dogStats: [
+      { label: "店内OK", q: "seat=inside&x=parking" },
+      { label: "テラス席で", q: "seat=terrace&x=parking" },
+      { label: "大型犬もOK", q: "size=3&x=parking" },
+    ],
     publishedAt: "2026-12-13",
     readMin: 3,
     conclusion: "目的別に選ぶなら、この5店",
@@ -205,7 +215,12 @@ const rawArticles: Article[] = [
     lead: "東京で、犬用のごはんやおやつがあるとお店が書いている14店をまとめました。犬と一緒に入れる場所（店内かテラスか）もあわせて載せています。",
     purpose: "dog",
     dogQuery: "x=menu",
-    answer: "東京で犬用のごはん・おやつがあるとお店が書いているのは{n}店（2026年12月時点）。そのうち犬と店内で食べられるのは{n:seat=inside&x=menu}店。",
+    answer: "東京で犬用のごはん・おやつがあるとお店が書いているのは{n}店（2026年12月時点）。",
+    dogStats: [
+      { label: "犬と店内で", q: "seat=inside&x=menu" },
+      { label: "テラス席で", q: "seat=terrace&x=menu" },
+      { label: "大型犬もOK", q: "size=3&x=menu" },
+    ],
     publishedAt: "2026-12-13",
     readMin: 3,
     conclusion: "目的別に選ぶなら、この5店",
@@ -423,7 +438,13 @@ const rawArticles: Article[] = [
     publishedAt: "2026-12-14",
     updatedAt: "2026-12-16",
     readMin: 3,
-    answer: "東京で犬とテラス席に座れるカフェ・ごはんは、お店の公式情報で確かめた{n}店（2026年12月時点）。大型犬までテラスOKは{n:size=3&seat=terrace}店、お店の駐車場があるのは{n:seat=terrace&x=parking}店、犬用メニューがあるのは{n:seat=terrace&x=menu}店。",
+    answer: "東京で犬とテラス席に座れるカフェ・ごはんは{n}店（2026年12月時点・お店の公式情報で確認）。",
+    dogStats: [
+      { label: "大型犬OK", q: "size=3&seat=terrace" },
+      { label: "駐車場あり", q: "seat=terrace&x=parking" },
+      { label: "犬用メニュー", q: "seat=terrace&x=menu" },
+      { label: "22時以降も", q: "seat=terrace&x=late" },
+    ],
     conclusion: "目的別に、まずこの4店",
     picks: [
       { label: "大型犬と", id: "unplan-kagurazaka-cafe", why: "神楽坂駅から徒歩3分。大型犬までテラスOKで、朝8:00から" },
@@ -455,7 +476,13 @@ const rawArticles: Article[] = [
     dogAuto: "size",
     publishedAt: "2026-12-16",
     readMin: 3,
-    answer: "東京で犬と店内に入れるカフェ・ごはんは、お店の公式情報で確かめた{n}店（2026年12月時点）。大型犬まで店内OKは{n:size=3&seat=inside}店、犬用メニューもあるのは{n:seat=inside&x=menu}店、22時以降も開いているのは{n:seat=inside&x=late}店。",
+    answer: "東京で犬と店内に入れるカフェ・ごはんは{n}店（2026年12月時点・お店の公式情報で確認）。",
+    dogStats: [
+      { label: "大型犬OK", q: "size=3&seat=inside" },
+      { label: "犬用メニュー", q: "seat=inside&x=menu" },
+      { label: "22時以降も", q: "seat=inside&x=late" },
+      { label: "駐車場あり", q: "seat=inside&x=parking" },
+    ],
     conclusion: "目的別に選ぶなら、この5店",
     picks: [
       { label: "駅から近く・大型犬も", id: "bondi-cafe-hiroo", why: "広尾駅から徒歩1分。大型犬まで店内OKで、9:00〜23:00" },
@@ -1641,7 +1668,7 @@ function resolveDog(a: Article): Article {
     const at = body.findIndex((b) => b.links || (!b.h && b.p));
     body.splice(at < 0 ? body.length : at, 0, ...dogGroups(a));
   }
-  return { ...a, title: fill(a.title)!, lead: fill(a.lead)!, answer: fill(a.answer), conclusion: fill(a.conclusion), faq: a.faq?.map((f) => ({ q: fill(f.q)!, a: fill(f.a)! })), body };
+  return { ...a, dogStats: a.dogStats?.map((x) => ({ ...x, n: dogCount(x.q) })), title: fill(a.title)!, lead: fill(a.lead)!, answer: fill(a.answer), conclusion: fill(a.conclusion), faq: a.faq?.map((f) => ({ q: fill(f.q)!, a: fill(f.a)! })), body };
 }
 export const articles: Article[] = rawArticles.map(resolveDog);
 
