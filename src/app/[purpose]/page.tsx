@@ -6,6 +6,8 @@ import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import { WorkRouteMap } from "@/components/WorkRouteMap";
 import { DogRunDigest } from "@/components/DogRunDigest";
 import { DogAreaMap, type DogAreaData } from "@/components/DogAreaMap";
+import { DogFinder } from "@/components/DogFinder";
+import { dogItems } from "@/lib/dogFinder";
 import { stations } from "@/data/stations";
 import { listings, listingsByStation, stationSlugsFor } from "@/data/listings";
 import { dogStats, hubDogFaq } from "@/lib/dogSeo";
@@ -63,21 +65,30 @@ export default async function PurposePage({ params }: { params: Params }) {
           <h1>{p.slug === "dog" ? "東京で犬と入れるカフェ" : p.name}</h1>
           <p>
             {p.slug === "dog"
-              ? "店内に入れるか、テラス席だけか、犬用メニューがあるか。お店の公式サイトや、お店が予約サイトに載せている店舗情報に書かれている犬連れのルールだけを、出典つきで載せています。"
+              ? `${dogItems(listings).length}店を、駅・犬の大きさ・席・犬用メニューで選べます。お店が公式に出している犬連れのルールだけを載せています。`
               : `${p.lead}まずは電源・Wi-Fi・席数・営業時間を公式情報で確かめたお店を載せています。`}
           </p>
         </div>
       </div>
-      <div className="section-head" style={{ marginTop: 32 }}><h2>駅をえらぶ</h2></div>
       {p.slug === "dog" ? (() => {
         const areas = dogAreas();
         const first = [...areas].sort((a, b) => b.total - a.total)[0];
         return (
           <>
-            <DogAreaMap areas={areas} initial={first.key} />
+            <div className="section-head" style={{ marginTop: 32 }}><h2>条件でえらぶ</h2></div>
+            <DogFinder items={dogItems(listings)} />
+            <details className="dogf-areas">
+              <summary><span>エリアの地図から駅をえらぶ<small>駅ごとのページで、そのまわりのお店をまとめて見られます</small></span></summary>
+              <DogAreaMap areas={areas} initial={first.key} />
+            </details>
           </>
         );
-      })() : <WorkRouteMap />}
+      })() : (
+        <>
+          <div className="section-head" style={{ marginTop: 32 }}><h2>駅をえらぶ</h2></div>
+          <WorkRouteMap />
+        </>
+      )}
       {p.slug === "work" ? (
         <>
           <div className="section-head" style={{ marginTop: 48 }}><h2>勉強におすすめのカフェ</h2></div>
