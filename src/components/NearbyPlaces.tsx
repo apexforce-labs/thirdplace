@@ -5,6 +5,7 @@ import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { DogWhereBadge } from "@/components/DogWhere";
 import { hasPower, hasWifi } from "@/lib/workSeo";
 import { encodeWeek, listingWeek } from "@/lib/hours";
+import { encodeHoliday } from "@/data/holidayHours";
 
 /** 2点間の距離（m） */
 const meters = (a: Pick<Listing, "lat" | "lng">, b: Pick<Listing, "lat" | "lng">) => {
@@ -29,7 +30,7 @@ function nearest(from: Listing, pool: Listing[], n: number, maxM: number) {
 
 function MiniCard({ l, m, mode }: { l: Listing; m: number; mode: "work" | "dog" }) {
   return (
-    <li data-week={encodeWeek(listingWeek(l)) || undefined}>
+    <li data-week={encodeWeek(listingWeek(l)) || undefined} data-hol={encodeHoliday(l.id)}>
       <Link href={`/place/${l.id}/`} className="near-card">
         <span className="near-dist">{distText(m)}</span>
         <b className="near-name">{l.name}</b>
