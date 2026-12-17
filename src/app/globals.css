@@ -617,7 +617,7 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 
 /* ---------- 駅ページ（実在店の一覧と地図） ---------- */
 .station-page { padding-block: 20px 48px; display: grid; gap: 20px; }
-.station-head { display: grid; gap: 8px; }
+.station-head { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
 .station-head .title { display: flex; gap: 14px; align-items: center; }
 .station-head .title .dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--edge); flex: none; }
 .station-head h1 { font-size: clamp(22px, 4vw, 30px); }
@@ -1305,7 +1305,7 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .open-now-of { color: var(--ink-3); font-weight: 500; font-size: 12px; }
 .open-dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e64; box-shadow: 0 0 0 3px rgba(47, 158, 100, .18); align-self: center; margin-right: 4px; }
 .open-dot.off { background: var(--ink-3); box-shadow: none; }
-.open-now ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.open-now ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .open-now li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 8px; background: var(--surface); }
 .open-now li a { font-weight: 700; color: var(--ink); text-decoration: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .open-now li span { flex: none; font-size: 12.5px; color: var(--ink-2); }
