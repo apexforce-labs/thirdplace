@@ -64,6 +64,16 @@ export type Article = {
   voices?: { id?: string; when: string; text: string; by?: string }[];
   /** 内容を更新した日（構造化データの dateModified） */
   updatedAt?: string;
+  /**
+   * 犬と行くの記事で、/dog/ の「条件でえらぶ」と同じ条件（例 "seat=inside&x=menu"）。
+   * 記事から、この条件を選んだ /dog/ に移れるようにする。title・lead・answer・conclusion の
+   * {n} はこの条件に合う店の数、{n:size=3&seat=inside} は別の条件に合う店の数に置きかわる
+   */
+  dogQuery?: string;
+  /** dogQuery に合う店を、店舗データから自動で一覧にする（分け方：席・犬の大きさ・エリア） */
+  dogAuto?: "where" | "size" | "area" | "station";
+  /** 答えの下に数字のカードで見せる内訳（label と /dog/ の条件。n は店舗データから数える） */
+  dogStats?: { label: string; q: string; n?: number }[];
   body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string } }[];
 };
 

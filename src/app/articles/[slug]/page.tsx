@@ -12,6 +12,7 @@ import { stationBySlug } from "@/data/stations";
 import { buildFaq, chainName } from "@/lib/articleFaq";
 import { OG_BASE, SITE_URL } from "@/lib/site";
 import { articleModified } from "@/lib/aiSummary";
+import { DOG_EXTRAS, parseDogQuery } from "@/lib/dogFinder";
 import { placeItemListLd } from "@/lib/placeLd";
 import { holidayActive, holidayFor } from "@/data/holidayHours";
 
@@ -112,9 +113,29 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <Link href="/">トップ</Link><span>/</span><Link href="/articles/">読みもの</Link>
         </nav>
         <h1>{a.title}</h1>
-        {answer && <p className="art-answer">{answer}</p>}
+        {answer && (
+          <div className="art-lede">
+            <p className="art-answer">{answer}</p>
+            {a.dogStats && a.dogStats.length > 0 && (
+              <ul className="art-stats" aria-label="内訳">
+                {a.dogStats.filter((x) => (x.n ?? 0) > 0).map((x) => (
+                  <li key={x.q}>
+                    <Link href={`/dog/?${x.q}`}><b className="num">{x.n}<span>店</span></b><small>{x.label}</small></Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
         {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
+        {a.dogQuery !== undefined && (
+          <Link href={`/dog/${a.dogQuery ? `?${a.dogQuery}` : ""}`} className="art-finder">
+            <span className="k">条件を足して探す</span>
+            <b>駅や犬の大きさも選んで、この中から絞り込む</b>
+            <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
+          </Link>
+        )}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} />}
         {a.voices && a.voices.length > 0 && (
           <section className="art-voices" aria-label="行ってみたひとこと">
@@ -258,4 +279,16 @@ function autoAnswer(dog: boolean, shops: Listing[], chain?: string) {
     return `${chain}のコンセントは店によって違います。公式情報で確認した${n}店中${power}店に電源の記載あり。${wifiText}`;
   }
   return `${n}店中${power}店に電源あり。Wi-Fiは${wifi === n ? "全店" : `${wifi}店`}。`;
+}
+
+/** 「seat=inside&x=menu」→「店内OK・犬用メニュー」 */
+function dogQueryLabel(qs: string) {
+  const q = parseDogQuery(qs);
+  const parts = [
+    q.w ?? "",
+    q.size ? ["", "小型犬", "中型犬", "大型犬"][q.size] : "",
+    q.seat === "inside" ? "店内OK" : q.seat === "terrace" ? "テラス席" : "",
+    ...q.x.map((k) => DOG_EXTRAS.find((e) => e.k === k)!.label),
+  ].filter(Boolean);
+  return parts.length ? `「${parts.join("・")}」` : "条件なし";
 }

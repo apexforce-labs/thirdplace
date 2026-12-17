@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import type { DogItem } from "@/lib/dogFinder";
+import { DOG_AXIS_ARTICLES, DOG_WARD_ARTICLES, DOG_EXTRAS, EMPTY_QUERY, dogQueryString, matchDog, parseDogQuery, type DogExtra, type DogItem, type DogQuery, type DogSize } from "@/lib/dogFinder";
 import "./dogfinder.css";
 
 /**
@@ -9,63 +9,24 @@ import "./dogfinder.css";
  * 上は4つの質問（駅・犬の大きさ・座りたい席・あるとうれしいもの）、下は同じ条件をボタンで切りかえられる一覧。
  * 一覧はサーバーで全店ぶんHTMLに出し（最初は条件なし）、選んだ条件はURLの ?st=&size=&seat=&x= に残して共有できるようにする。
  */
-type Size = 0 | 1 | 2 | 3;
-type Seat = "any" | "inside" | "terrace";
-type Extra = "menu" | "parking" | "late" | "morning" | "wifi";
-type State = { st: string; size: Size; seat: Seat; x: Extra[] };
-
-const EXTRAS: { k: Extra; label: string }[] = [
-  { k: "menu", label: "犬用メニュー" },
-  { k: "parking", label: "駐車場" },
-  { k: "late", label: "22時以降も" },
-  { k: "morning", label: "朝9時前から" },
-  { k: "wifi", label: "Wi-Fi" },
-];
+type Size = DogSize;
+type Extra = DogExtra;
+type State = DogQuery;
+const EXTRAS = DOG_EXTRAS;
+const EMPTY = EMPTY_QUERY;
+const match = matchDog;
 const SIZES: { v: Size; label: string; sub: string; w: number }[] = [
   { v: 1, label: "小型犬", sub: "〜10kgくらい", w: 24 },
   { v: 2, label: "中型犬", sub: "10〜25kgくらい", w: 31 },
   { v: 3, label: "大型犬", sub: "25kgくらい〜", w: 38 },
 ];
 const SIZE_TEXT = { 1: "小型犬まで", 2: "中型犬まで", 3: "大型犬まで" } as const;
-const EMPTY: State = { st: "", size: 0, seat: "any", x: [] };
-
-function match(d: DogItem, s: State) {
-  if (s.st && d.station !== s.st) return false;
-  if (s.size === 3 && (d.size !== 3 || (s.seat === "inside" && d.bigTerraceOnly))) return false;
-  if (s.size === 2 && d.size !== null && d.size < 2) return false;
-  if (s.seat === "inside" && d.where !== "inside") return false;
-  if (s.seat === "terrace" && d.where === "ask") return false;
-  for (const k of s.x) {
-    if (k === "menu" && !d.menu) return false;
-    if (k === "parking" && d.parking !== "own") return false;
-    if (k === "late" && !d.late) return false;
-    if (k === "morning" && !d.morning) return false;
-    if (k === "wifi" && !d.wifi) return false;
-  }
-  return true;
-}
 const WHERE_ORDER = { inside: 0, terrace: 1, ask: 2 } as const;
 const byFit = (a: DogItem, b: DogItem) =>
   WHERE_ORDER[a.where] - WHERE_ORDER[b.where] || Number(b.menu) - Number(a.menu) || (a.walk ?? 99) - (b.walk ?? 99);
-
-function readUrl(): State {
-  const q = new URLSearchParams(window.location.search);
-  const size = Number(q.get("size"));
-  const seat = q.get("seat");
-  return {
-    st: q.get("st") ?? "",
-    size: (size >= 1 && size <= 3 ? size : 0) as Size,
-    seat: seat === "inside" || seat === "terrace" ? seat : "any",
-    x: (q.get("x") ?? "").split(",").filter((k): k is Extra => EXTRAS.some((e) => e.k === k)),
-  };
-}
+const readUrl = () => parseDogQuery(window.location.search);
 function writeUrl(s: State) {
-  const q = new URLSearchParams();
-  if (s.st) q.set("st", s.st);
-  if (s.size) q.set("size", String(s.size));
-  if (s.seat !== "any") q.set("seat", s.seat);
-  if (s.x.length) q.set("x", s.x.join(","));
-  const qs = q.toString();
+  const qs = dogQueryString(s);
   window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
 }
 
@@ -99,18 +60,23 @@ export function DogFinder({ items }: { items: DogItem[] }) {
 
   const count = (t: State) => items.reduce((n, d) => n + (match(d, t) ? 1 : 0), 0);
   const hits = items.filter((d) => match(d, s)).sort(s.st ? (a, b) => (a.walk ?? 99) - (b.walk ?? 99) || byFit(a, b) : byFit);
-  const any = s.st !== "" || s.size !== 0 || s.seat !== "any" || s.x.length > 0;
+  const any = s.st !== "" || !!s.w || s.size !== 0 || s.seat !== "any" || s.x.length > 0;
   const toggleX = (k: Extra) => setS((p) => ({ ...p, x: p.x.includes(k) ? p.x.filter((y) => y !== k) : [...p.x, k] }));
   const withX = (k: Extra) => ({ ...s, x: s.x.includes(k) ? s.x : [...s.x, k] });
 
   // 0店のとき・条件を減らすと何店になるか
   const loosen: { label: string; next: State }[] = [];
+  if (s.w) loosen.push({ label: `「${s.w}」を外す（東京ぜんぶ）`, next: { ...s, w: "" } });
   if (s.st) loosen.push({ label: `「${stName}」を外す（東京ぜんぶ）`, next: { ...s, st: "" } });
   if (s.size) loosen.push({ label: `「${SIZES[s.size - 1].label}」を外す`, next: { ...s, size: 0 } });
-  if (s.seat === "inside") loosen.push({ label: "テラス席でもいいことにする", next: { ...s, seat: "terrace" } });
+  if (s.seat !== "any") loosen.push({ label: s.seat === "inside" ? "店内でなくてもいいことにする" : "テラスでなくてもいいことにする", next: { ...s, seat: "any" } });
   for (const k of s.x) loosen.push({ label: `「${EXTRAS.find((e) => e.k === k)!.label}」を外す`, next: { ...s, x: s.x.filter((y) => y !== k) } });
 
-  const summary = [stName && `${stName}駅`, s.size && SIZES[s.size - 1].label, s.seat === "inside" ? "店内" : s.seat === "terrace" ? "店内かテラス" : "", ...s.x.map((k) => EXTRAS.find((e) => e.k === k)!.label)].filter(Boolean).join("・");
+  const summary = [s.w ?? "", stName && `${stName}駅`, s.size && SIZES[s.size - 1].label, s.seat === "inside" ? "店内" : s.seat === "terrace" ? "テラス席" : "", ...s.x.map((k) => EXTRAS.find((e) => e.k === k)!.label)].filter(Boolean).join("・");
+  const axisQ = dogQueryString({ ...s, st: "", w: "" });
+  const axis = s.w && DOG_WARD_ARTICLES[s.w] && !s.st && !axisQ
+    ? { slug: DOG_WARD_ARTICLES[s.w], label: `${s.w}で犬と入れるカフェ` }
+    : DOG_AXIS_ARTICLES.find((a) => a.q === axisQ);
   const shown = more ? hits : hits.slice(0, 12);
   const go = () => results.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -150,7 +116,7 @@ export function DogFinder({ items }: { items: DogItem[] }) {
           <h3>どこに座りたい？</h3>
           <div className="dogf-seg">
             <button type="button" className={`dogf-opt${s.seat === "inside" ? " on" : ""}`} aria-pressed={s.seat === "inside"} onClick={() => setS({ ...s, seat: s.seat === "inside" ? "any" : "inside" })}>店内がいい<small>雨・寒い日も平気</small></button>
-            <button type="button" className={`dogf-opt${s.seat === "terrace" ? " on" : ""}`} aria-pressed={s.seat === "terrace"} onClick={() => setS({ ...s, seat: s.seat === "terrace" ? "any" : "terrace" })}>テラスでもいい<small>えらべる店が増える</small></button>
+            <button type="button" className={`dogf-opt${s.seat === "terrace" ? " on" : ""}`} aria-pressed={s.seat === "terrace"} onClick={() => setS({ ...s, seat: s.seat === "terrace" ? "any" : "terrace" })}>テラス席がいい<small>大きな犬・暑くない日に</small></button>
           </div>
         </div>
         <div className="dogf-q">
@@ -170,6 +136,7 @@ export function DogFinder({ items }: { items: DogItem[] }) {
 
       <div className="dogf-results" ref={results}>
         <div className="dogf-bar" role="group" aria-label="条件をかえる">
+          {s.w && <button type="button" className="fchip on" onClick={() => setS({ ...s, w: "" })} aria-label={`${s.w}を外す`}>{s.w} ×</button>}
           {s.st && <button type="button" className="fchip on" onClick={() => setS({ ...s, st: "" })} aria-label={`${stName}を外す`}>{stName} ×</button>}
           <button type="button" className={`fchip${s.seat === "inside" ? " on dog" : ""}`} aria-pressed={s.seat === "inside"} onClick={() => setS({ ...s, seat: s.seat === "inside" ? "any" : "inside" })}>
             店内OK<span className="num">{count({ ...s, seat: "inside" })}</span>
@@ -189,6 +156,12 @@ export function DogFinder({ items }: { items: DogItem[] }) {
           {any && <button type="button" className="dogf-reset" onClick={() => setS(EMPTY)}>条件をリセット</button>}
         </div>
 
+        {axis && (
+          <Link href={`/articles/${axis.slug}/`} className="dogf-axis">
+            <span>この条件のまとめ記事</span>
+            <b>{axis.label}</b>
+          </Link>
+        )}
         {hits.length === 0 && (
           <div className="dogf-zero">
             <b>この条件に合うお店は、いま載せているなかにはありません。</b>
