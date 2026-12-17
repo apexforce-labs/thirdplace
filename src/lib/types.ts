@@ -74,6 +74,11 @@ export type Article = {
   dogAuto?: "where" | "size" | "area" | "station";
   /** 答えの下に数字のカードで見せる内訳（label と /dog/ の条件。n は店舗データから数える） */
   dogStats?: { label: string; q: string; n?: number }[];
+  /**
+   * 答えのすぐ下に出す「場所のルール」カード（例：犬と行ける神社）。公式の案内で確かめたものだけを書き、出典を必ず付ける。
+   * status：ok＝行ける／part＝場所に条件あり／reserve＝予約制／ng＝行けない。near は帰りに寄れる掲載店の id
+   */
+  spots?: { name: string; area: string; status: "ok" | "part" | "reserve" | "ng"; badge: string; rules: string[]; src: { label: string; url: string }; near?: string[] }[];
   body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string } }[];
 };
 

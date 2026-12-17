@@ -127,6 +127,26 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             )}
           </div>
         )}
+        {a.spots && a.spots.length > 0 && (
+          <ul className="art-spots" aria-label="場所ごとのルール">
+            {a.spots.map((sp) => (
+              <li key={sp.name} className={`art-spot is-${sp.status}`}>
+                <div className="art-spot-head">
+                  <span className="art-spot-badge">{sp.badge}</span>
+                  <h2>{sp.name}<small>{sp.area}</small></h2>
+                </div>
+                <ul className="art-spot-rules">{sp.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+                <p className="art-spot-foot">
+                  <a href={sp.src.url} rel="noopener" target="_blank">出典：{sp.src.label}</a>
+                  {sp.near?.map((id) => {
+                    const l = listingById(id);
+                    return l ? <a key={id} href={`#listing-${id}`} className="art-spot-near">帰りに → {l.name}</a> : null;
+                  })}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
         {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
         {a.dogQuery !== undefined && (
