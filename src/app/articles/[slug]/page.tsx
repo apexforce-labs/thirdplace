@@ -10,8 +10,9 @@ import { powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { dogParkingText } from "@/lib/dog";
 import { stationBySlug } from "@/data/stations";
 import { buildFaq, chainName } from "@/lib/articleFaq";
-import { SITE_URL } from "@/lib/site";
+import { OG_BASE, SITE_URL } from "@/lib/site";
 import { articleModified } from "@/lib/aiSummary";
+import { placeItemListLd } from "@/lib/placeLd";
 import { holidayActive, holidayFor } from "@/data/holidayHours";
 
 export const dynamicParams = false;
@@ -22,7 +23,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = articleBySlug((await params).slug);
-  return a ? { title: a.title, description: a.lead, alternates: { canonical: `/articles/${a.slug}/` } } : {};
+  if (!a) return {};
+  const shops = [...new Set(a.body.flatMap((b) => b.listings ?? []))].map(listingById).filter((l) => l !== undefined);
+  return {
+    title: a.title, description: a.lead, alternates: { canonical: `/articles/${a.slug}/` },
+    openGraph: {
+      ...OG_BASE, type: "article", title: a.title, description: a.lead, url: `/articles/${a.slug}/`,
+      publishedTime: a.publishedAt, modifiedTime: articleModified(a, shops),
+    },
+  };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -90,10 +99,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         { "@type": "ListItem", position: 3, name: a.title, item: url },
       ],
     },
-    ...(shops.length ? [{
-      "@context": "https://schema.org", "@type": "ItemList", name: a.title, numberOfItems: shops.length,
-      itemListElement: shops.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
-    }] : []),
+    ...(shops.length ? [placeItemListLd(a.title, shops)] : []),
     ...(faq.length ? [{
       "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),

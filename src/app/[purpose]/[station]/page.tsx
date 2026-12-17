@@ -22,6 +22,7 @@ import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription } from "@/lib/workSeo";
 import { stationWorkFaq } from "@/lib/workFaq";
 import { dogStationDescription, dogStationTitle, stationDogFaq } from "@/lib/dogSeo";
+import { placeItemListLd } from "@/lib/placeLd";
 import { SITE_URL } from "@/lib/site";
 import { dogRunsNear } from "@/data/dogruns";
 import { DogRunMap } from "@/components/DogRunMap";
@@ -107,12 +108,7 @@ export default async function Page({ params }: { params: Params }) {
         { "@type": "ListItem", position: 3, name: `${st.name}駅`, item: pageUrl },
       ],
     },
-    {
-      "@context": "https://schema.org", "@type": "ItemList",
-      name: isWork ? `${st.name}駅で作業・勉強できるカフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`,
-      numberOfItems: items.length,
-      itemListElement: items.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/place/${l.id}/`, name: l.name })),
-    },
+    placeItemListLd(isWork ? `${st.name}駅で作業・勉強できるカフェ` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店`, items),
   ];
   const faq = isWork ? stationWorkFaq(st.name, items) : p.slug === "dog" ? stationDogFaq(st.name, items) : [];
   if (faq.length) jsonLd.push({
