@@ -1103,27 +1103,6 @@ export const listings: Listing[] = [
     checkedAt: "2026-11-05",
   },
   {
-    id: "veloce-shibuya-2chome",
-    name: "カフェ・ベローチェ 渋谷二丁目店",
-    kind: "cafe",
-    station: "shibuya",
-    purposes: ["work"],
-    lat: 35.66, lng: 139.7058,
-    address: "東京都渋谷区渋谷2-14-18 あいおい損保・渋谷ビル1F",
-    access: "東京メトロ渋谷駅 B4・B5出口から徒歩5分、JR渋谷駅 宮益坂口から徒歩7分",
-    hours: "月〜金 7:00–21:00、土 7:00–20:00、日祝 8:00–20:00",
-    facts: [
-      { label: "Wi-Fi", value: "Free-WiFi あり", src: 0 },
-      { label: "電源", value: "お客様専用コンセントあり（公式に記載）", src: 0 },
-      { label: "たばこ", value: "全席禁煙・喫煙ブース（専用室）あり", src: 0 },
-    ],
-    sources: [
-      { label: "カフェ・ベローチェ 公式 店舗ページ（C-United）", url: "https://c-united.co.jp/store/detail/000343/", official: true },
-    ],
-    note: "公式に電源とWi-Fiの記載があるセルフ式のカフェ。宮益坂の上のほう。",
-    checkedAt: "2026-11-11",
-  },
-  {
     id: "veloce-shibuya-shoto",
     name: "カフェ・ベローチェ 松濤店",
     kind: "cafe",
@@ -5460,7 +5439,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=680", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=760", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5481,7 +5460,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙（喫煙ブースあり）", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=970", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=1050", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5502,7 +5481,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=1163", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=1059", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5523,7 +5502,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=728", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=808", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5544,7 +5523,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=578", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=657", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5565,7 +5544,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=936", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=1016", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5586,7 +5565,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=358", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=436", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5607,7 +5586,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=950", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=1030", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5628,7 +5607,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=454", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=533", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5649,7 +5628,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=896", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=976", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5670,7 +5649,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=1358", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=1086", official: true },
     ],
     note: "コメダ珈琲店。公式の店舗情報にWi-Fiとコンセントの記載がある店。",
     checkedAt: "2026-12-09",
@@ -5691,7 +5670,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=323", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=400", official: true },
     ],
     note: "コメダ珈琲店。Wi-Fiは公式に記載あり、コンセントは記載なし。充電のいらない作業向き。",
     checkedAt: "2026-12-09",
@@ -5712,7 +5691,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席禁煙", src: 0 },
     ],
     sources: [
-      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=873", official: true },
+      { label: "コメダ珈琲店 公式 店舗情報", url: "https://www.komeda.co.jp/shop/detail.html?id=953", official: true },
     ],
     note: "コメダ珈琲店。Wi-Fiは公式に記載あり、コンセントは記載なし。充電のいらない作業向き。",
     checkedAt: "2026-12-09",

@@ -3,6 +3,8 @@ import { stations } from "@/data/stations";
 import { listings, stationSlugsFor } from "@/data/listings";
 import { SITE_URL } from "@/lib/site";
 import { dogRuns } from "@/data/dogruns";
+import { readyTopics, topicItems } from "@/data/workTopics";
+import { readyScenes, sceneShops } from "@/lib/scenes";
 
 export const dynamic = "force-static";
 
@@ -29,6 +31,12 @@ export function GET() {
     "",
     "## 駅ごとの作業カフェ",
     ...workStations.map((s) => `- [${name(s)}駅の作業カフェ](${SITE_URL}/work/${s}/): ${count(s, "work")}店。電源・Wi-Fi・営業時間を公式情報で確認`),
+    "",
+    "## 条件で絞った作業カフェ（駅×電源・夜・静か など）",
+    ...readyTopics().map((t) => `- [${t.h1(name(t.station))}](${SITE_URL}/work/${t.station}/${t.slug}/): ${topicItems(t).length}店`),
+    "",
+    "## シーンで探す（朝早く・夜遅く・犬と店内 など、駅をまたいだ一覧）",
+    ...readyScenes().map((sc) => `- [${sc.h1}](${SITE_URL}/scene/${sc.slug}/): ${sceneShops(sc).length}店。${sc.description}`),
     "",
     "## 駅ごとの犬と入れるお店",
     ...dogStations.map((s) => `- [${name(s)}駅で犬と入れるお店](${SITE_URL}/dog/${s}/): ${count(s, "dog")}店。店内OKかテラスのみかをお店の情報で確認`),
