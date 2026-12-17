@@ -71,7 +71,7 @@ export type Article = {
    */
   dogQuery?: string;
   /** dogQuery に合う店を、店舗データから自動で一覧にする（分け方：席・犬の大きさ・エリア） */
-  dogAuto?: "where" | "size" | "area";
+  dogAuto?: "where" | "size" | "area" | "station";
   /** 答えの下に数字のカードで見せる内訳（label と /dog/ の条件。n は店舗データから数える） */
   dogStats?: { label: string; q: string; n?: number }[];
   body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string } }[];

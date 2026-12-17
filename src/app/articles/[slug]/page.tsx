@@ -118,7 +118,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <p className="art-answer">{answer}</p>
             {a.dogStats && a.dogStats.length > 0 && (
               <ul className="art-stats" aria-label="内訳">
-                {a.dogStats.map((x) => (
+                {a.dogStats.filter((x) => (x.n ?? 0) > 0).map((x) => (
                   <li key={x.q}>
                     <Link href={`/dog/?${x.q}`}><b className="num">{x.n}<span>店</span></b><small>{x.label}</small></Link>
                   </li>
@@ -285,6 +285,7 @@ function autoAnswer(dog: boolean, shops: Listing[], chain?: string) {
 function dogQueryLabel(qs: string) {
   const q = parseDogQuery(qs);
   const parts = [
+    q.w ?? "",
     q.size ? ["", "小型犬", "中型犬", "大型犬"][q.size] : "",
     q.seat === "inside" ? "店内OK" : q.seat === "terrace" ? "テラス席" : "",
     ...q.x.map((k) => DOG_EXTRAS.find((e) => e.k === k)!.label),

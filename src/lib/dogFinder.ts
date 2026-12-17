@@ -13,6 +13,8 @@ export type DogItem = {
   name: string;
   station: string;
   stationName: string;
+  /** 住所の区・市（「目黒区」「町田市」）。読めなければ空 */
+  ward: string;
   where: "inside" | "terrace" | "ask";
   whereNote: string;
   menu: boolean;
@@ -60,6 +62,7 @@ export function dogItems(items: Listing[]): DogItem[] {
         name: l.name,
         station: l.station,
         stationName: stationBySlug(l.station)?.name ?? "",
+        ward: l.address.match(/^東京都(.+?[区市])/)?.[1] ?? "",
         where: l.dog.where,
         whereNote: l.dog.whereNote,
         menu: l.dog.menu,
@@ -81,7 +84,7 @@ export function dogItems(items: Listing[]): DogItem[] {
 export type DogSize = 0 | 1 | 2 | 3;
 export type DogSeat = "any" | "inside" | "terrace";
 export type DogExtra = "menu" | "parking" | "late" | "morning" | "wifi";
-export type DogQuery = { st: string; size: DogSize; seat: DogSeat; x: DogExtra[] };
+export type DogQuery = { st: string; w?: string; size: DogSize; seat: DogSeat; x: DogExtra[] };
 export const EMPTY_QUERY: DogQuery = { st: "", size: 0, seat: "any", x: [] };
 export const DOG_EXTRAS: { k: DogExtra; label: string }[] = [
   { k: "menu", label: "犬用メニュー" },
@@ -98,6 +101,7 @@ export function parseDogQuery(qs: string): DogQuery {
   const seat = q.get("seat");
   return {
     st: q.get("st") ?? "",
+    w: q.get("w") ?? "",
     size: (size >= 1 && size <= 3 ? size : 0) as DogSize,
     seat: seat === "inside" || seat === "terrace" ? seat : "any",
     x: (q.get("x") ?? "").split(",").filter((k): k is DogExtra => DOG_EXTRAS.some((e) => e.k === k)),
@@ -106,6 +110,7 @@ export function parseDogQuery(qs: string): DogQuery {
 export function dogQueryString(s: DogQuery) {
   const q = new URLSearchParams();
   if (s.st) q.set("st", s.st);
+  if (s.w) q.set("w", s.w);
   if (s.size) q.set("size", String(s.size));
   if (s.seat !== "any") q.set("seat", s.seat);
   if (s.x.length) q.set("x", s.x.join(","));
@@ -114,6 +119,7 @@ export function dogQueryString(s: DogQuery) {
 
 export function matchDog(d: DogItem, s: DogQuery) {
   if (s.st && d.station !== s.st) return false;
+  if (s.w && d.ward !== s.w) return false;
   if (s.size === 3 && (d.size !== 3 || (s.seat === "inside" && d.bigTerraceOnly))) return false;
   if (s.size === 2 && d.size !== null && d.size < 2) return false;
   if (s.size >= 2 && s.seat === "inside" && d.smallOnlyInside) return false;
@@ -148,3 +154,12 @@ export const DOG_AXIS_ARTICLES: { q: string; slug: string; label: string }[] = [
   { q: "seat=inside&x=morning", slug: "morning-dog-cafe-tokyo", label: "朝から犬と店内に入れるカフェ" },
   { q: "x=wifi", slug: "dog-cafe-wifi-tokyo", label: "犬連れで作業できるカフェ（Wi-Fiあり）" },
 ];
+
+/** 区・市ごとの記事。/dog/?w=目黒区 のときに出す */
+export const DOG_WARD_ARTICLES: Record<string, string> = {
+  目黒区: "meguro-dog-friendly-cafe",
+  世田谷区: "setagaya-dog-friendly-cafe",
+  江東区: "koto-dog-friendly-cafe",
+  足立区: "adachi-dog-friendly-cafe",
+  渋谷区: "shibuya-ward-dog-friendly-cafe",
+};

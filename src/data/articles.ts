@@ -468,6 +468,189 @@ const rawArticles: Article[] = [
     ],
   },
   {
+    slug: "meguro-dog-friendly-cafe",
+    title: "目黒区で犬と入れるカフェ{n}選｜中目黒・学芸大学・祐天寺・自由が丘の店内OK・テラス席をお店の情報で確認",
+    lead: "目黒区で犬と一緒に入れるカフェ・ごはん{n}店を、駅ごとにまとめました。店内OKか、テラス席だけか、犬の大きさや犬用メニューは、お店の公式サイトや予約サイトの店舗情報で確かめています。",
+    purpose: "dog",
+    dogQuery: "w=目黒区",
+    dogAuto: "station",
+    publishedAt: "2026-12-17",
+    readMin: 2,
+    answer: "目黒区で犬と入れるカフェ・ごはんは{n}店（2026年12月時点・お店の公式情報で確認）。",
+    dogStats: [
+      { label: "店内OK", q: "w=目黒区&seat=inside" },
+      { label: "テラス席", q: "w=目黒区&seat=terrace" },
+      { label: "大型犬OK", q: "w=目黒区&size=3" },
+      { label: "犬用メニュー", q: "w=目黒区&x=menu" },
+    ],
+    conclusion: "目的別に選ぶなら、この3店",
+    picks: [
+      { label: "全席で犬と", id: "ps-coffee-gakugeidaigaku", why: "学芸大学駅から徒歩約4分。1階は奥の席も含めて全席OK、ペット用のごはんあり。22:00まで" },
+      { label: "大型犬と店内で", id: "nukuinu-yutenji", why: "祐天寺駅から徒歩8分。大型犬を含めて全席OK（リード必須）" },
+      { label: "駅から近いテラス", id: "pizzeria-8-nakameguro", why: "中目黒駅 東口1から徒歩約1分。屋外テラス席で、毎日23:00まで" },
+    ],
+    faq: [
+      { q: "目黒区で犬と入れるカフェは何店ある？", a: "Third place がお店の公式情報で確かめた範囲では{n}店です（2026年12月時点）。犬と店内に入れるのは{n:w=目黒区&seat=inside}店、テラス席で過ごせるのは{n:w=目黒区&seat=terrace}店です。" },
+      { q: "目黒区で犬と入れるお店が多い駅は？", a: "中目黒駅の近くが{n:w=目黒区&st=nakameguro}店、学芸大学駅の近くが{n:w=目黒区&st=gakugeidaigaku}店です。駅ごとの一覧は、このページの表で見られます。" },
+    ],
+    body: [
+      { h: "目黒区で犬とカフェに行く前に", icon: "dog", points: ["「店内OK」でも座れる席が決まっている店がある。各店の「入れる場所のくわしい条件」を確認", "テラス席だけの店は、雨や寒い日は向かない", "「ペット可」とだけ書かれ、座れる席が書かれていない店は、行く前に電話などで確認を"] },
+      { h: "あわせて見る", links: [
+        { href: "/articles/nakameguro-dog-friendly-cafe/", label: "中目黒・代官山で犬と入れるカフェ" },
+        { href: "/articles/gakugeidaigaku-dog-friendly-cafe/", label: "学芸大学で犬と入れるカフェ・ごはん" },
+        { href: "/articles/setagaya-dog-friendly-cafe/", label: "となりの世田谷区で犬と入れるカフェ" },
+        { href: "/articles/dog-inside-cafe-tokyo/", label: "東京で犬と店内に入れるカフェ（全エリア）" },
+      ] },
+      { p: "犬連れのルールや営業時間は変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "setagaya-dog-friendly-cafe",
+    title: "世田谷区で犬と入れるカフェ{n}選｜下北沢・二子玉川・駒沢・三軒茶屋の店内OK・テラス席をお店の情報で確認",
+    lead: "世田谷区で犬と一緒に入れるカフェ・ごはん{n}店を、駅ごとにまとめました。店内OKか、テラス席だけか、犬の大きさや犬用メニューは、お店の公式サイトや予約サイトの店舗情報で確かめています。",
+    purpose: "dog",
+    dogQuery: "w=世田谷区",
+    dogAuto: "station",
+    publishedAt: "2026-12-17",
+    readMin: 2,
+    answer: "世田谷区で犬と入れるカフェ・ごはんは{n}店（2026年12月時点・お店の公式情報で確認）。",
+    dogStats: [
+      { label: "店内OK", q: "w=世田谷区&seat=inside" },
+      { label: "テラス席", q: "w=世田谷区&seat=terrace" },
+      { label: "大型犬OK", q: "w=世田谷区&size=3" },
+      { label: "犬用メニュー", q: "w=世田谷区&x=menu" },
+    ],
+    conclusion: "目的別に選ぶなら、この4店",
+    picks: [
+      { label: "大型犬と店内で", id: "dogberry-shimokitazawa", why: "下北沢駅から徒歩3分。大型犬まで店内OK、朝9:00から" },
+      { label: "広い店でゆったり", id: "lunatique-futakotamagawa", why: "二子玉川駅 東口から徒歩6分。大型犬まで店内OK" },
+      { label: "車で行く", id: "yoga-club-grill", why: "用賀駅から徒歩約7分。駐車場11台。店内の一部の席とテラス席" },
+      { label: "夜まで店内で", id: "cafe-laki-komazawa", why: "駒沢大学駅から徒歩6分。店内の席で犬と一緒に、23:00まで" },
+    ],
+    faq: [
+      { q: "世田谷区で犬と入れるカフェは何店ある？", a: "Third place がお店の公式情報で確かめた範囲では{n}店です（2026年12月時点）。犬と店内に入れるのは{n:w=世田谷区&seat=inside}店、テラス席で過ごせるのは{n:w=世田谷区&seat=terrace}店です。" },
+      { q: "世田谷区で犬と入れるお店が多い駅は？", a: "下北沢駅の近くが{n:w=世田谷区&st=shimokitazawa}店、二子玉川駅の近くが{n:w=世田谷区&st=futakotamagawa}店です。駅ごとの一覧は、このページの表で見られます。" },
+    ],
+    body: [
+      { h: "世田谷区で犬とカフェに行く前に", icon: "dog", points: ["「店内OK」でも座れる席が決まっている店がある。各店の「入れる場所のくわしい条件」を確認", "テラス席だけの店は、雨や寒い日は向かない", "「ペット可」とだけ書かれ、座れる席が書かれていない店は、行く前に電話などで確認を"] },
+      { h: "あわせて見る", links: [
+        { href: "/articles/shimokitazawa-dog-friendly-cafe/", label: "下北沢で犬と店内に入れるカフェ" },
+        { href: "/articles/futakotamagawa-dog-friendly-cafe/", label: "二子玉川で犬と入れるカフェ・ごはん" },
+        { href: "/articles/komazawa-dog-friendly-cafe/", label: "駒沢公園の近くで犬と入れるカフェ・ごはん" },
+        { href: "/articles/dog-inside-cafe-tokyo/", label: "東京で犬と店内に入れるカフェ（全エリア）" },
+      ] },
+      { p: "犬連れのルールや営業時間は変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "koto-dog-friendly-cafe",
+    title: "江東区で犬と入れるカフェ{n}選｜豊洲・清澄白河・亀戸・門前仲町の店内OK・テラス席をお店の情報で確認",
+    lead: "江東区で犬と一緒に入れるカフェ・ごはん{n}店を、駅ごとにまとめました。店内OKか、テラス席だけか、犬の大きさや犬用メニューは、お店の公式サイトや予約サイトの店舗情報で確かめています。",
+    purpose: "dog",
+    dogQuery: "w=江東区",
+    dogAuto: "station",
+    publishedAt: "2026-12-17",
+    readMin: 2,
+    answer: "江東区で犬と入れるカフェ・ごはんは{n}店（2026年12月時点・お店の公式情報で確認）。",
+    dogStats: [
+      { label: "店内OK", q: "w=江東区&seat=inside" },
+      { label: "テラス席", q: "w=江東区&seat=terrace" },
+      { label: "大型犬OK", q: "w=江東区&size=3" },
+      { label: "犬用メニュー", q: "w=江東区&x=menu" },
+    ],
+    conclusion: "目的別に選ぶなら、この4店",
+    picks: [
+      { label: "朝から店内で", id: "cafe-tanton-kiyosumishirakawa", why: "清澄白河駅から徒歩約6分。店内の席で犬と一緒に、9:00から" },
+      { label: "犬ごはんも", id: "cafe-parkside-kameido", why: "亀戸駅 東口から徒歩12分。店内で同伴OK、わんちゃんメニューあり" },
+      { label: "大型犬とテラスで", id: "ddsk-saigon-kitchen-toyosu", why: "豊洲駅から徒歩5分。大型犬までテラスOK、ワンちゃん用の蒸し鶏あり" },
+      { label: "車で行く", id: "soko-station-146-shinkiba", why: "新木場駅から徒歩約6分。店内で同伴OK、土日祝日のみ駐車場あり" },
+    ],
+    faq: [
+      { q: "江東区で犬と入れるカフェは何店ある？", a: "Third place がお店の公式情報で確かめた範囲では{n}店です（2026年12月時点）。犬と店内に入れるのは{n:w=江東区&seat=inside}店、テラス席で過ごせるのは{n:w=江東区&seat=terrace}店です。" },
+      { q: "江東区で犬と入れるお店が多い駅は？", a: "豊洲駅の近くが{n:w=江東区&st=toyosu}店、亀戸駅の近くが{n:w=江東区&st=kameido}店です。駅ごとの一覧は、このページの表で見られます。" },
+    ],
+    body: [
+      { h: "江東区で犬とカフェに行く前に", icon: "dog", points: ["「店内OK」でも座れる席が決まっている店がある。各店の「入れる場所のくわしい条件」を確認", "テラス席だけの店は、雨や寒い日は向かない", "「ペット可」とだけ書かれ、座れる席が書かれていない店は、行く前に電話などで確認を"] },
+      { h: "あわせて見る", links: [
+        { href: "/articles/toyosu-dog-friendly-cafe/", label: "豊洲で犬と行けるカフェ・ごはん" },
+        { href: "/articles/kiyosumishirakawa-dog-friendly-cafe/", label: "清澄白河・森下・門前仲町で犬と店内に入れるカフェ" },
+        { href: "/articles/dog-inside-cafe-tokyo/", label: "東京で犬と店内に入れるカフェ（全エリア）" },
+      ] },
+      { p: "犬連れのルールや営業時間は変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "adachi-dog-friendly-cafe",
+    title: "足立区で犬と入れるカフェ{n}選｜北千住・西新井・竹ノ塚・六町の店内OK・テラス席をお店の情報で確認",
+    lead: "足立区で犬と一緒に入れるカフェ・ごはん{n}店を、駅ごとにまとめました。店内OKか、テラス席だけか、犬の大きさや犬用メニューは、お店の公式サイトや予約サイトの店舗情報で確かめています。",
+    purpose: "dog",
+    dogQuery: "w=足立区",
+    dogAuto: "station",
+    publishedAt: "2026-12-17",
+    readMin: 2,
+    answer: "足立区で犬と入れるカフェ・ごはんは{n}店（2026年12月時点・お店の公式情報で確認）。",
+    dogStats: [
+      { label: "店内OK", q: "w=足立区&seat=inside" },
+      { label: "テラス席", q: "w=足立区&seat=terrace" },
+      { label: "大型犬OK", q: "w=足立区&size=3" },
+      { label: "犬用メニュー", q: "w=足立区&x=menu" },
+    ],
+    conclusion: "目的別に選ぶなら、この3店",
+    picks: [
+      { label: "大型犬と店内で", id: "khb-kitasenju", why: "北千住駅 西口から徒歩3分。大型犬まで店内OK（席が限られるので予約がおすすめ）" },
+      { label: "夜ごはんに", id: "senju-beach-kitasenju", why: "北千住駅から徒歩1分。小型犬のみ店内OK、夜だけの営業" },
+      { label: "車で行く", id: "yopu-adachi-terrace-rokucho", why: "六町駅から徒歩12分。駐車場あり。バギーかキャリーが必要" },
+    ],
+    faq: [
+      { q: "足立区で犬と入れるカフェは何店ある？", a: "Third place がお店の公式情報で確かめた範囲では{n}店です（2026年12月時点）。犬と店内に入れるのは{n:w=足立区&seat=inside}店、テラス席で過ごせるのは{n:w=足立区&seat=terrace}店です。" },
+      { q: "足立区で犬と入れるお店が多い駅は？", a: "北千住駅の近くが{n:w=足立区&st=kitasenju}店、大師前駅の近くが{n:w=足立区&st=daishimae}店です。駅ごとの一覧は、このページの表で見られます。" },
+    ],
+    body: [
+      { h: "足立区で犬とカフェに行く前に", icon: "dog", points: ["「店内OK」でも座れる席が決まっている店がある。各店の「入れる場所のくわしい条件」を確認", "テラス席だけの店は、雨や寒い日は向かない", "「ペット可」とだけ書かれ、座れる席が書かれていない店は、行く前に電話などで確認を"] },
+      { h: "あわせて見る", links: [
+        { href: "/articles/kitasenju-dog-friendly-cafe/", label: "北千住で犬と行けるカフェ・ごはん" },
+        { href: "/articles/dog-inside-cafe-tokyo/", label: "東京で犬と店内に入れるカフェ（全エリア）" },
+      ] },
+      { p: "犬連れのルールや営業時間は変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "shibuya-ward-dog-friendly-cafe",
+    title: "渋谷区で犬と入れるカフェ{n}選｜恵比寿・代官山・北参道の店内OK・テラス席をお店の情報で確認",
+    lead: "渋谷区で犬と一緒に入れるカフェ・ごはん{n}店を、駅ごとにまとめました。店内OKか、テラス席だけか、犬の大きさや犬用メニューは、お店の公式サイトや予約サイトの店舗情報で確かめています。",
+    purpose: "dog",
+    dogQuery: "w=渋谷区",
+    dogAuto: "station",
+    publishedAt: "2026-12-17",
+    readMin: 2,
+    answer: "渋谷区で犬と入れるカフェ・ごはんは{n}店（2026年12月時点・お店の公式情報で確認）。",
+    dogStats: [
+      { label: "店内OK", q: "w=渋谷区&seat=inside" },
+      { label: "テラス席", q: "w=渋谷区&seat=terrace" },
+      { label: "大型犬OK", q: "w=渋谷区&size=3" },
+      { label: "犬用メニュー", q: "w=渋谷区&x=menu" },
+    ],
+    conclusion: "目的別に選ぶなら、この3店",
+    picks: [
+      { label: "朝から大型犬と", id: "rue-favart-ebisu", why: "恵比寿駅から徒歩9分。大型犬まで店内OK、8:00から" },
+      { label: "犬ごはんも", id: "evergreen-cafe-ebisu", why: "恵比寿駅から徒歩7分。中型犬まで店内OK、ドッグメニューあり" },
+      { label: "大型犬とテラスで夜まで", id: "accueil-ebisu", why: "恵比寿駅から徒歩4分。大型犬までテラスOK、22:00まで" },
+    ],
+    faq: [
+      { q: "渋谷区で犬と入れるカフェは何店ある？", a: "Third place がお店の公式情報で確かめた範囲では{n}店です（2026年12月時点）。犬と店内に入れるのは{n:w=渋谷区&seat=inside}店、テラス席で過ごせるのは{n:w=渋谷区&seat=terrace}店です。" },
+      { q: "渋谷区で犬と入れるお店が多い駅は？", a: "恵比寿駅の近くが{n:w=渋谷区&st=ebisu}店、代官山駅の近くが{n:w=渋谷区&st=daikanyama}店です。駅ごとの一覧は、このページの表で見られます。" },
+    ],
+    body: [
+      { h: "渋谷区で犬とカフェに行く前に", icon: "dog", points: ["「店内OK」でも座れる席が決まっている店がある。各店の「入れる場所のくわしい条件」を確認", "テラス席だけの店は、雨や寒い日は向かない", "「ペット可」とだけ書かれ、座れる席が書かれていない店は、行く前に電話などで確認を"] },
+      { h: "あわせて見る", links: [
+        { href: "/articles/ebisu-dog-friendly-cafe/", label: "恵比寿で犬と行けるカフェ" },
+        { href: "/articles/nakameguro-dog-friendly-cafe/", label: "となりの中目黒・代官山で犬と入れるカフェ" },
+        { href: "/articles/dog-inside-cafe-tokyo/", label: "東京で犬と店内に入れるカフェ（全エリア）" },
+      ] },
+      { p: "犬連れのルールや営業時間は変わることがあります。お出かけ前に、各店のページの出典からお店の情報を確認してください。" },
+    ],
+  },
+  {
     slug: "dog-inside-cafe-tokyo",
     title: "犬と店内に入れるカフェ{n}選｜東京でテラスだけでなく店内もOKのお店（大型犬・小型犬別）",
     lead: "東京で、犬と一緒に店内の席に座れるとお店が書いている{n}店を、入れる犬の大きさごとにまとめました。テラス席だけの店は入れていないので、雨の日や暑い日・寒い日にも使えます。",
@@ -1666,7 +1849,10 @@ const WHERE_GROUPS: { h: string; test: (d: DogItem) => boolean }[] = [
 ];
 function dogGroups(a: Article): Article["body"] {
   const hits = DOG_ITEMS.filter((d) => matchDog(d, parseDogQuery(a.dogQuery!))).sort((x, y) => (x.walk ?? 99) - (y.walk ?? 99));
-  const groups = a.dogAuto === "area"
+  const stationGroups = [...new Map(hits.map((d) => [d.station, d.stationName])).entries()]
+    .map(([slug, name]) => ({ h: `${name}駅`, test: (d: DogItem) => d.station === slug, n: hits.filter((d) => d.station === slug).length }))
+    .sort((x, y) => y.n - x.n);
+  const groups = a.dogAuto === "station" ? stationGroups : a.dogAuto === "area"
     ? [...DOG_AREAS.map((r) => ({ h: `${r.name}エリア`, test: (d: DogItem) => r.stations.includes(d.station) })), { h: "そのほかのエリア", test: (d: DogItem) => !DOG_AREAS.some((r) => r.stations.includes(d.station)) }]
     : a.dogAuto === "size" ? SIZE_GROUPS : WHERE_GROUPS;
   return groups
