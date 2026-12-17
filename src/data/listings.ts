@@ -7169,6 +7169,435 @@ export const listings: Listing[] = [
     ],
     note: "ホテル1階の70席のラウンジ。夜10時まで。", checkedAt: "2026-12-13",
   },
+  {
+    id: "et-cultural-coffeehouse-shimokitazawa", name: "Et -THE CULTURAL COFFEEHOUSE-", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
+    lat: 35.6606, lng: 139.6674, address: "東京都世田谷区北沢2-22-3 下北パークフロント 1～2F",
+    access: "京王井の頭線・小田急線「下北沢駅」徒歩2分",
+    hours: "毎日 7:30–22:00",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "74席（全席禁煙）", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1318/A131802/13304657/", official: true },
+    ],
+    note: "下北パークフロントの1〜2階にある74席のコーヒーハウス。朝7:30から22:00まで毎日開いている。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "look-up-coffee-shimokitazawa", name: "LOOK UP COFFEE", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
+    lat: 35.6628, lng: 139.6691, address: "東京都世田谷区北沢2-36-14 ガーデンテラス下北沢 1F",
+    access: "下北沢駅（京王井の頭線・小田急線）から徒歩3分",
+    hours: "毎日 8:00–19:00（L.O. 18:30、定休日なし）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "24席（店内14席、テラス10席〈スタンディング含む〉）", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1318/A131802/13255831/", official: true },
+    ],
+    note: "ガーデンテラス下北沢1階のコーヒーショップ。店内14席とテラス10席がある。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "mary-stand-shimokitazawa", name: "MARY STAND", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
+    lat: 35.6609, lng: 139.6671, address: "東京都世田谷区北沢2-23-11 藤森ビル 1F",
+    access: "小田急線下北沢駅 南西口より徒歩1分／井の頭線下北沢駅 西口より徒歩30秒",
+    hours: "月水木日 11:30–22:00、金土・祝前日 11:30–23:00、火 11:30–17:00（当面・来店前に電話確認、不定休）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "23席（カウンター3席、テーブル20席）", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1318/A131802/13244169/", official: true },
+    ],
+    note: "井の頭線西口から徒歩30秒。ソファー席があり、夜は22時以降まで開いている日もある。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "cafe-stay-happy", name: "Cafe Stay Happy", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
+    lat: 35.6597, lng: 139.6688, address: "東京都世田谷区代沢2-29-14 2F",
+    access: "下北沢駅より徒歩3分",
+    hours: "月水〜土・祝 11:30–21:00、日 11:30–20:00（火曜・第2水曜休み、年末年始12/31〜1/5休み）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 1 },
+      { label: "Wi-Fi", value: "Free Wi-Fi", src: 0 },
+      { label: "席数", value: "28席", src: 1 },
+    ],
+    sources: [
+      { label: "Cafe Stay Happy 公式サイト", url: "https://cafestayhappy.com/", official: true },
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1318/A131802/13120948/", official: true },
+    ],
+    note: "ビルの2階にある28席のカフェ。座敷や掘りごたつ席があり、席の予約もできる。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "kissa-ray-shimokitazawa", name: "KISSA RAY", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
+    lat: 35.6645, lng: 139.6698, address: "東京都世田谷区北沢3-20-13 フローラ松美 1F",
+    access: "下北沢駅 徒歩5分",
+    hours: "月〜金 9:00–19:00（L.O. 18:30）、土日 9:00–21:00（L.O. 20:30）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "15席（カウンター4席、テーブル5席、ベンチ6人分）", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1318/A131802/13273749/", official: true },
+    ],
+    note: "下北沢と東北沢の間にある喫茶店。朝9時から開いていて、1ドリンク制。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "brooklyn-roasting-company-shimokitazawa", name: "ブルックリン ロースティング カンパニー 下北沢店", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
+    lat: 35.6618, lng: 139.6686, address: "東京都世田谷区北沢2-6-2 ミカン下北B街区 B101",
+    access: "京王井の頭線・小田急線 下北沢駅すぐ",
+    hours: "毎日 8:00–22:00（L.O. 料理21:00・ドリンク21:30、定休日なし）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "100席", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1318/A131802/13273962/", official: true },
+    ],
+    note: "駅すぐのミカン下北にある100席のコーヒーショップ。ソファー席もある。", checkedAt: "2026-12-17",
+  },
+  {
+    id: "junibun-bakery-cafe-sangenjaya", name: "ジュウニブンベーカリーカフェ 三軒茶屋本店", kind: "cafe", station: "sangenjaya", purposes: ["work"],
+    lat: 35.6427, lng: 139.6703, address: "東京都世田谷区三軒茶屋1-30-9 三軒茶屋ターミナルビル1階",
+    access: "三軒茶屋駅南口Bより徒歩3分",
+    hours: "毎日 9:00–19:00（不定休、12/31〜1/3休み）",
+    facts: [
+      { label: "電源", value: "コンセント完備（公式に記載）", src: 0 },
+      { label: "Wi-Fi", value: "Wi-Fi完備（公式に記載）", src: 0 },
+      { label: "席数", value: "46席", src: 1 },
+    ],
+    sources: [
+      { label: "JUNIBUN BAKERY 公式サイト", url: "https://www.junibun-bakery.com/", official: true },
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1317/A131706/13246758/", official: true },
+    ],
+    note: "都内と横浜に4店あるベーカリーカフェの本店。46席あり、朝9時から開いている。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "cafe-mamehico-sangenjaya", name: "カフエ マメヒコ 三軒茶屋", kind: "cafe", station: "sangenjaya", purposes: ["work"],
+    lat: 35.644, lng: 139.6697, address: "東京都世田谷区太子堂4-20-4",
+    access: "田園都市線・世田谷線「三軒茶屋駅」より徒歩1分",
+    hours: "毎日 9:00–21:00（L.O. 20:00、定休日なし）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "たばこ", value: "店内禁煙（テラス席のみ喫煙可）", src: 0 },
+    ],
+    sources: [
+      { label: "MAMEHICO 公式サイト（三軒茶屋）", url: "https://mamehico.com/sancha", official: true },
+    ],
+    note: "駅から徒歩1分。毎日朝9時から夜21時まで開いている。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "and-coffee-sangenjaya", name: "And Co.ffee（アンドコーヒー）", kind: "cafe", station: "sangenjaya", purposes: ["work"],
+    lat: 35.6429, lng: 139.6697, address: "東京都世田谷区三軒茶屋1-36-5 いづみビル1F",
+    access: "東急田園都市線 三軒茶屋駅 徒歩2分",
+    hours: "12:00–20:00（L.O. 19:00、不定休は公式Instagramで案内）",
+    facts: [
+      { label: "電源", value: "電源利用可", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "23席", src: 0 },
+      { label: "たばこ", value: "全席で加熱式たばこのみ喫煙可", src: 0 },
+    ],
+    sources: [
+      { label: "ぐるなび 店舗ページ（お店の公式情報）", url: "https://r.gnavi.co.jp/6766azp60000/", official: true },
+    ],
+    note: "南口近くのカフェ。電源とWi-Fiがあるが、全席で加熱式たばこが吸える点に注意。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "sarirah-sangenjaya", name: "Sarirah", kind: "cafe", station: "sangenjaya", purposes: ["work"],
+    lat: 35.643, lng: 139.668, address: "東京都世田谷区三軒茶屋2-13-22",
+    access: "三軒茶屋駅 世田谷通り口から世田谷通り沿いに徒歩3分",
+    hours: "毎日 10:00–18:00（L.O. 17:30）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "16席（カウンター6席、テーブル10席）", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1317/A131706/13227546/", official: true },
+    ],
+    note: "世田谷通り沿いにある全席禁煙のカフェ。電源とWi-Fiがある。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "cafekolm-shimouma", name: "Cafekolm", kind: "cafe", station: "sangenjaya", purposes: ["work"],
+    lat: 35.6375, lng: 139.6735, address: "東京都世田谷区下馬3-38-2",
+    access: "東急田園都市線 三軒茶屋駅から徒歩12分、東急バス「日大前」から徒歩1分",
+    hours: "11:00–17:00（L.O. 16:30、不定休はInstagramで案内）",
+    facts: [
+      { label: "電源", value: "全席電源完備", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "18席", src: 1 },
+    ],
+    sources: [
+      { label: "Cafekolm 公式サイト", url: "https://kolm.jp/visit", official: true },
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1317/A131706/13195573/", official: true },
+    ],
+    note: "自家焙煎コーヒーのカフェ。全席に電源があり、公式サイトから席の予約ができる。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "the-ten-fingers-sangenjaya", name: "THE TEN FINGERS", kind: "cafe", station: "sangenjaya", purposes: ["work"],
+    lat: 35.644, lng: 139.6692, address: "東京都世田谷区西太子堂4-23-11 GEMS三軒茶屋 1F",
+    access: "東急田園都市線・東急世田谷線 三軒茶屋駅から徒歩1分（西友 三軒茶屋店の前）",
+    hours: "毎日 11:00–23:00（L.O. 料理22:30・ドリンク22:45、年末年始を除き無休）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 1 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 1 },
+      { label: "席数", value: "44席（テーブル35、カウンター9）", src: 1 },
+      { label: "たばこ", value: "全席禁煙", src: 1 },
+    ],
+    sources: [
+      { label: "THE TEN FINGERS 公式サイト", url: "https://www.the-10fingers.com", official: true },
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1317/A131706/13221930/", official: true },
+    ],
+    note: "ハンバーガーが中心のカフェ。夜23時まで開いている。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "rain-on-the-roof-sangenjaya", name: "rain on the roof（レイン オン ザ ルーフ）", kind: "cafe", station: "sangenjaya", purposes: ["work"],
+    lat: 35.6433, lng: 139.6684, address: "東京都世田谷区三軒茶屋2-14-22 池田屋 2F",
+    access: "東急田園都市線 三軒茶屋駅から徒歩3〜4分",
+    hours: "毎日 12:00–23:00（L.O. 料理22:00・ドリンク22:30、年末年始休み）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "36席（ソファー席・テーブル席）", src: 0 },
+      { label: "たばこ", value: "全席禁煙", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1317/A131706/13037998/", official: true },
+    ],
+    note: "ソファー席のある2階のカフェ。夜23時まで開いている。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "koenji-yonchome-cafe", name: "Yonchome Cafe（ヨンチョウメ カフェ）", kind: "cafe", station: "koenji", purposes: ["work"],
+    lat: 35.7047, lng: 139.6496, address: "東京都杉並区高円寺南4-28-10 高円寺リリエンハイム 2F",
+    access: "JR中央線、総武線、東西線「高円寺駅」南口より徒歩1分",
+    hours: "毎日 11:30–24:00（無休、年末年始は状況により休み）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "92席", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1319/A131904/13017412/", official: true },
+    ],
+    note: "南口から徒歩1分のビル2階にある92席のカフェ。夜24時まで開いている。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "koenji-hattifnatt", name: "ハティフナット 高円寺のおうち（HATTIFNATT）", kind: "cafe", station: "koenji", purposes: ["work"],
+    lat: 35.7073, lng: 139.6505, address: "東京都杉並区高円寺北2-18-10",
+    access: "JR中央線【高円寺駅】北口 徒歩3分（あづま通り商店街）",
+    hours: "火〜日 12:00–21:00（L.O. 20:00、月曜・第3火曜休み）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "37席", src: 1 },
+    ],
+    sources: [
+      { label: "HATTIFNATT 公式サイト", url: "http://www.hattifnatt.jp/", official: true },
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1319/A131904/13040604/", official: true },
+    ],
+    note: "高円寺と吉祥寺にあるカフェの高円寺店。北口のあづま通り商店街にあり、37席。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "koenji-ichisango", name: "壱參伍（イチサンゴ）", kind: "cafe", station: "koenji", purposes: ["work"],
+    lat: 35.703, lng: 139.651, address: "東京都杉並区高円寺南3丁目44-13",
+    access: "高円寺駅 南口から徒歩5分",
+    hours: "金 14:00–18:00、土日 12:00–18:00（月〜木休み）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "20席", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1319/A131904/13217063/", official: true },
+    ],
+    note: "南口から徒歩5分、電源と無料Wi-Fiのある20席のカフェ。営業は金・土・日だけ。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "koenji-antenna", name: "&tenna（アンテナ）", kind: "cafe", station: "koenji", purposes: ["work"],
+    lat: 35.7085, lng: 139.653, address: "東京都中野区大和町1-67-8 1F～2F",
+    access: "高円寺北口より徒歩8分",
+    hours: "毎日 9:00–20:00（L.O. 19:30）",
+    facts: [
+      { label: "電源", value: "コンセントあり", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "16席", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1319/A131904/13280846/", official: true },
+    ],
+    note: "北口から徒歩8分、1〜2階のカフェ。毎日朝9時から開いている。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "koenji-kissa-mederu", name: "喫茶めでる／夜喫茶Mädle", kind: "cafe", station: "koenji", purposes: ["work"],
+    lat: 35.701, lng: 139.653, address: "東京都杉並区高円寺南3-21-19 蔵店舗 B",
+    access: "東京メトロ丸ノ内線新高円寺駅2番出口から徒歩約5分、JR線高円寺駅南口から徒歩約8分",
+    hours: "水〜月 11:30–22:30（火曜休み、17時以降は夜喫茶）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "12席（カウンター10席、テーブル2席）", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1319/A131904/13316950/", official: true },
+    ],
+    note: "高円寺と新高円寺の間にある12席の喫茶店。17時以降は夜喫茶として22:30まで開いている。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "koenji-maarui-cafe", name: "まぁるいカフェ", kind: "cafe", station: "koenji", purposes: ["work"],
+    lat: 35.7067, lng: 139.647, address: "東京都杉並区高円寺北2-1-2 座・高円寺 2F",
+    access: "JR高円寺駅より徒歩5分",
+    hours: "11:30–19:00（L.O. 18:30、年末年始休み）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "45席", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1319/A131904/13321087/", official: true },
+    ],
+    note: "劇場「座・高円寺」の2階にある45席のカフェ。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "koenji-pronto-minamiguchi", name: "PRONTO 高円寺南口店", kind: "cafe", station: "koenji", purposes: ["work"],
+    lat: 35.7045, lng: 139.65, address: "東京都杉並区高円寺南3-58-22 FUJIYAビル 1F",
+    access: "JR中央線 高円寺駅から徒歩2分",
+    hours: "月〜金 7:30–23:00、土 9:00–23:00、日祝 9:00–22:00",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "59席", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1319/A131904/13127769/", official: true },
+    ],
+    note: "駅から徒歩2分、59席。平日は朝7:30から夜23時まで開いている。", checkedAt: "2026-12-17",
+  },
+  {
+    id: "copain-kagurazaka", name: "コパン（Copain）", kind: "cafe", station: "kagurazaka", purposes: ["work"],
+    lat: 35.7034, lng: 139.7357, address: "東京都新宿区神楽坂6-50 勝村ビル 1F",
+    access: "東京メトロ東西線「神楽坂駅」1a出口より徒歩1分",
+    hours: "月〜金 7:00–21:00、土日祝 8:00–20:00",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
+      { label: "席数", value: "40席", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1309/A130905/13087827/", official: true },
+    ],
+    note: "神楽坂駅1a出口から徒歩1分、平日は朝7時から営業している40席のカフェ。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "shimada-cafe-kagurazaka", name: "シマダカフェ 神楽坂（SHIMADA CAFE KAGURAZAKA）", kind: "cafe", station: "kagurazaka", purposes: ["work"],
+    lat: 35.7016, lng: 139.7406, address: "東京都新宿区神楽坂3-6 神楽坂3丁目テラス 3F",
+    access: "JR飯田橋駅西口・地下鉄飯田橋駅B3出口から神楽坂を上り、手作り靴屋さんの路地を左に入る（飯田橋駅から467m）",
+    hours: "火〜日・祝 11:00–21:00（L.O. 20:30）（月曜休み。祝日の場合は営業し翌平日休み）",
+    facts: [
+      { label: "電源", value: "電源あり", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "30席（店内禁煙26席、ベランダ喫煙4席）", src: 0 },
+    ],
+    sources: [
+      { label: "食べログ お店の公式情報（店舗会員）", url: "https://tabelog.com/tokyo/A1309/A130905/13154672/", official: true },
+    ],
+    note: "神楽坂3丁目テラスの3階にあるカフェで、公式情報に「電源あり」と記載がある。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "canal-cafe-iidabashi", name: "CANAL CAFE（カナルカフェ）", kind: "cafe", station: "kagurazaka", purposes: ["work"],
+    lat: 35.701, lng: 139.7434, address: "東京都新宿区神楽坂1-9",
+    access: "JR飯田橋駅西口から徒歩2分、地下鉄飯田橋駅B2a出口から徒歩1分",
+    hours: "月〜土 11:30–22:00（L.O. 21:00）、日祝 11:30–21:30（L.O. 20:30）（第1月曜休み）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "150席（テラス・屋外席あり）", src: 0 },
+    ],
+    sources: [
+      { label: "CANAL CAFE ぐるなび公式ページ", url: "https://r.gnavi.co.jp/a994900/", official: true },
+    ],
+    note: "飯田橋駅西口すぐの外濠沿いにある、テラス席を含め150席のカフェレストラン。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "gather-by-unplan", name: "Gather by UNPLAN", kind: "cafe", station: "kagurazaka", purposes: ["work"],
+    lat: 35.705, lng: 139.7325, address: "東京都新宿区天神町23-1 UNPLAN Kagurazaka 1F",
+    access: "神楽坂駅から徒歩3分",
+    hours: "毎日 カフェ 8:00–17:00（ブランチ 8:00–15:00）、ナイトカフェ 18:00–23:00（L.O. 22:00）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（大テーブル席・2人用テーブル・テラス席あり）", src: 0 },
+    ],
+    sources: [
+      { label: "UNPLAN Kagurazaka 公式サイト（カフェ）", url: "https://unplan.jp/kagurazaka/cafe?lang=ja", official: true },
+    ],
+    note: "ホステルUNPLAN Kagurazakaの1階にあるカフェで、宿泊客以外も利用でき、ドリンクのみの利用も可能と公式に記載がある。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "akha-ama-coffee-kagurazaka", name: "AKHA AMA COFFEE KAGURAZAKA（アカアマコーヒー 神楽坂）", kind: "cafe", station: "kagurazaka", purposes: ["work"],
+    lat: 35.7048, lng: 139.736, address: "東京都新宿区赤城元町1-25",
+    access: "公式ページに記載なし（店舗で確認）",
+    hours: "8:00–19:00（L.O. 18:30）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "AKHA AMA COFFEE 日本公式サイト", url: "https://akhaama.jp/", official: true },
+    ],
+    note: "タイ・チェンマイ発のコーヒー店の神楽坂店で、国内は神楽坂・早稲田・目黒の3店舗。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "kagurazaka-saryo-honten", name: "神楽坂 茶寮 本店", kind: "cafe", station: "kagurazaka", purposes: ["work"],
+    lat: 35.7015, lng: 139.741, address: "東京都新宿区神楽坂3-1",
+    access: "公式ページに記載なし（店舗で確認）",
+    hours: "11:30–22:00（期間限定の営業時間として掲載）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "神楽坂 茶寮 公式サイト", url: "https://saryo.jp/", official: true },
+    ],
+    note: "神楽坂発の和カフェの本店で、神楽坂5-9から神楽坂3-1に移転して営業している。", checkedAt: "2026-12-17", indie: true,
+  },
+  {
+    id: "starbucks-kagurazakashita", name: "スターバックス コーヒー 神楽坂下店", kind: "cafe", station: "kagurazaka", purposes: ["work"],
+    lat: 35.7013, lng: 139.7428, address: "東京都新宿区神楽坂1-9-2 秀永ビル",
+    access: "飯田橋駅西口 徒歩4分／神楽坂駅1a口 徒歩13分",
+    hours: "毎日 7:00–22:30（不定休）",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "あり（STARBUCKS、docomo、Softbank、Wi2 300）", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "スターバックス公式 店舗詳細", url: "https://store.starbucks.co.jp/detail-1083/", official: true },
+    ],
+    note: "神楽坂の坂下、飯田橋駅西口から徒歩4分の店舗で、朝7時から営業している。", checkedAt: "2026-12-17",
+  },
+  {
+    id: "tullys-kagurazaka", name: "タリーズコーヒー 神楽坂店", kind: "cafe", station: "kagurazaka", purposes: ["work"],
+    lat: 35.7017, lng: 139.7316, address: "東京都新宿区箪笥町22番地",
+    access: "公式ページに記載なし（店舗で確認）",
+    hours: "月〜金 7:30–20:00、土日 8:00–18:00",
+    facts: [
+      { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+      { label: "Wi-Fi", value: "Tully's Wi-Fiあり", src: 0 },
+      { label: "席数", value: "公式ページに記載なし（店舗で確認）", src: 0 },
+    ],
+    sources: [
+      { label: "タリーズコーヒー公式 店舗詳細", url: "https://shop.tullys.co.jp/detail/1000411", official: true },
+    ],
+    note: "箪笥町にあるタリーズコーヒーの店舗で、公式の店舗ページにTully's Wi-Fiの設備が掲載されている。", checkedAt: "2026-12-17",
+  },
 ];
 
 export const listingById = (id: string) => listings.find((l) => l.id === id);
