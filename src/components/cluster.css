@@ -60,3 +60,5 @@
 @media (min-width: 900px) { .th-tiles { grid-template-columns: repeat(8, minmax(0, 1fr)); } .th-work { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .th-place { margin-top: 12px; }
 .th-place a { font-size: 13px; padding: 6px 12px; }
+.home-th-head { margin-bottom: 12px; }
+.home-pillar { margin-top: 14px; }
