@@ -1,0 +1,62 @@
+/* トピッククラスター：テーマ別の記事の地図（まとめ記事・/dog/・トップ）と、子記事の下の導線 */
+.cl-map { margin-top: 32px; display: grid; gap: 22px; }
+.cl-map-h { font-size: 20px; }
+.cl-group { scroll-margin-top: 80px; }
+.cl-group h3 { font-size: 15px; display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.cl-group h3 small { font-family: var(--font-body); font-size: 12px; color: var(--ink-3); font-weight: 700; }
+
+.cl-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.cl-cards a {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px;
+  padding: 10px 14px; border: 2px solid var(--ink); border-radius: 14px; background: var(--surface);
+  font-weight: 800; font-size: 14.5px; line-height: 1.4; transition: transform .12s, box-shadow .12s;
+}
+.cl-cards a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.cl-cards a[aria-current="page"] { background: var(--p-dog-soft); }
+.cl-cards .num { flex: none; color: #b8582a; font-size: 18px; }
+.cl-cards .num small { font-size: 11px; margin-left: 1px; }
+.cl-cards-sm { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.cl-cards-sm a { min-height: 44px; font-size: 14px; padding: 8px 12px; }
+@media (max-width: 640px) {
+  .cl-cards { grid-template-columns: 1fr 1fr; }
+  .cl-cards a { font-size: 13.5px; padding: 9px 11px; }
+}
+
+.cl-nav { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--ink); display: grid; gap: 12px; }
+.cl-nav h2 { font-size: 16px; }
+.cl-chips { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cl-chips a { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--edge); background: var(--tint); font-weight: 800; font-size: 13.5px; }
+.cl-chips a:hover { border-color: var(--ink); }
+.cl-pillar {
+  display: grid; gap: 2px; padding: 16px 18px; border-radius: 16px; background: var(--p-dog-soft);
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+}
+.cl-pillar small { font-size: 11.5px; font-weight: 800; color: #b8582a; letter-spacing: .08em; }
+.cl-pillar b { font-family: var(--font-display); font-size: 17px; }
+.cl-pillar span { font-size: 13px; color: var(--ink-2); font-weight: 700; }
+
+/* トップの「テーマで選ぶ」タイル */
+.th-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.th-tiles a {
+  display: grid; justify-items: center; text-align: center; gap: 2px; padding: 14px 6px 12px; height: 100%;
+  border: 2px solid var(--ink); border-radius: 16px; background: var(--surface); transition: transform .12s, box-shadow .12s;
+}
+.th-tiles a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.th-tiles svg { width: 30px; height: 30px; margin-bottom: 2px; }
+.th-tiles b { font-family: var(--font-display); font-size: 15px; line-height: 1.3; }
+.th-tiles small { font-size: 11px; color: var(--ink-3); font-weight: 700; line-height: 1.4; }
+.th-tiles .num { font-size: 12px; }
+@media (max-width: 640px) {
+  .th-tiles { gap: 8px; }
+  .th-tiles a { padding: 12px 4px 10px; border-radius: 14px; }
+  .th-tiles b { font-size: 14px; white-space: nowrap; }
+  .th-tiles small { display: none; }
+}
+.th-dog a { background: var(--p-dog-soft); }
+.th-dog svg, .th-dog .num { color: #b8582a; }
+.th-work a { background: var(--p-work-soft); }
+.th-work svg, .th-work .num { color: var(--pink); }
+.th-work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 900px) { .th-tiles { grid-template-columns: repeat(8, minmax(0, 1fr)); } .th-work { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.th-place { margin-top: 12px; }
+.th-place a { font-size: 13px; padding: 6px 12px; }

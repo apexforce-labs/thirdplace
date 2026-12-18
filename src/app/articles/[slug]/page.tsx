@@ -15,6 +15,8 @@ import { articleModified } from "@/lib/aiSummary";
 import { DOG_EXTRAS, parseDogQuery } from "@/lib/dogFinder";
 import { placeItemListLd } from "@/lib/placeLd";
 import { holidayActive, holidayFor } from "@/data/holidayHours";
+import { clusterOf } from "@/lib/clusters";
+import { ClusterMap, ClusterNav } from "@/components/ClusterMap";
 
 export const dynamicParams = false;
 const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours"];
@@ -83,6 +85,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // 店の一覧は表にまとめるので、本文の店リストと「駅ごとの店」の箇条書き（表の駅チップと同じ内容）は出さない
   const body = (foot ? a.body.slice(0, -1) : a.body).filter((b) => !b.listings && !(b.points && b.h && /^(駅ごとの\d*店|エリアで探す)$/.test(b.h)));
   const url = `${SITE_URL}/articles/${a.slug}/`;
+  // トピッククラスター：パンくずを「トップ / 犬と行く / まとめ記事 / この記事」にする
+  const cl = clusterOf(a.slug);
+  const pillar = cl?.group ? articleBySlug(cl.cluster.pillar) : undefined;
+  const crumbs = cl
+    ? [{ name: cl.cluster.hub.label, href: cl.cluster.hub.href }, ...(pillar ? [{ name: cl.cluster.name, href: `/articles/${pillar.slug}/` }] : [])]
+    : [{ name: "読みもの", href: "/articles/" }];
   const ld = [
     {
       "@context": "https://schema.org", "@type": "Article",
@@ -96,8 +104,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "読みもの", item: `${SITE_URL}/articles/` },
-        { "@type": "ListItem", position: 3, name: a.title, item: url },
+        ...crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 2, name: c.name, item: `${SITE_URL}${c.href}` })),
+        { "@type": "ListItem", position: crumbs.length + 2, name: a.title, item: url },
       ],
     },
     ...(shops.length ? [placeItemListLd(a.title, shops)] : []),
@@ -110,7 +118,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <div className="wrap">
       <article className="article">
         <nav className="crumbs" aria-label="パンくず">
-          <Link href="/">トップ</Link><span>/</span><Link href="/articles/">読みもの</Link>
+          <Link href="/">トップ</Link>
+          {crumbs.map((c) => <span key={c.href} style={{ display: "contents" }}><span>/</span><Link href={c.href}>{c.name}</Link></span>)}
         </nav>
         <h1>{a.title}</h1>
         {answer && (
@@ -171,6 +180,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </section>
         )}
         {groups.length === 0 && <p className="lead">{a.lead}</p>}
+        {cl && !cl.group && <ClusterMap cluster={cl.cluster} />}
         {body.map((b, i) => {
           if (b.links) {
             return (
@@ -243,12 +253,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <ul><li><Link href="/articles/chain-cafe-wifi-power/">カフェチェーンのWi-Fi・電源比較 →</Link></li></ul>
           </section>
         )}
-        {a.station && purpose === "dog" && (
-          <section className="art-links">
-            <h2>ほかのエリアもくらべる</h2>
-            <ul><li><Link href="/articles/dog-cafe-tokyo/">東京のドッグカフェ34選（大型犬OK・店内OK） →</Link></li></ul>
-          </section>
-        )}
+        {cl?.group && <ClusterNav slug={a.slug} />}
         {a.station && purpose === "work" && a.title.includes("勉強") && (
           <section className="art-links">
             <h2>ほかの駅もくらべる</h2>

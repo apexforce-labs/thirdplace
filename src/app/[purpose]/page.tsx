@@ -8,6 +8,8 @@ import { DogRunDigest } from "@/components/DogRunDigest";
 import { DogAreaMap, type DogAreaData } from "@/components/DogAreaMap";
 import { DogFinder } from "@/components/DogFinder";
 import { dogItems } from "@/lib/dogFinder";
+import { DOG_CLUSTER } from "@/lib/clusters";
+import { ClusterMap } from "@/components/ClusterMap";
 import { stations } from "@/data/stations";
 import { listings, listingsByStation, stationSlugsFor } from "@/data/listings";
 import { dogStats, hubDogFaq } from "@/lib/dogSeo";
@@ -107,8 +109,11 @@ export default async function PurposePage({ params }: { params: Params }) {
             </div>
           </div>
           <DogRunDigest />
-          <div className="section-head" style={{ marginTop: 56 }}><h2>犬と行けるお店の記事</h2></div>
-          <ArticleCards items={articles.filter((a) => a.purpose === "dog")} />
+          <div className="section-head" style={{ marginTop: 56 }}>
+            <h2>犬と行けるお店の記事</h2>
+            <Link href={`/articles/${DOG_CLUSTER.pillar}/`}>まとめ記事を見る →</Link>
+          </div>
+          <ClusterMap cluster={DOG_CLUSTER} heading={false} />
         </>
       )}
       {p.slug === "dog" && (() => {
