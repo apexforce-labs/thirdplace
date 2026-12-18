@@ -2896,7 +2896,7 @@ export const listings: Listing[] = [
     id: "awajizaka-coffee-ochanomizu", name: "淡路坂珈琲 お茶の水店", kind: "cafe", station: "ochanomizu", purposes: ["work"],
     lat: 35.6994, lng: 139.7667, address: "東京都千代田区神田淡路町2-9 JR紅梅橋高架下4号",
     access: "御茶ノ水駅・新御茶ノ水駅から徒歩2分",
-    hours: "毎日 7:30–19:00（定休日なし）",
+    hours: "毎日 7:30–19:00（祝日は11:30–22:00、定休日なし）",
     facts: [
       { label: "Wi-Fi", value: "あり", src: 0 },
       { label: "電源", value: "一部の席にコンセントあり", src: 0 },
@@ -2904,7 +2904,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "テラス席のみ喫煙可（加熱式たばこ限定）", src: 0 },
     ],
     sources: [ { label: "淡路坂珈琲 お茶の水店 公式サイト", url: "https://awajizaka-coffee.owst.jp/", official: true } ],
-    note: "JRの高架下にある喫茶店。朝7時半から開いている。", checkedAt: "2026-11-29",
+    note: "JRの高架下にある喫茶店。朝7時半から開いている。", checkedAt: "2026-12-18",
   },
   {
     id: "cappuccetto-rosso-awajicho", name: "淡路町カフェ カプチェット・ロッソ", kind: "cafe", station: "ochanomizu", purposes: ["work"],
