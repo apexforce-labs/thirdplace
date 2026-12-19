@@ -338,8 +338,8 @@ const rawArticles: Article[] = [
   },
   {
     slug: "non-smoking-work-cafe-tokyo",
-    title: "全席禁煙の作業カフェ45選｜電源・Wi-Fiありの店を駅ごとに（東京・横浜）",
-    lead: "たばこのにおいが気にならない、全席禁煙（または全面禁煙）で、電源とWi-Fiの両方が公式に書かれているカフェを45店、駅ごとにまとめました。",
+    title: "全席禁煙の作業カフェ44選｜電源・Wi-Fiありの店を駅ごとに（東京・横浜）",
+    lead: "たばこのにおいが気にならない、全席禁煙（または全面禁煙）で、電源とWi-Fiの両方が公式に書かれているカフェを44店、駅ごとにまとめました。",
     publishedAt: "2026-12-13",
     readMin: 4,
     conclusion: "目的別に選ぶなら、この5店",
@@ -351,7 +351,7 @@ const rawArticles: Article[] = [
       { label: "全席電源で夜まで", id: "nick-stock-msb-tamachi", why: "田町で全席電源コンセント完備。23:00まで" },
     ],
     body: [
-      { h: "駅ごとの店の数", icon: "smoke", points: ["東京（3）・渋谷（5）・新宿（5）・池袋（7）・秋葉原（5）・御茶ノ水（3）・高田馬場（3）・品川（2）・田町（2）・五反田（1）・恵比寿（3）・中目黒（1）・吉祥寺（4）・横浜（1）", "「全席禁煙」でも、店の中や外に喫煙ブースがある店がある。各店のページの「たばこ」の欄で確認できる"] },
+      { h: "駅ごとの店の数", icon: "smoke", points: ["東京（3）・渋谷（5）・新宿（5）・池袋（7）・秋葉原（5）・御茶ノ水（3）・高田馬場（3）・品川（1）・田町（2）・五反田（1）・恵比寿（3）・中目黒（1）・吉祥寺（4）・横浜（1）", "「全席禁煙」でも、店の中や外に喫煙ブースがある店がある。各店のページの「たばこ」の欄で確認できる"] },
       { h: "東京駅（3店）", listings: ["becks-marunouchi-minamiguchi", "kanno-coffee-yaechika", "ueshima-kyobashi-2chome"] },
       { h: "渋谷駅（5店）", listings: ["freeman-cafe-shibuya", "moja-shibuya", "hoshino-teleca-shibuya", "veloce-shibuya-shoto", "komeda-shibuya-miyamasuzaka-ue"] },
       { h: "新宿駅（5店）", listings: ["veloce-nishi-shinjuku", "veloce-seibu-shinjuku-brick-st", "komeda-shinjuku-3chome", "komeda-shinjuku-first-west", "komeda-shinjuku-yasukuni-dori"] },
@@ -359,7 +359,7 @@ const rawArticles: Article[] = [
       { h: "秋葉原駅（5店）", listings: ["cafe-menu-akihabara", "atelier-akiba-cafe", "komeda-atre-akihabara", "t-and-cafe-akihabara", "cafe-asan"] },
       { h: "御茶ノ水駅（3店）", listings: ["coffeekan-senshudaimae", "point-et-ligne-kanda-square", "cafe-inclusion-surugadai"] },
       { h: "高田馬場駅（3店）", listings: ["veloce-nishiwaseda", "chachakoubou-nishiwaseda", "chuji-takadanobaba"] },
-      { h: "品川駅（2店）", listings: ["wired-cafe-wing-takanawa", "doutor-area-shinagawa"] },
+      { h: "品川駅（1店）", listings: ["doutor-area-shinagawa"] },
       { h: "田町駅（2店）", listings: ["cafe-lounge-colon-tamachi", "nick-stock-msb-tamachi"] },
       { h: "五反田駅（1店）", listings: ["its-so-you-coffee"] },
       { h: "恵比寿駅（3店）", listings: ["saint-marc-ebisu-ekimae", "koso-cafe-biorise-ebisu", "cafe-de-crie-grand-ebisu-garden-place"] },
