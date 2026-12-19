@@ -3070,7 +3070,7 @@ export const listings: Listing[] = [
     id: "mokumoku-tamachi", name: "純喫茶もくもく", kind: "cafe", station: "tamachi", purposes: ["work"],
     lat: 35.6475, lng: 139.7455, address: "東京都港区芝5-26-3 2F",
     access: "田町・三田エリア（公式ページに駅からの道順の記載なし）",
-    hours: "公式の表記: 月〜土 13:00–18:00、金 13:00–23:00",
+    hours: "月〜木・土 13:00–18:00、金 13:00–23:00（日曜は公式に記載なし）",
     facts: [
       { label: "Wi-Fi", value: "電源＆Wi-Fi完備", src: 0 },
       { label: "電源", value: "電源＆Wi-Fi完備", src: 0 },
@@ -3078,24 +3078,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "全席喫煙", src: 0 },
     ],
     sources: [ { label: "純喫茶もくもく 公式ページ", url: "https://mokumoku.favy.jp/", official: true } ],
-    note: "小さな純喫茶。全席喫煙なので、たばこが苦手な人は注意。", checkedAt: "2026-11-29",
-  },
-  {
-    id: "wired-cafe-wing-takanawa", name: "WIRED CAFE Dining Lounge Wing高輪店", kind: "cafe", station: "shinagawa", purposes: ["work"],
-    lat: 35.6268, lng: 139.7380, address: "東京都港区高輪4-10-18 京急ショッピングプラザ ウィング高輪 WEST 2F",
-    access: "JR品川駅 高輪口から徒歩3分",
-    hours: "11:00–22:00（L.O. 21:00）",
-    facts: [
-      { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
-      { label: "電源", value: "電源あり", src: 0 },
-      { label: "席", value: "92席", src: 0 },
-      { label: "たばこ", value: "全席禁煙", src: 0 },
-    ],
-    sources: [
-      { label: "食べログ（お店が出している公式情報）", url: "https://ssl.tabelog.com/en/tokyo/A1314/A131403/13047158/", official: true },
-      { label: "ぐるなび 店舗ページ（営業時間）", url: "https://gurunavi.com/ja/gfnj300/rev/rst", official: true },
-    ],
-    note: "席数が多いカフェ＆ダイニング。予約はできない。", checkedAt: "2026-11-29",
+    note: "小さな純喫茶。全席喫煙なので、たばこが苦手な人は注意。", checkedAt: "2026-12-19",
   },
   {
     id: "yogen-cafe-takadanobaba", name: "預言CAFE 高田馬場", kind: "cafe", station: "takadanobaba", purposes: ["work"],
