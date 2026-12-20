@@ -3528,9 +3528,9 @@ export const listings: Listing[] = [
       { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
     ],
     sources: [
-      { label: "THE CITY BAKERY 公式 店舗ページ", url: "https://thecitybakery.jp/shop/nakameguro.html", official: true },
+      { label: "THE CITY BAKERY 公式 店舗ページ", url: "https://thecitybakery.jp/shop/nakameguro", official: true },
     ],
-    note: "改札を出てすぐのベーカリーカフェ。朝7時半から。", checkedAt: "2026-12-01",
+    note: "改札を出てすぐのベーカリーカフェ。朝7時半から。", checkedAt: "2026-12-20",
   },
   {
     id: "miyakoshiya-ebisu-gardenplace", name: "宮越屋珈琲 恵比寿ガーデンプレイス店", kind: "cafe", station: "ebisu", purposes: ["work"],
