@@ -1441,3 +1441,13 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .art-spot-foot a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
 .art-spot-foot a.art-spot-near { color: var(--ink); font-weight: 700; text-decoration: none; background: var(--tint); border-radius: 8px; padding: 2px 8px; }
 @media (min-width: 720px) { .art-spots { grid-template-columns: 1fr 1fr; } }
+
+/* 報告：「今日、混んでた？」の1タップ報告と、くわしく報告する */
+.visit-quick { display: grid; gap: 10px; }
+.visit-quick h3 { display: inline-flex; align-items: center; gap: 6px; }
+.visit-quick .visit-opt { min-height: 52px; font-size: 15px; white-space: nowrap; gap: 6px; padding: 0 6px; }
+.visit-quick .visit-opt:disabled { opacity: .6; cursor: default; }
+.visit-more { margin-top: 14px; border-top: 1px dashed var(--edge); padding-top: 12px; }
+.visit-more > summary { cursor: pointer; font: 800 13px var(--font-display); color: var(--ink-2); }
+.visit-more[open] > summary { margin-bottom: 12px; }
+.visit-more > :not(summary) + :not(summary) { margin-top: 12px; }

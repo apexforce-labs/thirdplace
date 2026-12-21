@@ -171,22 +171,29 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
     return () => { alive = false; };
   }, [placeId, placeName, stationName]);
 
-  async function send() {
+  /**
+   * 報告を送る。quick は「混んでた？」の1タップ報告（混み具合だけ、いつ＝今日）。
+   * 省略時は「くわしく報告する」の選択内容を送る。
+   */
+  async function send(quick?: string) {
     setState("sending");
     const now = new Date();
-    const body = new URLSearchParams({ "form-name": "visit", "bot-field": "", place: placeId, when, weekday: String(now.getDay()), hour: String(now.getHours()) });
-    for (const q of qs) if (ans[q.key]) body.append(q.key, ans[q.key]!);
-    if (comment.trim()) body.append("comment", comment.trim().slice(0, COMMENT_MAX));
+    const a: Partial<Record<QKey, string>> = quick ? { crowd: quick } : ans;
+    const w = quick ? "今日" : when;
+    const note = quick ? "" : comment.trim();
+    const body = new URLSearchParams({ "form-name": "visit", "bot-field": "", place: placeId, when: w, weekday: String(now.getDay()), hour: String(now.getHours()) });
+    for (const q of qs) if (a[q.key]) body.append(q.key, a[q.key]!);
+    if (note) body.append("comment", note.slice(0, COMMENT_MAX));
     try {
       const res = await fetch("/api/form", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
       if (!res.ok) throw new Error(String(res.status));
       addMyReport({ id: placeId, name: placeName });
-      setAgg((a) => addLocal(a ?? { n: 0, last: null, totals: {}, bands: {}, recent: [] }, ans, when));
+      setAgg((g) => addLocal(g ?? { n: 0, last: null, totals: {}, bands: {}, recent: [] }, a, w));
       setSaved(isFavorite(placeId));
       setState("sent");
-      track("visit_submit", { place: placeId, has_comment: comment.trim() ? 1 : 0, answers: picked });
+      track("visit_submit", { place: placeId, has_comment: note ? 1 : 0, answers: quick ? 1 : picked, mode: quick ? "quick" : "full" });
       // ひとこと付きの件数を GA4 の設定（カスタムディメンション）なしで数えられるよう、別のイベントでも送る
-      if (comment.trim()) track("visit_comment_submit", { place: placeId });
+      if (note) track("visit_comment_submit", { place: placeId });
     } catch {
       setState("error");
       track("visit_submit_error", { place: placeId });
@@ -228,10 +235,24 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
           </>
         ) : (
           <>
-            <div className="visit-form-head">
-              <h3>あなたも報告する</h3>
-              <span className="visit-badge">約10秒・登録なし</span>
+            <div className="visit-quick">
+              <div className="visit-form-head">
+                <h3><QIcon name="crowd" />今日、混んでた？</h3>
+                <span className="visit-badge">1タップで送信・登録なし</span>
+              </div>
+              <div className="visit-opts n3">
+                {CROWD.options.map((o) => (
+                  <button key={o.label} type="button" className={`visit-opt tone-${o.tone}`} disabled={state === "sending"}
+                    onClick={() => { once("visit_start"); send(o.label); }}>
+                    <span className="dot" aria-hidden="true" />{o.label}
+                  </button>
+                ))}
+              </div>
+              {state === "error" && <p className="form-error" role="alert">送信できませんでした。時間をおいて、もう一度お試しください。</p>}
+              <span className="visit-note">{state === "sending" ? "送信中…" : "押すとすぐ送られます。名前やメールアドレスは送られません。"}</span>
             </div>
+            <details className="visit-more">
+              <summary>{[isWork ? "電源の席" : "", hasDog ? "犬の居場所" : "", "ひとこと"].filter(Boolean).join("・")}も報告する</summary>
             {qs.map((q) => (
               <fieldset key={q.key} className="visit-q">
                 <legend><QIcon name={q.key} />{q.label}</legend>
@@ -265,13 +286,13 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
               </label>
               <span className="visit-count">{comment.length}/{COMMENT_MAX}・運営が確認してから載せることがあります</span>
             </details>
-            {state === "error" && <p className="form-error" role="alert">送信できませんでした。時間をおいて、もう一度お試しください。</p>}
             <div className="visit-foot">
-              <button type="button" className="btn visit-send" disabled={!picked || state === "sending"} onClick={send}>
+              <button type="button" className="btn visit-send" disabled={!picked || state === "sending"} onClick={() => send()}>
                 {state === "sending" ? "送信中…" : picked ? `報告を送る（${picked}/${qs.length}）` : "どれか1つ選んでください"}
               </button>
               <span className="visit-note">名前やメールアドレスは送られません。<Link href="/privacy/">プライバシーポリシー</Link></span>
             </div>
+            </details>
           </>
         )}
       </div>
