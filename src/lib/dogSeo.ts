@@ -31,9 +31,12 @@ export function dogStats(items: Listing[]) {
   };
 }
 
-/** 駅ページの title。「吉祥寺 犬 カフェ」「吉祥寺 ドッグカフェ」のどちらの検索にも合うように */
+/**
+ * 駅ページの title。「吉祥寺 犬 カフェ」に加え、Search Console で多い「表参道 ペット可」「表参道 ペット可 レストラン」にも合うように、
+ * 「ペット可」と「レストラン」を前半に入れる（2026-12 の28日で、駅名＋ペット可の検索は2〜8位なのにクリック0だった）
+ */
 export const dogStationTitle = (stationName: string, n: number) =>
-  `${stationName}で犬と入れるカフェ${n >= 3 ? `${n}選` : ""}｜ペット可・店内OK・テラス席の犬連れランチ`;
+  `${stationName}のペット可カフェ・レストラン${n >= 3 ? `${n}選` : ""}｜犬と入れる店内・テラス席`;
 
 /** 駅ページの description。件数の内訳と、店内OKの店の名前を入れる */
 export function dogStationDescription(stationName: string, items: Listing[]) {
@@ -41,7 +44,7 @@ export function dogStationDescription(stationName: string, items: Listing[]) {
   const inside = withDog(items).filter((l) => l.dog.where === "inside");
   const picks = [...inside.filter((l) => l.dog.menu), ...inside.filter((l) => !l.dog.menu)].slice(0, 3).map(shortName);
   const counts = [s.inside ? `店内OK${s.inside}店` : "", s.terrace ? `テラスのみ${s.terrace}店` : "", s.menu ? `犬用メニューあり${s.menu}店` : "", s.parking ? `駐車場あり${s.parking}店` : ""].filter(Boolean).join("・");
-  return `${stationName}駅の近くで犬連れOKのカフェ・ランチ${s.n}店${counts ? `（${counts}）` : ""}。${picks.length ? `${picks.join("、")}など、` : ""}犬と入れる席・大型犬の可否・犬用メニュー・駐車場を、お店が出している情報で確かめてまとめました。`;
+  return `${stationName}駅の近くで犬連れOK（ペット可）のカフェ・レストラン${s.n}店${counts ? `（${counts}）` : ""}。${picks.length ? `${picks.join("、")}など、` : ""}犬と入れる席・大型犬の可否・犬用メニュー・駐車場を、お店が出している情報で確かめてまとめました。`;
 }
 
 /** 駅ページ（犬と行く）の「よくある質問」 */
