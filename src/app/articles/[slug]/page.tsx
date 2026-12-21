@@ -19,7 +19,7 @@ import { clusterOf } from "@/lib/clusters";
 import { ClusterMap, ClusterNav } from "@/components/ClusterMap";
 
 export const dynamicParams = false;
-const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours"];
+const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours", "starbucks-new-year-hours"];
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
 }
@@ -231,6 +231,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <h2>年末年始（12/29〜1/3）に行くなら</h2>
             <ul>
               <li><Link href="/articles/new-year-cafe-hours-tokyo/">元日に開いているカフェ・休む店 →</Link></li>
+              {shops.some((l) => l.id.startsWith("starbucks-")) && <li><Link href="/articles/starbucks-new-year-hours/">スタバの年末年始（掲載店の日別一覧） →</Link></li>}
               {shops.some((l) => /^(renoir|nyc)-/.test(l.id)) && <li><Link href="/articles/renoir-new-year-hours/">ルノアールの年末年始（全店の日別一覧） →</Link></li>}
             </ul>
           </section>

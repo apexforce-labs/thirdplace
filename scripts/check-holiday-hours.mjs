@@ -42,11 +42,17 @@ if (render) {
 }
 async function textOf(url) {
   if (browser) {
-    const page = await browser.newPage({ locale: "ja-JP" });
+    // 重いページでブラウザが落ちたら、起動しなおして続ける
+    if (!browser.isConnected()) browser = await (await import("playwright")).chromium.launch();
+    let page;
+    try { page = await browser.newPage({ locale: "ja-JP" }); } catch {
+      browser = await (await import("playwright")).chromium.launch();
+      page = await browser.newPage({ locale: "ja-JP" });
+    }
     try {
       await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
       return (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, " ");
-    } catch { return ""; } finally { await page.close(); }
+    } catch { return ""; } finally { await page.close().catch(() => {}); }
   }
   try {
     const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (thirdplace holiday check)" }, signal: AbortSignal.timeout(20000) });
@@ -54,7 +60,8 @@ async function textOf(url) {
   } catch { return ""; }
 }
 
-const targets = listings.filter((l) => all || !done.has(l.id));
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
+const targets = listings.filter((l) => (all || !done.has(l.id)) && (!only || new RegExp(only).test(l.id)));
 const out = [`# 年末年始の見回り（${new Date().toISOString().slice(0, 10)}）`, "", `対象 ${targets.length}店。見つかった文を読んで、確かなものだけ src/data/holidayHours.ts に足す。年の書かれていない「12/31〜1/2休み」は去年の案内のこともあるので、年や曜日で確かめる。`, ""];
 let hits = 0;
 for (const l of targets) {
@@ -76,7 +83,7 @@ for (const l of targets) {
     out.push(`## ${l.name}（${l.id}）${done.has(l.id) ? " ※登録済み" : ""}`, ...found, "");
   }
 }
-await browser?.close();
+await browser?.close().catch(() => {});
 mkdirSync("out", { recursive: true });
 writeFileSync("out/holiday-check.md", out.join("\n"));
 console.log(`${targets.length}店を見て、${hits}店で年末年始らしい記載あり → out/holiday-check.md`);
