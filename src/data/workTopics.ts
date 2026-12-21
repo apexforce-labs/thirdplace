@@ -31,6 +31,36 @@ export const workTopics: WorkTopic[] = [
     h1: (s) => `${s}駅で夜遅くまで電源が使えるカフェ`,
     lead: "電源があると公式に書かれていて、22時以降まで開いている店だけを集めました。",
   },
+  {
+    station: "shibuya", slug: "power-night", label: "電源×夜", test: (l) => hasPower(l) && opensLate(l),
+    title: (s, n) => `${s}で夜遅くまで電源が使えるカフェ${n}選｜22時以降も営業・作業向け`,
+    h1: (s) => `${s}駅で夜遅くまで電源が使えるカフェ`,
+    lead: "電源があると公式に書かれていて、22時以降まで開いている店だけを集めました。",
+  },
+  {
+    station: "ikebukuro", slug: "power-night", label: "電源×夜", test: (l) => hasPower(l) && opensLate(l),
+    title: (s, n) => `${s}で夜遅くまで電源が使えるカフェ${n}選｜22時以降も営業・作業向け`,
+    h1: (s) => `${s}駅で夜遅くまで電源が使えるカフェ`,
+    lead: "電源があると公式に書かれていて、22時以降まで開いている店だけを集めました。",
+  },
+  {
+    station: "tokyo", slug: "power-night", label: "電源×夜", test: (l) => hasPower(l) && opensLate(l),
+    title: (s, n) => `${s}で夜遅くまで電源が使えるカフェ${n}選｜22時以降も営業・作業向け`,
+    h1: (s) => `${s}駅で夜遅くまで電源が使えるカフェ`,
+    lead: "電源があると公式に書かれていて、22時以降まで開いている店だけを集めました。",
+  },
+  {
+    station: "akihabara", slug: "power-night", label: "電源×夜", test: (l) => hasPower(l) && opensLate(l),
+    title: (s, n) => `${s}で夜遅くまで電源が使えるカフェ${n}選｜22時以降も営業・作業向け`,
+    h1: (s) => `${s}駅で夜遅くまで電源が使えるカフェ`,
+    lead: "電源があると公式に書かれていて、22時以降まで開いている店だけを集めました。",
+  },
+  {
+    station: "kichijoji", slug: "power-night", label: "電源×夜", test: (l) => hasPower(l) && opensLate(l),
+    title: (s, n) => `${s}で夜遅くまで電源が使えるカフェ${n}選｜22時以降も営業・作業向け`,
+    h1: (s) => `${s}駅で夜遅くまで電源が使えるカフェ`,
+    lead: "電源があると公式に書かれていて、22時以降まで開いている店だけを集めました。",
+  },
   area("shinjuku", "west-exit", "西口", [
     "renoir-shinjuku-halc-yoko", "tullys-shinjuku-center-bldg", "saint-marc-shinjuku-nishiguchi-ekimae", "veloce-nishi-shinjuku",
     "tajimaya-coffee-honten", "renoir-shinjuku-nishiguchi-ekimae", "cafe-la-voie-kadoya-hotel-shinjuku",
