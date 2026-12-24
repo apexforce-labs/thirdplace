@@ -26,6 +26,7 @@ export default function Home() {
         <aside className="season-strip" aria-label="年末年始のおしらせ">
           <b>年末年始（12/29〜1/3）に出かける前に</b>
           <Link href="/articles/new-year-cafe-hours-tokyo/">元日に開いているカフェ・休む店 →</Link>
+          <Link href="/articles/starbucks-new-year-hours/">スタバの年末年始（元日も開く店） →</Link>
           <Link href="/articles/renoir-new-year-hours/">ルノアールは元日も多くの店が営業 →</Link>
           <Link href="/articles/winter-break-study-cafe-tokyo/">冬休みの受験勉強に使えるカフェ →</Link>
         </aside>
