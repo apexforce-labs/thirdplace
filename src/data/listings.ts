@@ -5726,7 +5726,7 @@ export const listings: Listing[] = [
     id: "tullys-ebisu-subaru-bldg", name: "タリーズコーヒー エビススバルビル店", kind: "cafe", station: "ebisu", purposes: ["work"],
     lat: 35.6462, lng: 139.7128, address: "東京都渋谷区恵比寿1-20-8 エビススバルビル 1F",
     access: "恵比寿駅 東口側（公式ページに道順の記載なし）",
-    hours: "平日 7:30–19:00、土日 8:00–18:00",
+    hours: "月・木・金 7:30–19:00、土日 8:00–18:00（火・水は定休日）",
     facts: [
       { label: "Wi-Fi", value: "Tully's Wi-Fiあり", src: 0 },
       { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
@@ -5734,7 +5734,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "禁煙", src: 0 },
     ],
     sources: [ { label: "タリーズコーヒー 公式 店舗ページ", url: "https://shop.tullys.co.jp/detail/1000805", official: true } ],
-    note: "東口側のオフィスビル1階。平日は朝7時半から。", checkedAt: "2026-12-09",
+    note: "東口側のオフィスビル1階。平日は朝7時半から（火・水は定休日）。", checkedAt: "2026-12-26",
   },
   {
     id: "peak-s-peak-cafe-nihonbashi", name: "PEAK S PEAK CAFE（ピークスピークカフェ）", kind: "cafe", station: "tokyo", purposes: ["work"],
@@ -6600,15 +6600,15 @@ export const listings: Listing[] = [
     lat: 35.76638, lng: 139.84607,
     address: "東京都葛飾区亀有5-15-6",
     access: "JR亀有駅 北口から徒歩約3分",
-    hours: "11:30～14:30、17:30～23:30（日・祝は22:00ごろまで、不定休）",
+    hours: "ランチ 毎日 11:30～14:30、ディナー 月～土 17:30～23:30・日 17:30～22:30（定休日なし）",
     facts: [
       { label: "犬の同伴", value: "テラス席はペット可（テラスは喫煙可）", src: 0 },
       { label: "駐車場", value: "近くにコインパーキングあり", src: 0 },
       { label: "席数", value: "38席", src: 0 },
     ],
-    sources: [HP("strJ001245412")],
+    sources: [HP("strJ001245412"), { label: "ぐるなび 店舗ページ（営業時間）", url: "https://r.gnavi.co.jp/1hsgtjer0000/", official: false }],
     note: "亀有駅北口のアジア料理のビストロ。犬と座れるのはテラス席だけで、テラスはたばこOKなのを知っておくと安心。",
-    checkedAt: "2026-12-11",
+    checkedAt: "2026-12-26",
     dog: { where: "terrace", whereNote: "テラス席のみ（テラスは喫煙可）", menu: false, parking: "unknown", parkingNote: "近くにコインパーキングあり" },
   },
   {
