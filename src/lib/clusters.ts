@@ -34,6 +34,7 @@ const DOG_GROUPS: ClusterGroup[] = [
     key: "size", label: "犬の大きさ・席で選ぶ", icon: "dog",
     items: [
       { slug: "large-dog-cafe-tokyo", short: "大型犬と店内に入れる" },
+      { slug: "medium-dog-cafe-tokyo", short: "中型犬OK" },
       { slug: "dog-inside-cafe-tokyo", short: "店内OK（大きさ別）" },
       { slug: "large-dog-terrace-cafe-tokyo", short: "大型犬とテラス席" },
       { slug: "dog-terrace-cafe-tokyo", short: "テラス席OK" },
@@ -61,6 +62,7 @@ const DOG_GROUPS: ClusterGroup[] = [
     key: "stay", label: "過ごし方で選ぶ", icon: "food",
     items: [
       { slug: "dog-menu-cafe-tokyo", short: "犬用メニューあり" },
+      { slug: "dog-run-cafe-tokyo", short: "ドッグラン付き" },
       { slug: "dog-cafe-wifi-tokyo", short: "Wi-Fiあり・作業できる" },
       { slug: "dog-hatsumode-cafe-tokyo", short: "犬と初詣のあとに" },
     ],
