@@ -49,7 +49,7 @@ const DOG_SHORT = { inside: "店内", terrace: "テラス", ask: "要確認" } a
  * 記事の店一覧（参考：Eater のマップ記事）。上に番号ピンの地図、下に同じ番号で1店2行。
  * 設備はアイコンで見せ、文章は1文だけ（結論に選んだ店は選んだ理由、ほかは店の紹介の1文目）。
  */
-export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "work" | "dog" }) {
+export function ArticleTable({ groups, mode, detail = false }: { groups: TableGroup[]; mode: "work" | "dog"; detail?: boolean }) {
   const all = groups.flatMap((g) => g.rows);
   const total = new Set(all.map((r) => r.id)).size;
   const [open, setOpen] = useState(false);
@@ -113,6 +113,7 @@ export function ArticleTable({ groups, mode }: { groups: TableGroup[]; mode: "wo
                           </>
                         )}
                       </ul>
+                      {detail && <a href={`/place/${r.id}/`} className="ed-more">席・コンセントの詳しい情報 →</a>}
                     </div>
                   </li>
                 );

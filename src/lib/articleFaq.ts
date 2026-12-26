@@ -36,7 +36,7 @@ const names = (ls: Listing[], max = 6) =>
 
 /** チェーンのWi-Fi・電源記事なら、タイトルの先頭からチェーン名を取る（「ドトールのWi-Fiと…」→「ドトール」） */
 export const chainName = (a: Article) =>
-  /-wifi-power$/.test(a.slug) && a.slug !== "chain-cafe-wifi-power" ? a.title.split(/[のに](?:Wi-Fi|コンセント)/)[0].replace(/（.*?）/g, "") : undefined;
+  /-wifi-power$/.test(a.slug) && a.slug !== "chain-cafe-wifi-power" ? a.title.split(/[のにで](?:Wi-Fi|コンセント)/)[0].replace(/（.*?）/g, "") : undefined;
 
 export function buildFaq(a: Article, shops: Listing[]): Faq[] {
   const out: Faq[] = [...(a.faq ?? [])];
