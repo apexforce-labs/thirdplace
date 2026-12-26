@@ -2,6 +2,7 @@ import type { Article } from "@/lib/types";
 import { listingById, listings } from "./listings";
 import { holidayFor, holidayHours, type HolidayHours } from "./holidayHours";
 import { RENOIR_DATES, RENOIR_SRC, renoirNewYear } from "./renoirNewYear";
+import { SB_NY_CHECKED, sbNewYear } from "./starbucksNewYear";
 
 /**
  * 年末年始の記事で、店の振り分けと数を holidayHours から数えて作る。
@@ -116,14 +117,26 @@ const sbOpen = sbHol.filter((x) => x.h.newYearsDay === "open");
 const sbClosed = sbHol.filter((x) => x.h.newYearsDay === "closed");
 const sbChecked = md(latest(sbHol.map((x) => x.h)));
 
+// 公式の店舗検索から書き写した、主な駅の周りの店（元日の案内が出ている店）
+const sbAreas = [...new Set(sbNewYear.map((r) => r.area))];
+const sbAllOpen = sbNewYear.filter((r) => r.v[2]);
+const sbAllClosed = sbNewYear.filter((r) => r.v[2] === null);
+const sbCell = (v: string | null | undefined) => (v === undefined ? "—" : v === null ? "休" : v.replace(/:00/g, ""));
+const sbAreaBlocks = sbAreas.map((area) => {
+  const rows = sbNewYear.filter((r) => r.area === area).sort((a, b) => (a.v[2] ? 0 : 1) - (b.v[2] ? 0 : 1));
+  const open = rows.filter((r) => r.v[2]).length;
+  return { h: `${area}：元日も開く${open}店／休む${rows.length - open}店`, table: { cols: ["店名", "12/31", "1/1", "1/2", "1/3"], rows: rows.map((r) => [r.name, ...r.v.slice(1).map(sbCell)]) } };
+});
+
 export const starbucksNewYearArticle: Article = {
   slug: "starbucks-new-year-hours",
-  title: `スタバの年末年始の営業時間（2026→2027・東京）｜元日も開く店・休む店を公式の店舗ページで確認`,
-  lead: `スターバックスの年末年始は、店ごとに時間が違います。公式の店舗ページに出ている「臨時営業時間のお知らせ」「臨時休業のお知らせ」を、このサイトに載せている東京・横浜の${sbAll.length}店で確かめて、12/30〜1/3の時間を一覧にしました。`,
+  title: `スタバの年末年始・大晦日・元旦の営業時間（2026→2027）｜東京・横浜など${sbNewYear.length}店を日付別に一覧`,
+  lead: `スターバックスの年末年始は、店ごとに時間が違います。公式の店舗検索に出ている「臨時営業時間」「臨時休業」を、新宿・渋谷・池袋・東京駅・品川・横浜など主な駅の周りの${sbNewYear.length}店で書き写して、12/30〜1/3の時間を駅ごとに一覧にしました。`,
   purpose: "work",
   publishedAt: "2026-12-21",
   readMin: 3,
-  answer: `${sbChecked}時点で、年末年始の臨時営業・臨時休業の案内が公式に出ていた掲載店は${sbHol.length}店。元日（1/1）も開くのは${sbOpen.length}店（新宿サザンテラス店・神楽坂下店・横浜西口店など）、元日休みは${sbClosed.length}店でした。元日に休む店も、ほとんどが1/2か1/3から開きます。`,
+  answer: `${md(SB_NY_CHECKED)}時点のスターバックス公式の店舗検索で、主な駅の周りの${sbNewYear.length}店のうち、元日（1/1）も開くのは${sbAllOpen.length}店、元日休みは${sbAllClosed.length}店。同じ駅でも店で違い、駅ビルやオフィスビルの中の店は休みが多めです。`,
+  updatedAt: "2026-12-26",
   conclusion: "元日に作業するなら、この4店",
   picks: [
     { label: "新宿で元日に", id: "starbucks-shinjuku-southern-terrace", why: "新宿サザンテラス。元日は8:00–20:00、1/2・1/3は8:00–21:00（公式の臨時営業時間のお知らせ）" },
@@ -139,11 +152,8 @@ export const starbucksNewYearArticle: Article = {
       `${sbNone.length}店（${sbNone.map((l) => sbName(l.name)).join("・")}）は、${sbChecked}時点で年末年始の案内が出ていなかった`,
     ] },
     { h: `このサイトに載せているスタバ${sbAll.length}店（Wi-Fi・席数つき）`, listings: [...sbHol.map((x) => x.l.id), ...sbNone.map((l) => l.id)] },
-    {
-      h: "12/30〜1/3の営業時間（日付別）",
-      p: "「8–21」＝8:00〜21:00。「—」は公式に臨時の案内がない日（いつもの時間の可能性が高いが、確かめていない）。",
-      table: { cols: ["店名", "12/30", "12/31", "1/1", "1/2", "1/3"], rows: [...sbOpen, ...sbHol.filter((x) => x.h.newYearsDay === "unknown"), ...sbClosed].map(({ l, h }) => [sbName(l.name), ...SB_DATES.map((dt) => cell(h, dt))]), note: `出典：スターバックス 公式の店舗ページ（臨時営業時間・臨時休業のお知らせ）。${sbChecked}に確認。` },
-    },
+    { h: "駅ごとの一覧の見かた", icon: "clock", points: ["「8–21」＝8:00〜21:00。「休」は臨時休業", "「—」は公式に臨時の案内がない日（いつもの時間の可能性が高いが、確かめていない）", "それぞれの駅で、元日も開く店を上に並べた", `出典：スターバックス 公式の店舗検索（各店の臨時営業時間・臨時休業）。${md(SB_NY_CHECKED)}に確認`] },
+    ...sbAreaBlocks,
     { h: "あわせて見る", links: [
       { href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" },
       { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始（元日も開く58店）" },
@@ -152,7 +162,7 @@ export const starbucksNewYearArticle: Article = {
     { p: "営業時間は、お店の都合で変わることがあります。お出かけ前に、スターバックスの公式の店舗ページで最新の案内を確認してください。" },
   ],
   faq: [
-    { q: "スタバは元日（1/1）も開いている？", a: `店によります。${sbChecked}時点で、このサイトの掲載店では${sbOpen.map((x) => sbName(x.l.name)).join("・")}が元日も営業と公式に出ています。${sbClosed.length}店は元日休みです。` },
+    { q: "スタバは元日（1/1）も開いている？", a: `店によります。${md(SB_NY_CHECKED)}時点で、主な駅の周りの${sbNewYear.length}店のうち${sbAllOpen.length}店が元日も営業、${sbAllClosed.length}店が元日休みと公式の店舗検索に出ています。駅ごとの一覧で確かめてください。` },
     { q: "スタバの大晦日（12/31）は何時まで？", a: "店によって18:00〜22:00ごろ。神楽坂下店・横浜西口店・中目黒山手通り店は22:00まで、品川インターシティ店は18:00まで、中目黒 蔦屋書店は18:00までです（公式の臨時営業時間のお知らせ）。" },
     { q: "スタバの年末年始の営業時間はどこで確認できる？", a: "公式の店舗ページです。年末年始に時間が変わる店は、ページの上に「臨時営業時間のお知らせ」「臨時休業のお知らせ」が日付つきで出ます。" },
   ],
