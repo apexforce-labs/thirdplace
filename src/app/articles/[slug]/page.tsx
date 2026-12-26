@@ -17,6 +17,7 @@ import { placeItemListLd } from "@/lib/placeLd";
 import { holidayActive, holidayFor } from "@/data/holidayHours";
 import { clusterOf } from "@/lib/clusters";
 import { ClusterMap, ClusterNav } from "@/components/ClusterMap";
+import { ChainNearby } from "@/components/ChainNearby";
 
 export const dynamicParams = false;
 const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours", "starbucks-new-year-hours"];
@@ -165,7 +166,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
           </Link>
         )}
-        {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} />}
+        {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
+        {chain && <ChainNearby chain={chain} shops={shops} />}
         {a.voices && a.voices.length > 0 && (
           <section className="art-voices" aria-label="行ってみたひとこと">
             {a.voices.map((v, i) => {
