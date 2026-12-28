@@ -7595,7 +7595,7 @@ export const listings: Listing[] = [
   {
     id: "et-cultural-coffeehouse-shimokitazawa", name: "Et -THE CULTURAL COFFEEHOUSE-", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
     lat: 35.6606, lng: 139.6674, address: "東京都世田谷区北沢2-22-3 下北パークフロント 1～2F",
-    access: "京王井の頭線・小田急線「下北沢駅」徒歩2分",
+    access: "下北沢駅から徒歩2分（京王井の頭線・小田急線）",
     hours: "毎日 7:30–22:00",
     facts: [
       { label: "電源", value: "電源あり", src: 0 },
