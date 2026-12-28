@@ -80,6 +80,29 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     .map((b) => ({ h: b.h, rows: b.listings!.map((id) => listingById(id)).filter((l) => l !== undefined).map(toRow) }));
   // 結論に選んだ店は、表の中でも上に出す
   for (const g of groups) g.rows.sort((x, y) => (y.pick ? 1 : 0) - (x.pick ? 1 : 0));
+  // 日にち別の一覧表（1列目が店名）。表そのものが記事の中身なので、たたまずに出す。top の表は店の一覧より前に出す
+  const dtable = (b: (typeof body)[number], i: number) => {
+    const t = b.table!;
+    return (
+      <section key={i} className="art-dtable">
+                {b.h && <h2>{b.h}</h2>}
+                {b.p && <p>{b.p}</p>}
+                <div className="art-dtable-scroll">
+                  <table>
+                    <thead><tr>{t.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                    <tbody>
+                      {t.rows.map((r) => (
+                        <tr key={r[0]}>
+                          <th scope="row">{r[0]}</th>
+                          {r.slice(1).map((v, j) => <td key={j} className={v === "休" ? "off" : t.cols[j + 1] === "メモ" ? "memo" : undefined}>{v}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {t.note && <p className="art-dtable-note">{t.note}</p>}
+              </section>);
+  };
   const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops, chain);
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
@@ -166,6 +189,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
           </Link>
         )}
+        {body.map((b, i) => (b.table && b.top ? dtable(b, i) : null))}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
         {chain && <ChainNearby chain={chain} shops={shops} />}
         {a.voices && a.voices.length > 0 && (
@@ -192,29 +216,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </section>
             );
           }
-          if (b.table) {
-            // 日にち別の一覧表（1列目が店名）。表そのものが記事の中身なので、たたまずに出す
-            return (
-              <section key={i} className="art-dtable">
-                {b.h && <h2>{b.h}</h2>}
-                {b.p && <p>{b.p}</p>}
-                <div className="art-dtable-scroll">
-                  <table>
-                    <thead><tr>{b.table.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-                    <tbody>
-                      {b.table.rows.map((r) => (
-                        <tr key={r[0]}>
-                          <th scope="row">{r[0]}</th>
-                          {r.slice(1).map((v, j) => <td key={j} className={v === "休" ? "off" : undefined}>{v}</td>)}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                {b.table.note && <p className="art-dtable-note">{b.table.note}</p>}
-              </section>
-            );
-          }
+          if (b.table) return b.top ? null : dtable(b, i);
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           // 店の一覧がある記事では、見出しだけを見せて中身は開くと出る（検索語を含む見出しと本文は残す）
           if (groups.length > 0) {

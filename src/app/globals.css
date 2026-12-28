@@ -1423,6 +1423,7 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .art-dtable tbody th { text-align: left; font-weight: 500; white-space: normal; min-width: 7em; line-height: 1.35; }
 .art-dtable tbody tr:last-child > * { border-bottom: 0; }
 .art-dtable td.off { color: var(--ink-3); }
+.art-dtable td.memo { white-space: normal; text-align: left; min-width: 11em; line-height: 1.4; color: var(--ink-2); }
 .art-dtable-note { margin: 8px 0 0; font-size: 12px; color: var(--ink-3); }
 
 /* 場所ごとのルール（例：犬と行ける神社）。答えのすぐ下に、行ける・条件つき・予約制・NGを色で見せる */
