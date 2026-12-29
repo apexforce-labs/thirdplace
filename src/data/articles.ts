@@ -1937,6 +1937,22 @@ const rawArticles: Article[] = [
     ],
   },
   {
+    slug: "shimokitazawa-study-work-cafe",
+    title: "下北沢で勉強・作業に使えるカフェ3選｜電源・Wi-Fi・席数を公式情報で確認",
+    lead: "下北沢駅の近くで、電源が公式に書かれている3店を選びました。",
+    station: "shimokitazawa",
+    publishedAt: "2026-12-28",
+    readMin: 2,
+    body: [
+      { h: "1. Et -THE CULTURAL COFFEEHOUSE-", icon: "seat", points: ["向いている人：朝から夜まで、広い店で座って勉強したい人", "電源：電源あり", "Wi-Fi：公式ページに記載なし（店舗で確認）", "席：74席・全席禁煙", "営業：毎日 7:30〜22:00", "アクセス：下北沢駅から徒歩2分"] },
+      { h: "2. LOOK UP COFFEE", icon: "wifi", points: ["向いている人：朝8時から、電源とWi-Fiを使って作業したい人", "電源：電源あり", "Wi-Fi：無料Wi-Fiあり", "席：24席（店内14席、テラス10席〈スタンディング含む〉）", "営業：毎日 8:00〜19:00（定休日なし）", "アクセス：下北沢駅から徒歩3分"] },
+      { h: "3. ブルックリン ロースティング カンパニー 下北沢店", icon: "power", points: ["向いている人：席の多い店で、夜まで電源とWi-Fiを使いたい人", "電源：電源あり", "Wi-Fi：無料Wi-Fiあり", "席：100席", "営業：毎日 8:00〜22:00（定休日なし）", "アクセス：下北沢駅すぐ"] },
+      { h: "勉強で使うときのポイント", icon: "info", points: ["朝いちばん早いのは Et の7:30", "夜22時まで使えるのは Et とブルックリン ロースティング カンパニー", "電源とWi-Fiの両方が公式に書かれているのは LOOK UP COFFEE とブルックリン ロースティング カンパニー", "ほかの下北沢のお店は「下北沢で作業」のページで見られる"] },
+      { h: "今回の3店", listings: ["et-cultural-coffeehouse-shimokitazawa", "look-up-coffee-shimokitazawa", "brooklyn-roasting-company-shimokitazawa"] },
+      { p: "営業時間や設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
+    ],
+  },
+  {
     slug: "nakameguro-study-work-cafe",
     title: "中目黒で勉強・作業に使えるカフェ3選｜電源・Wi-Fi・席数を公式情報で確認",
     lead: "中目黒駅の近くで、電源が公式に書かれている3店を選びました。",
