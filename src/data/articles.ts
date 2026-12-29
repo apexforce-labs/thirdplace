@@ -1085,6 +1085,8 @@ const rawArticles: Article[] = [
         { href: "/articles/komeda-power-ikebukuro-kichijoji/", label: "池袋・吉祥寺・高円寺・秋葉原・東京駅のコメダ（コンセントあり9店）" },
         { href: "/work/shinjuku/", label: "新宿駅で作業・勉強できる電源カフェ" },
         { href: "/work/shibuya/", label: "渋谷駅で作業・勉強できる電源カフェ" },
+        { href: "/articles/shimokitazawa-study-work-cafe/", label: "下北沢で勉強・作業できるカフェ" },
+        { href: "/work/shimokitazawa/", label: "下北沢駅で作業・勉強できる電源カフェ" },
         { href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ" },
       ] },
       { p: "設備や営業時間は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
