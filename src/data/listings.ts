@@ -5726,7 +5726,7 @@ export const listings: Listing[] = [
     id: "tullys-ebisu-subaru-bldg", name: "タリーズコーヒー エビススバルビル店", kind: "cafe", station: "ebisu", purposes: ["work"],
     lat: 35.6462, lng: 139.7128, address: "東京都渋谷区恵比寿1-20-8 エビススバルビル 1F",
     access: "恵比寿駅 東口側（公式ページに道順の記載なし）",
-    hours: "月・木・金 7:30–19:00、土日 8:00–18:00（火・水は定休日）",
+    hours: "平日 7:30–19:00、土日 8:00–18:00",
     facts: [
       { label: "Wi-Fi", value: "Tully's Wi-Fiあり", src: 0 },
       { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
@@ -5734,7 +5734,7 @@ export const listings: Listing[] = [
       { label: "たばこ", value: "禁煙", src: 0 },
     ],
     sources: [ { label: "タリーズコーヒー 公式 店舗ページ", url: "https://shop.tullys.co.jp/detail/1000805", official: true } ],
-    note: "東口側のオフィスビル1階。平日は朝7時半から（火・水は定休日）。", checkedAt: "2026-12-26",
+    note: "東口側のオフィスビル1階。平日は朝7時半から。", checkedAt: "2026-12-09",
   },
   {
     id: "peak-s-peak-cafe-nihonbashi", name: "PEAK S PEAK CAFE（ピークスピークカフェ）", kind: "cafe", station: "tokyo", purposes: ["work"],
