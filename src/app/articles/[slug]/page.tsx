@@ -94,7 +94,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                       {t.rows.map((r) => (
                         <tr key={r[0]}>
                           <th scope="row">{r[0]}</th>
-                          {r.slice(1).map((v, j) => <td key={j} className={v === "休" ? "off" : t.cols[j + 1] === "メモ" ? "memo" : undefined}>{v}</td>)}
+                          {r.slice(1).map((v, j) => <td key={j} className={v === "休" ? "off" : ["メモ", "年明けに開く日"].includes(t.cols[j + 1]) ? "memo" : undefined}>{v}</td>)}
                         </tr>
                       ))}
                     </tbody>
