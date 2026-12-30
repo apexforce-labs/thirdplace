@@ -51,6 +51,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const faq = buildFaq(a, shops);
   const chain = chainName(a);
   const pickOf = new Map((a.picks ?? []).map((p) => [p.id, p]));
+  // 「1. 店名」の見出しは、下の店カードと中身が重なる。「向いている人」だけカードに移して、見出しは出さない
+  const fitOf = new Map<string, string>();
+  const shopSections = new Set<number>();
+  a.body.forEach((b, i) => {
+    const m = b.h?.match(/^\d+\.\s*(.+)$/);
+    if (!m || b.listings) return;
+    const l = shops.find((x) => x.name === m[1] || x.name.includes(m[1]) || m[1].includes(x.name));
+    if (!l) return;
+    shopSections.add(i);
+    const fit = b.points?.find((t) => t.startsWith("向いている人："))?.slice(7);
+    if (fit && !fitOf.has(l.id)) fitOf.set(l.id, fit);
+  });
   const toRow = (l: Listing): TableRow => {
     const h = shortHours(l.hours);
     const pk = pickOf.get(l.id);
@@ -73,6 +85,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       closed: l.facts.find((f) => f.label === "定休日")?.value,
       hoursFull: l.hours,
       pick: pk ? { label: pk.label, why: pk.why } : undefined,
+      fit: fitOf.get(l.id),
       photo: !!l.photos?.length,
       holiday: holidayFor(l.id)?.summary,
     };
@@ -110,10 +123,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
   // 店の一覧は表にまとめるので、本文の店リストと「駅ごとの店」の箇条書き（表の駅チップと同じ内容）は出さない
-  const body = (foot ? a.body.slice(0, -1) : a.body).filter((b) => !b.listings && !(b.points && b.h && /^(駅ごとの\d*店|エリアで探す)$/.test(b.h)));
+  const body = (foot ? a.body.slice(0, -1) : a.body).filter((b, i) => !b.listings && !(groups.length > 0 && shopSections.has(i)) && !(b.points && b.h && /^(駅ごとの\d*店|エリアで探す)$/.test(b.h)));
+  // 同じ駅の、目的が違う記事（例：恵比寿の作業カフェ ⇄ 恵比寿の犬と行けるお店）
+  const sameStation = a.station ? articles.filter((x) => x.station === a.station && x.slug !== a.slug && (x.purpose ?? "work") !== purpose) : [];
   const url = `${SITE_URL}/articles/${a.slug}/`;
   // トピッククラスター：パンくずを「トップ / 犬と行く / まとめ記事 / この記事」にする
   const cl = clusterOf(a.slug);
+  // まとめの地図・ページ下の案内に出る記事。本文の「あわせて見る」から同じリンクを外して、重ねて出さない
+  const covered = new Set<string>(
+    !cl || cl.cluster.nav === false ? []
+      : cl.group ? [cl.cluster.pillar, ...cl.group.items.map((i) => i.slug)]
+      : cl.cluster.groups.flatMap((g) => g.items.map((i) => i.slug)),
+  );
+  const isCovered = (href: string) => covered.has(href.match(/^\/articles\/([^/?#]+)\/?$/)?.[1] ?? "");
   const pillar = cl?.group ? articleBySlug(cl.cluster.pillar) : undefined;
   const crumbs = cl
     ? [{ name: cl.cluster.hub.label, href: cl.cluster.hub.href }, ...(pillar ? [{ name: cl.cluster.name, href: `/articles/${pillar.slug}/` }] : [])]
@@ -200,7 +222,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <ul>{b.navCards.map((c) => <li key={c.href}><Link href={c.href}><b>{c.title}</b><span>{c.sub}</span></Link></li>)}</ul>
             </nav>
           ) : b.nyHub ? (
-            <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<NyDayFinder rows={b.nyHub.rows} checked={b.nyHub.checked} /></section>
+            <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<NyDayFinder rows={b.nyHub.rows} checked={b.nyHub.checked} note={b.nyHub.note} placeholder={b.nyHub.placeholder} /></section>
           ) : b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} /> : b.table && b.top ? dtable(b, i) : null,
         )}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
@@ -219,13 +241,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </section>
         )}
         {groups.length === 0 && <p className="lead">{a.lead}</p>}
-        {cl && !cl.group && <ClusterMap cluster={cl.cluster} />}
+        {cl && !cl.group && cl.cluster.nav !== false && <ClusterMap cluster={cl.cluster} />}
         {body.map((b, i) => {
           if (b.links) {
+            const items = b.links.filter((l) => !isCovered(l.href));
+            if (!items.length) return null;
             return (
               <section key={i} className="art-links">
                 {b.h && <h2>{b.h}</h2>}
-                <ul>{b.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label} →</Link></li>)}</ul>
+                <ul>{items.map((l) => <li key={l.href}><Link href={l.href}>{l.label} →</Link></li>)}</ul>
               </section>
             );
           }
@@ -244,6 +268,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           }
           return <ArticleBox key={i} h={b.h} icon={b.icon} points={b.points} p={b.p} />;
         })}
+        {a.station && station && (
+          <nav className="art-next" aria-label={`${station.name}駅でもっと探す`}>
+            <h2>{station.name}駅でもっと探す</h2>
+            <Link href={`/${purpose}/${a.station}/`} className="art-next-main">
+              <b>{purpose === "dog" ? `${station.name}駅で犬と入れるお店をすべて見る` : `${station.name}駅の作業カフェをすべて見る`}</b>
+              <span>地図と条件（{purpose === "dog" ? "店内OK・駐車場など" : "電源・Wi-Fi・営業時間など"}）で絞り込めます</span>
+            </Link>
+            {sameStation.length > 0 && (
+              <ul>
+                {sameStation.map((x) => (
+                  <li key={x.slug}>
+                    <Link href={`/articles/${x.slug}/`}><small>{x.purpose === "dog" ? "犬と行く" : "作業・勉強"}</small>{x.title.split("｜")[0]}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </nav>
+        )}
+        {cl?.group && <ClusterNav slug={a.slug} />}
         {holidayActive() && !NEW_YEAR_SLUGS.includes(a.slug) && shops.some((l) => holidayFor(l.id)) && (
           <section className="art-links">
             <h2>年末年始（12/29〜1/3）に行くなら</h2>
@@ -266,26 +309,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </section>
         )}
         {foot && <p className="art-foot">{foot.p}</p>}
-        {a.slug.endsWith("-wifi-power") && a.slug !== "chain-cafe-wifi-power" && !a.body.some((b) => b.links?.some((l) => l.href === "/articles/chain-cafe-wifi-power/")) && (
-          <section className="art-links">
-            <h2>ほかのチェーンとくらべる</h2>
-            <ul><li><Link href="/articles/chain-cafe-wifi-power/">カフェチェーンのWi-Fi・電源比較 →</Link></li></ul>
-          </section>
-        )}
-        {cl?.group && <ClusterNav slug={a.slug} />}
-        {a.station && purpose === "work" && a.title.includes("勉強") && (
-          <section className="art-links">
-            <h2>ほかの駅もくらべる</h2>
-            <ul><li><Link href="/articles/study-cafe-tokyo/">東京で勉強できるカフェ17選（12駅） →</Link></li></ul>
-          </section>
-        )}
-        {a.station && (
-          <p style={{ marginTop: 36 }}>
-            <Link href={`/${purpose}/${a.station}/`} className="btn">
-              {station ? (purpose === "dog" ? `${station.name}駅で犬と入れるお店をすべて見る` : `${station.name}駅の作業カフェをすべて見る`) : "地図で探す"}
-            </Link>
-          </p>
-        )}
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </div>
