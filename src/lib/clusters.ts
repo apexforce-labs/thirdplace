@@ -1,5 +1,6 @@
 import { articles } from "@/data/articles";
 import { stationBySlug } from "@/data/stations";
+import { sbNewYear } from "@/data/starbucksNewYear";
 import type { Article, ArticleIcon } from "@/lib/types";
 
 /*
@@ -184,6 +185,18 @@ export const CHAIN_CLUSTER: Cluster = {
   ],
 };
 
+/** 区・市のスタバのページ：スタバの記事と同じく、東京23区→多摩→神奈川→埼玉→千葉の順、その中は店の多い順 */
+function sbWardItems() {
+  const region = (w: string) =>
+    TOKYO_23.includes(w) ? 0 : /^(横浜市|川崎市|相模原市)/.test(w) ? 2 : /^さいたま市/.test(w) ? 3 : /^(千葉市|船橋市)/.test(w) ? 4 : 1;
+  const count = (w: string) => sbNewYear.filter((r) => r.ward === w).length;
+  return articles
+    .filter((a) => /^starbucks-new-year-(?!hours$)/.test(a.slug))
+    .map((a) => ({ slug: a.slug, short: a.title.split("のスタバ")[0] }))
+    .sort((x, y) => region(x.short) - region(y.short) || count(y.short) - count(x.short));
+}
+const TOKYO_23 = ["千代田区", "中央区", "港区", "新宿区", "文京区", "台東区", "墨田区", "江東区", "品川区", "目黒区", "大田区", "世田谷区", "渋谷区", "中野区", "杉並区", "豊島区", "北区", "荒川区", "板橋区", "練馬区", "足立区", "葛飾区", "江戸川区"];
+
 /* 年末年始（〜1/3）。記事側に専用の案内カードがあるので、パンくずだけ束ねる */
 export const NEW_YEAR_CLUSTER: Cluster = {
   key: "new-year",
@@ -193,7 +206,7 @@ export const NEW_YEAR_CLUSTER: Cluster = {
   nav: false,
   groups: [
     { key: "chain", label: "チェーンで選ぶ", icon: "clock", items: [{ slug: "starbucks-new-year-hours", short: "スタバ" }, { slug: "renoir-new-year-hours", short: "ルノアール" }, { slug: "komeda-power-shinjuku-shibuya", short: "コメダ（新宿・渋谷）" }, { slug: "komeda-power-ikebukuro-kichijoji", short: "コメダ（池袋・吉祥寺）" }] },
-    { key: "ward", label: "区・市のスタバ", icon: "terrace", items: articles.filter((a) => /^starbucks-new-year-(?!hours$)/.test(a.slug)).map((a) => ({ slug: a.slug, short: a.title.split("のスタバ")[0] })) },
+    { key: "ward", label: "区・市のスタバ", icon: "terrace", items: sbWardItems() },
     { key: "study", label: "勉強・犬と出かける", icon: "seat", items: [{ slug: "winter-break-study-cafe-tokyo", short: "年末年始の勉強場所" }, { slug: "dog-hatsumode-cafe-tokyo", short: "犬と初詣のあとに" }] },
   ],
 };
