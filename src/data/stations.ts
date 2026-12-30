@@ -77,6 +77,9 @@ export const stations: Station[] = [
   { slug: "chitosefunabashi", romaji: "Chitose-funabashi", lineColor: "#2288CC", name: "千歳船橋", kana: "ちとせふなばし", lines: ["小田急線"], lat: 35.6476, lng: 139.6249, blurb: "世田谷区の住宅地。駅から離れた店はバスか車で。" },
   { slug: "soshigayaokura", romaji: "Soshigaya-okura", lineColor: "#2288CC", name: "祖師ヶ谷大蔵", kana: "そしがやおおくら", lines: ["小田急線"], lat: 35.6434, lng: 139.6094, blurb: "ウルトラマン商店街のある街。砧公園も遠くない。" },
   { slug: "kasai", romaji: "Kasai", lineColor: "#009BBF", name: "葛西", kana: "かさい", lines: ["東京メトロ東西線"], lat: 35.6636, lng: 139.8727, blurb: "西葛西の隣駅。行船公園や葛西臨海公園へ足をのばせる。" },
+  { slug: "oji", romaji: "Oji", lineColor: "#00B2E5", name: "王子", kana: "おうじ", lines: ["JR京浜東北線", "東京メトロ南北線", "都電荒川線"], lat: 35.7528, lng: 139.7381, blurb: "飛鳥山公園の最寄り。春は桜、公園は犬の散歩にも人気。" },
+  { slug: "suidobashi", romaji: "Suidobashi", lineColor: "#FFD400", name: "水道橋", kana: "すいどうばし", lines: ["JR中央・総武線", "都営三田線"], lat: 35.7021, lng: 139.7535, blurb: "東京ドームの最寄り。本郷側は落ち着いた住宅地。" },
+  { slug: "mitake", romaji: "Mitake", lineColor: "#F15A22", name: "御嶽", kana: "みたけ", lines: ["JR青梅線"], lat: 35.8013, lng: 139.1828, blurb: "御岳渓谷の最寄り。多摩川沿いの遊歩道を犬と歩ける。" },
 ];
 
 export const stationBySlug = (slug: string) => stations.find((s) => s.slug === slug);
