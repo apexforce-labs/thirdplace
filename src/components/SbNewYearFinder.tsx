@@ -59,8 +59,11 @@ export default function SbNewYearFinder({ ward, wardHref }: { ward?: string; war
   }, []);
 
   const nq = norm(q);
-  const hit = (r: SbNyRow) => (!nq || norm(r.name + r.ward + r.area).includes(nq)) && (!openOnly || !!r.v[day]);
-  const rows = all.filter(hit).sort((a, b) => (a.v[day] ? 0 : 1) - (b.v[day] ? 0 : 1));
+  // 店名と区だけで探す（エリアの見出しに入る駅名で、別の区の店が混ざらないように）
+  const hit = (r: SbNyRow) => (!nq || norm(r.name + r.ward).includes(nq)) && (!openOnly || !!r.v[day]);
+  // 店名に入っている店 → 区の名前で当たった店。それぞれ、選んだ日に開く店を先に
+  const rank = (r: SbNyRow) => (nq && norm(r.name).includes(nq) ? 0 : 2) + (r.v[day] ? 0 : 1);
+  const rows = all.filter(hit).sort((a, b) => rank(a) - rank(b));
   const searching = !!nq || openOnly;
 
   const wards = [...new Set(all.map((r) => r.ward))];
@@ -75,7 +78,7 @@ export default function SbNewYearFinder({ ward, wardHref }: { ward?: string; war
             className="sbf-q"
             type="search"
             inputMode="search"
-            placeholder="店名・駅名・区で探す（例：新宿、恵比寿、世田谷）"
+            placeholder="店名・駅名・区で探す（例：新宿）"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             aria-label="店名・駅名・区で探す"
