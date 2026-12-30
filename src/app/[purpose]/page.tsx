@@ -23,8 +23,10 @@ import { Illo } from "@/components/Illo";
 
 /** 駅のボタンに出す駅：店の多い順。作業は渋谷から始める */
 function pickStations(purpose: "work" | "dog", n: number) {
-  const count = (slug: string) => listingsByStation(slug, purpose).filter((l) => purpose === "work" || l.dog).length;
-  const list = stationSlugsFor(purpose).map((slug) => ({ slug, name: stations.find((x) => x.slug === slug)!.name, n: count(slug) })).sort((a, b) => b.n - a.n);
+  const shops = (slug: string) => listingsByStation(slug, purpose).filter((l) => purpose === "work" || l.dog);
+  // 犬は店内OKの店が多い駅から（最初の駅で条件のはっきりした店が並ぶように）
+  const key = (slug: string) => purpose === "dog" ? shops(slug).filter((l) => l.dog!.where === "inside").length * 100 + shops(slug).length : shops(slug).length;
+  const list = stationSlugsFor(purpose).map((slug) => ({ slug, name: stations.find((x) => x.slug === slug)!.name, n: shops(slug).length, k: key(slug) })).sort((a, b) => b.k - a.k).map(({ k: _k, ...x }) => x);
   const head = purpose === "work" ? list.find((x) => x.slug === "shibuya") : undefined;
   return (head ? [head, ...list.filter((x) => x !== head)] : list).slice(0, n);
 }
