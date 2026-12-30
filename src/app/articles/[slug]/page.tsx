@@ -1,3 +1,4 @@
+import SbNewYearFinder from "@/components/SbNewYearFinder";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -190,7 +191,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
           </Link>
         )}
-        {body.map((b, i) => (b.table && b.top ? dtable(b, i) : null))}
+        {body.map((b, i) => (b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} /> : b.table && b.top ? dtable(b, i) : null))}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
         {chain && <ChainNearby chain={chain} shops={shops} />}
         {a.voices && a.voices.length > 0 && (
@@ -217,6 +218,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </section>
             );
           }
+          if (b.sbFinder) return null;
           if (b.table) return b.top ? null : dtable(b, i);
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           // 店の一覧がある記事では、見出しだけを見せて中身は開くと出る（検索語を含む見出しと本文は残す）
