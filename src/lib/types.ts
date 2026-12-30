@@ -78,7 +78,7 @@ export type Article = {
    * 答えのすぐ下に出す「場所のルール」カード（例：犬と行ける神社）。公式の案内で確かめたものだけを書き、出典を必ず付ける。
    * status：ok＝行ける／part＝場所に条件あり／reserve＝予約制／ng＝行けない。near は帰りに寄れる掲載店の id
    */
-  spots?: { name: string; area: string; status: "ok" | "part" | "reserve" | "ng"; badge: string; rules: string[]; src: { label: string; url: string }; near?: string[] }[];
+  spots?: { name: string; area: string; status: "ok" | "part" | "reserve" | "ng"; badge: string; rules: string[]; newyear?: string; nyWarn?: boolean; src: { label: string; url: string }; near?: string[] }[];
   body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string }; top?: boolean; more?: { href: string; label: string }; sbFinder?: { ward?: string; wardHref?: Record<string, string> }; nyHub?: { rows: { id: string; name: string; station: string; href: string; summary: string; v: (string | null | undefined)[] }[]; checked: string; note?: string; placeholder?: string }; navCards?: { href: string; title: string; sub: string }[] }[];
 };
 

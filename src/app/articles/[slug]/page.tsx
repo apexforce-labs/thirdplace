@@ -193,6 +193,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   <span className="art-spot-badge">{sp.badge}</span>
                   <h2>{sp.name}<small>{sp.area}</small></h2>
                 </div>
+                {sp.newyear && <p className={`art-spot-ny${sp.nyWarn ? " is-warn" : ""}`}><b>三が日</b><span>{sp.newyear}</span></p>}
                 <ul className="art-spot-rules">{sp.rules.map((r) => <li key={r}>{r}</li>)}</ul>
                 <p className="art-spot-foot">
                   <a href={sp.src.url} rel="noopener" target="_blank">出典：{sp.src.label}</a>
