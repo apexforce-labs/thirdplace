@@ -7,7 +7,8 @@ const ICON = { power: "power", wifi: "wifi", limit: "clock", smoke: "smoke" } as
 
 /** 一覧カード用：電源・Wi-Fi・時間制限を小さなチップで並べる */
 export function KeyChips({ l }: { l: Listing }) {
-  const items = workKeyInfo(l);
+  // 時間制限は公式に書いてある店だけ出す（「記載なし」を全カードに並べると読みにくい）
+  const items = workKeyInfo(l).filter((it) => it.key !== "limit" || it.level !== "unknown");
   return (
     <ul className="key-chips" aria-label="設備">
       {items.map((it) => (
