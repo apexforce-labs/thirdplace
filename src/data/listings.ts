@@ -6266,7 +6266,7 @@ export const listings: Listing[] = [
     lat: 35.62805, lng: 139.68484,
     address: "東京都目黒区鷹番3-4-25 学大小路01区画",
     access: "学芸大学駅から徒歩1分",
-    hours: "月～金: 11:30～15:00、17:00～23:00／土: 11:30～23:00／日・祝: 11:30～22:00",
+    hours: "月・火・木・金: 11:30～15:00、17:00～23:00／水: 11:30～15:00、16:00～23:00／土: 11:30～23:00／日・祝: 11:30～22:00（定休日なし）",
     facts: [
       { label: "犬の同伴", value: "テラス席はペット可", src: 0 },
       { label: "駐車場", value: "なし", src: 0 },
@@ -6275,7 +6275,7 @@ export const listings: Listing[] = [
     ],
     sources: [HP("strJ003532741")],
     note: "ワインを持ち込めるビストロ。外国の店のようなオープンテラスで犬と食事できる。週末は昼から通しで開いている。",
-    checkedAt: "2026-12-12",
+    checkedAt: "2026-12-28",
     dog: { where: "terrace", whereNote: "オープンテラスのみ", menu: false, parking: "none" },
   },
   {
@@ -6287,7 +6287,7 @@ export const listings: Listing[] = [
     lat: 35.63066, lng: 139.68664,
     address: "東京都目黒区鷹番2-13-9",
     access: "学芸大学駅から約250m",
-    hours: "月・火・木・金: 18:00～23:00／土・日: 11:30～15:00、18:00～23:30／祝: 11:30～15:00",
+    hours: "月・火・木・金: 18:00～23:00／土・日・祝: 11:30～15:00、18:00～23:30（水曜定休・不定休あり）",
     facts: [
       { label: "犬の同伴", value: "ペット同伴可。ほかの席から離れたソファー席が「わんちゃん連れのお客様にも人気」", src: 0 },
       { label: "駐車場", value: "なし", src: 0 },
@@ -6296,7 +6296,7 @@ export const listings: Listing[] = [
     ],
     sources: [HP("strJ003736876")],
     note: "イタリアンのお店。犬連れには他の席から離れたソファー席が人気。平日は夜だけ、ランチは土日祝。",
-    checkedAt: "2026-12-12",
+    checkedAt: "2026-12-28",
     dog: { where: "inside", whereNote: "店内OK。離れたソファー席が犬連れに人気", menu: false, parking: "none" },
   },
   {
@@ -6600,15 +6600,15 @@ export const listings: Listing[] = [
     lat: 35.76638, lng: 139.84607,
     address: "東京都葛飾区亀有5-15-6",
     access: "JR亀有駅 北口から徒歩約3分",
-    hours: "11:30～14:30、17:30～23:30（日・祝は22:00ごろまで、不定休）",
+    hours: "ランチ 毎日 11:30～14:30、ディナー 月～土 17:30～23:30・日 17:30～22:30（定休日なし）",
     facts: [
       { label: "犬の同伴", value: "テラス席はペット可（テラスは喫煙可）", src: 0 },
       { label: "駐車場", value: "近くにコインパーキングあり", src: 0 },
       { label: "席数", value: "38席", src: 0 },
     ],
-    sources: [HP("strJ001245412")],
+    sources: [HP("strJ001245412"), { label: "ぐるなび 店舗ページ（営業時間）", url: "https://r.gnavi.co.jp/1hsgtjer0000/", official: false }],
     note: "亀有駅北口のアジア料理のビストロ。犬と座れるのはテラス席だけで、テラスはたばこOKなのを知っておくと安心。",
-    checkedAt: "2026-12-11",
+    checkedAt: "2026-12-26",
     dog: { where: "terrace", whereNote: "テラス席のみ（テラスは喫煙可）", menu: false, parking: "unknown", parkingNote: "近くにコインパーキングあり" },
   },
   {
@@ -6631,27 +6631,6 @@ export const listings: Listing[] = [
     note: "ドッグランのあるカフェ。走らせてからランチやお茶ができる。犬と座れる席がどこかは書かれていないので、気になるなら事前に確認を。",
     checkedAt: "2026-12-11",
     dog: { where: "ask", whereNote: "ドッグラン併設。座れる席は要確認", menu: false, parking: "own" },
-  },
-  {
-    id: "wankoiwa-dog-caffe-shinkoiwa",
-    name: "WANKOIWA DOG Caffe（ワンコイワドッグカフェ）",
-    kind: "cafe",
-    station: "shinkoiwa",
-    purposes: ["dog"],
-    lat: 35.72214, lng: 139.85317,
-    address: "東京都葛飾区西新小岩4-25-23 エルマンションA 1F",
-    access: "JR新小岩駅 北口から徒歩約13分",
-    hours: "月・水～日: 11:00～19:00（19時以降は3営業日前までの予約制）",
-    facts: [
-      { label: "犬の同伴", value: "ドッグカフェ。ペット同伴可", src: 0 },
-      { label: "駐車場", value: "近くに有料のコインパーキングあり", src: 0 },
-      { label: "定休日", value: "火曜", src: 0 },
-      { label: "席数", value: "15席", src: 0 },
-    ],
-    sources: [HP("strJ003872469")],
-    note: "新小岩の北側のドッグカフェ。席や犬の大きさの条件は書かれていないので、はじめてなら電話で聞いてから。",
-    checkedAt: "2026-12-11",
-    dog: { where: "ask", whereNote: "ドッグカフェ。席の条件は要確認", menu: false, parking: "unknown", parkingNote: "近くに有料のコインパーキング" },
   },
   {
     id: "yoga-club-grill",
@@ -7595,7 +7574,7 @@ export const listings: Listing[] = [
   {
     id: "et-cultural-coffeehouse-shimokitazawa", name: "Et -THE CULTURAL COFFEEHOUSE-", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
     lat: 35.6606, lng: 139.6674, address: "東京都世田谷区北沢2-22-3 下北パークフロント 1～2F",
-    access: "京王井の頭線・小田急線「下北沢駅」徒歩2分",
+    access: "下北沢駅から徒歩2分（京王井の頭線・小田急線）",
     hours: "毎日 7:30–22:00",
     facts: [
       { label: "電源", value: "電源あり", src: 0 },

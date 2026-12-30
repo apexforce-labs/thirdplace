@@ -12,7 +12,7 @@ import { walkRouteFor } from "@/lib/walkRoutes";
 import { ListingFilter } from "@/components/ListingFilter";
 import { OpenMarks, OpenNowSummary } from "@/components/OpenNow";
 import { encodeWeek, listingWeek } from "@/lib/hours";
-import { encodeHoliday } from "@/data/holidayHours";
+import { encodeHoliday, holidayActive, holidayFor } from "@/data/holidayHours";
 import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
@@ -116,6 +116,13 @@ export default async function Page({ params }: { params: Params }) {
     mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   });
   const otherPurposes = readyPurposes.filter((x) => x.slug !== p.slug && stationSlugsFor(x.slug).includes(st.slug));
+  /* 年末年始の記事への入口（表示期間だけ）。この駅の掲載店のうち、元日も開くと公式に出ている店を数える */
+  const hol = items.map((l) => holidayFor(l.id)).filter((h) => h !== undefined);
+  const newYear = holidayActive() && (hol.length > 0 || items.some((l) => /^(starbucks|renoir|nyc)-/.test(l.id))) ? {
+    open: hol.filter((h) => h.newYearsDay === "open").length,
+    starbucks: items.some((l) => l.id.startsWith("starbucks-")),
+    renoir: items.some((l) => /^(renoir|nyc)-/.test(l.id)),
+  } : null;
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
   return (
     <div className="wrap station-page">
@@ -133,6 +140,14 @@ export default async function Page({ params }: { params: Params }) {
         <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         <OpenNowSummary items={items.map((l) => ({ id: l.id, name: l.name, week: encodeWeek(listingWeek(l)), hol: encodeHoliday(l.id) }))} filterable={isWork} />
         <OpenMarks />
+        {isWork && newYear && (
+          <aside className="season-strip" aria-label="年末年始のおしらせ">
+            <b>年末年始（12/29〜1/3）に{st.name}駅で出かける前に</b>
+            <Link href="/articles/new-year-cafe-hours-tokyo/">{newYear.open > 0 ? `元日も開く${st.name}駅の店（${newYear.open}店）と休む店 →` : "元日に開いているカフェ・休む店 →"}</Link>
+            {newYear.starbucks && <Link href="/articles/starbucks-new-year-hours/">スタバの年末年始（元日も開く店） →</Link>}
+            {newYear.renoir && <Link href="/articles/renoir-new-year-hours/">ルノアールの年末年始（店ごとの営業時間） →</Link>}
+          </aside>
+        )}
         {related.length > 0 && (
           <p className="station-reads"><span>この駅の読みもの</span>{related.map((a) => <Link key={a.slug} href={`/articles/${a.slug}/`}>{a.title.split("｜")[0]}</Link>)}</p>
         )}
