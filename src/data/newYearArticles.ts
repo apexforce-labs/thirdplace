@@ -1,3 +1,4 @@
+import { stationBySlug } from "./stations";
 import type { Article } from "@/lib/types";
 import { listingById, listings } from "./listings";
 import { holidayFor, holidayHours, type HolidayHours } from "./holidayHours";
@@ -21,6 +22,24 @@ export const newYearGroups = {
   dated: workHol.filter((h) => h.newYearsDay !== "open" && hasOpenDay(h)).map((h) => h.id),
   closed: workHol.filter((h) => h.newYearsDay !== "open" && !hasOpenDay(h)).map((h) => h.id),
 };
+
+const NY_DATES = ["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"];
+/** 元日のカフェの記事で、日付を選んで探す一覧の行（元日も開く店 → 年末年始の時間が出ている店 → 休みの店） */
+export function newYearHubRows() {
+  return [...newYearGroups.open, ...newYearGroups.dated, ...newYearGroups.closed].map((id) => {
+    const h = workHol.find((x) => x.id === id)!;
+    const l = listingById(id)!;
+    const v = NY_DATES.map((d) => {
+      const x = h.days?.find((y) => y.date === d);
+      if (x) return x.hours;
+      if (d === "2027-01-01" && h.newYearsDay === "closed") return null;
+      if (d === "2027-01-01" && h.newYearsDay === "open") return "営業";
+      return undefined;
+    });
+    return { id, name: l.name, station: stationBySlug(l.station)?.name ?? "", href: `/place/${id}/`, summary: h.summary, v };
+  });
+}
+export const newYearHubChecked = () => md(latest(workHol));
 
 export function newYearAnswer(): string {
   const g = newYearGroups;
