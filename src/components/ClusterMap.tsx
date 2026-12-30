@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { articles } from "@/data/articles";
 import { type Cluster, clusterOf, groupCards } from "@/lib/clusters";
+import { stationBySlug } from "@/data/stations";
 import "./cluster.css";
 
 /** まとめ記事・/dog/・トップに出す「テーマ別の記事の地図」。グループごとに子記事をカードで並べる */
@@ -14,7 +15,7 @@ export function ClusterMap({ cluster, current, heading = true }: { cluster: Clus
         return (
           <div key={g.key} id={`cl-${g.key}`} className="cl-group">
             <h3>{g.label}<small>{cards.length}本</small></h3>
-            <ul className={g.key === "station" || g.key === "ward" ? "cl-cards cl-cards-sm" : "cl-cards"}>
+            <ul className={g.key === "station" || g.key === "ward" || g.key === "brand" || g.items.length > 8 ? "cl-cards cl-cards-sm" : "cl-cards"}>
               {cards.map((c) => (
                 <li key={c.slug}>
                   <Link href={`/articles/${c.slug}/`} aria-current={c.slug === current ? "page" : undefined}>
@@ -34,17 +35,27 @@ export function ClusterMap({ cluster, current, heading = true }: { cluster: Clus
 /** 子記事のページ下：まとめ記事へ戻る導線と、同じグループの記事・ほかの選び方 */
 export function ClusterNav({ slug }: { slug: string }) {
   const hit = clusterOf(slug);
-  if (!hit?.group) return null;
+  if (!hit?.group || hit.cluster.nav === false) return null;
   const { cluster, group } = hit;
   const pillar = articles.find((a) => a.slug === cluster.pillar);
-  const siblings = groupCards(group).filter((c) => c.slug !== slug);
+  let siblings = groupCards(group).filter((c) => c.slug !== slug);
+  // 駅の記事どうしは、近い駅から並べる（次に行きやすい駅を先に）
+  const here = stationBySlug(articles.find((a) => a.slug === slug)?.station ?? "");
+  const nearStations = group.key === "station" && !!here;
+  if (nearStations) {
+    const dist = (s: string) => {
+      const st = stationBySlug(articles.find((a) => a.slug === s)?.station ?? "");
+      return st ? (st.lat - here.lat) ** 2 + ((st.lng - here.lng) * 0.81) ** 2 : 99;
+    };
+    siblings = [...siblings].sort((x, y) => dist(x.slug) - dist(y.slug)).slice(0, 6);
+  }
   const others = cluster.groups.filter((g) => g.key !== group.key);
   return (
     <section className="cl-nav" aria-label="同じテーマの記事">
       {siblings.length > 0 && (
         <>
-          <h2>{group.label}</h2>
-          <ul className="cl-cards">
+          <h2>{nearStations ? "近くの駅で探す" : group.label}</h2>
+          <ul className={siblings.length > 6 ? "cl-cards cl-cards-sm" : "cl-cards"}>
             {siblings.map((c) => (
               <li key={c.slug}>
                 <Link href={`/articles/${c.slug}/`}><b>{c.short}</b>{c.n > 0 && <span className="num">{c.n}<small>店</small></span>}</Link>
@@ -53,6 +64,7 @@ export function ClusterNav({ slug }: { slug: string }) {
           </ul>
         </>
       )}
+      {nearStations && <p className="cl-more"><Link href={`/articles/${cluster.pillar}/#cl-${group.key}`}>ほかの駅もすべて見る →</Link></p>}
       <h2>ほかの選び方</h2>
       <ul className="cl-chips">
         {others.map((g) => {
