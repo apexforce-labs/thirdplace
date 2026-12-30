@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      all:
+        description: "全URLを送る（ふだんは直近3日に更新したページだけ）"
+        type: boolean
+        default: false
 
 jobs:
   ping:
@@ -17,3 +22,5 @@ jobs:
       - name: 公開を待つ
         run: sleep 300
       - run: node scripts/indexnow.mjs
+        env:
+          INDEXNOW_ALL: ${{ inputs.all && '1' || '' }}
