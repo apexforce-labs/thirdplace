@@ -5451,7 +5451,7 @@ export const listings: Listing[] = [
     id: "hakushaku-ikebukuro-kitaguchi", name: "珈琲専門館 伯爵 池袋北口店", kind: "cafe", station: "ikebukuro", purposes: ["work"],
     lat: 35.7316, lng: 139.7095, address: "東京都豊島区西池袋1-29-1 ホテルサンシティ池袋2F",
     access: "池袋駅 北口から徒歩1分（20a出口がすぐ）",
-    hours: "月〜土 8:00–23:45、日 8:00–23:00",
+    hours: "毎日 7:00–23:00（料理L.O. 22:00・ドリンクL.O. 22:30）",
     facts: [
       { label: "Wi-Fi", value: "無料Wi-Fiあり", src: 0 },
       { label: "電源", value: "公式ページに記載なし（店舗で確認）", src: 0 },
@@ -5462,7 +5462,7 @@ export const listings: Listing[] = [
       { label: "食べログ（お店が出している公式情報）", url: "https://tabelog.com/tokyo/A1305/A130501/13022885/", official: true },
       { label: "伯爵 公式 池袋北口店", url: "https://kanou.co.jp/ikebukurokita", official: true },
     ],
-    note: "北口すぐの100席の喫茶店。夜23時45分まで開いている。", checkedAt: "2026-12-09",
+    note: "北口すぐの100席の喫茶店。朝7時から夜23時まで開いている。", checkedAt: "2026-12-30",
   },
   {
     id: "good-morning-cafe-shinagawa-season-terrace", name: "GOOD MORNING CAFE 品川シーズンテラス", kind: "cafe", station: "shinagawa", purposes: ["work"],

@@ -1,0 +1,8385 @@
+{
+ "saved": "2026-12-30",
+ "pages": {
+  "https://fabcafe.com/jp/tokyo/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "235921a97cd5",
+     "sn": [
+      "Global Home About",
+      "Open Labs Project Cases Contact",
+      "Close Tokyo Fab Services",
+      "Close Branch List Tokyo"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shibuya-ku/shibuya-miyashita-park.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "90b8a6a79cd2",
+     "sn": [
+      "営業時間 全日 ：8：00-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "93192c59648d",
+     "sn": [
+      "64席 加熱式たばこ 専用喫煙席",
+      "30席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "44e68fcd4f17",
+     "sn": [
+      "禁煙席 64席 加熱式たばこ",
+      "専用喫煙席 30席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://ginza-renoir.co.jp/wifi_en": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "55174c1e8479",
+     "sn": [
+      "Data transmitted through Renoir_Miyama_Wi-Fi is not encoded and could possibly be intercepted. Furthermore, there is no filtering system to block harmful websites. We ask that users of Renoir_Miyama_W"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "a64c5885ea27",
+     "sn": [
+      "ホーム Renoir Miyama Wi-Fi(en)",
+      "Renoir Miyama Wi-Fi",
+      "Free Wi-Fi service is available at the store with this mark .",
+      "Available to provide a three -hour free once a day if you who have the Wi-Fi equipment anyone internet."
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/toshima-ku/ikebukuro-seibu-mae.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ee1b858ef6d9",
+     "sn": [
+      "営業時間 全日 ：7：30-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "a1f4fd17ebe4",
+     "sn": [
+      "64席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "bbcf5175ed1d",
+     "sn": [
+      "禁煙席 64席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/chuo-ku/tokyo-eki-yaesu-1chome.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f4ac0902d438",
+     "sn": [
+      "営業時間 月～金：7：30-22：00 土日祝：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "b5b7a499677e",
+     "sn": [
+      "39席 加熱式たばこ 専用喫煙席",
+      "20席 備考 施設設備をご利用の際には、店舗にお尋ねください。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "b72f14a518bb",
+     "sn": [
+      "禁煙席 39席 加熱式たばこ",
+      "専用喫煙席 20席 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/minato-ku/shinagawa-takanawaguchi.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ee1b858ef6d9",
+     "sn": [
+      "営業時間 全日 ：7：30-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "864b743f1a68",
+     "sn": [
+      "75席 加熱式たばこ 専用喫煙席",
+      "32席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "0e51f4abc20c",
+     "sn": [
+      "禁煙席 75席 加熱式たばこ",
+      "専用喫煙席 32席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/chiyoda-ku/akihabara-showadoriguchi.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2ef71a0dc547",
+     "sn": [
+      "営業時間 月～土：7：30-22：00 日祝日：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "f52c89ebe950",
+     "sn": [
+      "37席 加熱式たばこ 専用喫煙席",
+      "41席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ba5d68d63a0f",
+     "sn": [
+      "禁煙席 37席 加熱式たばこ",
+      "専用喫煙席 41席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/kichijoji-mimamiguchi-ekimae.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ee1b858ef6d9",
+     "sn": [
+      "営業時間 全日 ：7：30-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "8501471cbbfa",
+     "sn": [
+      "74席 加熱式たばこ 専用喫煙席",
+      "25席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "efe060e3a5da",
+     "sn": [
+      "禁煙席 74席 加熱式たばこ",
+      "専用喫煙席 25席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://media.jreast.co.jp/articles/449": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f3e00495969b",
+     "sn": [
+      "東京駅の八重洲中央口からほど近い場所にあるカフェ『JAPAN RAIL CAFE』。コーヒーやお茶を楽しめるカフェとしてだけでなく、旅行前にも旅行中にも楽しめる、「日本の旅を感じる」施設です。電源や無料Wifi、自動両替機も使えます。この記事では『JAPAN RAIL CAFE』への行き方や営業時間、施設情報を紹介します。",
+      "JAPAN RAIL CAFEの営業時間",
+      "CoCoLo NewDays/KIOSK NewDaysアプリ"
+     ]
+    },
+    "power": {
+     "h": "3c78337caa9c",
+     "sn": [
+      "【東京駅カフェ】八重洲中央口近く『JAPAN RAIL CAFE』東京駅で電源・無料Wifiも完備、日本を感じることができるカフェ！",
+      "東京駅の八重洲中央口からほど近い場所にあるカフェ『JAPAN RAIL CAFE』。コーヒーやお茶を楽しめるカフェとしてだけでなく、旅行前にも旅行中にも楽しめる、「日本の旅を感じる」施設です。電源や無料Wifi、自動両替機も使えます。この記事では『JAPAN RAIL CAFE』への行き方や営業時間、施設情報を紹介します。",
+      "『JAPAN RAIL CAFE』は、東京駅八重洲中央口近くの電源・無料Wifi完備のカフェです。",
+      "JAPAN RAIL CAFEは電源や無料Wi-fiも完備！"
+     ]
+    },
+    "wifi": {
+     "h": "3c78337caa9c",
+     "sn": [
+      "【東京駅カフェ】八重洲中央口近く『JAPAN RAIL CAFE』東京駅で電源・無料Wifiも完備、日本を感じることができるカフェ！",
+      "東京駅の八重洲中央口からほど近い場所にあるカフェ『JAPAN RAIL CAFE』。コーヒーやお茶を楽しめるカフェとしてだけでなく、旅行前にも旅行中にも楽しめる、「日本の旅を感じる」施設です。電源や無料Wifi、自動両替機も使えます。この記事では『JAPAN RAIL CAFE』への行き方や営業時間、施設情報を紹介します。",
+      "『JAPAN RAIL CAFE』は、東京駅八重洲中央口近くの電源・無料Wifi完備のカフェです。",
+      "JAPAN RAIL CAFEは電源や無料Wi-fiも完備！"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/kanagawa/nishi-ku/yokohama-nishiguchi-kitasaiwai.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2ef71a0dc547",
+     "sn": [
+      "営業時間 月～土：7：30-22：00 日祝日：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "3d7109752ac9",
+     "sn": [
+      "70席 加熱式たばこ 専用喫煙席",
+      "32席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "5cfa42877c91",
+     "sn": [
+      "禁煙席 70席 加熱式たばこ",
+      "専用喫煙席 32席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shinjuku-ku/shinjuku-halc-yoko.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2ef71a0dc547",
+     "sn": [
+      "営業時間 月～土：7：30-22：00 日祝日：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "61ae6a1b7658",
+     "sn": [
+      "72席 加熱式たばこ 専用喫煙席",
+      "29席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "b4d255c72c38",
+     "sn": [
+      "禁煙席 72席 加熱式たばこ",
+      "専用喫煙席 29席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-552/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "c90ec7a61968",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日 営業時間：08:00～19:00",
+      "営業時間 07:00～22:30 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-125/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8c6d87ad6f44",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月30日 営業時間：07:00～22:00",
+      "営業時間 07:00～22:30 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-946/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "adfdf19f99a1",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日 営業時間：08:00～21:00",
+      "営業時間 月～金： 07:00～22:00",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-1269/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "04887ef1944f",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "営業時間 月～金： 07:00～21:00",
+      "定休日 不定休 アクセス",
+      "台風、その他災害等により、予告なく臨時休業や営業時間を変更をさせて頂くことがありますが、あらかじめご了承下さい。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-250/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "b3b3d07d73fd",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日 営業時間：07:00～22:00",
+      "営業時間 07:00～22:30 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1000033": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6456051f8500",
+     "sn": [
+      "営業時間 水曜日 09:00～18:00 木曜日 09:00～18:00",
+      "金曜日 定休日 土曜日 09:00～18:00 日曜日 09:00～18:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "1d28233ec787",
+     "sn": [
+      "Tully’s Wi-Fi 禁煙 ChargeSpot",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "4a15a11c7efe",
+     "sn": [
+      "禁煙 ChargeSpot Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1000488": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "755927eec075",
+     "sn": [
+      "営業時間 水曜日 定休日 木曜日 定休日",
+      "水曜日 定休日 木曜日 定休日 金曜日 定休日",
+      "木曜日 定休日 金曜日 定休日 土曜日 定休日",
+      "金曜日 定休日 土曜日 定休日 日曜日 定休日"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "293920c273f9",
+     "sn": [
+      "Tully’s Wi-Fi 禁煙 Tully’s Wi-Fiの詳細はこちら",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a85d5d130b46",
+     "sn": [
+      "禁煙 Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1000955": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "88ca773be531",
+     "sn": [
+      "営業時間 水曜日 08:00～21:30 木曜日 08:00～18:00",
+      "金曜日 定休日 土曜日 09:00～21:00 日曜日 08:00～21:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "293920c273f9",
+     "sn": [
+      "Tully’s Wi-Fi 禁煙 Tully’s Wi-Fiの詳細はこちら",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a85d5d130b46",
+     "sn": [
+      "禁煙 Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1000688": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2335e28c57ad",
+     "sn": [
+      "営業時間 水曜日 10:00～20:00 木曜日 10:00～18:00",
+      "金曜日 定休日 土曜日 定休日 日曜日 09:30～20:00",
+      "土曜日 定休日 日曜日 09:30～20:00 月曜日 10:00～20:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "293920c273f9",
+     "sn": [
+      "Tully’s Wi-Fi 禁煙 Tully’s Wi-Fiの詳細はこちら",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a85d5d130b46",
+     "sn": [
+      "禁煙 Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1000853": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "755927eec075",
+     "sn": [
+      "営業時間 水曜日 定休日 木曜日 定休日",
+      "水曜日 定休日 木曜日 定休日 金曜日 定休日",
+      "木曜日 定休日 金曜日 定休日 土曜日 定休日",
+      "金曜日 定休日 土曜日 定休日 日曜日 定休日"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "90eab748e092",
+     "sn": [
+      "Tully’s Wi-Fi ChargeSpot 喫煙専用室あり（飲食不可)",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "c4a9e592d390",
+     "sn": [
+      "喫煙専用室あり（飲食不可) Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/4790586": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "29dd73e6adb6",
+     "sn": [
+      "営業時間 水曜日 07:30～21:00 木曜日 07:30～19:00",
+      "金曜日 定休日 土曜日 09:00～19:00 日曜日 07:30～21:00",
+      "※全日15分前ラストオーダー Google マップで混雑状況をみる"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "88500ea3511b",
+     "sn": [
+      "禁煙 その他サービス タリーズカード"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/633/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "efde81484366",
+     "sn": [
+      "location_on エリアで検索",
+      "7:00～23:00(L.O.22:30)",
+      "営業時間 7:00～23:00 （L.O. ～22:30）",
+      "7:00～23:00 （L.O. ～22:30）"
+     ]
+    },
+    "power": {
+     "h": "5390e8114de2",
+     "sn": [
+      "コンセントあり デリバリー 備考"
+     ]
+    },
+    "wifi": {
+     "h": "30d6d3e99ea5",
+     "sn": [
+      "Wi-Fi 全席禁煙 モーニングあり"
+     ]
+    },
+    "seats": {
+     "h": "ffd3b66447b5",
+     "sn": [
+      "席数 106席 サービス",
+      "106席 サービス Wi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "1189d83746a5",
+     "sn": [
+      "全席禁煙 モーニングあり デリバリー"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/595/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2cedbff697b7",
+     "sn": [
+      "location_on エリアで検索",
+      "営業時間 7:00～22:00 席数",
+      "Follow us! サンマルクカフェトップページ メニュー"
+     ]
+    },
+    "power": {
+     "h": "c549604620e0",
+     "sn": [
+      "コンセントあり 備考 株主優待がご利用頂けます。"
+     ]
+    },
+    "wifi": {
+     "h": "fb24fa54c6e3",
+     "sn": [
+      "Wi-Fi 喫煙ブース モーニングあり"
+     ]
+    },
+    "seats": {
+     "h": "eb15c26b5b58",
+     "sn": [
+      "席数 60席 サービス",
+      "60席 サービス Wi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "61e2460d85e6",
+     "sn": [
+      "喫煙ブース モーニングあり ホットサンドあり"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/730/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "3676b7e618bf",
+     "sn": [
+      "location_on エリアで検索",
+      "営業時間 7:00～22:30 席数",
+      "Follow us! サンマルクカフェトップページ メニュー"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "fb24fa54c6e3",
+     "sn": [
+      "Wi-Fi 喫煙ブース モーニングあり"
+     ]
+    },
+    "seats": {
+     "h": "f37d851fb179",
+     "sn": [
+      "席数 78席 サービス",
+      "78席 サービス Wi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9800e5240402",
+     "sn": [
+      "喫煙ブース モーニングあり デリバリー"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/535/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "3676b7e618bf",
+     "sn": [
+      "location_on エリアで検索",
+      "営業時間 7:00～22:30 席数",
+      "Follow us! サンマルクカフェトップページ メニュー"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "6e52d3d20f00",
+     "sn": [
+      "席数 131席 サービス",
+      "131席 サービス 喫煙ブース"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9800e5240402",
+     "sn": [
+      "喫煙ブース モーニングあり デリバリー"
+     ]
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-16/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "08123a0f65a2",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日 営業時間：07:00～21:00",
+      "営業時間 07:00～22:30 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-38/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2b8eb71142fe",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月29日～2026年12月31日 営業時間：08:00～22:00",
+      "営業時間 07:00～22:30 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-2238/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "74cd18615f6b",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "営業時間 07:00～22:00 定休日",
+      "定休日 不定休 アクセス",
+      "台風、その他災害等により、予告なく臨時休業や営業時間を変更をさせて頂くことがありますが、あらかじめご了承下さい。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/000384/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "5a5488b62665",
+     "sn": [
+      "営業時間 7:00～22:00 店舗営業に関して",
+      "2026年12月は、金曜・土曜の営業時間を 7：00～22：30 とさせていただきます。"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "2da0237ee89b",
+     "sn": [
+      "全席禁煙・ 喫煙ブース （専用室）あり",
+      "喫煙ブース （専用室）あり お問い合わせ"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/731/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "efde81484366",
+     "sn": [
+      "location_on エリアで検索",
+      "7:00～23:00(L.O.22:30)",
+      "営業時間 7:00～23:00 （L.O. ～22:30）",
+      "7:00～23:00 （L.O. ～22:30）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "fb24fa54c6e3",
+     "sn": [
+      "Wi-Fi 喫煙ブース モーニングあり"
+     ]
+    },
+    "seats": {
+     "h": "d51076995224",
+     "sn": [
+      "席数 101席 サービス",
+      "101席 サービス Wi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "61e2460d85e6",
+     "sn": [
+      "喫煙ブース モーニングあり ホットサンドあり"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/660/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "efde81484366",
+     "sn": [
+      "location_on エリアで検索",
+      "7:00～23:00(L.O.22:30)",
+      "営業時間 7:00～23:00 （L.O. ～22:30）",
+      "7:00～23:00 （L.O. ～22:30）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "30d6d3e99ea5",
+     "sn": [
+      "Wi-Fi 全席禁煙 モーニングあり"
+     ]
+    },
+    "seats": {
+     "h": "e4185a626f49",
+     "sn": [
+      "席数 141席 サービス",
+      "141席 サービス Wi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7d394014eb4f",
+     "sn": [
+      "全席禁煙 モーニングあり ホットサンドあり"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/222/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "b84de9161833",
+     "sn": [
+      "【公式】PRONTO 渋谷店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜日",
+      "下記日程は営業時間を変更しております。",
+      "サカバ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "3364ec887770",
+     "sn": [
+      "85席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "958559e62dc1",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席/喫煙ブース)"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/000226/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "c4a39e5c923f",
+     "sn": [
+      "営業時間 6:45～22:00 土日祝7:00～22:00"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "2da0237ee89b",
+     "sn": [
+      "全席禁煙・ 喫煙ブース （専用室）あり",
+      "喫煙ブース （専用室）あり お問い合わせ"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/000437/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "cef70a595c91",
+     "sn": [
+      "営業時間 7:00～22:00 お店情報"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "2da0237ee89b",
+     "sn": [
+      "全席禁煙・ 喫煙ブース （専用室）あり",
+      "喫煙ブース （専用室）あり お問い合わせ"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/707/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "278f9542e36d",
+     "sn": [
+      "location_on エリアで検索",
+      "営業時間 7:00～22:00 土日祝 7:00-21:00",
+      "Follow us! サンマルクカフェトップページ メニュー"
+     ]
+    },
+    "power": {
+     "h": "5390e8114de2",
+     "sn": [
+      "コンセントあり デリバリー 備考"
+     ]
+    },
+    "wifi": {
+     "h": "fb24fa54c6e3",
+     "sn": [
+      "Wi-Fi 喫煙ブース モーニングあり"
+     ]
+    },
+    "seats": {
+     "h": "ffd3b66447b5",
+     "sn": [
+      "席数 106席 サービス",
+      "106席 サービス Wi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9800e5240402",
+     "sn": [
+      "喫煙ブース モーニングあり デリバリー"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/844/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "89d8e7611859",
+     "sn": [
+      "location_on エリアで検索",
+      "営業時間 11:00～21:00 席数",
+      "Follow us! サンマルクカフェトップページ メニュー"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "e6c2b62a7d50",
+     "sn": [
+      "Wi-Fi 全席禁煙 ホットサンドあり"
+     ]
+    },
+    "seats": {
+     "h": "50ce2a43de76",
+     "sn": [
+      "席数 43席 サービス",
+      "43席 サービス Wi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "e973b94284fc",
+     "sn": [
+      "全席禁煙 ホットサンドあり 備考"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/249/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "11e9baac54c4",
+     "sn": [
+      "【公式】PRONTO 新宿マインズタワー店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜金",
+      "定休日 下記日程は営業時間を変更しております。",
+      "下記日程は営業時間を変更しております。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "1421546e7b09",
+     "sn": [
+      "83席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "958559e62dc1",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席/喫煙ブース)"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shinjuku-ku/nyc-takadanobaba-1chome.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "9495b384e10c",
+     "sn": [
+      "営業時間 月～土：7：00-22：00 日祝日：7：30-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "35aebfa50c58",
+     "sn": [
+      "55席 加熱式たばこ 専用喫煙席",
+      "27席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9b491b4acde1",
+     "sn": [
+      "禁煙席 55席 加熱式たばこ",
+      "専用喫煙席 27席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/001176/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "5a87edd5e87e",
+     "sn": [
+      "営業時間 6:45～21:00 土7:00～21:00"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "6c8273068193",
+     "sn": [
+      "加熱式たばこ 専用喫煙室 ・喫煙ブース （専用室）あり お問い合わせ",
+      "・喫煙ブース （専用室）あり お問い合わせ サイトマップ"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/000338/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8aaef51d5630",
+     "sn": [
+      "営業時間 7:00～21:00 お店情報"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7320341e8224",
+     "sn": [
+      "全席禁煙 お問い合わせ サイトマップ"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/252/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "4d7414ddec8c",
+     "sn": [
+      "【公式】PRONTO 高田馬場店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜土",
+      "下記日程は営業時間を変更しております。",
+      "サカバ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "61c377d3dacd",
+     "sn": [
+      "104席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "5f4bf1a652b5",
+     "sn": [
+      "全席禁煙 ※喫煙ブースあり サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1000984": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dca634372d5f",
+     "sn": [
+      "営業時間 水曜日 08:00～22:00 木曜日 08:00～19:00",
+      "金曜日 定休日 土曜日 09:00～20:00 日曜日 09:00～20:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "1d28233ec787",
+     "sn": [
+      "Tully’s Wi-Fi 禁煙 ChargeSpot",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "4a15a11c7efe",
+     "sn": [
+      "禁煙 ChargeSpot Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/000415/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6f67f2c4ab79",
+     "sn": [
+      "営業時間 7:00～21:00 土日祝7:00～20:00"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "6c8273068193",
+     "sn": [
+      "加熱式たばこ 専用喫煙室 ・喫煙ブース （専用室）あり お問い合わせ",
+      "・喫煙ブース （専用室）あり お問い合わせ サイトマップ"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/208/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "65161c780a1c",
+     "sn": [
+      "【公式】PRONTO 五反田西口店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜金",
+      "下記日程は営業時間を変更しております。",
+      "モーニングは11:00まで。カフェ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "eb18740df6c9",
+     "sn": [
+      "75席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "5f4bf1a652b5",
+     "sn": [
+      "全席禁煙 ※喫煙ブースあり サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/74/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "361d7e2ecd1a",
+     "sn": [
+      "【公式】IL BAR アトレ五反田店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，バー 月〜日",
+      "下記日程は営業時間を変更しております。",
+      "バー終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "3b9a0024d2b1",
+     "sn": [
+      "44席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "5f4bf1a652b5",
+     "sn": [
+      "全席禁煙 ※喫煙ブースあり サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1003248": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "95af96db07c8",
+     "sn": [
+      "営業時間 水曜日 07:30～20:00 木曜日 定休日",
+      "木曜日 定休日 金曜日 定休日 土曜日 定休日",
+      "金曜日 定休日 土曜日 定休日 日曜日 定休日",
+      "土曜日 定休日 日曜日 定休日 月曜日 07:30～21:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "293920c273f9",
+     "sn": [
+      "Tully’s Wi-Fi 禁煙 Tully’s Wi-Fiの詳細はこちら",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a85d5d130b46",
+     "sn": [
+      "禁煙 Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/000258/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6f67f2c4ab79",
+     "sn": [
+      "営業時間 7:00～21:00 土日祝7:00～20:00"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "6c8273068193",
+     "sn": [
+      "加熱式たばこ 専用喫煙室 ・喫煙ブース （専用室）あり お問い合わせ",
+      "・喫煙ブース （専用室）あり お問い合わせ サイトマップ"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/chiyoda-ku/nyc-surugadai-4chome.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "773f1531fda1",
+     "sn": [
+      "営業時間 月～金：7：00-22：00 土曜日：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "41aa5015092b",
+     "sn": [
+      "56席 加熱式たばこ 専用喫煙席",
+      "26席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7c7ee5960c56",
+     "sn": [
+      "禁煙席 56席 加熱式たばこ",
+      "専用喫煙席 26席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/066001/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "cd7e8ecb88c7",
+     "sn": [
+      "営業時間 7:30～22:00 土日祝8:00～20:00"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "2da0237ee89b",
+     "sn": [
+      "全席禁煙・ 喫煙ブース （専用室）あり",
+      "喫煙ブース （専用室）あり お問い合わせ"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/000241/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "68a39f93ad6e",
+     "sn": [
+      "営業時間 6:45～21:00 土日祝7:00～21:00",
+      "2026年12月は、平日・土曜の営業時間を 7：00～21：30 とさせていただきます。"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "6c8273068193",
+     "sn": [
+      "加熱式たばこ 専用喫煙室 ・喫煙ブース （専用室）あり お問い合わせ",
+      "・喫煙ブース （専用室）あり お問い合わせ サイトマップ"
+     ]
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/001516/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "eaab69504e04",
+     "sn": [
+      "営業時間 7:00～21:00 土日祝9:00～20:00"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "d3321c121c03",
+     "sn": [
+      "専用喫煙室あり お問い合わせ サイトマップ"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/77/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "0364840ed4cb",
+     "sn": [
+      "【公式】PRONTO ムスブ田町店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜金",
+      "下記日程は営業時間を変更しております。",
+      "サカバ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "12efac0648d8",
+     "sn": [
+      "78席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7b09d3fda26d",
+     "sn": [
+      "全席禁煙 サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "https://gyutanushisuke-kichijoji.foodre.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "84dbae092e56",
+     "sn": [
+      "営業時間 [月〜金] ディナー 17:00 〜 22:00 L.O. 21:30",
+      "ディナー 17:00 〜 22:00 L.O. 21:30",
+      "11:00 〜 22:00 L.O. 21:30",
+      "定休日 不定休 店休日はお店に確認 不定休（2025年9月1日〜未定：水曜日がお休みとなります。）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "064992c32522",
+     "sn": [
+      "愛犬と豊かな生活を一緒に過ごしたい。そんなお客様のために、うしすけでは愛犬と一緒に店内でテーブルを囲めるお席をご用意しております。ここなら、大好きな愛犬と離れることなく一緒にお楽しみいただけます。当店自慢の獣医師監修の愛犬専用メニューもご用意しておりますので、お腹を空かせることはありません。愛犬との美味しいひと時をお楽しみください。※店内の席数に限りありますので、ご予約するのがおすすめです。",
+      "座席 36席 カウンターなし 喫煙 全席禁煙 （スタッフまでお問い合わせください。）",
+      "Q. お店の座席数は？ 36席 カウンターなし 個室は無し",
+      "36席 カウンターなし 個室は無し"
+     ]
+    },
+    "dog": {
+     "h": "f24dbf7f6fef",
+     "sn": [
+      "当店のたんは、黒たんを一定期間熟成させた後「実用新案」を取得した方法で手作業で捌いたもの。牛たん食べ放題コースをはじめ、おすすめが一度に楽しめる盛り合わせ「たん三昧セット」、多彩な単品メニューで当店こだわりの牛たんを心ゆくまでご堪能ください！さらに当店はペット同伴可♪獣医師監修の愛犬専用メニューもご用意し...",
+      "「家族」である愛犬と食事ができる焼肉店",
+      "愛犬と豊かな生活を一緒に過ごしたい。そんなお客様のために、うしすけでは愛犬と一緒に店内でテーブルを囲めるお席をご用意しております。ここなら、大好きな愛犬と離れることなく一緒にお楽しみいただけます。当店自慢の獣医師監修の愛犬専用メニューもご用意しておりますので、お腹を空かせることはありません。愛犬との美味しいひと時をお楽しみください。※店内の席数に限りありますので、ご予約するのがおすすめです。",
+      "獣医師監修のワンちゃん専用メニュー"
+     ]
+    },
+    "smoke": {
+     "h": "61866ad6883a",
+     "sn": [
+      "喫煙 全席禁煙 （スタッフまでお問い合わせください。）"
+     ]
+    }
+   }
+  },
+  "https://elmokichijoji.com/access/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "4e4d1f0b5157",
+     "sn": [
+      "営業時間 《月～水、金、土、日》",
+      "lunch open 11:30~15:30 [l.o14:30]",
+      "dinner open 17:00〜23:30[food l.o22:00 drink l.o23:00]",
+      "定休日 毎週木曜日 予算 ディナー ￥4,000～￥4,999"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "b7dd5f60980b",
+     "sn": [
+      "開放感のある、テラス席。 テラスでは、ペットと一緒に。テラス席は人気のため、事前予約をおすすめいたします。"
+     ]
+    },
+    "smoke": {
+     "h": "ffb417ff5831",
+     "sn": [
+      "喫煙 店舗外に灰皿あり 座席一覧 テーブル席"
+     ]
+    }
+   }
+  },
+  "https://88ya.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "bfa9fd6dbb54",
+     "sn": [
+      "営業時間とご予約 11:00 - 22:00 Lunch"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "3051012a5069",
+     "sn": [
+      "お子様用チェア、多目的トイレ、FREE Wi-Fi完備"
+     ]
+    },
+    "seats": {
+     "h": "2adf9b0f4d59",
+     "sn": [
+      "店内52席 + テラス8席 2名さまから55名さま程度までのパーティー対応もしております"
+     ]
+    },
+    "dog": {
+     "h": "47a2339cc2f7",
+     "sn": [
+      "わんちゃん連れのご相談可 Read More Information"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://e718202.gorp.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://ghum000.gorp.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://nukuinu.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "b2e3d9f713e6",
+     "sn": [
+      "営業日を確認する ゆったりと流れる、ぬくもりのブレイクタイム",
+      "Open & Event｜2026年12月 ぬくいぬスケジュール",
+      "営業時間：平日 8:30〜15:30／土日祝 11:30〜15:30",
+      "定休日：原則火曜日／毎月不定休があり"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "90517c57d725",
+     "sn": [
+      "すべてのお客様に快適に過ごして頂くために Dog Welcome: House Rules",
+      "♯大型犬含めて全席ＯＫ、リードは必須",
+      "♯ワンちゃんメニューはありません",
+      "☆ 保護大型犬譲渡会 飲食の提供はコーヒー・豚汁のみ（収益は寄付）"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://godai.oz246.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "c28992dc2341",
+     "sn": [
+      "&lt;営業時間&gt; ランチ 11:30～15:00 （L.O.14:30）",
+      "ランチ 11:30～15:00 （L.O.14:30）",
+      "ディナー 17:00～22:00（L.O.21:00）",
+      "&lt;定休日&gt; 月曜日 ※祝日の場合は営業 (翌日休業)"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "fe39475bf900",
+     "sn": [
+      "&lt;席数&gt; 総席数 100席"
+     ]
+    },
+    "dog": {
+     "h": "b2c7d442006b",
+     "sn": [
+      "屋外ペットOKテラス席、 &lt;席数&gt; 総席数 100席",
+      "ペット同伴可 (テラス席) MENU 全国から選りすぐった高級和牛使用",
+      "ペット同伴可 (テラス席) ホーム お知らせ"
+     ]
+    },
+    "smoke": {
+     "h": "204a81512926",
+     "sn": [
+      "店内全面禁煙（店外・屋外に喫煙スペースあり）",
+      "店内全面禁煙（喫煙スペースあり）"
+     ]
+    }
+   }
+  },
+  "https://www.billys-cafe.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6a8bbbabed63",
+     "sn": [
+      "INFORMATION 本日の営業時間",
+      "10:00〜18:00 （L.O.17:30）",
+      "SCHEDULE 直近の営業時間"
+     ]
+    },
+    "power": {
+     "h": "b496dee0ebde",
+     "sn": [
+      "電源あり (テラス席も可) レンタル品 (充電･PC台) WEB会議可 (カメラ･通話)",
+      "レンタル品 (充電･PC台) WEB会議可 (カメラ･通話) INFORMATION 本日の営業時間",
+      "座席の間隔は広めで電源完備 テレワークしやすい空間 おしゃれなカフェが多い吉祥寺の中で、テレワークしやすい環境のカフェがあっても良いな。という思いから、電源やwifiを完備したカフェを提供しています。",
+      "おしゃれなカフェが多い吉祥寺の中で、テレワークしやすい環境のカフェがあっても良いな。という思いから、電源やwifiを完備したカフェを提供しています。"
+     ]
+    },
+    "wifi": {
+     "h": "f0dcc3441aff",
+     "sn": [
+      "Wi-Fi 無料 (時間無制限)",
+      "おしゃれなカフェが多い吉祥寺の中で、テレワークしやすい環境のカフェがあっても良いな。という思いから、電源やwifiを完備したカフェを提供しています。",
+      "wifi環境や電源などが時間制限なしで気兼ねなくご利用いただけます。テレワークやちょっとした事務作業で便利な貸し出し品も多数取り揃え、カフェの時間をより充実したものにしてくれます。",
+      "Wi-Fi 無料 （時間無制限）"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.smart-cafe.jp/access.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "c7febe9cb322",
+     "sn": [
+      "営業時間 24時間 （12/30~1/3を除く） 決済方法 キャッシュレス決済"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.smart-cafe.jp/guide.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "bdf3c7a69c89",
+     "sn": [
+      "電源あり キャッシュレス 会話OK"
+     ]
+    },
+    "wifi": {
+     "h": "53a371e21b19",
+     "sn": [
+      "Wi-Fi 電源あり キャッシュレス"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.smart-cafe.jp/faq.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "bf2156aa58d9",
+     "sn": [
+      "営業時間を教えてください ＋ 24時間営業です。"
+     ]
+    },
+    "power": {
+     "h": "9ae51ca3db98",
+     "sn": [
+      "電源、Wi-Fiは使えますか？ ＋ 電源、Wi-Fiは完備しておりますので、ご自由にご利用ください。",
+      "電源、Wi-Fiは完備しておりますので、ご自由にご利用ください。"
+     ]
+    },
+    "wifi": {
+     "h": "9ae51ca3db98",
+     "sn": [
+      "電源、Wi-Fiは使えますか？ ＋ 電源、Wi-Fiは完備しておりますので、ご自由にご利用ください。",
+      "電源、Wi-Fiは完備しておりますので、ご自由にご利用ください。"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "5062b7a880c8",
+     "sn": [
+      "ペットの同伴はできますか？ ＋ ペットの同伴はご遠慮ください。",
+      "ペットの同伴はご遠慮ください。 TOP ご利用方法 FAQ アクセス 運営会社 お問合せ プライバシーポリシー"
+     ]
+    },
+    "smoke": {
+     "h": "20f85a047734",
+     "sn": [
+      "店内禁煙となり、当ビルの敷地内でも禁止となります。"
+     ]
+    }
+   }
+  },
+  "https://awajizaka-coffee.owst.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "63f9a7065995",
+     "sn": [
+      "営業時間 月～日: 07:30～19:00",
+      "定休日 なし 関連ページ"
+     ]
+    },
+    "power": {
+     "h": "2214d6cd110a",
+     "sn": [
+      "テーブル多数ご用意。一部コンセントもございます♪"
+     ]
+    },
+    "wifi": {
+     "h": "385008be5173",
+     "sn": [
+      "Wi-Fi あり バリアフリー"
+     ]
+    },
+    "seats": {
+     "h": "4af04a113fd0",
+     "sn": [
+      "総席数 50席 最大宴会収容人数",
+      "50席 最大宴会収容人数 50人"
+     ]
+    },
+    "dog": {
+     "h": "f4e044307c5a",
+     "sn": [
+      "ペット同伴 不可 関連店舗"
+     ]
+    },
+    "smoke": {
+     "h": "d2b1435fdf55",
+     "sn": [
+      "禁煙・喫煙 分煙（仕切りあり） ※喫煙の場合、加熱式たばこ限定です。",
+      "※喫煙の場合、加熱式たばこ限定です。",
+      "テラス席のみ喫煙可能です 喫煙専用室 なし",
+      "喫煙専用室 なし ※２０２０年４月１日～受動喫煙対策に関する法律が施行されています。正しい情報はお店へお問い合わせください。"
+     ]
+    }
+   }
+  },
+  "https://cappuccettorosso.owst.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8c55c34f9484",
+     "sn": [
+      "休 定休日 おすすめ料理 【飲み会やお祝いにおススメ！】リーズナブルな価格でコース各種ご用意しております！",
+      "営業時間 月: 11:30～17:00 （料理L.O. 16:30 ドリンクL.O. 16:30）",
+      "月: 11:30～17:00 （料理L.O. 16:30 ドリンクL.O. 16:30）",
+      "火～金、祝前日: 11:30～21:00 （料理L.O. 20:30 ドリンクL.O. 20:30）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "385008be5173",
+     "sn": [
+      "Wi-Fi あり バリアフリー"
+     ]
+    },
+    "seats": {
+     "h": "6c8584968395",
+     "sn": [
+      "総席数 26席(予約お待ちしております。)",
+      "26席(予約お待ちしております。)",
+      "貸切可（着席最大26席/ご立食最大40名まで。）"
+     ]
+    },
+    "dog": {
+     "h": "03060906dab0",
+     "sn": [
+      "ペット同伴 不可 備考"
+     ]
+    },
+    "smoke": {
+     "h": "cde47377de1f",
+     "sn": [
+      "禁煙・喫煙 全席禁煙 店舗入り口付近に喫煙スペースあり。",
+      "全席禁煙 店舗入り口付近に喫煙スペースあり。",
+      "店舗入り口付近に喫煙スペースあり。",
+      "喫煙専用室 なし お席情報"
+     ]
+    }
+   }
+  },
+  "https://cappuccettorosso.tenpo-lp.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f0c9e043c4ee",
+     "sn": [
+      "営業時間 【月曜～土曜】 11:00～22:00",
+      "定休日 不定休 電話番号"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "b63b607cd3a5",
+     "sn": [
+      "30席"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.gransta.jp/mall/gransta_tokyo/beckscoffee/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "4252a590ccc5",
+     "sn": [
+      "営業時間 6:30～22:00（全日） 大型連休時など営業時間が変更となる場合がございます。詳細は こちら",
+      "6:30～22:00（全日） 大型連休時など営業時間が変更となる場合がございます。詳細は こちら",
+      "定休日 なし 電話番号",
+      "営業時間のご案内 2026.12.11 お出かけ中の「困った…」を解決！必需品アレコレが購入できる店舗まとめ"
+     ]
+    },
+    "power": {
+     "h": "ce60a2a1f49a",
+     "sn": [
+      "Wi-Fi・電源 あり Instagram"
+     ]
+    },
+    "wifi": {
+     "h": "ce60a2a1f49a",
+     "sn": [
+      "Wi-Fi・電源 あり Instagram"
+     ]
+    },
+    "seats": {
+     "h": "246149b4ae4c",
+     "sn": [
+      "席数 テーブル42席 禁煙席",
+      "テーブル42席 禁煙席 全面禁煙"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "c3b1b3dce33d",
+     "sn": [
+      "禁煙席 全面禁煙 JRE POINT",
+      "全面禁煙 JRE POINT 利用可"
+     ]
+    }
+   }
+  },
+  "https://www.towafood-net.co.jp/shops/4000-4/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "665cdb1ed398",
+     "sn": [
+      "営業時間 月～土：11:00～23:00（L.O. 22:30）",
+      "月～土：11:00～23:00（L.O. 22:30）",
+      "日・祝：11:00～22:30（L.O. 22:00）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "50c4ef41f43b",
+     "sn": [
+      "Wi-Fi 喫煙対応 スタッフ募集"
+     ]
+    },
+    "seats": {
+     "h": "2a9d0d8a06fe",
+     "sn": [
+      "席数 60席 営業時間",
+      "60席 営業時間 月～土：11:00～23:00（L.O. 22:30）"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "c7f4a2c7364a",
+     "sn": [
+      "喫煙対応 スタッフ募集 ホールスタッフ募集 キッチンスタッフ募集"
+     ]
+    }
+   }
+  },
+  "https://shopping.jreast.co.jp/feature/F000-7750/mallcafe": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "277c8a87b5a8",
+     "sn": [
+      "・コールセンター 営業時間：10時～18時（土日祝日含む）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://media.jreast.co.jp/articles/4366": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f6b2c0dc2288",
+     "sn": [
+      "【営業時間】 7:00～21:00 ※ショールームは11:00～20:00",
+      "【営業時間】 7:00～22:00 果実園リーベル＠CIAL横浜",
+      "出典： https://www.jryscc.co.jp/cial/yokohama/floorguide/detail.php?store_id=88",
+      "【営業時間】 イートイン 8:30～20:00（L.O.19:30）"
+     ]
+    },
+    "power": {
+     "h": "b6fc7aa4fba8",
+     "sn": [
+      "朝7:00からオープンしており、出勤前やおでかけ前はもちろん、待ち合わせにもピッタリです。店内ではWi-Fiが利用できるほか備え付けのコンセントで充電も可能です。"
+     ]
+    },
+    "wifi": {
+     "h": "b6fc7aa4fba8",
+     "sn": [
+      "朝7:00からオープンしており、出勤前やおでかけ前はもちろん、待ち合わせにもピッタリです。店内ではWi-Fiが利用できるほか備え付けのコンセントで充電も可能です。"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.dd-holdings.jp/shops/247/yokohama": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "e5602b6162f4",
+     "sn": [
+      "営業時間 ディナー 月〜金 10:00～21:00",
+      "定休日 ルミネ横浜店に準ずる ※年末年始など、営業日・営業時間を変更する場合がございますので、詳細は直接店舗までお問い合わせください。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "0a750b8cbadb",
+     "sn": [
+      "フリーWi-Fi 無 営業時間"
+     ]
+    },
+    "seats": {
+     "h": "487a494a8ea7",
+     "sn": [
+      "総座席数 28席 喫煙・禁煙",
+      "28席 喫煙・禁煙 【2020年4月1日以降の喫煙状況】"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a0e1d6670bbc",
+     "sn": [
+      "喫煙・禁煙 【2020年4月1日以降の喫煙状況】",
+      "全席禁煙(店内喫煙ブースなし・店外近隣に喫煙スペースあり)",
+      "禁煙 | テーブル席 個室情報 無"
+     ]
+    }
+   }
+  },
+  "https://www.jryscc.co.jp/cial/yokohama/floorguide/detail.php?store_id=34": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "5207ae0198f2",
+     "sn": [
+      "営業時間 CIAL横浜 10:00～21:00 ※一部店舗により異なります",
+      "営業時間等 アクセス･駐車場 CIAL横浜",
+      "営業時間等 アクセス･駐車場 ショップスタッフ募集情報",
+      "営業時間 10:00‐21:00 ドリンクL.O.20：55"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://tajimaya-coffeeten.com/locations": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "d5f2d090a38a",
+     "sn": [
+      "FOLLOW US TOP 但馬屋珈琲店の歴史 HISTORY",
+      "店舗情報 LOCATIONS お知らせ NEWS オンラインストア ONLINE STORE",
+      "FOLLOW US LOCATIONS 店舗情報 但馬屋珈琲店 本店 ［ 1987年10月 開店 ］",
+      "LOCATIONS 店舗情報 但馬屋珈琲店 本店 ［ 1987年10月 開店 ］"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ff0576c5cfda",
+     "sn": [
+      "全席喫煙 予約不可 焙煎機設置",
+      "全席禁煙 予約可（平日のみ） ※年末年始・コラボカフェ会期中は予約不可",
+      "全席禁煙 予約不可 但馬屋珈琲店mini 明治屋京橋ストアー店 ［ 2024年1月 開店 ］",
+      "全席喫煙 【ウェブサイト】 カフェテラス シルエット"
+     ]
+    }
+   }
+  },
+  "https://brooklynparlor.co.jp/shinjuku/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "32d5e1bbadf2",
+     "sn": [
+      "Hello world! LATEST N E W S & E V E N T S",
+      "【EVENT】Good Music Parlor for Christmas",
+      "BROOKLYN PARLOR G A L L E R Y Brooklyn Parlor Shinjuku",
+      "Brooklyn Parlor Shinjuku"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://mokumoku.favy.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "e61c6b3923a7",
+     "sn": [
+      "【営業日のお知らせ】 2025.08.11 【営業します】8/11～8/16 休まず営業致します。お立ち寄りください。",
+      "営業時間 月・火・水・木・金・土 13:00〜18:00"
+     ]
+    },
+    "power": {
+     "h": "4959c2463205",
+     "sn": [
+      "電源＆Wi-Fi完備。2席のみゲーム卓も設置。"
+     ]
+    },
+    "wifi": {
+     "h": "4959c2463205",
+     "sn": [
+      "電源＆Wi-Fi完備。2席のみゲーム卓も設置。"
+     ]
+    },
+    "seats": {
+     "h": "73896e32cb90",
+     "sn": [
+      "電源＆Wi-Fi完備。2席のみゲーム卓も設置。",
+      "座席数 18 特徴"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "d9e93cc296aa",
+     "sn": [
+      "全席喫煙。喫煙者の憩いの場に。 ‘’現代的純喫茶“ レトロ×モダンが合わさった空間です。"
+     ]
+    }
+   }
+  },
+  "https://yogencafe.com/access/yogencafe-takadanobaba/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "e51e3194d39e",
+     "sn": [
+      "高田馬場店 営業時間 スクロールできます カフェ営業 カデンツ"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.cohaze-coffee.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "78f0afee6c0a",
+     "sn": [
+      "Relaxing time with Cohaze Coffee Cafe + Roasting + Gallery Home-roasted coffee Various tastes Open Daily Monday - Sunday Holiday second Tuesday",
+      "Open Monday-Friday 10:00-20:00",
+      "Open Monday-Saturday 10:30-21:00",
+      "Load More こはぜ珈琲 早稲田店 通信 今月は29日が年内最終営業となり&hellip;"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/34/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f0dbcd4313bc",
+     "sn": [
+      "【公式】PRONTO 品川店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜金",
+      "定休日 下記日程は営業時間を変更しております。",
+      "下記日程は営業時間を変更しております。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "fe1d4688fb58",
+     "sn": [
+      "76席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "958559e62dc1",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席/喫煙ブース)"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/1527/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "05a2c24e3bf6",
+     "sn": [
+      "【公式】È PRONTO 品川シーズンテラス店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TO",
+      "営業時間 月〜金 7:30〜21:00",
+      "定休日 下記日程は営業時間を変更しております。",
+      "下記日程は営業時間を変更しております。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "eb18740df6c9",
+     "sn": [
+      "75席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9429eea00dc7",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席)"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/198/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "b4d9f746dc66",
+     "sn": [
+      "【公式】PRONTO 秋葉原駅北口店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜金",
+      "下記日程は営業時間を変更しております。",
+      "モーニングは10:00まで。カフェ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "1e2610bbcb67",
+     "sn": [
+      "58席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "5f4bf1a652b5",
+     "sn": [
+      "全席禁煙 ※喫煙ブースあり サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/9525/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "655fad1a7c88",
+     "sn": [
+      "【公式】PRONTO 東京駅店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜日",
+      "下記日程は営業時間を変更しております。",
+      "モーニングは10:30まで。カフェ終了15分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "0b0a7aa9ac5d",
+     "sn": [
+      "63席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9429eea00dc7",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席)"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/147/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "746c76b56b3a",
+     "sn": [
+      "【公式】PRONTO 恵比寿東口店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜金",
+      "下記日程は営業時間を変更しております。",
+      "モーニングは11:00まで。カフェ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "b1420b907732",
+     "sn": [
+      "66席 決済方法 最新情報"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9429eea00dc7",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席)"
+     ]
+    }
+   }
+  },
+  "https://shop.ufs.co.jp/ufs/spot/detail?code=3694": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "376c9d59438d",
+     "sn": [
+      "営業時間 平日 7:30～22:00 / 土日祝 8:00～22:00",
+      "定休日 不定休 席数",
+      "&times; Close アイコンについて 閉じる",
+      "&times; Close 地図について 一部収録していない地図、地点があります。ご了承ください。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "59766e28d503",
+     "sn": [
+      "席数 48席 店舗からのメッセージ",
+      "48席 店舗からのメッセージ 『上島珈琲店』の公式SNSです。是非チェックして下さい。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/minato-ku/tamachi-mitaguchi-ekimae.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "773f1531fda1",
+     "sn": [
+      "営業時間 月～金：7：00-22：00 土曜日：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "336a200959d0",
+     "sn": [
+      "57席 加熱式たばこ 専用喫煙席",
+      "26席 備考 施設設備をご利用の際には、店舗にお尋ねください。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "2bac49b7977b",
+     "sn": [
+      "禁煙席 57席 加熱式たばこ",
+      "専用喫煙席 26席 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/minato-ku/sinagawa-konanguchi.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "773f1531fda1",
+     "sn": [
+      "営業時間 月～金：7：00-22：00 土曜日：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "9aa0dd32d7dc",
+     "sn": [
+      "50席 加熱式たばこ 専用喫煙席",
+      "24席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "f3c9ee448078",
+     "sn": [
+      "禁煙席 50席 加熱式たばこ",
+      "専用喫煙席 24席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/chiyoda-ku/akihabara-denkigaiguchi.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ee1b858ef6d9",
+     "sn": [
+      "営業時間 全日 ：7：30-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "98046076b081",
+     "sn": [
+      "携帯電話及びWi-Fiの電波が極めて弱く、ご利用いただけない場合がございます。",
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "bc21bc7ad904",
+     "sn": [
+      "45席 加熱式たばこ 専用喫煙席",
+      "23席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "c32cf5292443",
+     "sn": [
+      "禁煙席 45席 加熱式たばこ",
+      "専用喫煙席 23席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/chuo-ku/tokyo-eki-yaesu-sakura-ave.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f4ac0902d438",
+     "sn": [
+      "営業時間 月～金：7：30-22：00 土日祝：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "54417aa2e9cd",
+     "sn": [
+      "55席 加熱式たばこ 専用喫煙席",
+      "22席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7b4006c01ae6",
+     "sn": [
+      "禁煙席 55席 加熱式たばこ",
+      "専用喫煙席 22席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/kichijoji-kitaguchi.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "90b8a6a79cd2",
+     "sn": [
+      "営業時間 全日 ：8：00-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "fb1ea5a5203e",
+     "sn": [
+      "48席 加熱式たばこ 専用喫煙席",
+      "28席 備考 施設設備をご利用の際には、店舗にお尋ねください。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "e58110f561b0",
+     "sn": [
+      "禁煙席 48席 加熱式たばこ",
+      "専用喫煙席 28席 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shinjuku-ku/takadanobaba-ekimae.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8fd5ec6d1025",
+     "sn": [
+      "営業時間 全 日：7：30-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "f39bc95ff26a",
+     "sn": [
+      "55席 加熱式たばこ 専用喫煙席",
+      "18席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "eb98561afb0c",
+     "sn": [
+      "禁煙席 55席 加熱式たばこ",
+      "専用喫煙席 18席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shinjuku-ku/takadanobaba-2chome.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f4ac0902d438",
+     "sn": [
+      "営業時間 月～金：7：30-22：00 土日祝：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "f454e8bfa547",
+     "sn": [
+      "58席 加熱式たばこ 専用喫煙席",
+      "20席 備考 施設設備をご利用の際には、店舗にお尋ねください。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "598cfd31d819",
+     "sn": [
+      "禁煙席 58席 加熱式たばこ",
+      "専用喫煙席 20席 備考"
+     ]
+    }
+   }
+  },
+  "https://r.goope.jp/asa44/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "a71e04bfcb07",
+     "sn": [
+      "営業時間 11:30 ～ 18:00 ラストオーダー",
+      "ラストオーダー 17:30 ご利用時間",
+      "定休日 年中無休（臨時休業有り） 電話",
+      "Follow @HempCafe_asa44"
+     ]
+    },
+    "power": {
+     "h": "1261c31f676f",
+     "sn": [
+      "吉祥寺のハンモックやロッキングチェアのカフェ。wifiと電源が完備。",
+      "ハンモックやロッキングチェアー等、心地よく揺れてリラックスできるイスのあるカフェ。高速wi-fiが無料で使え、全ての席に電源が完備。メニューは自家製のカレーやジンジャーソーダ等、手作りでなるべく自然の素材を活かしたものを提供しています。",
+      "高速wifiも無料で使え、電源も全席に",
+      "・コンセント（30口） ・スマホの充電器 たばこ"
+     ]
+    },
+    "wifi": {
+     "h": "3c50f10357a4",
+     "sn": [
+      "吉祥寺のハンモックやロッキングチェアのカフェ。wifiと電源が完備。",
+      "ハンモックやロッキングチェアー等、心地よく揺れてリラックスできるイスのあるカフェ。高速wi-fiが無料で使え、全ての席に電源が完備。メニューは自家製のカレーやジンジャーソーダ等、手作りでなるべく自然の素材を活かしたものを提供しています。",
+      "高速wifiも無料で使え、電源も全席に",
+      "・フリーWi-Fi ・コンセント（30口） ・スマホの充電器"
+     ]
+    },
+    "seats": {
+     "h": "8077e688ec61",
+     "sn": [
+      "・ロッキングチェア（7席） ・ハンモック（7席） ・ソファー（2〜3名用1脚）",
+      "・ハンモック（7席） ・ソファー（2〜3名用1脚） ・フリーWi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7bed91402b49",
+     "sn": [
+      "全席 禁煙 電子マネー・クレジットカード 電子マネー、QR決済、各種クレジットカードがご利用可能",
+      "禁煙席 喫煙席なし 駐車場",
+      "喫煙席なし 駐車場 駐車場なし"
+     ]
+    }
+   }
+  },
+  "https://oishicoffee.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "eb049cad70e6",
+     "sn": [
+      "営業時間など 営業時間 11:00〜21:00",
+      "営業時間 11:00〜21:00",
+      "定休日 年中無休 全席禁煙 電話番号 0422-47-6741",
+      "マスターの海外カフェめぐり【1】\" width=\"100\" height=\"100\" class=\"blogcard-img lazy\" /> イタリア スペイン広場(ローマ) マスターの海外カフェめぐり【1】"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "2ad6a136d6e0",
+     "sn": [
+      "全席禁煙 電話番号 0422-47-6741"
+     ]
+    }
+   }
+  },
+  "https://caferussia.foodre.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ccd5e7be12ec",
+     "sn": [
+      "営業時間 [全日] 11:30 〜 22:00 L.O. 21:00",
+      "11:30 〜 22:00 L.O. 21:00",
+      "定休日 無休 年末年始（要確認） ランチタイム(11:30-16:30)ご来店のお客様にはデザートをプレゼント",
+      "Q. お店の定休日は？ 無休 年末年始（要確認） ランチタイム(11:30-16:30)ご来店のお客様にはデザートをプレゼント ヒンカリの提供は月曜から木曜日の平日夕方17:00以降のみ"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "4a5e5b7155f7",
+     "sn": [
+      "座席 30席 カウンターなし （東京都の定めるリバウンド警戒期間中(2022年4月24日まで)は",
+      "Q. お店の座席数は？ 30席 カウンターなし （東京都の定めるリバウンド警戒期間中(2022年4月24日まで)は 24名に制限します） 個室は無し"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "e7b9da696fcf",
+     "sn": [
+      "喫煙 全席禁煙 （完全禁煙） カード カード不可",
+      "（完全禁煙） カード カード不可 TEL 0422-23-3200"
+     ]
+    }
+   }
+  },
+  "https://tokyo-circus.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "cc0655942706",
+     "sn": [
+      "AJILLO \"Recommended\" Whitebait and Camembert",
+      "mushrooms and scallops",
+      "Mexican Bolognese",
+      "We are open every day"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://wendys-firstkitchen.co.jp/shop/map.php?shopid=10": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "cd7de0f32f26",
+     "sn": [
+      "営業時間 店舗情報 五反田東口【WFK】",
+      "CALORIE / ALLERGY"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "5a8173aefcb1",
+     "sn": [
+      "座席数:42席 検索ページに戻る Our SNS"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/toshima-ku/ikebukuro-kitaguchi-ekimae.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2ef71a0dc547",
+     "sn": [
+      "営業時間 月～土：7：30-22：00 日祝日：8：00-22：00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "7a9df914e0e4",
+     "sn": [
+      "45席 加熱式たばこ 専用喫煙席",
+      "32席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "abe536214570",
+     "sn": [
+      "禁煙席 45席 加熱式たばこ",
+      "専用喫煙席 32席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shinjuku-ku/shinjuku-nishiguchi-ekimae.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ee1b858ef6d9",
+     "sn": [
+      "営業時間 全日 ：7：30-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "1ec77d146a1e",
+     "sn": [
+      "26席 加熱式たばこ 専用喫煙席",
+      "30席 喫煙ブース 有( 飲食不可 )"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ecc04801dfd9",
+     "sn": [
+      "禁煙席 26席 加熱式たばこ",
+      "専用喫煙席 30席 喫煙ブース",
+      "喫煙ブース 有( 飲食不可 ) 備考"
+     ]
+    }
+   }
+  },
+  "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/shibuya-ku/shibuya-centergai.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "90b8a6a79cd2",
+     "sn": [
+      "営業時間 全日 ：8：00-22：00 禁煙席"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "cf2eab4b5e4e",
+     "sn": [
+      "公衆無線LANをご利用の際には、 当社HPの公衆無線LANご利用注意事項のページ をご確認ください。",
+      "Renoir Miyama Wi-Fi",
+      "公衆無線LANサービスに 関するご案内 旧ルノアールカード"
+     ]
+    },
+    "seats": {
+     "h": "5eda2528f60c",
+     "sn": [
+      "24席 加熱式たばこ 専用喫煙席",
+      "40席 備考 施設設備をご利用の際には、店舗にお尋ねください。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "b7d6a904b67b",
+     "sn": [
+      "禁煙席 24席 加熱式たばこ",
+      "専用喫煙席 40席 備考"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/235/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "9feed588f289",
+     "sn": [
+      "【公式】PRONTO 新宿駅東口店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，バー 月〜木",
+      "下記日程は営業時間を変更しております。",
+      "バー終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "87663c19079f",
+     "sn": [
+      "110席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "958559e62dc1",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席/喫煙ブース)"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/274/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "7bc45f661049",
+     "sn": [
+      "【公式】PRONTO FOOD＆TIME ISETAN YOKOHAMA店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜日",
+      "下記日程は営業時間を変更しております。",
+      "定休日 なし メニュー"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "28f0820875df",
+     "sn": [
+      "124席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "5f4bf1a652b5",
+     "sn": [
+      "全席禁煙 ※喫煙ブースあり サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/229/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "0f89fc418af4",
+     "sn": [
+      "【公式】PRONTO 横浜京急EXイン店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜土",
+      "下記日程は営業時間を変更しております。",
+      "サカバ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "252b475a3ba8",
+     "sn": [
+      "62席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9429eea00dc7",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席)"
+     ]
+    }
+   }
+  },
+  "https://brand.sarutahiko.jp/shop/atreakihabara1": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "bb824479199d",
+     "sn": [
+      "ラストオーダーなし 休業日：商業施設に準ずる サービス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://akiba-tolim.com/shop/portalcafe/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "21d86e85737f",
+     "sn": [
+      "営業時間 7:00～21:00(L.O.20:00)",
+      "7:00～21:00(L.O.20:00)"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.ufs.co.jp/ufs/spot/detail?code=3631": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "24b3a172f9a9",
+     "sn": [
+      "営業時間 平日 7:00～20:00 / 土日祝 7:00～20:00",
+      "定休日 なし 席数",
+      "&times; Close アイコンについて 閉じる",
+      "&times; Close 地図について 一部収録していない地図、地点があります。ご了承ください。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "4c84cfbc3680",
+     "sn": [
+      "席数 69席（禁煙：37席、加熱式たばこ専用：32席）",
+      "69席（禁煙：37席、加熱式たばこ専用：32席）"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "727637b148f6",
+     "sn": [
+      "69席（禁煙：37席、加熱式たばこ専用：32席）"
+     ]
+    }
+   }
+  },
+  "https://thecitybakery.jp/shop/nakameguro": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://gardenplace.jp/shop/detail.php?id=364": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f0e366222660",
+     "sn": [
+      "営業時間のお知らせ オフィスワーカーサイト MENU",
+      "営業時間 通常営業の時間をご案内しております。年末年始等、営業時間が変更となる場合があります。詳しくは各店へお問い合わせください。",
+      "営業時間のお知らせ イベント レストラン＆カフェ",
+      "オフィスワーカーサイト open_in_new"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "9bd8d3628771",
+     "sn": [
+      "座席数 100席 テイクアウト",
+      "100席 テイクアウト 可"
+     ]
+    },
+    "dog": {
+     "h": "5df86d5e0ddf",
+     "sn": [
+      "ペット テラスのみ可 禁煙席",
+      "テラス席（ペット可） 駐車場サービス対応 SNS"
+     ]
+    },
+    "smoke": {
+     "h": "ad9289ac8fbe",
+     "sn": [
+      "禁煙席 全席禁煙 個室",
+      "全席禁煙 個室 なし"
+     ]
+    }
+   }
+  },
+  "https://www.timeoutcafe.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f19a67c90e00",
+     "sn": [
+      "12/25 12:00 OPEN"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.timeoutcafe.jp/about-access": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "4edf9c13f910",
+     "sn": [
+      "a diner that opens with music by night.",
+      "営業時間 Hours of operation",
+      "※イベント開催日は営業時間や定休日は変更いたします。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "f988e6a2201a",
+     "sn": [
+      "無線LANインターネット Wireless LAN available"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "http://gingerandstar.info/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "30fe1af57801",
+     "sn": [
+      "�d���Ewifi �t���[�d���i�J�E���^�[/�e�[�u���j",
+      "�t���[WiFi �Ȑ� 11��"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/46/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "17e5d5716d9e",
+     "sn": [
+      "【公式】PRONTO エキア池袋店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜日",
+      "下記日程は営業時間を変更しております。",
+      "モーニングは11:00まで。カフェ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "a2b77dc06970",
+     "sn": [
+      "107席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "5f4bf1a652b5",
+     "sn": [
+      "全席禁煙 ※喫煙ブースあり サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/141/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6e77e368eafe",
+     "sn": [
+      "【公式】PRONTO 池袋西口公園店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜日",
+      "下記日程は営業時間を変更しております。",
+      "サカバ終了30分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "30d25b902699",
+     "sn": [
+      "94席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "958559e62dc1",
+     "sn": [
+      "分煙(禁煙席/加熱式たばこ専用席/喫煙ブース)"
+     ]
+    }
+   }
+  },
+  "https://www.huge.co.jp/restaurant/cafe/thefrontroom": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "4b0e92aea192",
+     "sn": [
+      "[11:00-CLOSE] グランド / デザート",
+      "CLOSE ACCESS & INFO THE FRONT ROOM",
+      "営業時間 月-木・祝前日 8:00-22:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "562e4fd6cc36",
+     "sn": [
+      "席数 123席（テラス席40席含む） ご案内",
+      "123席（テラス席40席含む） ご案内 ・テーブルチャージ"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://aromacoffee.co.jp/yaesu.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "95219c29a7ff",
+     "sn": [
+      "営業時間 (月～金)7:00～21:30 (土)7:00～21:00",
+      "ラストオーダーは閉店の15分前です。",
+      "定休日 年中無休（1/1元旦を除く） アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "874a7f3d5ccf",
+     "sn": [
+      "2020年4月より全面禁煙となります。"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/81/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "5656dae532c1",
+     "sn": [
+      "【公式】PRONTO ヤエチカ東京駅店 | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String TOP",
+      "営業時間 〈時間表記〉カフェ，キッサカバ 月〜金",
+      "下記日程は営業時間を変更しております。",
+      "モーニングは10:00まで。カフェ終了15分前がラストオーダー。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "30d25b902699",
+     "sn": [
+      "94席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7b09d3fda26d",
+     "sn": [
+      "全席禁煙 サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "https://shop.pronto.co.jp/detail/263/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "e603253058ac",
+     "sn": [
+      "【公式】HASSO CAFFE with PRONTO | 店舗検索 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_Strin",
+      "営業時間 〈時間表記〉カフェ，バー 月〜金",
+      "定休日 下記日程は営業時間を変更しております。",
+      "下記日程は営業時間を変更しております。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "dcfce0fcce2a",
+     "sn": [
+      "PRONTO FREE Wi-Fi"
+     ]
+    },
+    "seats": {
+     "h": "3aa4b222635d",
+     "sn": [
+      "65席 採用情報 こちらをご覧ください"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7b09d3fda26d",
+     "sn": [
+      "全席禁煙 サービス PRONTO FREE Wi-Fi"
+     ]
+    }
+   }
+  },
+  "http://cafefacon.com/nakameguro.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6d37f321ee8a",
+     "sn": [
+      "OPEN：10:00〜22:00",
+      "定休日：不定休 カフェと喫茶店の中間を狙い、日常の中の非日常の場所。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://sabo-musashinobunko.jimdofree.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2c103ac9763a",
+     "sn": [
+      "営業時間 ： 10:00 - 21:00 (ラストオーダー 20:30 )",
+      "(ラストオーダー 20:30 )",
+      "定休日： 月曜日（ 月曜祝日は営業します。その場合翌日の火曜日がお休みとなります。）",
+      "定休日： 月曜日（祝日は営業。翌火曜休み）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "http://www.kugutsusou.info/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://marufukucoffeeten.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://mijinco-coffee.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "c73cfdbabf64",
+     "sn": [
+      "【営業時間】 [月～金]11:00～19:30(LOフード18:30 ドリンク19:00）",
+      "[月～金]11:00～19:30(LOフード18:30 ドリンク19:00）",
+      "[土日祝]10:00~19:30(LOフード18:30 ドリンク19:00）",
+      "【定休日】 無(年末年始を除く） 店舗メンテナンスなどにより臨時休業あり"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://bc-ikedayama.com/ikedayama/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "e5fd73138b93",
+     "sn": [
+      "営業時間 月： 08:00 〜 19:00",
+      "特別営業時間 定休日 年末年始",
+      "定休日 年末年始 平均予算[昼/夜]"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "0cf28cf66d0a",
+     "sn": [
+      "総席数 28席 駐車場",
+      "28席 駐車場 無"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "6d056d137303",
+     "sn": [
+      "禁煙 株主優待 利用可"
+     ]
+    }
+   }
+  },
+  "http://www.kadoya-hotel.co.jp/la_voie/index.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8f3281814e47",
+     "sn": [
+      "OFFICIAL BLOG 2026.12.28 年末年始 営業時間のお知らせ＠新宿カフェ",
+      "公式Blog一覧 コース 公式Blog",
+      "公式Blog かどやホテル 炭遊酒菜 旅籠",
+      "公式Blog お問い合わせ サイトマップ"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://lagent.jp/shinjuku-kabukicho/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ba4ce97b1d76",
+     "sn": [
+      "朝食：7:00 – 10:00(L.O.9:30)",
+      "CAFE&#038;BAR：15:00 – 23:00 (L.O.22:30)",
+      "FOLLOW ME &copy; 2019 La'gent Hotel Kabukicho"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "http://www.accueil.co.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6d0724dd6fe8",
+     "sn": [
+      "（17:00ラストオーダー） ◆12月30日(水) ～ 1月2日(土)",
+      "（17:00ラストオーダー） ◆1月4日(月) 〜 通常営業"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/001602/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "7b05f6d52d46",
+     "sn": [
+      "営業時間 7:00～21:00 土日祝8:00～21:00"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "2da0237ee89b",
+     "sn": [
+      "全席禁煙・ 喫煙ブース （専用室）あり",
+      "喫煙ブース （専用室）あり お問い合わせ"
+     ]
+    }
+   }
+  },
+  "https://rokucafe.foodre.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "af80676570a5",
+     "sn": [
+      "営業時間 [月・水〜金] 11:30 〜 21:00 L.O. 20:00",
+      "11:30 〜 21:00 L.O. 20:00",
+      "ランチ 11:30 〜 15:00 L.O. 14:30",
+      "ディナー 17:00 〜 21:00 L.O. 20:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "96b6f99051d8",
+     "sn": [
+      "座席 57席 カウンターあり （貸切可 ：1階ピンクのフロア（10～15名様）／2階20～40名様／1軒まるごと貸切は40～70名様",
+      "Q. お店の座席数は？ 57席 カウンターあり （貸切可 ：1階ピンクのフロア（10～15名様）／2階20～40名様／1軒まるごと貸切は40～70名様 ペット可ですが、Dogカフェではなく一般的な飲食店となりますのでご理解のほどよろしくお願いいたします。） 個室は有り",
+      "57席 カウンターあり （貸切可 ：1階ピンクのフロア（10～15名様）／2階20～40名様／1軒まるごと貸切は40～70名様 ペット可ですが、Dogカフェではなく一般的な飲食店となりますのでご理解のほどよろしくお願いいたします。） 個室は有り"
+     ]
+    },
+    "dog": {
+     "h": "05cd11dfa575",
+     "sn": [
+      "ペット可ですが、Dogカフェではなく一般的な飲食店となりますのでご理解のほどよろしくお願いいたします。）",
+      "57席 カウンターあり （貸切可 ：1階ピンクのフロア（10～15名様）／2階20～40名様／1軒まるごと貸切は40～70名様 ペット可ですが、Dogカフェではなく一般的な飲食店となりますのでご理解のほどよろしくお願いいたします。） 個室は有り"
+     ]
+    },
+    "smoke": {
+     "h": "14e0c05adabf",
+     "sn": [
+      "喫煙 全席禁煙 カード VISA / MASTERCARD / AMEX / DINERS / JCB"
+     ]
+    }
+   }
+  },
+  "https://www.3yo.co.jp/shopmuseum/bluemountain/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "1d038dbdea2b",
+     "sn": [
+      "Open: 10:00 - 20:00 [L.O.19:30]",
+      "※定休日はそごう横浜店の休日に準じます。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "http://tkp-food.net/restaurant/cafe-de-tkp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "943b95740ae8",
+     "sn": [
+      "営業時間が7:30～17:00に変更となりました。",
+      "7:30～17:00（ラストオーダー17:00）定休日：土日祝"
+     ]
+    },
+    "power": {
+     "h": "04b37f2829b0",
+     "sn": [
+      "電源使用可・Wi-Fi完備でお仕事に便利です。",
+      "当店はWi-Fi完備、電源・コンセントを無料でお使いいただけます。スマートフォン充電器貸し出しサービス（無料）もございますので、ご利用の際はスタッフまでお声がけください。（iPhone・android対応）"
+     ]
+    },
+    "wifi": {
+     "h": "04b37f2829b0",
+     "sn": [
+      "電源使用可・Wi-Fi完備でお仕事に便利です。",
+      "当店はWi-Fi完備、電源・コンセントを無料でお使いいただけます。スマートフォン充電器貸し出しサービス（無料）もございますので、ご利用の際はスタッフまでお声がけください。（iPhone・android対応）"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "254512be6583",
+     "sn": [
+      "マンゴーパンケーキとカレードッグを販売中！",
+      "ホットドッグ Hot Dog ¥450",
+      "Hot Dog ¥450 ピクルスドッグ",
+      "ピクルスドッグ Pickles Dog ¥480"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://c-united.co.jp/store/detail/000388/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8aaef51d5630",
+     "sn": [
+      "営業時間 7:00～21:00 お店情報"
+     ]
+    },
+    "power": {
+     "h": "8c9d3ab4adfe",
+     "sn": [
+      "コンセント クレジット 電子マネー"
+     ]
+    },
+    "wifi": {
+     "h": "9cabbd0afe85",
+     "sn": [
+      "Free-WiFi お客様専用 コンセント"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "2da0237ee89b",
+     "sn": [
+      "全席禁煙・ 喫煙ブース （専用室）あり",
+      "喫煙ブース （専用室）あり お問い合わせ"
+     ]
+    }
+   }
+  },
+  "https://unicoffeeroastery.jp/location/yokohama-joinus/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6d9476c0016b",
+     "sn": [
+      "Locations App Blog",
+      "Blog Recruit ONLINE STORE",
+      "OPEN 10:00 - 21:00 ※施設営業時間に準ずる",
+      "※施設営業時間に準ずる MENU 店舗メニューを見る"
+     ]
+    },
+    "power": {
+     "h": "2ccfd5b1de7b",
+     "sn": [
+      "70席を超える広々とした店内には、一人の時間を大切にできる電源完備のカウンター席から、深く腰をかけられるソファ席、語らいにぴったりなテーブル席まで、多彩な座席をご用意しました。"
+     ]
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "2ccfd5b1de7b",
+     "sn": [
+      "70席を超える広々とした店内には、一人の時間を大切にできる電源完備のカウンター席から、深く腰をかけられるソファ席、語らいにぴったりなテーブル席まで、多彩な座席をご用意しました。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://marutto.tokyo/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8707e843f20f",
+     "sn": [
+      "営業時間 9:00-18:00 電話 03-6903-6105",
+      "CLOSE ホーム HOME まるっとの特徴 ABOUT US",
+      "CLOSE まるっとは東京都北区王子にある和風ドッグカフェです。手作りのおむすびや和定食のほか、話題のカラーフォトラテなどが楽しめます。わんちゃんも店内OKで、トリミングサロンも併設しています。お散歩におすすめの飛鳥山公園のすぐ側です。お気軽にご来店ください！",
+      "営業時間 9:00〜18:00 定休日 火曜日 プライバシーポリシー"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "6346d9bf4268",
+     "sn": [
+      "広々とした店内 総席数36席（店内28席／テラス8席）です。ソファ席もありますので、わんちゃんやお子様を座らせても安心です。各座席の空間は可能な限り広めにとっていますので、ベビーカーやわんちゃん用のキャリーまたはバギーを&#8230;"
+     ]
+    },
+    "dog": {
+     "h": "4fe375cce75a",
+     "sn": [
+      "和むすびや＆わんこのまるっと &#8211; 東京都北区にあるトリミングサロン併設のドッグカフェです。",
+      "愛犬の撮影スポット 3名からOKのパーティーメニュー♪",
+      "わんちゃんもお子様もOKな店内 メニュー MENU お食事",
+      "人も犬もまるっと一緒に♪ 北区王子、飛鳥山公園近くの手作りおむすびと定食のドッグカフェ。"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.ccinc-love.com/lesdeuxbleue/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "62a276d50fc3",
+     "sn": [
+      "【営業時間】 11:00～22:00（Ｌ.Ｏ 21:00）",
+      "【定休日】 不定休（ららぽーとに準ずる）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "6bf7ca97e464",
+     "sn": [
+      "ドッグカフェ レドゥブルー Les deux Bleue ららぽーと豊洲店 &#8211; 株式会社 クルヴェル・キャン",
+      "東京・二子玉川を中心に、飲食店・ドッグカフェ・ドッグホテル・グルテンフリー食品事業を展開",
+      "ドッグカフェ レドゥブルー Les deux Bleue ららぽーと豊洲店",
+      "「犬と一緒が幸せな時もある」から、時代は「Have a nice WAN！」"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.overcoffee.jp/coworking-cafe-service-kichijoji": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ebcaa22f5594",
+     "sn": [
+      "BLOG CONTACT 日本語",
+      "カフェは営業時間内（10:30〜18:00）であれば滞在可能です。 最大24時間ご利用いただけるプラン もございます。詳細はコワーキング・ドロップインのプランページをご覧ください。",
+      "Q. 営業日・定休日はいつですか？",
+      "営業時間 月〜日 10:30〜18:00 L.O. 17:30 ／ 年末年始休業"
+     ]
+    },
+    "power": {
+     "h": "90153319e49a",
+     "sn": [
+      "スペシャルティコーヒーを楽しみながら仕事・勉強ができるカフェスペース。高速Wi-Fi・全席電源完備で長時間滞在歓迎。コワーキングスペースと連携した、吉祥寺の\"第二のオフィス\"です。",
+      "全席電源あり 年中無休 吉祥寺駅 徒歩3分",
+      "全席電源完備 コンセント・USBポートを全席に設置。充電を気にせず長時間作業できます。",
+      "コンセント・USBポートを全席に設置。充電を気にせず長時間作業できます。"
+     ]
+    },
+    "wifi": {
+     "h": "181080d8aa62",
+     "sn": [
+      "作業できるカフェ｜吉祥寺駅徒歩3分・Wi-Fi完備｜Over Coffee Hub",
+      "スペシャルティコーヒーを楽しみながら仕事・勉強ができるカフェスペース。高速Wi-Fi・全席電源完備で長時間滞在歓迎。コワーキングスペースと連携した、吉祥寺の\"第二のオフィス\"です。",
+      "高速Wi-Fi 年中無休 年末年始除く",
+      "高速Wi-Fi完備 全席電源あり 年中無休"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://akr1774490203.owst.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "7bc851aee4a9",
+     "sn": [
+      "営業時間はこちら ホーム コース",
+      "休 定休日 おすすめ料理 【吉祥寺で貸切】2.時間40種類上飲み放題！・自家製デザート付き6品★3500円！",
+      "営業時間 月～日、祝日、祝前日: 12:00～23:00 （料理L.O. 22:30 ドリンクL.O. 22:30）",
+      "月～日、祝日、祝前日: 12:00～23:00 （料理L.O. 22:30 ドリンクL.O. 22:30）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "385008be5173",
+     "sn": [
+      "Wi-Fi あり バリアフリー"
+     ]
+    },
+    "seats": {
+     "h": "9f6a36d094b9",
+     "sn": [
+      "総席数 36席(貸切10名～50名様迄OK！人数のご相談はお気軽にお問合せ下さい♪)",
+      "36席(貸切10名～50名様迄OK！人数のご相談はお気軽にお問合せ下さい♪)"
+     ]
+    },
+    "dog": {
+     "h": "03060906dab0",
+     "sn": [
+      "ペット同伴 不可 備考"
+     ]
+    },
+    "smoke": {
+     "h": "0d6088526c96",
+     "sn": [
+      "禁煙・喫煙 全席禁煙 喫煙専用室",
+      "全席禁煙 喫煙専用室 なし",
+      "喫煙専用室 なし お席情報"
+     ]
+    }
+   }
+  },
+  "http://jinnancafe.com/shibuya/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "7881b4e53fc5",
+     "sn": [
+      "営業時間 月： 11:00 〜 23:00（L.O. 22:00）",
+      "11:00 〜 23:00（L.O. 22:00）",
+      "10:00 〜 23:00（L.O. 22:00）",
+      "定休日 なし 平均予算[昼/夜]"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "c4a2fc884fbd",
+     "sn": [
+      "Wi-Fiあり ペット同伴可 禁煙"
+     ]
+    },
+    "seats": {
+     "h": "c034140ca205",
+     "sn": [
+      "総席数 150席(1F...48席 / B1F...78席 / テラス...24席 )",
+      "150席(1F...48席 / B1F...78席 / テラス...24席 )",
+      "A. …結婚式2次会・1.5次会のほか、企業様のプロモーションなど様々な用途にて貸切でご利用いただけます。 貸切パーティーはB1F（約100席・立食最大120名様）、または全館貸切も可能となりますので、内容やご予算に合わせてご希望をお伺いさせて下さい。 お問合せは、店舗（ 03-5728-3786 ）まで直接お電話にてお問合せいただけるとスムーズに対応させていただきます。"
+     ]
+    },
+    "dog": {
+     "h": "96872085df39",
+     "sn": [
+      "ペット同伴可 禁煙 株主優待",
+      "Q. ペットは同伴可能ですか？ A. …テラス席のみ、ペット同伴可能となります。",
+      "A. …テラス席のみ、ペット同伴可能となります。"
+     ]
+    },
+    "smoke": {
+     "h": "6d056d137303",
+     "sn": [
+      "禁煙 株主優待 利用可"
+     ]
+    }
+   }
+  },
+  "https://coffeevalley.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "7fb1a2102b55",
+     "sn": [
+      "営業時間 8:00-20:00 Open Hours",
+      "Open Hours 8:00-20:00 営業時間は変更の可能性があります / Business hours are subject to change.",
+      "営業時間は変更の可能性があります / Business hours are subject to change.",
+      "committed to tailoring each and every"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://takase-yogashi.com/honten/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "1590c8eb903b",
+     "sn": [
+      "営業時間 9：00～21：00 年中無休",
+      "営業時間 (月-金) 9：00～19：30（ラストオーダー19：00）年中無休",
+      "営業時間 (土･日・祝日) 9：00～20：00（ラストオーダー19：30）年中無休",
+      "営業時間 11：00～15：45（ラストオーダー14：50）/ 17：00～21：00（ラストオーダー19：50）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.sakura-cafe.asia/ikebukuro/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "14af02b8639a",
+     "sn": [
+      "Locations IKEBUKURO ASAKUSA",
+      "Opening Hours 3:30 - 23:00 L.O. 22:00 年中無休",
+      "3:30 - 23:00 L.O. 22:00 年中無休",
+      "11:30 - L.O. 15:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "72a8699f7fbb",
+     "sn": [
+      "Free Wi-Fi 最大100名までのパーティー対応"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "d83e5f47f3c8",
+     "sn": [
+      "わんちゃん welcome メニューを見る 予約する ◆ Highlights"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://kanou.co.jp/ikebukurokita": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "1e437183c400",
+     "sn": [
+      "営業時間 7:00～23:00（料理L.O. 22:00 ドリンクL.O. 22:30）",
+      "7:00～23:00（料理L.O. 22:00 ドリンクL.O. 22:30）",
+      "定休日 なし 禁煙・喫煙"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "46517f78adb3",
+     "sn": [
+      "当店と巣鴨店には、昔の喫茶店で流行ったレトロなアーケードゲームがテーブルになった席も2席ございます。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "7fb27f97f35e",
+     "sn": [
+      "禁煙・喫煙 全席禁煙／喫煙ブース有り 支払い方法",
+      "全席禁煙／喫煙ブース有り 支払い方法 現金"
+     ]
+    }
+   }
+  },
+  "https://www.atre.co.jp/shinagawa/shop/2182": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "0ba96bfc27a1",
+     "sn": [
+      "営業時間 ハッピー Wポイント",
+      "営業時間 【ベーカリー＆カフェ】AM7:00～PM10:00",
+      "【レストラン＆バー】月～土 AM 11:00～PM 11:00(L.O. PM 10:00)",
+      "日・祝 AM 11:00～PM 10:00(L.O. PM 9:00)"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "0c7c185db15a",
+     "sn": [
+      "座席数 80 公式サイト"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "e803fa9ffc71",
+     "sn": [
+      "喫煙・禁煙 全席禁煙 ベビーチェアー",
+      "全席禁煙 ベビーチェアー 無し"
+     ]
+    }
+   }
+  },
+  "https://open-nakameguro.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "a6c937a8c135",
+     "sn": [
+      "OPEN NAKAMEGURO | 中目黒のプロモーションスポット、展示会場、撮影スタジオにもなるコーヒースタンド",
+      "OPEN NAKAMEGUROのコンセプトは［開かれた場所］",
+      "OPENING HOURS 11:00 - 18:00",
+      "OPEN NAKAMEGURO 東京都目黒区上目黒2-9-17 Nakameguro Crossover1F"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://housetrad.com/rojucafe": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "82f0e9c4946d",
+     "sn": [
+      "Follow us on instagram",
+      "CLOSED 29 30",
+      "Open 10:00 / Close 20:00"
+     ]
+    },
+    "power": {
+     "h": "04a252d3146e",
+     "sn": [
+      "電源付きカウンター席でテレワーク、ミッドセンチュリーのソファでリラックスetc… とデイリーユースでのご利用もお待ちしています。そよ風の心地よいテラス席ではペットの同伴も可能です。"
+     ]
+    },
+    "wifi": {
+     "h": "cd0a45f34ae4",
+     "sn": [
+      "※フリーWIFI利用可。 ※店内にフィリップスUV-C上層空気殺菌器を設置。感染症対策にも積極的に取り組んでいます。"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "04a252d3146e",
+     "sn": [
+      "電源付きカウンター席でテレワーク、ミッドセンチュリーのソファでリラックスetc… とデイリーユースでのご利用もお待ちしています。そよ風の心地よいテラス席ではペットの同伴も可能です。"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://fscotsman.jp": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "7c83d9d62f12",
+     "sn": [
+      "平日 は11:00〜22:00（L.O. 21:30）、 土日 祝は10:00〜20:00（L.O. 19:30）で 営業 しています 。 定休 日は不 定休 です 。",
+      "平日 11:00 - 22:00 (L.O. 21:30)",
+      "土日祝 10:00 - 20:00 (L.O. 19:30)"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://mafumicofffee.vercel.app": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "bea081a29b51",
+     "sn": [
+      "営業時間 平日・土 12:00 - 23:00（L.O. 22:30）",
+      "12:00 - 23:00（L.O. 22:30）",
+      "12:00 - 21:00（L.O. 20:30）",
+      "定休日 なし（年中無休） 住所 東京都千代田区神田小川町3-1-7"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.ufs.co.jp/ufs/spot/detail?code=3646": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "5db45832fa68",
+     "sn": [
+      "営業時間 平日 7:00～21:00 / 土日祝 8:00～21:00",
+      "定休日 なし 席数",
+      "&times; Close アイコンについて 閉じる",
+      "&times; Close 地図について 一部収録していない地図、地点があります。ご了承ください。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "66ed0195fde1",
+     "sn": [
+      "席数 68席（全席禁煙）※喫煙ブースあり",
+      "68席（全席禁煙）※喫煙ブースあり"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "c07237f442d5",
+     "sn": [
+      "68席（全席禁煙）※喫煙ブースあり"
+     ]
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-353/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "28dad94fa590",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日～2027年1月1日 営業時間：07:00～22:00",
+      "営業時間 07:00～22:30 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1003118": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ccf548179850",
+     "sn": [
+      "営業時間 水曜日 07:00～22:00 木曜日 08:00～19:00",
+      "金曜日 定休日 土曜日 09:00～21:00 日曜日 08:00～21:00",
+      "※全日30分前ラストオーダー Google マップで混雑状況をみる"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "4d17870475c8",
+     "sn": [
+      "Tully’s Wi-Fi ChargeSpot 禁煙",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a85d5d130b46",
+     "sn": [
+      "禁煙 Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://www.atre.co.jp/ebisu/shop/1197/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "e77afb3879bf",
+     "sn": [
+      "営業時間 ハッピー Wポイント",
+      "営業時間 7:00～22:00 ■ラストオーダー",
+      "■ラストオーダー フード 21:30 ドリンク 21:30",
+      "営業時間 スタッフ募集 アトレ総合トップ"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "7d0d0fc68d84",
+     "sn": [
+      "座席数 65 公式サイト"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "e803fa9ffc71",
+     "sn": [
+      "喫煙・禁煙 全席禁煙 ベビーチェアー",
+      "全席禁煙 ベビーチェアー 無し"
+     ]
+    }
+   }
+  },
+  "https://gardenplace.jp/shop/detail/45": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f0e366222660",
+     "sn": [
+      "営業時間のお知らせ オフィスワーカーサイト MENU",
+      "営業時間 通常営業の時間をご案内しております。年末年始等、営業時間が変更となる場合があります。詳しくは各店へお問い合わせください。",
+      "営業時間のお知らせ イベント レストラン＆カフェ",
+      "オフィスワーカーサイト open_in_new"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "fe3276f6f518",
+     "sn": [
+      "座席数 店内70席、テラス32席 テイクアウト",
+      "店内70席、テラス32席 テイクアウト 可"
+     ]
+    },
+    "dog": {
+     "h": "52f4943f65a7",
+     "sn": [
+      "ペット テラスのみ可 禁煙席",
+      "テラス席（ペット不可） 駐車場サービス対応 SNS"
+     ]
+    },
+    "smoke": {
+     "h": "ad9289ac8fbe",
+     "sn": [
+      "禁煙席 全席禁煙 個室",
+      "全席禁煙 個室 なし"
+     ]
+    }
+   }
+  },
+  "https://gardenplace.jp/shop/detail.php?id=87": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f0e366222660",
+     "sn": [
+      "営業時間のお知らせ オフィスワーカーサイト MENU",
+      "営業時間 通常営業の時間をご案内しております。年末年始等、営業時間が変更となる場合があります。詳しくは各店へお問い合わせください。",
+      "営業時間のお知らせ イベント レストラン＆カフェ",
+      "オフィスワーカーサイト open_in_new"
+     ]
+    },
+    "power": {
+     "h": "14702df9ecd5",
+     "sn": [
+      "映画館内に併設のカフェ。大人向けのこだわりのドリンクやフードをご用意。コンセントを備えたカウンター席やスタンディングテーブルを配置したロビーで、飲食や会話をお楽しみください。"
+     ]
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "5b8d56b5b9ed",
+     "sn": [
+      "座席数 約20席 テイクアウト",
+      "約20席 テイクアウト なし"
+     ]
+    },
+    "dog": {
+     "h": "66062dc0422e",
+     "sn": [
+      "ペット 不可 禁煙席"
+     ]
+    },
+    "smoke": {
+     "h": "ad9289ac8fbe",
+     "sn": [
+      "禁煙席 全席禁煙 個室",
+      "全席禁煙 個室 なし"
+     ]
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1000805": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "755927eec075",
+     "sn": [
+      "営業時間 水曜日 定休日 木曜日 定休日",
+      "水曜日 定休日 木曜日 定休日 金曜日 定休日",
+      "木曜日 定休日 金曜日 定休日 土曜日 定休日",
+      "金曜日 定休日 土曜日 定休日 日曜日 定休日"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "4d17870475c8",
+     "sn": [
+      "Tully’s Wi-Fi ChargeSpot 禁煙",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a85d5d130b46",
+     "sn": [
+      "禁煙 Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "http://www.kaitekicafe.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "3fe02daa0c9a",
+     "sn": [
+      "OPEN：11:00〜20:00 (貸切時は要相談)",
+      "定休日：土・日・祝 ※土・日・祝日のご利用は応相談 (各種パーティー利用のみ)"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://visit-chiyoda.tokyo/app/spot/detail/1023": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "1fe79b9272ca",
+     "sn": [
+      "営業時間 月～金 8:00〜22:00",
+      "（フード21:00LO / ドリンク21:30LO）",
+      "（フード19:00LO / ドリンク19:30LO）",
+      "「HAPPENING IS HAPPY」をコンセプトに掲げる「Marunouchi Happ. Stand & Gallery」。個性やこだわりが溢れる「Independent」、日本各地の魅力を発信する「Local」、世界を魅了するプロダクトと出会える「Global」という3つの要素を軸に催事企画を展開する、丸の内の新たな発信拠点です。店内はテラス席を含む全16席。コンパクトながらも、清潔感のあ"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "7d241e37a7dd",
+     "sn": [
+      "「HAPPENING IS HAPPY」をコンセプトに掲げる「Marunouchi Happ. Stand & Gallery」。個性やこだわりが溢れる「Independent」、日本各地の魅力を発信する「Local」、世界を魅了するプロダクトと出会える「Global」という3つの要素を軸に催事企画を展開する、丸の内の新たな発信拠点です。店内はテラス席を含む全16席。コンパクトながらも、清潔感のあ"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://papas.jpn.com/ja/papas-cafe": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "4bfe2d980e84",
+     "sn": [
+      "CATALOG PAPAS PAPAS PLUS",
+      "BLOG SDGs SHOPLIST",
+      "BLOG SDGs NEWS"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "http://babaflat.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "d1d44614e4cd",
+     "sn": [
+      "GLAMS BBQ Lounge 様",
+      "営業時間：8:30～19:00 定休日：第2月曜日 シェフ",
+      "定休日：第2月曜日 シェフ 中島 勇"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "34ac987546fa",
+     "sn": [
+      "Bells HOTDOG&SHAKE 中目黒 様",
+      "スーパー ホットドッグ 様 ドットコム スペース トウキョウ 様",
+      "ホットドッグにもご利用いただいています。"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=760": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "fb499d7915de",
+     "sn": [
+      "営業時間 7:00～22:30 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ed4cf0cd12f1",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り 順番待ちシステム"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=1050": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "d04ef68db85f",
+     "sn": [
+      "禁煙／喫煙 全席禁煙・喫煙ブース 店舗設備",
+      "全席禁煙・喫煙ブース 店舗設備 トイレおむつ台"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=1059": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "27c555e7ff8d",
+     "sn": [
+      "営業時間 7:00～22:20 平日7:00～22:20 土7:00～21:50 日祝8:00～21:50"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ed4cf0cd12f1",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り 順番待ちシステム"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=808": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dcf2f95c8068",
+     "sn": [
+      "営業時間 7:00～5:00 当面の間、店舗都合により営業時間を変更 平日7:00～23:00 土日祝前日7:00～翌朝5:00",
+      "当面の間、店舗都合により営業時間を変更 平日7:00～23:00 土日祝前日7:00～翌朝5:00"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ed4cf0cd12f1",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り 順番待ちシステム"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=657": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "f48d8a44badd",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗設備",
+      "全席禁煙 店舗設備 トイレおむつ台"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=1016": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "0a312933d604",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=436": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "f1ebd26225a0",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi .FREE_Wi-Fi_PASSPORT_J",
+      "Komeda_Wi-Fi .FREE_Wi-Fi_PASSPORT_J",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "0a312933d604",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=1030": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "1ea15f64bb2e",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗設備",
+      "全席禁煙 店舗設備 多機能トイレ トイレおむつ台"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=533": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "f48d8a44badd",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗設備",
+      "全席禁煙 店舗設備 トイレおむつ台"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=976": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "1ea15f64bb2e",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗設備",
+      "全席禁煙 店舗設備 多機能トイレ トイレおむつ台"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=1086": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ed4cf0cd12f1",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り 順番待ちシステム"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=400": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "fb499d7915de",
+     "sn": [
+      "営業時間 7:00～22:30 休日"
+     ]
+    },
+    "power": {
+     "h": "464e9b14c2ba",
+     "sn": [
+      "電源 なし 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "afa4e0faa924",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 なし",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "f48d8a44badd",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗設備",
+      "全席禁煙 店舗設備 トイレおむつ台"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=953": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "464e9b14c2ba",
+     "sn": [
+      "電源 なし 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "afa4e0faa924",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 なし",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "f48d8a44badd",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗設備",
+      "全席禁煙 店舗設備 トイレおむつ台"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=1083": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ed4cf0cd12f1",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り 順番待ちシステム"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=861": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "0a312933d604",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=980": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ed4cf0cd12f1",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り 順番待ちシステム"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=474": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "ed4cf0cd12f1",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス お持ち帰り 順番待ちシステム"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=1094": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dd15b802c07e",
+     "sn": [
+      "営業時間 7:00～23:00 休日"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "3d63f549f311",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗サービス",
+      "全席禁煙 店舗サービス 順番待ちシステム"
+     ]
+    }
+   }
+  },
+  "https://www.komeda.co.jp/shop/detail.html?id=1047": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "e47fdda957ea",
+     "sn": [
+      "営業時間 7:00～23:00 当面の間、店舗都合により営業時間を変更いたします 07:00～21:30",
+      "当面の間、店舗都合により営業時間を変更いたします 07:00～21:30"
+     ]
+    },
+    "power": {
+     "h": "9a7d0f02a4a0",
+     "sn": [
+      "電源 あり 駐車場",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "wifi": {
+     "h": "7aff3d708e6c",
+     "sn": [
+      "Free Wi-Fi Komeda_Wi-Fi 電源",
+      "Komeda_Wi-Fi 電源 あり",
+      "WiFi・電源 嬉しいサービス eGift"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "1ea15f64bb2e",
+     "sn": [
+      "禁煙／喫煙 全席禁煙 店舗設備",
+      "全席禁煙 店舗設備 多機能トイレ トイレおむつ台"
+     ]
+    }
+   }
+  },
+  "https://1899.jp/ochanomizu/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "fd95f542124a",
+     "sn": [
+      "17:00～22:00（L.O.21:30）",
+      "11:00～14:00 （L.O.13:30）",
+      "14:00～17:30 （L.O.17:00）",
+      "Loading... お知らせ一覧 Loading..."
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://brand.sarutahiko.jp/shop/ecuteochanomizu": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "fe7111bfd252",
+     "sn": [
+      "ラストオーダーなし 休業日：商業施設に準ずる サービス",
+      "モーニングメニュー（OPEN～11:00）"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.ecute.jp/edition_ochanomizu/shop/6135": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "68a346dd3893",
+     "sn": [
+      "営業時間 営業時間 ショップごとに異なるため ショップ情報 をご確認ください。",
+      "営業時間 ショップごとに異なるため ショップ情報 をご確認ください。",
+      "営業時間 月～金 7:00～22:00 土日祝 8:00～21:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://bestiestokyo.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6db33cf7e942",
+     "sn": [
+      "【2026年11月】営業日・営業時間・イベントのお知らせ｜Besties Marche・七五三イベント・おいしい講座など",
+      "【2026年10月】営業日・営業時間のお知らせ｜ハロウィンイベントも開催！",
+      "🎍 1月の営業日＆イベントのお知らせ🐶✨ 2027年もBestiesTokyoで、愛犬との楽しい時",
+      "自由が丘の「DOG SIDE lounge」さん🐾 (投稿してなかったようで、2ヶ月遅れで投稿しま"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "f02617c64eee",
+     "sn": [
+      "Dog Run & Photo Booth",
+      "Dog Menu 葛飾区新小岩のペットホテル Event & Rental",
+      "葛飾区新小岩のペットホテル Event & Rental Care",
+      "ノーケージで添い寝もするペットホテル「Mason de paw」併設"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-808/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8c6d87ad6f44",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月30日 営業時間：07:00～22:00",
+      "営業時間 07:00～22:30 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1003352": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "755927eec075",
+     "sn": [
+      "営業時間 水曜日 定休日 木曜日 定休日",
+      "水曜日 定休日 木曜日 定休日 金曜日 定休日",
+      "木曜日 定休日 金曜日 定休日 土曜日 定休日",
+      "金曜日 定休日 土曜日 定休日 日曜日 定休日"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "293920c273f9",
+     "sn": [
+      "Tully’s Wi-Fi 禁煙 Tully’s Wi-Fiの詳細はこちら",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a85d5d130b46",
+     "sn": [
+      "禁煙 Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://search.freshnessburger.co.jp/detail/3031323/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "4643fbf6cf24",
+     "sn": [
+      "【公式】フレッシュネスバーガー 中目黒駅前店 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String",
+      "営業時間 月〜日 9:00〜21:30",
+      "下記日程は営業時間を変更しております。",
+      "営業時間外 - 営業開始 水曜日 09:00"
+     ]
+    },
+    "power": {
+     "h": "111ee64da510",
+     "sn": [
+      "FREE-WiFi コンセントあり 完全禁煙 喫煙専用室あり モバイル席注文 モバイルオーダー フードコート"
+     ]
+    },
+    "wifi": {
+     "h": "111ee64da510",
+     "sn": [
+      "FREE-WiFi コンセントあり 完全禁煙 喫煙専用室あり モバイル席注文 モバイルオーダー フードコート"
+     ]
+    },
+    "seats": {
+     "h": "3292d41a0fd6",
+     "sn": [
+      "席数 42 設備"
+     ]
+    },
+    "dog": {
+     "h": "508a4a973e40",
+     "sn": [
+      "メニュー - ハンバーガー - ホットドッグ - セットメニュー - サイドメニュー - ドリンク - パスタ - デザート - キッズセット - モーニングメニュー"
+     ]
+    },
+    "smoke": {
+     "h": "111ee64da510",
+     "sn": [
+      "FREE-WiFi コンセントあり 完全禁煙 喫煙専用室あり モバイル席注文 モバイルオーダー フードコート"
+     ]
+    }
+   }
+  },
+  "https://search.freshnessburger.co.jp/detail/3031046/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ada02aa35a05",
+     "sn": [
+      "【公式】フレッシュネスバーガー 中目黒店 Calendar check chevron-down circle clock close current-location dropdown external holiday mappin person reservation-completed reservation-failed search tel TEL_String",
+      "営業時間 月〜日 9:00〜21:00",
+      "下記日程は営業時間を変更しております。",
+      "※ラストオーダー：閉店15分前 Googleマップで混雑状況をみる"
+     ]
+    },
+    "power": {
+     "h": "111ee64da510",
+     "sn": [
+      "FREE-WiFi コンセントあり 完全禁煙 喫煙専用室あり モバイル席注文 モバイルオーダー フードコート"
+     ]
+    },
+    "wifi": {
+     "h": "111ee64da510",
+     "sn": [
+      "FREE-WiFi コンセントあり 完全禁煙 喫煙専用室あり モバイル席注文 モバイルオーダー フードコート"
+     ]
+    },
+    "seats": {
+     "h": "ed3df0109e84",
+     "sn": [
+      "席数 51 設備"
+     ]
+    },
+    "dog": {
+     "h": "508a4a973e40",
+     "sn": [
+      "メニュー - ハンバーガー - ホットドッグ - セットメニュー - サイドメニュー - ドリンク - パスタ - デザート - キッズセット - モーニングメニュー"
+     ]
+    },
+    "smoke": {
+     "h": "111ee64da510",
+     "sn": [
+      "FREE-WiFi コンセントあり 完全禁煙 喫煙専用室あり モバイル席注文 モバイルオーダー フードコート"
+     ]
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-2082/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "d7f4f126e8b6",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日 営業時間：10:00～18:00",
+      "営業時間 07:00～22:00 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "059329548295",
+     "sn": [
+      "施設の無線LANサービスをご利用いただけます。"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "http://www.iyemonsalon.jp": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "245d7430b24f",
+     "sn": [
+      "CLOSE コンセプト 店舗一覧",
+      "「伊右衛門カフェ」国内11店舗目を「CoCoLo新潟」にOPEN！",
+      "「伊右衛門カフェ」国内10店舗目を「LECT広島」にOPEN！",
+      "営業時間 平日10:00-21:00 土日祝8:00-21:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "a7c813604d72",
+     "sn": [
+      "66席 03-5843-4277 MENU",
+      "58席 044-280-6225 MENU",
+      "63席 06-4708-6505 MENU",
+      "55席 092-558-5422 MENU"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://luna-cafe.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "62acaabb07b9",
+     "sn": [
+      "HEALTHY & LOVELY",
+      "営業時間について 2021.12.8 Instagram始めました",
+      "［定休日］ 不定休 ※緊急事態宣言中は20時までに閉店",
+      "［定休日］ なし 焼き菓子など販売中！ ONLINE Shop"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://luna-cafe.jp/faq/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "6ab26116ae73",
+     "sn": [
+      "営業時間を教えてください。 24時間営業、定休日無しです。 布団は洗えますか？",
+      "24時間営業、定休日無しです。 布団は洗えますか？ 布団に対応可能な大型のランドリーマシンをご用意しております。",
+      "［定休日］ 不定休 ※緊急事態宣言中は20時までに閉店",
+      "［定休日］ なし 焼き菓子など販売中！ ONLINE Shop"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "e261a9ab2d7c",
+     "sn": [
+      "洗濯マークが付いていない衣類はご遠慮ください。毛が付着したペット用品や、極端に汚れているものなどもご遠慮いただいております。"
+     ]
+    },
+    "smoke": {
+     "h": "0c332ee32c9c",
+     "sn": [
+      "喫煙はできますか？ 店内全面禁煙となっております。予めご了承ください。",
+      "店内全面禁煙となっております。予めご了承ください。"
+     ]
+    }
+   }
+  },
+  "https://www.point-et-ligne.com/shopinfo/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "726064cf5b63",
+     "sn": [
+      "OPEN 平日 11：00～21：00／土・日・祝 10：30～21：00",
+      "OPEN 全日 11：00～19：00",
+      "OPEN 全日 10：00～22：00",
+      "DOWNLOAD PDF お問い合わせはこちら ページ上部へ戻る"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://yubido.tokyo/information.html": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "dbf0643722e9",
+     "sn": [
+      "定休日： 水曜日 入館料 無料"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://yubido.tokyo/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "58fd3b991b4b",
+     "sn": [
+      "2026.02.04 お知らせ 秋田犬のの写真展「こんにちのん！」開催"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-1487/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "91e903405dae",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日 営業時間：08:00～22:00",
+      "営業時間 月～金： 07:00～22:30",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.tourist-hotel.com/akihabara/cafe/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "a18c70f6c4e5",
+     "sn": [
+      "営業時間 7：00~11：00（L.O 10：30）",
+      "CLOSE Search Availability",
+      "CLOSE AMENITIES&SERVICE",
+      "CLOSE SEARCH 空室検索"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "1c511d2d30aa",
+     "sn": [
+      "無料Wi-Fi 有料レンタルサイクル ランドリー"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1003115": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "a8a166b14f8d",
+     "sn": [
+      "営業時間 水曜日 07:00～20:00 木曜日 定休日",
+      "木曜日 定休日 金曜日 08:00～18:00 土曜日 08:00～18:00",
+      "※全日30分前ラストオーダー Google マップで混雑状況をみる"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "90eab748e092",
+     "sn": [
+      "Tully’s Wi-Fi ChargeSpot 喫煙専用室あり（飲食不可)",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "c4a9e592d390",
+     "sn": [
+      "喫煙専用室あり（飲食不可) Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  },
+  "https://www.saint-marc-hd.com/saintmarccafe/shop/669/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "2cedbff697b7",
+     "sn": [
+      "location_on エリアで検索",
+      "営業時間 7:00～22:00 席数",
+      "Follow us! サンマルクカフェトップページ メニュー"
+     ]
+    },
+    "power": {
+     "h": "5390e8114de2",
+     "sn": [
+      "コンセントあり デリバリー 備考"
+     ]
+    },
+    "wifi": {
+     "h": "fb24fa54c6e3",
+     "sn": [
+      "Wi-Fi 喫煙ブース モーニングあり"
+     ]
+    },
+    "seats": {
+     "h": "b00460a686db",
+     "sn": [
+      "席数 52席 サービス",
+      "52席 サービス Wi-Fi"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "9800e5240402",
+     "sn": [
+      "喫煙ブース モーニングあり デリバリー"
+     ]
+    }
+   }
+  },
+  "https://www.princehotels.co.jp/shinagawa/restaurant/maunakea/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "4983330c69c3",
+     "sn": [
+      "Seibu Prince Global Rewards（SEIBU PRINCE CLUB）お客さま番号（8桁）",
+      "Seibu Prince Global Rewards（SEIBU PRINCE CLUB）会員の皆さまには、 最もお得な宿泊料金 を保証させていただきます。",
+      "営業時間 朝食 8:00A.M.~11:00A.M.",
+      "8:00A.M.～8:00P.M.（店内ラストオーダーL.O. 7:30P.M.）※ケーキの販売は10:00A.M.より"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "8d125b89f0cb",
+     "sn": [
+      "席数：163席 TEL：03-5421-1114（レストラン総合予約）※この店舗は、お席の予約は受け付けておりません。"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "5f37276d6794",
+     "sn": [
+      "禁煙 個室なし 飲み放題なし"
+     ]
+    }
+   }
+  },
+  "https://www.princehotels.co.jp/shinagawa/access/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "f335ee0ec984",
+     "sn": [
+      "Seibu Prince Global Rewards（SEIBU PRINCE CLUB）お客さま番号（8桁）",
+      "Seibu Prince Global Rewards（SEIBU PRINCE CLUB）会員の皆さまには、 最もお得な宿泊料金 を保証させていただきます。",
+      "TEL:0120-712-389 （営業時間 平日 10:00A.M.～4:00P.M.）",
+      "Seibu Prince Global Rewards 公式アプリ"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://the-campus.net/floorguide/coffeestandotten/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "ebb296e7e957",
+     "sn": [
+      "FLOOR GUIDE TOP ABOUT",
+      "FLOOR GUIDE ARTICLE ACCESS",
+      "OPENING HOURS 8:30 — 19:30 ご注文は19:15まで"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://the-campus.net/access/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "72fbadc05918",
+     "sn": [
+      "FLOOR GUIDE ARTICLE ACCESS",
+      "OPENING HOURS 8:30 — 19:30 ※THE CAMPUS SHOP：10:00 — 19:30",
+      "CLOSED ON WEEKEND AND NATIONAL HOLIDAYS"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.ufs.co.jp/ufs/spot/detail?code=4012": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "121e014fc7d4",
+     "sn": [
+      "営業時間 平日 6:45～19:00 / 土日祝 8:00～18:00",
+      "定休日 なし 席数",
+      "※モーニングメニューは10:50ラストオーダーとさせていただいております。",
+      "&times; Close アイコンについて 閉じる"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "6c812931c7e8",
+     "sn": [
+      "席数 81席 全席禁煙(喫煙ブース有)",
+      "81席 全席禁煙(喫煙ブース有)"
+     ]
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "4a70903ffd27",
+     "sn": [
+      "81席 全席禁煙(喫煙ブース有)"
+     ]
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-757/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "04887ef1944f",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "営業時間 月～金： 07:00～21:00",
+      "定休日 不定休 アクセス",
+      "台風、その他災害等により、予告なく臨時休業や営業時間を変更をさせて頂くことがありますが、あらかじめご了承下さい。"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://ggco.courtyardtokyostation.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "65b569339f35",
+     "sn": [
+      "NOW OPEN Weekdays : 8 a.m. &#8211;6 p.m",
+      "Close Modal Hours ・平日：8:00〜18:00(17:30 L.O.)",
+      "・平日：8:00〜18:00(17:30 L.O.)",
+      "・土曜：10:00〜18:00(17:30 L.O.)"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "b6907eb4fdf6",
+     "sn": [
+      "レモンの香りが広がる「クロワッサン・シトロン」、みずみずしいオレンジとクリームチーズを合わせたデニッシュをはじめ、ハーブが香るデニッシュドッグや、夏野菜とジェノヴェーゼを使用したフォカッチャなど、甘いブレッドから食事系まで幅広く展開いたします。"
+     ]
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://ggco.courtyardtokyostation.com/contact-location": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "d8a39143af28",
+     "sn": [
+      "Location 京橋2-1-3, 中央区, 東京都, 日本 104－0031",
+      "・平日：8:00〜18:00(17:30 L.O.)",
+      "・土曜：10:00〜18:00(17:30 L.O.)",
+      "*日曜・祝日：定休日 Home アクセス＆お問合せ &#20303;&#25152;"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.mt-restaurant.com/ggco/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://marunouchi.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=1020": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "acaab72681ac",
+     "sn": [
+      "営業時間 アクセス＆駐車場 建築家 隈研吾さん",
+      "営業時間 ［全日］11:00-21:00 TEL",
+      "1F FLOOR MAP ショップサービス サザコーヒー全店舗でご利用頂けるポイントカードをご用意。60ポイントで1,000円のお値引きがご利用頂けます。",
+      "営業時間 ご案内 交通"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://kanro.tokyo/chuji/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "5eef0af8a8b6",
+     "sn": [
+      "営業時間 11:00〜18:00",
+      "定休日 火・木曜（不定休あり。詳しくはSNSをご覧ください）",
+      "営業日は 今月のカレンダー をご覧ください。"
+     ]
+    },
+    "power": {
+     "h": "fc77e629273f",
+     "sn": [
+      "ご予約は1回につき最大2組まで。落ち着いた席で、お茶を挟んでお話しいただけます。奥のお席は6名様まで、手前のお席は4名様まで。2組分のお席をあわせてご予約いただくと、貸切としてご利用いただけます。Wi-Fi・電源をご利用いただけます。高田馬場駅から徒歩圏内です。",
+      "ご利用いただけます。奥のお席は6名様まで、手前のお席は4名様までです。Wi-Fi・電源をご用意しています。2組分のお席をあわせてご予約いただくと、貸切にもできます。"
+     ]
+    },
+    "wifi": {
+     "h": "fc77e629273f",
+     "sn": [
+      "ご予約は1回につき最大2組まで。落ち着いた席で、お茶を挟んでお話しいただけます。奥のお席は6名様まで、手前のお席は4名様まで。2組分のお席をあわせてご予約いただくと、貸切としてご利用いただけます。Wi-Fi・電源をご利用いただけます。高田馬場駅から徒歩圏内です。",
+      "ご利用いただけます。奥のお席は6名様まで、手前のお席は4名様までです。Wi-Fi・電源をご用意しています。2組分のお席をあわせてご予約いただくと、貸切にもできます。"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://cafecottonclub.com": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "a2bc967f493c",
+     "sn": [
+      "FLOOR PARTY HISTORY"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-24/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8c9cba208666",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月30日 営業時間：07:00～20:00",
+      "営業時間 07:00～22:00 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-25/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "8c2595eb7ef7",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日 営業時間：07:00～18:00",
+      "営業時間 月～金： 07:00～21:00",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-1653/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "d66a2aabf821",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日 営業時間：08:00～19:00",
+      "営業時間 07:00～22:00 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.mhi.com/jp/group/tmcbldg/business/shop": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "b5f1605d86f9",
+     "sn": [
+      "営業時間 月曜日～金曜日 9時～19時／土曜日 9時～13時30分",
+      "営業時間 24時間 電話番号 03-5765-6550",
+      "営業時間 11時30分～14時／16時30分～23時",
+      "営業時間 月曜日～金曜日 11時30分～14時／17時～3時"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "7ff6a1fea4be",
+     "sn": [
+      "無線LANあり 電話番号 03-6722-6861"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.mhi.com/jp/group/tmcbldg/business/building/shintama": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "c48bf877b10e",
+     "sn": [
+      "営業時間 7時～23時30分 休業日 日曜日・祝日・年末年始 ご利用料金",
+      "営業時間内 最大3,600円 進入車制限 高さ 2,100mm"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.celestinehotels.jp/en/tokyo-shiba/restaurant/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "180577987ac5",
+     "sn": [
+      "Login Stay Meal",
+      "MGH Rewards Club member prices and limited plans are displayed after login.",
+      "Login / Reservation",
+      "The main dining room offers buffets and course meals made with ingredients from Kagoshima. Enjoy a delightful lunch or bar time, useful for any occasion. Relax at the cafe & bar lounge for all purpose"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.celestinehotels.jp/tokyo-shiba/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "394e74831f75",
+     "sn": [
+      "LOCAL EXPERIENCE",
+      "Familient – Japan’s first and only luxury child concierge for global travelers.",
+      "営業時間など詳細は下記をご覧くださいませ。",
+      "1.件 名：電気設備点検に伴う全館休館ならびに館内施設の営業時間変更"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://cafestayhappy.com/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "c44a172d3cbf",
+     "sn": [
+      "Blog Access English",
+      "OPEN 11:30～21:00 (日 ～20:00)",
+      "Blog &ensp; 1/8(金)旅活～旅の座談会～",
+      "Blog &ensp; 16周年パーティのご報告"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "736c2a65469f",
+     "sn": [
+      "Free Wi-Fi Cafe Stay Happy 東京 下北沢"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://mamehico.com/sancha": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "89090d7adb65",
+     "sn": [
+      "今週の営業時間 9:00〜21:00 (L.O.20:00)",
+      "9:00〜21:00 (L.O.20:00)",
+      "定休日なし カフエ マメヒコ 〒154-0004 東京都世田谷区太子堂4-20-4",
+      "(営業時間短縮あり) 12月29日(火)まで通常営業 12月30日(水)〜1月3日(日) 10:00〜18:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "7f557ea00d44",
+     "sn": [
+      "ペットは連れて行けますか？ テラス席でしたらOKです。ただ、リードを繋ぐ場所などはありませんのでご注意ください。"
+     ]
+    },
+    "smoke": {
+     "h": "f578f1262b60",
+     "sn": [
+      "喫煙席はありますか？ 店内は禁煙ですが、テラス席のみ喫煙可能です。灰皿のご用意もあるので、お気軽にお声がけください。"
+     ]
+    }
+   }
+  },
+  "https://kolm.jp/visit": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "329840e135a9",
+     "sn": [
+      "すべてのメニューを見る → 営業時間",
+      "11:00〜17:00（LO 16:30）",
+      "営業時間と定休日を教えてください。",
+      "営業時間は11:00〜17:00（LO 16:30）です。定休日は不定休のため、最新の営業状況はInstagram（@cafekolm）でご確認ください。"
+     ]
+    },
+    "power": {
+     "h": "a2217bcc90fb",
+     "sn": [
+      "• 全席電源・Wi-Fi完備 • 白を基調とした店内にアートが並ぶ空間",
+      "Wi-Fiや電源はありますか？ 全席に電源があり、Wi-Fiも無料でご利用いただけます。作業や読書での長居も歓迎です。",
+      "全席に電源があり、Wi-Fiも無料でご利用いただけます。作業や読書での長居も歓迎です。"
+     ]
+    },
+    "wifi": {
+     "h": "a2217bcc90fb",
+     "sn": [
+      "• 全席電源・Wi-Fi完備 • 白を基調とした店内にアートが並ぶ空間",
+      "Wi-Fiや電源はありますか？ 全席に電源があり、Wi-Fiも無料でご利用いただけます。作業や読書での長居も歓迎です。",
+      "全席に電源があり、Wi-Fiも無料でご利用いただけます。作業や読書での長居も歓迎です。"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://www.the-10fingers.com": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://unplan.jp/kagurazaka/cafe?lang=ja": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "387090a1c79a",
+     "sn": [
+      "Night cafe: 18:00-23:00 (L.O 22:00)",
+      "(18:00 - 23:00) (L.O. 22:00)"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://saryo.jp/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "cc921c6984b2",
+     "sn": [
+      "営業時間 11:30～22:00(期間限定)",
+      "営業時間 10:00～23:00 （10:00～11:00ドリンクのみ）",
+      "営業時間 10:00～21:00 INFO"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://store.starbucks.co.jp/detail-1083/": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "95799f08be7e",
+     "sn": [
+      "HELLO COFFEE おいしいコーヒーのいれ方 コーヒー豆の選び方",
+      "臨時営業時間のお知らせ 2026年12月31日～2027年1月3日 営業時間：07:00～22:00",
+      "営業時間 07:00～22:30 定休日",
+      "定休日 不定休 アクセス"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "b228b177a856",
+     "sn": [
+      "無線LAN STARBUCKS docomo"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    }
+   }
+  },
+  "https://shop.tullys.co.jp/detail/1000411": {
+   "checked": "2026-12-30",
+   "topics": {
+    "hours": {
+     "h": "fc921fd1c790",
+     "sn": [
+      "営業時間 木曜日 08:00～18:00 金曜日 定休日",
+      "金曜日 定休日 土曜日 08:00～18:00 日曜日 08:00～18:00"
+     ]
+    },
+    "power": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "wifi": {
+     "h": "293920c273f9",
+     "sn": [
+      "Tully’s Wi-Fi 禁煙 Tully’s Wi-Fiの詳細はこちら",
+      "Tully’s Wi-Fiの詳細はこちら"
+     ]
+    },
+    "seats": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "dog": {
+     "h": "da39a3ee5e6b",
+     "sn": []
+    },
+    "smoke": {
+     "h": "a85d5d130b46",
+     "sn": [
+      "禁煙 Tully’s Wi-Fiの詳細はこちら"
+     ]
+    }
+   }
+  }
+ }
+}
