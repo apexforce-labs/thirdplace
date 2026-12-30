@@ -8,7 +8,7 @@ import { BRAND } from "@/lib/brand";
 // Webフォントはブラウザで Google Fonts から読み込む（ビルド時に取りに行くと、
 // Google Fonts の応答しだいでビルドが落ちることがあるため）
 const FONTS_CSS =
-  "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Archivo+Black&display=swap";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thirdplace-japan.com";
 // GA4 測定ID（例: G-XXXXXXXXXX）と、Search Console の確認コード。未設定なら何も出力しない

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import { WorkRouteMap } from "@/components/WorkRouteMap";
@@ -16,9 +15,19 @@ import { dogStats, hubDogFaq } from "@/lib/dogSeo";
 import { FaqSection, faqJsonLd } from "@/components/FaqSection";
 import { SITE_URL } from "@/lib/site";
 import { DOG_AREAS } from "@/lib/routes";
-import { PurposeIcon } from "@/components/Icons";
 import { ArticleCards } from "@/components/ArticleCards";
 import { articles, studyArticles } from "@/data/articles";
+import { StationPicks } from "@/components/StationPicks";
+import { picksFor } from "@/lib/topPicks";
+import { Illo } from "@/components/Illo";
+
+/** 駅のボタンに出す駅：店の多い順。作業は渋谷から始める */
+function pickStations(purpose: "work" | "dog", n: number) {
+  const count = (slug: string) => listingsByStation(slug, purpose).filter((l) => purpose === "work" || l.dog).length;
+  const list = stationSlugsFor(purpose).map((slug) => ({ slug, name: stations.find((x) => x.slug === slug)!.name, n: count(slug) })).sort((a, b) => b.n - a.n);
+  const head = purpose === "work" ? list.find((x) => x.slug === "shibuya") : undefined;
+  return (head ? [head, ...list.filter((x) => x !== head)] : list).slice(0, n);
+}
 
 type Params = Promise<{ purpose: string }>;
 export const dynamicParams = false;
@@ -60,24 +69,32 @@ export default async function PurposePage({ params }: { params: Params }) {
   const p = purposeBySlug((await params).purpose);
   if (!p?.ready) notFound();
   return (
-    <section className="wrap section">
-      <div className="purpose-hero" style={{ "--c": p.color, "--soft": p.soft } as CSSProperties}>
-        <span className="ic"><PurposeIcon slug={p.slug} /></span>
-        <div>
-          <h1>{p.slug === "dog" ? "東京で犬と入れるカフェ" : p.name}</h1>
-          <p>
-            {p.slug === "dog"
-              ? `${dogItems(listings).length}店を、駅・犬の大きさ・席・犬用メニューで選べます。お店が公式に出している犬連れのルールだけを載せています。`
-              : `${p.lead}まずは電源・Wi-Fi・席数・営業時間を公式情報で確かめたお店を載せています。`}
-          </p>
-        </div>
-      </div>
+    <div className="pop">
+    <section className="wrap section pop-sec">
+      {(() => {
+        const purpose = p.slug === "dog" ? "dog" : "work";
+        const sts = pickStations(purpose, purpose === "dog" ? 8 : 10);
+        const n = purpose === "dog" ? dogItems(listings).length : listings.filter((l) => l.purposes.includes("work")).length;
+        return (
+          <>
+            <p className={`pop-eyebrow is-${purpose}`}>{purpose === "dog" ? "WITH DOG" : "WORK"}<span>{purpose === "dog" ? `犬と行く・${n}店` : `カフェ作業・${n}店`}</span></p>
+            <h1 className="pop-h1 pop-h1-sm">{p.slug === "dog" ? "東京で犬と入れるカフェ" : "東京で作業できるカフェ"}</h1>
+            <p className="pop-lead">
+              {p.slug === "dog"
+                ? `${n}店を、駅・犬の大きさ・席・犬用メニューで選べます。お店が公式に出している犬連れのルールだけを載せています。`
+                : `${p.lead}電源・Wi-Fi・席数・営業時間を公式情報で確かめたお店を載せています。`}
+            </p>
+            <StationPicks purpose={purpose} stations={sts} initial={picksFor(sts[0].slug, purpose)} />
+            <Illo name={purpose === "dog" ? "street-dog" : "street-work"} className="pop-street" />
+          </>
+        );
+      })()}
       {p.slug === "dog" ? (() => {
         const areas = dogAreas();
         const first = [...areas].sort((a, b) => b.total - a.total)[0];
         return (
           <>
-            <div className="section-head" style={{ marginTop: 32 }}><h2>条件でえらぶ</h2></div>
+            <div className="section-head" style={{ marginTop: 32 }} id="find"><h2>条件でえらぶ</h2></div>
             <DogFinder items={dogItems(listings)} />
             <details className="dogf-areas">
               <summary><span>エリアの地図から駅をえらぶ<small>駅ごとのページで、そのまわりのお店をまとめて見られます</small></span></summary>
@@ -87,7 +104,7 @@ export default async function PurposePage({ params }: { params: Params }) {
         );
       })() : (
         <>
-          <div className="section-head" style={{ marginTop: 32 }}><h2>駅をえらぶ</h2></div>
+          <div className="section-head" style={{ marginTop: 32 }} id="stations"><h2>駅をえらぶ</h2></div>
           <WorkRouteMap />
         </>
       )}
@@ -133,5 +150,6 @@ export default async function PurposePage({ params }: { params: Params }) {
         );
       })()}
     </section>
+    </div>
   );
 }
