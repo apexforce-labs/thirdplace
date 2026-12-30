@@ -64,7 +64,7 @@ const rawArticles: Article[] = [
     publishedAt: "2026-12-16",
     readMin: 3,
     answer: newYearAnswer(),
-    updatedAt: "2026-12-31",
+    updatedAt: "2026-12-30",
     conclusion: "日にち別に選ぶなら、この5店",
     picks: [
       { label: "元日に新宿で", id: "renoir-shinjuku-nishiguchi-ekimae", why: "新宿西口駅前のルノアール。元日も8:00–22:00で、1/2・1/3も同じ（公式の年末年始営業日程）。電源サービスと無料Wi-Fiあり" },
@@ -100,7 +100,7 @@ const rawArticles: Article[] = [
   {
     slug: "winter-break-study-cafe-tokyo",
     title: "年末年始の勉強場所｜東京の図書館の休館日一覧と、受験勉強に使えるカフェ12選（全席禁煙・電源あり）",
-    updatedAt: "2026-12-31",
+    updatedAt: "2026-12-30",
     answer: "元日〜1/2は東京の区立図書館はどこも休み。年明けにいちばん早く開くのは1/3の葛飾区（中央図書館など7館、9:00〜17:00）と江戸川区（中央図書館など10館）。1/4は世田谷区・横浜市、多くの区は1/5から。図書館が休みの日は、全席禁煙で電源とWi-Fiがあるカフェ12店を下にまとめた。",
     lead: "共通テスト（2027年1月16日・17日）前の冬休みに、たばこのにおいを気にせず長めに勉強したい人向けに、全席禁煙（喫煙ブースは別）で、電源とWi-Fiが公式に書かれていて、時間制限の記載がないカフェを12店、駅ごとにまとめました。",
     purpose: "work",

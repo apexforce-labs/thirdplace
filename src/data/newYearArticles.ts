@@ -25,7 +25,7 @@ export const newYearGroups = {
 export function newYearAnswer(): string {
   const g = newYearGroups;
   const total = g.open.length + g.dated.length + g.closed.length;
-  return `${md(latest(workHol))}時点で、年末年始の営業を公式に確認できた作業向けの掲載店は${total}店。元日（1/1）も開くと出ているのは${g.open.length}店で、ルノアール（${g.open.filter((id) => /^(renoir|nyc)-/.test(id)).length}店）やフレッシュネスバーガー 中目黒駅前店など。元日は休みの店は${g.dated.length + g.closed.length}店です。チェーンでは、スタバは東京・横浜・埼玉など${sbNewYear.length}店のうち${sbNewYear.filter((r) => r.v[2]).length}店、ルノアールは全${renoirNewYear.length}店のうち${renoirNewYear.filter((r) => r.v[4]).length}店が元旦も営業します（公式の店舗検索・案内PDF）。`;
+  return `${md(latest(workHol))}時点で、年末年始の営業を公式に確認できた作業向けの掲載店は${total}店。元日（1/1）も開くと出ているのは${g.open.length}店で、ルノアール（${g.open.filter((id) => /^(renoir|nyc)-/.test(id)).length}店）やフレッシュネスバーガー 中目黒駅前店など。元日は休みの店は${g.dated.length + g.closed.length}店です。チェーンでは、${md(SB_NY_CHECKED)}時点でスタバは東京・横浜・埼玉など${sbNewYear.length}店のうち${sbNewYear.filter((r) => r.v[2]).length}店、ルノアールは全${renoirNewYear.length}店のうち${renoirNewYear.filter((r) => r.v[4]).length}店（12/16確認）が元旦も営業します（公式の店舗検索・案内PDF）。`;
 }
 
 // ── ルノアールの年末年始（公式PDFを書き写した全店の表） ──
@@ -154,7 +154,7 @@ export const starbucksNewYearArticle: Article = {
   publishedAt: "2026-12-21",
   readMin: 3,
   answer: `${md(SB_NY_CHECKED)}時点のスターバックス公式の店舗検索で、東京・横浜・埼玉などの${sbNewYear.length}店のうち、元日（1/1）も開くのは${sbAllOpen.length}店、元日休みは${sbAllClosed.length}店。同じ駅でも店で違い、駅ビルやオフィスビルの中の店は休みが多めです。`,
-  updatedAt: "2026-12-31",
+  updatedAt: "2026-12-30",
   conclusion: "元日に作業するなら、この4店",
   picks: [
     { label: "新宿で元日に", id: "starbucks-shinjuku-southern-terrace", why: "新宿サザンテラス。元日は8:00–20:00、1/2・1/3は8:00–21:00（公式の臨時営業時間のお知らせ）" },
@@ -200,8 +200,8 @@ export const sbWardArticles: Article[] = sbWards.map((w) => {
     title: `${w}のスタバ 年末年始・元旦の営業時間（2026→2027）｜元日も開く${open.length}店・休む${closed.length}店`,
     lead: `${w}のスターバックス${rows.length}店の、12/31〜1/3の営業時間です。スターバックス公式の店舗検索に出ている「臨時営業時間」「臨時休業」をそのまま書き写しました。`,
     purpose: "work",
-    publishedAt: "2026-12-31",
-    updatedAt: "2026-12-31",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
     readMin: 2,
     answer: `${md(SB_NY_CHECKED)}時点の公式の店舗検索で、${w}のスタバ${rows.length}店のうち元日（1/1）も開くのは${open.length}店（${open.slice(0, 4).map((r) => r.name).join("・")}${open.length > 4 ? "など" : ""}）、元日休みは${closed.length}店。${late.length ? `元日に21時以降まで開くのは${late.map((r) => r.name).slice(0, 3).join("・")}${late.length > 3 ? "など" : ""}。` : ""}`,
     body: [
