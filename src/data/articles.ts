@@ -64,7 +64,7 @@ const rawArticles: Article[] = [
     publishedAt: "2026-12-16",
     readMin: 3,
     answer: newYearAnswer(),
-    updatedAt: "2026-12-31",
+    updatedAt: "2026-12-30",
     conclusion: "日にち別に選ぶなら、この5店",
     picks: [
       { label: "元日に新宿で", id: "renoir-shinjuku-nishiguchi-ekimae", why: "新宿西口駅前のルノアール。元日も8:00–22:00で、1/2・1/3も同じ（公式の年末年始営業日程）。電源サービスと無料Wi-Fiあり" },
