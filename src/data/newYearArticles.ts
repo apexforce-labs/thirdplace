@@ -56,7 +56,7 @@ const everyDay = renoirNewYear.filter((r) => r.v.every((v) => v));
 
 export const renoirNewYearArticle: Article = {
   slug: "renoir-new-year-hours",
-  title: `ルノアールの年末年始の営業時間（2026→2027）｜元日も開く${renoirOpen.length}店と全${renoirNewYear.length}店の日別一覧`,
+  title: `ルノアールの年末年始・元旦の営業時間（2026→2027）｜元旦も開く${renoirOpen.length}店と全${renoirNewYear.length}店の日別一覧`,
   lead: `喫茶室ルノアール・Cafeルノアール・ニューヨーカーズ・カフェ・ミヤマ珈琲などの年末年始（12/28〜1/5）の営業を、銀座ルノアールが12/11に出した公式の営業日程から書き写しました。元日（1/1）に開く店と休む店を分けて、12/30〜1/3の時間を一覧にしています。`,
   purpose: "work",
   publishedAt: "2026-12-16",
