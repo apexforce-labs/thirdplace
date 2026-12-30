@@ -949,8 +949,8 @@ const rawArticles: Article[] = [
   },
   {
     slug: "night-dog-cafe-tokyo",
-    title: "夜も犬と店内に入れるカフェ・ごはん20選｜東京で22時以降まで開いている店",
-    lead: "仕事帰りや夕方の散歩のあとに寄れる、22時以降まで開いていて、犬と一緒に店内の席に座れるとお店が書いている東京の20店をまとめました。寒い夜や雨の夜にも使えます。",
+    title: "夜も犬と店内に入れるカフェ・ごはん19選｜東京で22時以降まで開いている店",
+    lead: "仕事帰りや夕方の散歩のあとに寄れる、22時以降まで開いていて、犬と一緒に店内の席に座れるとお店が書いている東京の19店をまとめました。寒い夜や雨の夜にも使えます。",
     purpose: "dog",
     dogQuery: "seat=inside&x=late",
     publishedAt: "2026-12-16",
@@ -964,13 +964,13 @@ const rawArticles: Article[] = [
       { label: "朝まで開いている", id: "pebble-shimokitazawa", why: "下北沢駅 南口から徒歩4分。ディナーは翌5:00まで、小型犬・中型犬は店内OK" },
     ],
     faq: [
-      { q: "夜遅く（24時以降）まで犬と入れる店は？", a: "pebble 下北沢（翌5:00まで）、cafe garage Dogberry 下北沢（24:00まで）、霞空喫茶もあ（江古田・24:00まで）、らんぷ＋k（押上・金土日は24:00まで）。" },
+      { q: "夜遅く（24時以降）まで犬と入れる店は？", a: "pebble 下北沢（翌5:00まで）、cafe garage Dogberry 下北沢（24:00まで）、らんぷ＋k（押上・金土日は24:00まで）。" },
       { q: "大型犬と夜に入れる店は？", a: "Dogberry（下北沢・24:00）、BONDI CAFE（広尾・23:00）、Cafe＆Diner KHB（北千住・22:30、金土は23:30）、かざみどり南池袋（東池袋・22:30）、Cafe de Fleurus 27（聖蹟桜ヶ丘・22:00）は、お店の情報で大型犬まで店内OKと書かれている。" },
-      { q: "小型犬だけの店は？", a: "千住Beach（北千住）は小型犬のみ、らんぷ＋k（押上）は店内に入れるのが抱っこできる小型犬のみ。pebble・霞空喫茶もあ・nakameguro SLOW TABLE は中型犬まで。" },
+      { q: "小型犬だけの店は？", a: "千住Beach（北千住）は小型犬のみ、らんぷ＋k（押上）は店内に入れるのが抱っこできる小型犬のみ。pebble・nakameguro SLOW TABLE は中型犬まで。" },
     ],
     body: [
       { h: "閉店が遅い順に", icon: "clock", points: [
-        "24時以降：pebble（下北沢・翌5:00）、Dogberry（下北沢・24:00）、霞空喫茶もあ（江古田・24:00）、らんぷ＋k（押上・金土日24:00）",
+        "24時以降：pebble（下北沢・翌5:00）、Dogberry（下北沢・24:00）、らんぷ＋k（押上・金土日24:00）",
         "23時台：YOHAKU 余白（中目黒・23:30）、千住Beach（北千住・平日と土は23:30）、Carpe Diem（学芸大学・23:00、土日23:30）、cafe Laki（駒沢大学・23:00）、BONDI CAFE（広尾・23:00）、蒲田カフェ（蒲田・23:00）、Gelato9.（二子玉川・金〜日と祝日だけ23:00）",
         "22時台：Cafe＆Diner KHB（北千住・22:30、金土23:30）、かざみどり南池袋（東池袋・22:30）",
         "22時：牛たんうしすけ（吉祥寺）、nakameguro SLOW TABLE（中目黒・金土は22:30）、P.S.COFFEE・EMPORIO（学芸大学）、Cafe de Fleurus 27（聖蹟桜ヶ丘）、マルコ（永福町）、用賀倶楽部（用賀）",
@@ -988,7 +988,7 @@ const rawArticles: Article[] = [
         "かざみどり南池袋はマナーパンツの着用をお願いしている",
         "料理のラストオーダーは閉店より早い店が多い。各店のページの営業時間で確認できる",
       ] },
-      { h: "今回の20店", listings: ["dogberry-shimokitazawa", "bondi-cafe-hiroo", "cafe-laki-komazawa", "ps-coffee-gakugeidaigaku", "pebble-shimokitazawa", "kakukissa-moa-ekoda", "ramp-k-oshiage", "yohaku-nakameguro", "senju-beach-kitasenju", "carpe-diem-gakugeidaigaku", "kamata-cafe", "gelato9-futakotamagawa", "khb-kitasenju", "kazamidori-minamiikebukuro", "gyutan-ushisuke-kichijoji", "slow-table-nakameguro", "emporio-gakugeidaigaku", "fleurus27-seisekisakuragaoka", "marco-eifukucho", "yoga-club-grill"] },
+      { h: "今回の19店", listings: ["dogberry-shimokitazawa", "bondi-cafe-hiroo", "cafe-laki-komazawa", "ps-coffee-gakugeidaigaku", "pebble-shimokitazawa", "ramp-k-oshiage", "yohaku-nakameguro", "senju-beach-kitasenju", "carpe-diem-gakugeidaigaku", "kamata-cafe", "gelato9-futakotamagawa", "khb-kitasenju", "kazamidori-minamiikebukuro", "gyutan-ushisuke-kichijoji", "slow-table-nakameguro", "emporio-gakugeidaigaku", "fleurus27-seisekisakuragaoka", "marco-eifukucho", "yoga-club-grill"] },
       { h: "あわせて見る", links: [
         { href: "/articles/morning-dog-cafe-tokyo/", label: "朝から犬と店内に入れるカフェ8選" },
         { href: "/articles/large-dog-cafe-tokyo/", label: "大型犬と店内に入れるカフェ・ごはん13選" },
@@ -1044,12 +1044,12 @@ const rawArticles: Article[] = [
   },
   {
     slug: "medium-dog-cafe-tokyo",
-    title: "中型犬と行けるカフェ33選｜東京で「中型犬OK」とお店が書いている店（店内18店・テラス15店）",
-    lead: "柴犬やコーギーなどの中型犬と入れると、お店が公式サイトや予約サイトに書いている東京近郊の33店をまとめました。「ペット可」とだけ書かれ、犬の大きさがわからない店は入れていません。店内の席に座れる18店と、テラス席の15店に分けています。",
+    title: "中型犬と行けるカフェ32選｜東京で「中型犬OK」とお店が書いている店（店内17店・テラス15店）",
+    lead: "柴犬やコーギーなどの中型犬と入れると、お店が公式サイトや予約サイトに書いている東京近郊の32店をまとめました。「ペット可」とだけ書かれ、犬の大きさがわからない店は入れていません。店内の席に座れる17店と、テラス席の15店に分けています。",
     purpose: "dog",
     publishedAt: "2026-12-26",
     readMin: 3,
-    answer: "中型犬OKとお店が書いているカフェ・ごはんは33店（2026年12月時点）。中型犬と店内に入れるのは18店。",
+    answer: "中型犬OKとお店が書いているカフェ・ごはんは32店（2026年12月時点）。中型犬と店内に入れるのは17店。",
     conclusion: "目的別に選ぶなら、この5店",
     picks: [
       { label: "駅から1分・夜まで", id: "bondi-cafe-hiroo", why: "広尾駅から徒歩1分。中型犬・大型犬も店内OKで、9:00〜23:00" },
@@ -1059,7 +1059,7 @@ const rawArticles: Article[] = [
       { label: "夜おそくまで", id: "pebble-shimokitazawa", why: "下北沢駅から徒歩4分。小型犬・中型犬は店内OK、ディナーは翌5:00まで" },
     ],
     faq: [
-      { q: "中型犬と店内に入れるカフェは東京にどれくらいある？", a: "Third place がお店の情報で確かめた範囲では18店です（2026年12月時点）。そのうち「中型犬まで」と書いているのは nakameguro SLOW TABLE・霞空喫茶もあ・pebble・evergreen cafe の4店で、ほかの14店は大型犬まで店内OKです。" },
+      { q: "中型犬と店内に入れるカフェは東京にどれくらいある？", a: "Third place がお店の情報で確かめた範囲では17店です（2026年12月時点）。そのうち「中型犬まで」と書いているのは nakameguro SLOW TABLE・pebble・evergreen cafe の3店で、ほかの14店は大型犬まで店内OKです。" },
       { q: "中型犬はテラス席だけ、という店は？", a: "らんぷ＋k（押上）とSAKKA BAKKA（蒲田）は、店内は小型犬のみで中型犬はテラス席と書いています。北参道のGREENBEANS COFFEEは、中型犬までは店内OK、大型犬はテラスです。" },
       { q: "「ペット可」としか書かれていない店は中型犬も入れる？", a: "わかりません。小型犬だけの店や、抱っこかキャリーが条件の店もあるので、行く前に電話などで確認するのが安心です。この記事には、中型犬OKと書かれている店だけを載せています。" },
     ],
@@ -1069,7 +1069,7 @@ const rawArticles: Article[] = [
         "店内OKでも、座れる席が決まっている店がある（テラスと店内の一部だけ、ソファーはキャリーのみ など）",
         "マナーパンツやリードなど入店の条件は、各店のページの「入れる場所のくわしい条件」と出典で確認できる",
       ] },
-      { h: "中型犬と店内に入れる18店", listings: ["bondi-cafe-hiroo", "evergreen-cafe-ebisu", "rue-favart-ebisu", "denen-sabo", "pebble-shimokitazawa", "slow-table-nakameguro", "kakukissa-moa-ekoda", "dogberry-shimokitazawa", "kazamidori-minamiikebukuro", "paradise-poke-kuramae", "blue-six-coffee-meijikoen", "greenbeans-coffee-kitasando", "armwood-cottage-shinjuku", "nukuinu-yutenji", "khb-kitasenju", "lunatique-futakotamagawa", "fleurus27-seisekisakuragaoka", "dog-cafe-uru-kobuchi"] },
+      { h: "中型犬と店内に入れる17店", listings: ["bondi-cafe-hiroo", "evergreen-cafe-ebisu", "rue-favart-ebisu", "denen-sabo", "pebble-shimokitazawa", "slow-table-nakameguro", "dogberry-shimokitazawa", "kazamidori-minamiikebukuro", "paradise-poke-kuramae", "blue-six-coffee-meijikoen", "greenbeans-coffee-kitasando", "armwood-cottage-shinjuku", "nukuinu-yutenji", "khb-kitasenju", "lunatique-futakotamagawa", "fleurus27-seisekisakuragaoka", "dog-cafe-uru-kobuchi"] },
       { h: "中型犬とテラス席で過ごせる15店", listings: ["nigicha-shinjukugyoen", "cafe-sakura-hirai", "unplan-kagurazaka-cafe", "ddsk-saigon-kitchen-toyosu", "belle-aube-toyosu", "denenchofu-club", "cafe-filament-nishikasai", "kuss-daikanyama", "busoan-machida", "l-for-you-omotesando", "accueil-ebisu", "whistle-cafe-waseda", "tokyo-fruits-okusawa", "ramp-k-oshiage", "sakkabakka-kamata"] },
       { h: "あわせて見る", links: [
         { href: "/articles/large-dog-cafe-tokyo/", label: "大型犬と店内に入れるカフェ・ごはん" },
@@ -1115,7 +1115,7 @@ const rawArticles: Article[] = [
       { h: "店内で作業できる15店", listings: ["rue-favart-ebisu", "kazamidori-minamiikebukuro", "blue-six-coffee-meijikoen", "cafe-laki-komazawa", "ps-coffee-gakugeidaigaku", "lunatique-futakotamagawa", "bondi-cafe-hiroo", "armwood-cottage-shinjuku", "khb-kitasenju", "dogberry-shimokitazawa", "evergreen-cafe-ebisu", "slow-table-nakameguro", "minimal-maat-jiyugaoka", "cafe-tanton-kiyosumishirakawa", "f-bulls-cafe-nakameguro"] },
       { h: "テラス席で電源も使える4店", listings: ["whistle-cafe-waseda", "cafe-sakura-hirai", "nigicha-shinjukugyoen", "the-garden-nakameguro"] },
       { h: "あわせて見る", links: [
-        { href: "/articles/night-dog-cafe-tokyo/", label: "夜も犬と店内に入れるカフェ・ごはん20選" },
+        { href: "/articles/night-dog-cafe-tokyo/", label: "夜も犬と店内に入れるカフェ・ごはん19選" },
         { href: "/articles/indoor-dog-cafe-tokyo/", label: "テラス席がなく、犬と店内で過ごすカフェ" },
         { href: "/articles/chain-cafe-wifi-power/", label: "犬なしで作業するなら：カフェチェーンのWi-Fi・電源比較" },
       ] },
