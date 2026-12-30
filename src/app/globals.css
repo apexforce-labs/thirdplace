@@ -1550,3 +1550,42 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .art-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .art-next ul a { display: grid; gap: 2px; padding: 11px 14px; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--surface); font-weight: 800; font-size: 14px; }
 .art-next ul small { font-size: 11px; color: var(--ink-3); font-weight: 800; }
+
+/* ===== 作業側・犬側の切り替え帯（ヘッダーの下） ===== */
+.sect-bar { border-bottom: 1px solid var(--hair); background: var(--bg); --sc: var(--pink); }
+.sect-bar.is-dog { --sc: var(--p-dog); }
+.sect-bar .wrap { display: flex; align-items: center; gap: 18px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+.sect-sw { display: flex; background: var(--tint); border-radius: 12px; padding: 3px; min-width: 260px; }
+.sect-sw a { flex: 1; text-align: center; font-size: 13.5px; font-weight: 700; padding: 7px 14px; border-radius: 9px; color: var(--ink-2); white-space: nowrap; }
+.sect-sw a.on { background: var(--surface); color: var(--sc); box-shadow: 0 1px 3px rgba(20, 30, 50, .14); }
+.sect-bar:not(.is-work):not(.is-dog) .sect-sw a:first-child { color: var(--pink); }
+.sect-bar:not(.is-work):not(.is-dog) .sect-sw a:last-child { color: var(--p-dog); }
+.sect-sub { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 700; overflow-x: auto; scrollbar-width: none; }
+.sect-sub a { color: var(--ink-2); white-space: nowrap; }
+.sect-sub a:hover { color: var(--sc); }
+@media (max-width: 720px) {
+  .sect-bar .wrap { gap: 8px; }
+  .sect-sw { width: 100%; }
+  .sect-sub { width: 100%; gap: 20px; padding: 2px 2px 0; }
+}
+/* 犬側のページはヘッダーのボタンもオレンジに */
+html[data-section="dog"] .site-header .btn { background: var(--p-dog); }
+
+/* ===== トップ：2つの入口 ===== */
+.home-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 8px; }
+.home-door { border: 2px solid var(--ink); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; }
+.home-door.w { background: var(--p-work-soft); --dc: var(--pink); }
+.home-door.d { background: var(--p-dog-soft); --dc: var(--p-dog); }
+.home-door h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: 26px; }
+.home-door h2 small { font-family: var(--font-body); font-size: 13px; color: var(--ink-2); font-weight: 700; }
+.home-door p { font-size: 13px; color: var(--ink-2); margin: 4px 0 10px; }
+.home-door ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 12px; padding: 0; }
+.home-door ul a { display: inline-block; background: var(--surface); border: 1px solid var(--hair); border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 700; }
+.home-door .go { margin-top: auto; display: block; text-align: center; background: var(--dc); color: #fff; font-weight: 700; font-size: 14px; border-radius: 12px; padding: 10px; }
+.home-lead { font-size: 13px; color: var(--pink); font-weight: 700; margin: 18px 0 0; }
+@media (max-width: 720px) { .home-doors { grid-template-columns: 1fr; gap: 12px; } .home-door h2 { font-size: 23px; } }
+
+/* 読みもの一覧のタブ */
+.art-tabs { display: flex; gap: 6px; margin: 8px 0 4px; }
+.art-tabs a { padding: 7px 16px; border-radius: 999px; border: 1.5px solid var(--edge); font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+.art-tabs a.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
