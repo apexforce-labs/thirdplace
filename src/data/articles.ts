@@ -3,7 +3,9 @@ import { listings } from "./listings";
 import { DOG_AREAS } from "@/lib/routes";
 import { dogItems, matchDog, parseDogQuery, type DogItem } from "@/lib/dogFinder";
 
-import { newYearAnswer, newYearGroups, renoirNewYearArticle, sbWardArticles, starbucksNewYearArticle } from "./newYearArticles";
+import { newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWardArticles, sbWards, starbucksNewYearArticle } from "./newYearArticles";
+import { sbNewYear } from "./starbucksNewYear";
+import { renoirNewYear } from "./renoirNewYear";
 
 const rawArticles: Article[] = [
   starbucksNewYearArticle,
@@ -74,6 +76,13 @@ const rawArticles: Article[] = [
       { label: "東京駅で1/2から", id: "aroma-coffee-yaesu", why: "八重洲。公式に「年中無休（1/1元旦を除く）」。休みは元日だけ" },
     ],
     body: [
+      { h: "チェーンから探す", top: true, navCards: [
+        { href: "/articles/starbucks-new-year-hours/", title: "スタバ", sub: `東京・横浜・埼玉など${sbNewYear.length}店。元日も開くのは${sbNewYear.filter((r) => r.v[2]).length}店` },
+        { href: "/articles/renoir-new-year-hours/", title: "ルノアール", sub: `全${renoirNewYear.length}店。元旦も開くのは${renoirNewYear.filter((r) => r.v[4]).length}店` },
+        ...["新宿区", "渋谷区", "港区", "千代田区"].filter((w) => sbWards.includes(w)).map((w) => ({ href: `/articles/starbucks-new-year-${({ 新宿区: "shinjuku", 渋谷区: "shibuya", 港区: "minato", 千代田区: "chiyoda" } as Record<string, string>)[w]}/`, title: `${w}のスタバ`, sub: `元日も開く${sbNewYear.filter((r) => r.ward === w && r.v[2]).length}店` })),
+        { href: "/articles/winter-break-study-cafe-tokyo/", title: "図書館・勉強場所", sub: "23区の図書館の休館日と、年明けに開く日" },
+      ] },
+      { h: "このサイトの掲載店（個人店・チェーン）を日付で探す", top: true, nyHub: { rows: newYearHubRows(), checked: newYearHubChecked() } },
       { h: "年末年始に出かける前に", icon: "info", points: ["このページに載せているのは、お店の公式ページや、お店が予約サイトに載せている情報で、年末年始の営業を確認できた店だけ", "チェーン店は店ごとに違う。同じスターバックスの恵比寿でも、ユニオンビル店は元日も9:00–21:00で開き、ファーストスクエア店は12/29〜1/3が臨時休業", "まだ年末年始の案内を出していない店が多い。出たら順に足していく（最終確認：2026年12月16日）"] },
       { h: "チェーン店の年末年始の調べ方", icon: "clock", points: ["ルノアール：銀座ルノアールが全店の年末年始の営業日程を公式に発表済み（12/11）。元日も開く店が多い。全店の表は「ルノアールの年末年始の営業時間」に", "スターバックス：公式の店舗ページの上に「臨時営業時間のお知らせ」「臨時休業のお知らせ」が日付つきで出る。掲載店の一覧は「スタバの年末年始の営業時間」に", "フレッシュネスバーガー：公式の店舗ページに「年末年始営業時間」が日ごとに出る", "ドトール・エクセルシオール：12/16時点では、公式の店舗ページに年末年始の記載はなかった。行く前にお店に確認を", "駅ビルや商業施設の中の店は、施設の営業時間に合わせる店もある（例：24/7 coffee&roaster 横浜は「年末年始はルミネの営業時間に準ずる」と公式に記載）"] },
       { h: "図書館は12/29ごろから休館", icon: "info", points: ["横浜市立図書館：12/29〜1/3は全館休館。12/28は17時まで、1/4は12時〜17時（横浜市の公式ページ）", "目黒区立図書館：12/28または12/29から1/4まで休館（目黒区の公式ページ）", "板橋区立図書館：年末年始（12/29〜1/4）は休館（板橋区の公式ページ）", "勉強の場所を探しているなら、下の「冬休みの受験勉強に使えるカフェ」も見てください"] },

@@ -1,3 +1,4 @@
+import { stationBySlug } from "./stations";
 import type { Article } from "@/lib/types";
 import { listingById, listings } from "./listings";
 import { holidayFor, holidayHours, type HolidayHours } from "./holidayHours";
@@ -21,6 +22,24 @@ export const newYearGroups = {
   dated: workHol.filter((h) => h.newYearsDay !== "open" && hasOpenDay(h)).map((h) => h.id),
   closed: workHol.filter((h) => h.newYearsDay !== "open" && !hasOpenDay(h)).map((h) => h.id),
 };
+
+const NY_DATES = ["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"];
+/** 元日のカフェの記事で、日付を選んで探す一覧の行（元日も開く店 → 年末年始の時間が出ている店 → 休みの店） */
+export function newYearHubRows() {
+  return [...newYearGroups.open, ...newYearGroups.dated, ...newYearGroups.closed].map((id) => {
+    const h = workHol.find((x) => x.id === id)!;
+    const l = listingById(id)!;
+    const v = NY_DATES.map((d) => {
+      const x = h.days?.find((y) => y.date === d);
+      if (x) return x.hours;
+      if (d === "2027-01-01" && h.newYearsDay === "closed") return null;
+      if (d === "2027-01-01" && h.newYearsDay === "open") return "営業";
+      return undefined;
+    });
+    return { id, name: l.name, station: stationBySlug(l.station)?.name ?? "", href: `/place/${id}/`, summary: h.summary, v };
+  });
+}
+export const newYearHubChecked = () => md(latest(workHol));
 
 export function newYearAnswer(): string {
   const g = newYearGroups;
@@ -139,12 +158,6 @@ const sbWardRows = (w: string) => sbNewYear.filter((r) => r.ward === w).sort((a,
 export const sbWards = [...new Set(sbNewYear.map((r) => r.ward))].filter((w) => SB_WARD_SLUG[w] && sbWardRows(w).length >= SB_WARD_MIN);
 const sbWardHref = (w: string) => `/articles/starbucks-new-year-${SB_WARD_SLUG[w]}/`;
 const sbTable = (rows: typeof sbNewYear) => ({ cols: ["店名", "12/31", "1/1", "1/2", "1/3"], rows: rows.map((r) => [r.name, ...r.v.slice(1).map(sbCell)]) });
-const sbAreaBlocks = sbAreas.map((area) => {
-  const rows = sbNewYear.filter((r) => r.area === area).sort((a, b) => (a.v[2] ? 0 : 1) - (b.v[2] ? 0 : 1));
-  const open = rows.filter((r) => r.v[2]).length;
-  const w = rows[0].ward;
-  return { h: `${area}：元日も開く${open}店／休む${rows.length - open}店`, table: sbTable(rows), ...(sbWards.includes(w) ? { more: { href: sbWardHref(w), label: `${w}のスタバだけを見る（大晦日・元旦の時間）` } } : {}) };
-});
 
 export const starbucksNewYearArticle: Article = {
   slug: "starbucks-new-year-hours",
@@ -170,9 +183,8 @@ export const starbucksNewYearArticle: Article = {
       `${sbNone.length}店（${sbNone.map((l) => sbName(l.name)).join("・")}）は、${sbChecked}時点で年末年始の案内が出ていなかった`,
     ] },
     { h: `このサイトに載せているスタバ${sbAll.length}店（Wi-Fi・席数つき）`, listings: [...sbHol.map((x) => x.l.id), ...sbNone.map((l) => l.id)] },
-    { h: "区・市ごとのページ", links: sbWards.map((w) => ({ href: sbWardHref(w), label: `${w}のスタバ（元日も開く${sbWardRows(w).filter((r) => r.v[2]).length}店）` })) },
-    { h: "区・市ごとの一覧の見かた", icon: "clock", points: ["「8–21」＝8:00〜21:00。「休」は臨時休業", "「—」は公式に臨時の案内がない日（いつもの時間の可能性が高いが、確かめていない）", "それぞれの区・市で、元日も開く店を上に並べた", `出典：スターバックス 公式の店舗検索（各店の臨時営業時間・臨時休業）。${md(SB_NY_CHECKED)}に確認`] },
-    ...sbAreaBlocks,
+    { sbFinder: { wardHref: Object.fromEntries(sbWards.map((w) => [w, sbWardHref(w)])) } },
+    { h: "区・市ごとのページ", links: [...sbWards].sort((x, y) => sbWardRows(y).length - sbWardRows(x).length).map((w) => ({ href: sbWardHref(w), label: `${w}のスタバ（元日も開く${sbWardRows(w).filter((r) => r.v[2]).length}店／${sbWardRows(w).length}店）` })) },
     { h: "あわせて見る", links: [
       { href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" },
       { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始（元日も開く58店）" },
@@ -205,9 +217,9 @@ export const sbWardArticles: Article[] = sbWards.map((w) => {
     readMin: 2,
     answer: `${md(SB_NY_CHECKED)}時点の公式の店舗検索で、${w}のスタバ${rows.length}店のうち元日（1/1）も開くのは${open.length}店（${open.slice(0, 4).map((r) => r.name).join("・")}${open.length > 4 ? "など" : ""}）、元日休みは${closed.length}店。${late.length ? `元日に21時以降まで開くのは${late.map((r) => r.name).slice(0, 3).join("・")}${late.length > 3 ? "など" : ""}。` : ""}`,
     body: [
-      { h: `${w}のスタバ：元日も開く${open.length}店／休む${closed.length}店`, table: { ...sbTable(rows), note: `出典：スターバックス 公式の店舗検索（各店の臨時営業時間・臨時休業）。${md(SB_NY_CHECKED)}に確認。「8–21」＝8:00〜21:00、「休」は臨時休業、「—」は公式に臨時の案内がない日。` } },
+      { sbFinder: { ward: w } },
       { h: "行く前に", icon: "info", points: ["同じ区でも店で違う。駅ビル・百貨店・オフィスビルの中の店は、元日休みや短い時間が多い", "公式の店舗ページの上に「臨時営業時間のお知らせ」「臨時休業のお知らせ」が日付つきで出る。出かける直前にそこを見るのが確実"] },
-      { h: "ほかの区・市のスタバ", links: [{ href: "/articles/starbucks-new-year-hours/", label: `スタバの年末年始（東京・横浜・埼玉など${sbNewYear.length}店をまとめて見る）` }, ...others.map((x) => ({ href: sbWardHref(x), label: `${x}のスタバ` }))] },
+      { h: "ほかの区・市のスタバ", links: [{ href: "/articles/starbucks-new-year-hours/", label: `スタバの年末年始（東京・横浜・埼玉など${sbNewYear.length}店をまとめて見る）` }, ...others.sort((x, y) => sbWardRows(y).length - sbWardRows(x).length).map((x) => ({ href: sbWardHref(x), label: `${x}のスタバ` }))] },
       { h: "あわせて見る", links: [{ href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" }, { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始（元旦も開く58店）" }] },
       { p: "営業時間は、お店の都合で変わることがあります。お出かけ前に、スターバックスの公式の店舗ページで最新の案内を確認してください。" },
     ],

@@ -1471,3 +1471,55 @@ a.purpose-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--
 .cn-name { font-weight: 700; font-size: 13.5px; line-height: 1.4; }
 .cn-shops small { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
 .cn-all { font-size: 13px; font-weight: 900; color: #ff6b3d; text-decoration: none; }
+
+/* スタバの年末年始：店名・区で探して、日付を選んで見る */
+.sbf { margin: 18px 0 8px; }
+.sbf-ctrl { padding: 4px 0 8px; border-bottom: 1px solid var(--hair); }
+.sbf-q { width: 100%; box-sizing: border-box; font-size: 16px; padding: 12px 14px; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.sbf-q:focus { outline: none; border-color: var(--pink); }
+.sbf-day { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.sbf-day button { font: inherit; font-size: 15px; font-weight: 700; padding: 8px 0 6px; border-radius: 10px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); line-height: 1.1; cursor: pointer; }
+.sbf-day button small { display: block; font-size: 10.5px; font-weight: 500; color: var(--ink-3); min-height: 12px; margin-top: 2px; }
+.sbf-day button[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+.sbf-day button[aria-pressed="true"] small { color: #dfe7f7; }
+.sbf-only { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-top: 8px; color: var(--ink-2); }
+.sbf-only input { width: 18px; height: 18px; }
+.sbf .sbf-legend { font-size: 12px !important; color: var(--ink-3); margin: 6px 0 0; line-height: 1.7; }
+.sbf-legend .sbf-h { font-size: 11px; padding: 0 5px; }
+.sbf-h { display: inline-block; font-size: 15px; font-weight: 700; padding: 2px 8px; border-radius: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sbf-h.on { background: var(--c-work-soft); color: #2d6e50; }
+.sbf-h.off { background: #f6e3e3; color: #a33b3b; }
+.sbf-h.none { background: var(--tint); color: var(--ink-3); font-weight: 500; font-size: 13px; }
+.sbf-count { font-size: 14px; margin: 12px 0 4px; color: var(--ink-2); }
+.sbf-count b { color: var(--ink); font-size: 16px; }
+.sbf-list { list-style: none; margin: 0; padding: 0; }
+.sbf-row { padding: 10px 2px; border-bottom: 1px solid var(--hair); }
+.sbf-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sbf-name { font-size: 15.5px; font-weight: 600; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.sbf-days { display: flex; gap: 10px; margin-top: 4px; font-size: 11.5px; color: var(--ink-3); flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.sbf-days b { font-weight: 600; margin-right: 3px; }
+.sbf-days .cur { color: var(--ink); }
+.sbf-empty { font-size: 14px; color: var(--ink-2); }
+.sbf-regions.dim { opacity: .55; }
+.sbf-region h3 { font-size: 13px; color: var(--ink-3); font-weight: 700; margin: 18px 0 4px; letter-spacing: .04em; }
+.sbf-ward { border: 1px solid var(--hair); border-radius: 12px; margin: 6px 0; background: var(--surface); }
+.sbf-ward summary { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; }
+.sbf-ward summary::-webkit-details-marker { display: none; }
+.sbf-ward summary::after { content: "+"; color: var(--ink-3); font-size: 20px; margin-left: 8px; }
+.sbf-ward[open] summary::after { content: "−"; }
+.sbf-ward summary .w { font-size: 16px; font-weight: 700; }
+.sbf-ward summary .n { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+.sbf-ward summary .n b { color: #2d6e50; font-size: 15px; margin: 0 2px 0 4px; }
+.sbf-ward summary .n small { color: var(--ink-3); }
+.sbf-ward .sbf-list { padding: 0 12px; border-top: 1px solid var(--hair); }
+.sbf-more { margin: 0; padding: 10px 14px 12px; font-size: 14px; font-weight: 600; }
+.sbf-more a { color: var(--pink); text-decoration: none; }
+.sbf .sbf-st { display: block; font-size: 12px !important; font-weight: 500; color: var(--ink-3); margin-top: 1px; }
+.sbf .sbf-sum { margin: 3px 0 0; font-size: 12.5px !important; color: var(--ink-3); line-height: 1.5; }
+.ny-h { font-size: 18px; margin: 26px 0 0; }
+.ny-nav { margin: 18px 0 4px; }
+.ny-nav h2 { font-size: 18px; margin: 0 0 8px; }
+.ny-nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ny-nav a { display: block; height: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink); box-shadow: var(--pop-sm); }
+.ny-nav a b { display: block; font-size: 15px; }
+.ny-nav a span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; line-height: 1.45; }
