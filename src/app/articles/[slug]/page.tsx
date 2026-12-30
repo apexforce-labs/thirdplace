@@ -199,7 +199,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <ul>{b.navCards.map((c) => <li key={c.href}><Link href={c.href}><b>{c.title}</b><span>{c.sub}</span></Link></li>)}</ul>
             </nav>
           ) : b.nyHub ? (
-            <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<NyDayFinder rows={b.nyHub.rows} checked={b.nyHub.checked} /></section>
+            <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<NyDayFinder rows={b.nyHub.rows} checked={b.nyHub.checked} note={b.nyHub.note} placeholder={b.nyHub.placeholder} /></section>
           ) : b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} /> : b.table && b.top ? dtable(b, i) : null,
         )}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}

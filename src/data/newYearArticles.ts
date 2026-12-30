@@ -2,7 +2,7 @@ import { stationBySlug } from "./stations";
 import type { Article } from "@/lib/types";
 import { listingById, listings } from "./listings";
 import { holidayFor, holidayHours, type HolidayHours } from "./holidayHours";
-import { RENOIR_DATES, RENOIR_SRC, renoirNewYear } from "./renoirNewYear";
+import { RENOIR_DATES, renoirNewYear } from "./renoirNewYear";
 import { SB_NY_CHECKED, sbNewYear } from "./starbucksNewYear";
 
 /**
@@ -58,10 +58,6 @@ const BRAND_SHORT: Record<string, string> = {
   "Aline café et sucreries": "Aline ",
 };
 /** "8:00–22:00" → "8–22"（分が0でないときは残す） */
-const compact = (v: string | null) => (v ? v.replace(/:00/g, "") : "休");
-const COLS = ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"];
-const colIdx = COLS.map((d) => (RENOIR_DATES as readonly string[]).indexOf(d));
-const rowOf = (r: (typeof renoirNewYear)[number]) => [`${BRAND_SHORT[r.brand] ?? `${r.brand} `}${r.name}`, ...colIdx.map((i) => compact(r.v[i]))];
 const renoirOpen = renoirNewYear.filter((r) => r.v[4]);
 const renoirClosed = renoirNewYear.filter((r) => !r.v[4]);
 /** 元日休みの店が、年明けに開く日 */
@@ -73,12 +69,26 @@ const reopen = (r: (typeof renoirNewYear)[number]) => {
 const RENOIR_IDS = ["renoir-shinjuku-nishiguchi-ekimae", "renoir-shinjuku-halc-yoko", "renoir-shibuya-centergai", "renoir-shibuya-miyashita-park", "renoir-ikebukuro-seibu-mae", "renoir-ikebukuro-kitaguchi", "renoir-tokyo-yaesu-1chome", "renoir-tokyo-yaesu-sakura", "renoir-akihabara-showadoriguchi", "renoir-akihabara-denkigaiguchi", "renoir-kichijoji-minamiguchi-ekimae", "renoir-kichijoji-kitaguchi", "nyc-takadanobaba-1chome", "renoir-takadanobaba-ekimae", "renoir-takadanobaba-2chome", "nyc-surugadai-4chome", "renoir-shinagawa-takanawaguchi", "renoir-shinagawa-konanguchi", "renoir-tamachi-mitaguchi", "renoir-yokohama-nishiguchi-kitasaiwai"];
 const everyDay = renoirNewYear.filter((r) => r.v.every((v) => v));
 
+const renoirLink = (r: (typeof renoirNewYear)[number]) => RENOIR_IDS.find((id) => listingById(id)?.name.endsWith(` ${r.name}`));
+const renoirSummary = (r: (typeof renoirNewYear)[number]) => {
+  const eve = `12/30は${r.v[2] ?? "休み"}`;
+  if (r.v.every((v) => v)) return `12/28〜1/5 休みなし。${eve}`;
+  if (r.v[4]) return `元日も営業。${eve}`;
+  return `元日休み・${reopen(r)}から営業。${eve}`;
+};
+/** ルノアールの記事で、日付を選んで探す一覧の行（12/31〜1/3） */
+const renoirRows = renoirNewYear.map((r) => {
+  const id = renoirLink(r);
+  return { id: `${r.brand}-${r.name}`, name: `${BRAND_SHORT[r.brand] ?? `${r.brand} `}${r.name}`, station: "", href: id ? `/place/${id}/` : "", summary: renoirSummary(r), v: [3, 4, 5, 6].map((i) => r.v[i]) };
+});
+
 export const renoirNewYearArticle: Article = {
   slug: "renoir-new-year-hours",
   title: `ルノアールの年末年始・元旦の営業時間（2026→2027）｜元旦も開く${renoirOpen.length}店と全${renoirNewYear.length}店の日別一覧`,
   lead: `喫茶室ルノアール・Cafeルノアール・ニューヨーカーズ・カフェ・ミヤマ珈琲などの年末年始（12/28〜1/5）の営業を、銀座ルノアールが12/11に出した公式の営業日程から書き写しました。元日（1/1）に開く店と休む店を分けて、12/30〜1/3の時間を一覧にしています。`,
   purpose: "work",
   publishedAt: "2026-12-16",
+  updatedAt: "2026-12-30",
   readMin: 3,
   answer: `銀座ルノアールの公式発表（2026年12月11日）では、全${renoirNewYear.length}店のうち${renoirOpen.length}店が元日（1/1）も営業します。12/28〜1/5に1日も休まない店は${everyDay.length}店（池袋西武前店・秋葉原昭和通り口店・吉祥寺南口駅前店など）。元日に休む店も、ほとんどが1/2〜1/4に開きます。`,
   conclusion: "元日に作業するなら、この5店",
@@ -98,14 +108,13 @@ export const renoirNewYearArticle: Article = {
     ] },
     { h: "このサイトに載せている20店（電源・Wi-Fi・席数つき）", listings: RENOIR_IDS },
     {
-      h: `元日（1/1）も開く${renoirOpen.length}店`,
-      p: "公式の営業日程（PDF）の順。時間は「8–22」＝8:00〜22:00。",
-      table: { cols: ["店名", "12/30", "12/31", "1/1", "1/2", "1/3"], rows: renoirOpen.map(rowOf) },
-    },
-    {
-      h: `元日は休みの${renoirClosed.length}店`,
-      p: "いちばん右は、元日のあとで最初に開く日。",
-      table: { cols: ["店名", "12/30", "12/31", "1/1", "1/2", "1/3", "再開"], rows: renoirClosed.map((r) => [...rowOf(r), reopen(r)]), note: `出典：${RENOIR_SRC.label}（2026年12月11日発表、2026年12月16日に確認）。12/28・12/29・1/4・1/5の時間も公式PDFに出ています。` },
+      h: `店名・駅名・日付で探す（全${renoirNewYear.length}店）`,
+      nyHub: {
+        rows: renoirRows,
+        checked: "12/16",
+        placeholder: "店名・駅名で探す（例：新宿、池袋）",
+        note: "出典は銀座ルノアール公式の年末年始営業日程（PDF・12/11発表、12/16確認）。このサイトに載せている20店は、店名を押すと電源・Wi-Fi・席数へ",
+      },
     },
     { h: "あわせて見る", links: [
       { href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" },
@@ -159,6 +168,26 @@ export const sbWards = [...new Set(sbNewYear.map((r) => r.ward))].filter((w) => 
 const sbWardHref = (w: string) => `/articles/starbucks-new-year-${SB_WARD_SLUG[w]}/`;
 const sbTable = (rows: typeof sbNewYear) => ({ cols: ["店名", "12/31", "1/1", "1/2", "1/3"], rows: rows.map((r) => [r.name, ...r.v.slice(1).map(sbCell)]) });
 
+/** スタバの記事を見たあとに知りたいこと（元日に作業できるほかの店・電源）へのカード。区のページでは、その区の駅で絞った一覧へ */
+const SB_WARD_Q: Record<string, string> = { 新宿区: "新宿", 渋谷区: "渋谷", 豊島区: "池袋", 千代田区: "秋葉原", 港区: "品川", 品川区: "五反田", 目黒区: "中目黒", 武蔵野市: "吉祥寺", 横浜市西区: "横浜" };
+const hit = (q: string, s: string) => s.normalize("NFKC").includes(q);
+function sbNextCards(w?: string) {
+  const hub = newYearHubRows();
+  const hubOpen = hub.filter((r) => r.v[1]);
+  const rnOpen = renoirNewYear.filter((r) => r.v[4]);
+  const q = w ? SB_WARD_Q[w] : undefined;
+  const qHub = q ? hubOpen.filter((r) => hit(q, r.name + r.station)) : [];
+  const qRn = q ? rnOpen.filter((r) => hit(q, r.name)) : [];
+  const cards: { href: string; title: string; sub: string }[] = [];
+  if (q && qHub.length) cards.push({ href: `/articles/new-year-cafe-hours-tokyo/?q=${encodeURIComponent(q)}#finder`, title: `${q}で元日も開く作業カフェ`, sub: `席数・電源・Wi-Fiを載せた${qHub.length}店（スタバ以外も）` });
+  if (q && qRn.length) cards.push({ href: `/articles/renoir-new-year-hours/?q=${encodeURIComponent(q)}#finder`, title: `${q}の元旦のルノアール`, sub: `元旦も開く${qRn.length}店の時間` });
+  cards.push({ href: "/articles/new-year-cafe-hours-tokyo/", title: "元日も開く作業カフェ", sub: `席数・電源・Wi-Fiを載せた${hubOpen.length}店を日付で探す` });
+  if (!qRn.length) cards.push({ href: "/articles/renoir-new-year-hours/", title: "元旦のルノアール", sub: `全${renoirNewYear.length}店のうち${rnOpen.length}店が元旦も営業` });
+  cards.push({ href: "/articles/starbucks-wifi-power/", title: "スタバの電源とWi-Fi", sub: "電源とWi-Fiの扱い（店ごとに違う）" });
+  cards.push({ href: "/articles/winter-break-study-cafe-tokyo/", title: "年末年始の勉強場所", sub: "図書館の休館日と、年明けに開く日" });
+  return cards.slice(0, 4);
+}
+
 export const starbucksNewYearArticle: Article = {
   slug: "starbucks-new-year-hours",
   title: `スタバの年末年始・大晦日・元旦の営業時間（2026→2027）｜東京・横浜・埼玉など${sbNewYear.length}店を日付別に一覧`,
@@ -184,6 +213,7 @@ export const starbucksNewYearArticle: Article = {
     ] },
     { h: `このサイトに載せているスタバ${sbAll.length}店（Wi-Fi・席数つき）`, listings: [...sbHol.map((x) => x.l.id), ...sbNone.map((l) => l.id)] },
     { sbFinder: { wardHref: Object.fromEntries(sbWards.map((w) => [w, sbWardHref(w)])) } },
+    { h: "元日に作業するなら、こちらも", navCards: sbNextCards() },
     { h: "区・市ごとのページ", links: [...sbWards].sort((x, y) => sbWardRows(y).length - sbWardRows(x).length).map((w) => ({ href: sbWardHref(w), label: `${w}のスタバ（元日も開く${sbWardRows(w).filter((r) => r.v[2]).length}店／${sbWardRows(w).length}店）` })) },
     { h: "あわせて見る", links: [
       { href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" },
@@ -218,6 +248,7 @@ export const sbWardArticles: Article[] = sbWards.map((w) => {
     answer: `${md(SB_NY_CHECKED)}時点の公式の店舗検索で、${w}のスタバ${rows.length}店のうち元日（1/1）も開くのは${open.length}店（${open.slice(0, 4).map((r) => r.name).join("・")}${open.length > 4 ? "など" : ""}）、元日休みは${closed.length}店。${late.length ? `元日に21時以降まで開くのは${late.map((r) => r.name).slice(0, 3).join("・")}${late.length > 3 ? "など" : ""}。` : ""}`,
     body: [
       { sbFinder: { ward: w } },
+      { h: "元日に作業するなら、こちらも", navCards: sbNextCards(w) },
       { h: "行く前に", icon: "info", points: ["同じ区でも店で違う。駅ビル・百貨店・オフィスビルの中の店は、元日休みや短い時間が多い", "公式の店舗ページの上に「臨時営業時間のお知らせ」「臨時休業のお知らせ」が日付つきで出る。出かける直前にそこを見るのが確実"] },
       { h: "ほかの区・市のスタバ", links: [{ href: "/articles/starbucks-new-year-hours/", label: `スタバの年末年始（東京・横浜・埼玉など${sbNewYear.length}店をまとめて見る）` }, ...others.sort((x, y) => sbWardRows(y).length - sbWardRows(x).length).map((x) => ({ href: sbWardHref(x), label: `${x}のスタバ` }))] },
       { h: "あわせて見る", links: [{ href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" }, { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始（元旦も開く58店）" }] },
