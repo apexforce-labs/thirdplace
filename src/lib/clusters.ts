@@ -27,6 +27,8 @@ export type Cluster = {
   /** パンくずで、まとめ記事の一つ上に置くページ */
   hub: { href: string; label: string };
   groups: ClusterGroup[];
+  /** false：パンくずだけ束ねて、まとめの地図・ページ下の案内は出さない（記事側に専用の案内カードがあるとき） */
+  nav?: boolean;
 };
 
 const DOG_GROUPS: ClusterGroup[] = [
@@ -97,7 +99,107 @@ function buildDogCluster(): Cluster {
 }
 
 export const DOG_CLUSTER = buildDogCluster();
-const CLUSTERS = [DOG_CLUSTER];
+
+/* 作業・勉強カフェのクラスター。ピラーは「東京で勉強できるカフェ」。年末年始の記事は別に束ねるので入れない */
+const WORK_GROUPS: ClusterGroup[] = [
+  {
+    key: "time", label: "時間・条件で選ぶ", icon: "clock",
+    items: [
+      { slug: "early-morning-work-cafe-tokyo", short: "朝7時前に開く" },
+      { slug: "late-night-work-cafe-tokyo", short: "夜23時まで開いている" },
+      { slug: "non-smoking-work-cafe-tokyo", short: "全席禁煙" },
+      { slug: "shibuya-quiet-work-cafe", short: "渋谷で静かに作業" },
+    ],
+  },
+  {
+    key: "chain", label: "チェーンの電源・Wi-Fiで選ぶ", icon: "power",
+    items: [{ slug: "chain-cafe-wifi-power", short: "チェーン11社をくらべる" }],
+  },
+  {
+    key: "study", label: "受験・勉強に使う", icon: "seat",
+    items: [
+      { slug: "exam-study-cafe-by-station", short: "共通テスト前の自習" },
+      { slug: "free-study-space-exam-tokyo", short: "無料の自習スペース" },
+      { slug: "winter-break-study-cafe-tokyo", short: "年末年始の勉強場所" },
+      { slug: "cafe-study-how-long", short: "カフェで何時間まで？" },
+    ],
+  },
+  {
+    key: "tips", label: "使い方のコツ", icon: "info",
+    items: [
+      { slug: "shibuya-power-cafe-guide", short: "電源カフェの探し方" },
+      { slug: "web-meeting-cafe-manners", short: "カフェからWeb会議" },
+    ],
+  },
+];
+
+function buildWorkCluster(): Cluster {
+  const listed = new Set(WORK_GROUPS.flatMap((g) => g.items.map((i) => i.slug)));
+  const pillar = "study-cafe-tokyo";
+  const stationItems = articles
+    .filter((a) => (a.purpose ?? "work") === "work" && a.station && a.slug !== pillar && !listed.has(a.slug))
+    .map((a) => ({ a, st: stationBySlug(a.station!) }))
+    .sort((x, y) => (x.st?.kana ?? "").localeCompare(y.st?.kana ?? "", "ja"))
+    .map(({ a, st }) => ({ slug: a.slug, short: st?.name ?? a.slug }));
+  return {
+    key: "work",
+    pillar,
+    name: "東京の作業・勉強カフェ",
+    hub: { href: "/work/", label: "カフェ作業" },
+    groups: [{ key: "station", label: "駅で選ぶ", icon: "terrace", items: stationItems }, ...WORK_GROUPS],
+  };
+}
+
+export const WORK_CLUSTER = buildWorkCluster();
+
+/* チェーン別の電源・Wi-Fi。ピラーは「カフェチェーンのWi-Fi・電源比較」 */
+export const CHAIN_CLUSTER: Cluster = {
+  key: "chain",
+  pillar: "chain-cafe-wifi-power",
+  name: "チェーンの電源・Wi-Fi",
+  hub: { href: "/work/", label: "カフェ作業" },
+  groups: [
+    {
+      key: "brand", label: "チェーンで選ぶ", icon: "power",
+      items: [
+        { slug: "komeda-wifi-power", short: "コメダ" },
+        { slug: "renoir-wifi-power", short: "ルノアール" },
+        { slug: "excelsior-wifi-power", short: "エクセルシオール" },
+        { slug: "veloce-wifi-power", short: "ベローチェ" },
+        { slug: "saint-marc-wifi-power", short: "サンマルク" },
+        { slug: "ueshima-wifi-power", short: "上島珈琲店" },
+        { slug: "tullys-wifi-power", short: "タリーズ" },
+        { slug: "doutor-wifi-power", short: "ドトール" },
+        { slug: "starbucks-wifi-power", short: "スタバ" },
+        { slug: "pronto-wifi-power", short: "プロント" },
+      ],
+    },
+    {
+      key: "area", label: "駅で選ぶ（コメダ）", icon: "terrace",
+      items: [
+        { slug: "komeda-power-shinjuku-shibuya", short: "新宿・渋谷・下北沢" },
+        { slug: "komeda-power-ikebukuro-kichijoji", short: "池袋・吉祥寺・秋葉原" },
+      ],
+    },
+  ],
+};
+
+/* 年末年始（〜1/3）。記事側に専用の案内カードがあるので、パンくずだけ束ねる */
+export const NEW_YEAR_CLUSTER: Cluster = {
+  key: "new-year",
+  pillar: "new-year-cafe-hours-tokyo",
+  name: "年末年始のカフェ",
+  hub: { href: "/work/", label: "カフェ作業" },
+  nav: false,
+  groups: [
+    { key: "chain", label: "チェーンで選ぶ", icon: "clock", items: [{ slug: "starbucks-new-year-hours", short: "スタバ" }, { slug: "renoir-new-year-hours", short: "ルノアール" }, { slug: "komeda-power-shinjuku-shibuya", short: "コメダ（新宿・渋谷）" }, { slug: "komeda-power-ikebukuro-kichijoji", short: "コメダ（池袋・吉祥寺）" }] },
+    { key: "ward", label: "区・市のスタバ", icon: "terrace", items: articles.filter((a) => /^starbucks-new-year-(?!hours$)/.test(a.slug)).map((a) => ({ slug: a.slug, short: a.title.split("のスタバ")[0] })) },
+    { key: "study", label: "勉強・犬と出かける", icon: "seat", items: [{ slug: "winter-break-study-cafe-tokyo", short: "年末年始の勉強場所" }, { slug: "dog-hatsumode-cafe-tokyo", short: "犬と初詣のあとに" }] },
+  ],
+};
+
+// 先に見つかったクラスターが、その記事のパンくずになる
+const CLUSTERS = [DOG_CLUSTER, CHAIN_CLUSTER, NEW_YEAR_CLUSTER, WORK_CLUSTER];
 
 /** 記事が入っているクラスターと、そのグループ（ピラー自身なら group なし） */
 export function clusterOf(slug: string): { cluster: Cluster; group?: ClusterGroup } | undefined {

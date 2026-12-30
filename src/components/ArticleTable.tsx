@@ -25,6 +25,8 @@ export type TableRow = {
   /** 営業時間の全文 */
   hoursFull: string;
   pick?: { label: string; why: string };
+  /** 記事に書いた「向いている人」（例：西口側で、長めに勉強したい人） */
+  fit?: string;
   photo: boolean;
   /** 年末年始の営業（公式に出ている分だけ。ひと言） */
   holiday?: string;
@@ -95,7 +97,7 @@ export function ArticleTable({ groups, mode, detail = false }: { groups: TableGr
                       {r.pick && <span className="ed-label">{r.pick.label}</span>}
                       <h3 className="ed-h"><a href={`/place/${r.id}/`} className="ed-name">{r.name}</a></h3>
                       <span className="ed-loc">{Ico.pin}{r.access}</span>
-                      {line && <p className="ed-note">{line}</p>}
+                      {!r.pick && r.fit ? <p className="ed-note ed-fit"><span>向いている人</span>{r.fit}</p> : line && <p className="ed-note">{line}</p>}
                       {r.holiday && <p className="ed-hol">年末年始：{r.holiday}</p>}
                       <ul className="ed-icons">
                         <li>{Ico.clock}{r.hours ?? "—"}{r.hoursMore && <small>ほか</small>}</li>
