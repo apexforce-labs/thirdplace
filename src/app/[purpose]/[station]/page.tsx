@@ -210,7 +210,25 @@ export default async function Page({ params }: { params: Params }) {
           <h2>{isWork ? `${st.name}駅のカフェ よくある質問` : `${st.name}駅で犬連れ よくある質問`}</h2>
           <dl>
             {faq.map((f) => (
-              <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>
+              <div key={f.q}>
+                <dt>{f.q}</dt>
+                {f.rows?.length ? (
+                  <dd>
+                    {f.lead}
+                    <ul className="faq-rows">
+                      {f.rows.map((r) => (
+                        <li key={r.id} className={(r.value?.length ?? 0) > 14 ? "faq-long" : undefined}>
+                          <Link href={`/place/${r.id}/`}>{r.name}</Link>
+                          <span className="faq-meta">
+                            {r.value && <span className="faq-val">{r.value}</span>}
+                            {r.power && <span className="faq-power">電源</span>}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                ) : <dd>{f.a}</dd>}
+              </div>
             ))}
           </dl>
         </section>
