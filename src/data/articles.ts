@@ -3,10 +3,11 @@ import { listings } from "./listings";
 import { DOG_AREAS } from "@/lib/routes";
 import { dogItems, matchDog, parseDogQuery, type DogItem } from "@/lib/dogFinder";
 
-import { newYearAnswer, newYearGroups, renoirNewYearArticle, starbucksNewYearArticle } from "./newYearArticles";
+import { newYearAnswer, newYearGroups, renoirNewYearArticle, sbWardArticles, starbucksNewYearArticle } from "./newYearArticles";
 
 const rawArticles: Article[] = [
   starbucksNewYearArticle,
+  ...sbWardArticles,
   renoirNewYearArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
@@ -57,13 +58,13 @@ const rawArticles: Article[] = [
   },
   {
     slug: "new-year-cafe-hours-tokyo",
-    title: "年末年始・元日に開いているカフェ｜作業・勉強に使える店の営業時間を公式情報で確認（2026→2027・東京）",
+    title: "年末年始・元旦に開いているカフェ（東京・横浜）｜作業・勉強に使える店の営業時間を公式情報で確認（2026→2027）",
     lead: "12/29〜1/3は、いつもと違う時間で営業するカフェが多くなります。このサイトに載せているお店のうち、公式ページなどに年末年始の営業が出ている店だけを、元日も開く店・時間が変わる店・休む店に分けました。推測では書いていません。発表が出たら足していきます。",
     purpose: "work",
     publishedAt: "2026-12-16",
     readMin: 3,
     answer: newYearAnswer(),
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-31",
     conclusion: "日にち別に選ぶなら、この5店",
     picks: [
       { label: "元日に新宿で", id: "renoir-shinjuku-nishiguchi-ekimae", why: "新宿西口駅前のルノアール。元日も8:00–22:00で、1/2・1/3も同じ（公式の年末年始営業日程）。電源サービスと無料Wi-Fiあり" },

@@ -101,6 +101,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   </table>
                 </div>
                 {t.note && <p className="art-dtable-note">{t.note}</p>}
+        {b.more && <p className="art-dtable-more"><Link href={b.more.href}>{b.more.label} →</Link></p>}
               </section>);
   };
   const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops, chain);
