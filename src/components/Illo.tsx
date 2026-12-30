@@ -5,6 +5,10 @@
 export const ILLOS: Partial<Record<IlloName, string>> = {
   "work-door": "/illo/work-door.webp",
   "dog-door": "/illo/dog-door.webp",
+  "work-head": "/illo/work-head.webp",
+  "dog-head": "/illo/dog-head.webp",
+  "street-work": "/illo/street-work.webp",
+  "street-dog": "/illo/street-dog.webp",
 };
 export type IlloName = "work-door" | "dog-door" | "work-head" | "dog-head" | "street-work" | "street-dog";
 
