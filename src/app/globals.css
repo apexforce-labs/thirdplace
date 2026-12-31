@@ -1653,3 +1653,38 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .logo { white-space: nowrap; }
 @media (max-width: 420px) { .site-header .btn { padding: 0 12px; font-size: 12px; } .site-header .btn::after { content: ""; } .logo { font-size: 20px; } }
 .pop .section-head h2, .pop .scene-group-head h2 { font-family: var(--font-body); font-weight: 900; }
+
+/* ---------- よく使う駅（記事・トップ）と、記事カードの☆ ---------- */
+.mys { margin: 20px 0; padding: 14px 16px; border-radius: 16px; border: 1.5px dashed var(--edge); background: var(--tint); font-size: 14px; line-height: 1.65; }
+.mys.is-loading { min-height: 0; padding: 0; border: 0; margin: 0; background: none; }
+.mys.is-on { border-style: solid; border-color: var(--c-work); background: var(--c-work-soft); }
+.mys-h { margin: 0 0 4px; font: 800 15px/1.45 var(--font-display); display: flex; gap: 6px; align-items: baseline; }
+.mys-p { margin: 0 0 10px; color: var(--ink-2); }
+.mys-p b { color: var(--ink); }
+.mys-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.mys select { flex: 1 1 180px; min-width: 0; height: 42px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); font: 700 15px var(--font-body); }
+.mys-btn { height: 42px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); font: 800 14px var(--font-display); cursor: pointer; box-shadow: var(--pop-sm); }
+.mys-btn:disabled { opacity: .4; cursor: default; }
+.mys-links { margin: 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-weight: 700; }
+.mys-link { border: 0; background: none; padding: 0; color: var(--ink-2); font: 700 13px var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mys-sub { margin: 10px 0 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: var(--ink-2); font-size: 13px; }
+.mys-sub select { flex: 0 1 200px; height: 36px; font-size: 14px; }
+.mys-home { margin: 18px 0 8px; }
+.mys-home.is-on { background: var(--surface); }
+.mys-home.is-dog { border-color: var(--c-dog); }
+.mys-home-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.mys-home-head h2 { font-size: 18px; display: flex; gap: 6px; align-items: baseline; margin-right: auto; }
+.mys-home-head h2 small { font-size: 12.5px; color: var(--ink-2); font-family: var(--font-body); font-weight: 700; }
+.mys-all { display: inline-block; font-weight: 800; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.mys-fav { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--c-power-soft); color: var(--ink); font-weight: 700; font-size: 13.5px; text-decoration: none; }
+.mys-fav b { color: #a26a00; }
+.mys-fav-go { margin-left: auto; font-weight: 800; }
+.ed-h { display: flex; align-items: flex-start; gap: 8px; }
+.ed-h .ed-name { flex: 1; }
+.fav-star-wrap { position: relative; flex: none; }
+.fav-star-btn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink-3); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.fav-star-btn.on { color: #c98a00; background: var(--c-power-soft); border-color: var(--c-power); }
+.fav-star-hint { position: absolute; right: 0; top: 40px; z-index: 5; width: 210px; padding: 8px 10px; border-radius: 10px; background: var(--ink); color: var(--bg); font: 700 12px/1.5 var(--font-body); text-decoration: none; box-shadow: var(--pop); }
+.fav-changed { display: block; margin-top: 4px; font-size: 13px; color: var(--ink); }
+.fav-changed em { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 999px; background: var(--c-power-soft); font-style: normal; font-weight: 800; font-size: 12px; }
+.fav-changed s { display: block; color: var(--ink-3); font-size: 12px; }

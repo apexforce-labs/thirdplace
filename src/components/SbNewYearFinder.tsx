@@ -2,7 +2,7 @@
 
 // スタバの年末年始の営業時間を、店名・駅名・区で探して、日付を選んで見る部品。
 // 全店の時間は最初のHTMLに入れておき（折りたたみの中も含む）、検索と日付の切り替えはブラウザ側で行う。
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { SB_NY_CHECKED, SB_NY_DATES, sbNewYear, type SbNyRow } from "@/data/starbucksNewYear";
 
 const DAYS = [
@@ -45,7 +45,7 @@ function Row({ r, day }: { r: SbNyRow; day: number }) {
   );
 }
 
-export default function SbNewYearFinder({ ward, wardHref }: { ward?: string; wardHref?: Record<string, string> }) {
+export default function SbNewYearFinder({ ward, wardHref, slot }: { ward?: string; wardHref?: Record<string, string>; slot?: ReactNode }) {
   const all = useMemo(() => (ward ? sbNewYear.filter((r) => r.ward === ward) : sbNewYear), [ward]);
   const [q, setQ] = useState("");
   const [day, setDay] = useState(2);
@@ -57,6 +57,9 @@ export default function SbNewYearFinder({ ward, wardHref }: { ward?: string; war
     const i = SB_NY_DATES.indexOf(now as (typeof SB_NY_DATES)[number]);
     if (i >= 1) setDay(i);
   }, []);
+
+  // 記事の下の「よく使う駅を登録」に、探した駅名を渡す
+  useEffect(() => { window.dispatchEvent(new CustomEvent("tp:sb-query", { detail: q })); }, [q]);
 
   const nq = norm(q);
   // 店名と区だけで探す（エリアの見出しに入る駅名で、別の区の店が混ざらないように）
@@ -115,6 +118,8 @@ export default function SbNewYearFinder({ ward, wardHref }: { ward?: string; war
           {!ward && rows.length > 60 && <p className="sbf-empty">ほかに{rows.length - 60}店。区の名前で絞りこむと見やすくなります。</p>}
         </div>
       )}
+
+      {slot}
 
       {!ward && (
         <div className={searching ? "sbf-regions dim" : "sbf-regions"}>

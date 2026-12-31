@@ -67,7 +67,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
         <p className="sub">
           <IndieTag l={l} />
           <span>公開情報の確認 {l.checkedAt.replaceAll("-", ".")}</span>
-          <FavoriteButton id={l.id} name={l.name} station={st.slug} stationName={st.name} />
+          <FavoriteButton id={l.id} name={l.name} station={st.slug} stationName={st.name} hours={l.hours} />
         </p>
         <p className="answer-box"><b>まとめ</b>{answer}</p>
       </header>

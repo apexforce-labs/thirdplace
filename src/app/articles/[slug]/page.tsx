@@ -20,6 +20,8 @@ import { holidayActive, holidayFor } from "@/data/holidayHours";
 import { clusterOf } from "@/lib/clusters";
 import { ClusterMap, ClusterNav } from "@/components/ClusterMap";
 import { ChainNearby } from "@/components/ChainNearby";
+import { StationSave } from "@/components/MyStation";
+import { stationOptions } from "@/lib/stationOptions";
 
 export const dynamicParams = false;
 const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours", "starbucks-new-year-hours"];
@@ -68,6 +70,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     const pk = pickOf.get(l.id);
     return {
       id: l.id,
+      fullName: l.name,
       // チェーンの記事では「コメダ珈琲店」などの共通の頭を省いて短くする
       name: chain && l.name.includes(chain) ? l.name.slice(l.name.indexOf(" ") + 1) || l.name : l.name,
       station: l.station,
@@ -119,6 +122,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {b.more && <p className="art-dtable-more"><Link href={b.more.href}>{b.more.label} →</Link></p>}
               </section>);
   };
+  // 「よく使う駅を登録」。スタバの検索の下、なければ店の一覧の下に出す
+  const opts = purpose === "work" || purpose === "dog" ? stationOptions(purpose) : [];
+  const oneStation = shops.length > 0 && shops.every((l) => l.station === shops[0].station) ? shops[0].station : undefined;
+  const stationBox = (purpose === "work" || purpose === "dog") && opts.length > 0
+    ? <StationSave options={opts} purpose={purpose} suggest={[a.station, oneStation].find((s) => s && opts.some((o) => o.slug === s))} />
+    : null;
   const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops, chain);
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
@@ -223,10 +232,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </nav>
           ) : b.nyHub ? (
             <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<NyDayFinder rows={b.nyHub.rows} checked={b.nyHub.checked} note={b.nyHub.note} placeholder={b.nyHub.placeholder} /></section>
-          ) : b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} /> : b.table && b.top ? dtable(b, i) : null,
+          ) : b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} slot={stationBox} /> : b.table && b.top ? dtable(b, i) : null,
         )}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
         {chain && <ChainNearby chain={chain} shops={shops} />}
+        {!body.some((b) => b.sbFinder) && (groups.length > 0 || body.some((b) => b.nyHub)) && stationBox}
         {a.voices && a.voices.length > 0 && (
           <section className="art-voices" aria-label="行ってみたひとこと">
             {a.voices.map((v, i) => {
