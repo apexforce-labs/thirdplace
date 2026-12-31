@@ -2,7 +2,7 @@ import Link from "next/link";
 import { listings } from "@/data/listings";
 import { articles } from "@/data/articles";
 import { ArticleCards } from "@/components/ArticleCards";
-import { RouteHero } from "@/components/RouteHero";
+import { Illo } from "@/components/Illo";
 import { DOG_TILES, WORK_TILES, ThemeTiles, DogPlaceChips } from "@/components/HomeThemes";
 import { DOG_CLUSTER, clusterSize } from "@/lib/clusters";
 import { holidayActive } from "@/data/holidayHours";
@@ -19,9 +19,25 @@ export default function Home() {
   const workCount = listings.filter((l) => l.purposes.includes("work")).length;
   const dogCount = listings.filter((l) => l.purposes.includes("dog") && l.dog).length;
   return (
-    <>
-    <RouteHero workCount={workCount} dogCount={dogCount} />
+    <div className="pop">
     <div className="wrap">
+      {holidayActive() && (
+        <Link href="/articles/new-year-cafe-hours-tokyo/" className="pop-season">
+          <b>年末年始：元日に開いているカフェ・スタバ・ルノアール</b><span className="pop-go" aria-hidden>→</span>
+        </Link>
+      )}
+      <p className="pop-eyebrow">TOKYO CAFE GUIDE<span>東京の作業カフェ{workCount}店と犬と入れるお店{dogCount}店を、駅ごとに公式情報で確認</span></p>
+      <h1 className="pop-h1">今日は<span className="pop-mk">どっち</span>で<br />カフェに行く？</h1>
+      <div className="pop-doors">
+        <Link href="/work/" className="pop-door is-work">
+          <span className="pop-door-art"><Illo name="work-door" alt="カフェでノートパソコンを使って作業する人" /><span className="pop-sticker">WORK</span></span>
+          <span className="pop-door-bd"><b>作業する<small>電源・Wi-Fi・席・営業時間</small></b><span className="pop-door-n num">{workCount}<small>店</small></span><span className="pop-go" aria-hidden>→</span></span>
+        </Link>
+        <Link href="/dog/" className="pop-door is-dog">
+          <span className="pop-door-art"><Illo name="dog-door" alt="カフェのテラスで犬と過ごす人" /><span className="pop-sticker">WITH DOG</span></span>
+          <span className="pop-door-bd"><b>犬と行く<small>店内OK・テラス・大型犬</small></b><span className="pop-door-n num">{dogCount}<small>店</small></span><span className="pop-go" aria-hidden>→</span></span>
+        </Link>
+      </div>
       {holidayActive() && (
         <aside className="season-strip" aria-label="年末年始のおしらせ">
           <b>年末年始（12/29〜1/3）に出かける前に</b>
@@ -31,6 +47,18 @@ export default function Home() {
           <Link href="/articles/winter-break-study-cafe-tokyo/">冬休みの受験勉強に使えるカフェ →</Link>
         </aside>
       )}
+
+      <section className="scene-group" id="g-work">
+        <div className="scene-group-head home-th-head">
+          <h2>カフェ作業<small>テーマで選ぶ</small></h2>
+          <Link href="/work/">路線図・駅から →</Link>
+        </div>
+        <ThemeTiles tiles={WORK_TILES} tone="work" />
+        <h3 className="sub-head">お店の一覧から選ぶ</h3>
+        <ul className="cl-chips th-place">
+          {readyScenes().map((s) => <li key={s.slug}><Link href={`/scene/${s.slug}/`}>{s.label}<span className="num" style={{ marginLeft: 4, color: "var(--ink-3)" }}>{sceneShops(s).length}</span></Link></li>)}
+        </ul>
+      </section>
 
       <section className="scene-group" id="g-dog">
         <div className="scene-group-head home-th-head">
@@ -47,18 +75,6 @@ export default function Home() {
         </Link>
       </section>
 
-      <section className="scene-group" id="g-work">
-        <div className="scene-group-head home-th-head">
-          <h2>カフェ作業<small>テーマで選ぶ</small></h2>
-          <Link href="/work/">路線図・駅から →</Link>
-        </div>
-        <ThemeTiles tiles={WORK_TILES} tone="work" />
-        <h3 className="sub-head">お店の一覧から選ぶ</h3>
-        <ul className="cl-chips th-place">
-          {readyScenes().map((s) => <li key={s.slug}><Link href={`/scene/${s.slug}/`}>{s.label}<span className="num" style={{ marginLeft: 4, color: "var(--ink-3)" }}>{sceneShops(s).length}</span></Link></li>)}
-        </ul>
-      </section>
-
       <section className="scene-group">
         <div className="scene-group-head home-th-head">
           <h2>新しい記事</h2>
@@ -67,6 +83,6 @@ export default function Home() {
         <ArticleCards items={[...latest("dog", 2), ...latest("work", 1)]} />
       </section>
     </div>
-    </>
+    </div>
   );
 }
