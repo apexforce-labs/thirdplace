@@ -50,6 +50,7 @@ function Row({ r, day, days, href, tagWifi }: { r: HoursRow; day: number; days: 
 export default function HoursFinder({ rows: src, days, brand, href, legend, ward, wardHref }: { rows: HoursRow[]; days: HoursDay[]; brand: string; href: string; legend: string; ward?: string; wardHref?: Record<string, string> }) {
   const all = useMemo(() => (ward ? src.filter((r) => r.ward === ward) : src), [ward, src]);
   const hasPw = src.some((r) => r.power);
+  const hasMissing = src.some((r) => r.h.some((x) => !x));
   // ほぼ全店にWi-Fiがあるチェーン（スタバ）では、Wi-Fiの札は出さない
   const tagWifi = src.filter((r) => r.wifi).length < src.length * 0.95;
   const [q, setQ] = useState("");
@@ -101,7 +102,7 @@ export default function HoursFinder({ rows: src, days, brand, href, legend, ward
           {hasPw && <label className="sbf-only"><input type="checkbox" checked={powerOnly} onChange={(e) => setPowerOnly(e.target.checked)} />電源あり</label>}
         </div>
         <p className="sbf-legend">
-          <span className="sbf-h on">7〜21</span>＝7:00〜21:00 <span className="sbf-h none">記載なし</span>＝公式にその曜日の時間が出ていない。{legend}
+          <span className="sbf-h on">7〜21</span>＝7:00〜21:00{hasMissing && <> <span className="sbf-h none">記載なし</span>＝公式にその曜日の時間が出ていない</>}。{legend}
         </p>
       </div>
 

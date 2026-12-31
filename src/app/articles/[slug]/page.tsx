@@ -232,7 +232,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             b.hoursFinder.chain === "sb" ? (
               <HoursFinder key={i} rows={b.hoursFinder.ward ? sbHours.filter((r) => r.ward === b.hoursFinder?.ward) : sbHours} days={SB_HOURS_DAYS} brand="スタバ" href="https://store.starbucks.co.jp/detail-{id}/" ward={b.hoursFinder.ward} wardHref={b.hoursFinder.wardHref} legend={`${SB_HOURS_CHECKED.slice(5).replace("-", "/")}に公式の店舗検索で確認、店名から公式ページへ`} />
             ) : (
-              <HoursFinder key={i} rows={komedaHours} days={KOMEDA_HOURS_DAYS} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_HOURS_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} />
+              <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<HoursFinder rows={komedaHours} days={KOMEDA_HOURS_DAYS} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_HOURS_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} /></section>
             )
           ) : b.komedaFinder ? (
             <SbNewYearFinder key={i} rows={komedaNewYear} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_NY_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} />
