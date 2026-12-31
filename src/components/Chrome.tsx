@@ -2,6 +2,13 @@ import Link from "next/link";
 import { CupMark, SkylineStrip } from "./Illustrations";
 import { BRAND } from "@/lib/brand";
 import { FavoritesNavLink } from "./Favorites";
+import { SectionBar } from "./SectionBar";
+import { articles } from "@/data/articles";
+import { listings } from "@/data/listings";
+
+// 犬側に入れるページ：犬の記事と、犬向けにしか載せていないお店
+const DOG_ARTICLES = articles.filter((a) => a.purpose === "dog").map((a) => a.slug);
+const DOG_PLACES = listings.filter((l) => l.purposes.includes("dog") && !l.purposes.includes("work")).map((l) => l.id);
 
 export function SiteHeader() {
   return (
@@ -14,14 +21,13 @@ export function SiteHeader() {
             <small>{BRAND.tagline}</small>
           </Link>
           <nav className="nav" aria-label="メイン">
-            <Link href="/work/" className="hide-sm">カフェ作業</Link>
-            <Link href="/dog/" className="hide-sm">犬と行く</Link>
             <Link href="/articles/" className="hide-sm">読みもの</Link>
             <FavoritesNavLink />
             <Link href="/submit/" className="btn">お店を教える</Link>
           </nav>
         </div>
       </header>
+      <SectionBar dogArticles={DOG_ARTICLES} dogPlaces={DOG_PLACES} />
     </>
   );
 }

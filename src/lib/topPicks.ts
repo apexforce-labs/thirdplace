@@ -36,8 +36,11 @@ export function pickShop(l: Listing): PickShop {
 }
 
 /** 電源・Wi-Fi・席数が分かる店を先に。同じチェーンが続かないように */
-function rank(items: Listing[]) {
-  const score = (l: Listing) => (hasPower(l) ? 2 : 0) + (yes(fact(l, "Wi-Fi")) ? 1 : 0) + (fact(l, "席数") ? 1 : 0) + (l.dog?.where === "inside" ? 1 : 0) + (l.dog?.menu ? 1 : 0);
+function rank(items: Listing[], dog = false) {
+  // 犬は「店内OK・犬メニューあり」がはっきりしている店を先に（要確認の店はあと）
+  const score = dog
+    ? (l: Listing) => ({ inside: 4, terrace: 2, ask: 0 }[l.dog?.where ?? "ask"] ?? 0) + (l.dog?.menu ? 2 : 0) + (fact(l, "席数") ? 1 : 0)
+    : (l: Listing) => (hasPower(l) ? 2 : 0) + (yes(fact(l, "Wi-Fi")) ? 1 : 0) + (fact(l, "席数") ? 1 : 0);
   const sorted = [...items].sort((a, b) => score(b) - score(a));
   const out: Listing[] = []; const brands = new Set<string>();
   for (const strict of [true, false]) for (const l of sorted) {
@@ -52,7 +55,7 @@ function rank(items: Listing[]) {
 export function picksFor(station: string, key: string) {
   const p = TOP_PURPOSES.find((x) => x.key === key)!;
   const items = listings.filter((l) => l.station === station && p.test(l));
-  return { n: items.length, shops: rank(items).map(pickShop) };
+  return { n: items.length, shops: rank(items, p.dog).map(pickShop) };
 }
 
 /** 駅の選択肢：どれかの目的に店がある駅だけ */
