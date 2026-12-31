@@ -6,6 +6,7 @@ import { ClusterMap } from "@/components/ClusterMap";
 import { ArticleCards } from "@/components/ArticleCards";
 import { holidayActive } from "@/data/holidayHours";
 import "@/components/cluster.css";
+import { ArticleTabs } from "@/components/ArticleTabs";
 
 export const metadata: Metadata = { title: "読みもの", description: "作業・勉強できるカフェと、犬と行けるお店を、駅ごとにまとめた記事。", alternates: { canonical: "/articles/" } };
 
@@ -22,13 +23,14 @@ export default function Articles() {
   return (
     <section className="wrap section art-index">
       <h1 className="art-index-h">読みもの</h1>
+      <ArticleTabs />
       <nav className="cl-chips art-index-jump" aria-label="テーマ">
-        {themes.map((t) => <Link key={t.id} href={`#${t.id}`}>{t.label}<small>{clusterSize(t.cluster)}</small></Link>)}
+        {themes.map((t) => <Link key={t.id} href={`#${t.id}`} data-side={t.id === "dog" ? "dog" : "work"}>{t.label}<small>{clusterSize(t.cluster)}</small></Link>)}
       </nav>
       {themes.map((t) => {
         const pillar = articles.find((a) => a.slug === t.cluster.pillar);
         return (
-          <div key={t.id} id={t.id} className="art-index-theme">
+          <div key={t.id} id={t.id} className="art-index-theme" data-side={t.id === "dog" ? "dog" : "work"}>
             <h2>{t.cluster.name}</h2>
             {pillar && (
               <Link href={`/articles/${pillar.slug}/`} className="cl-pillar">
