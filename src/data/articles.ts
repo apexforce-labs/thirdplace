@@ -8,6 +8,7 @@ import { komedaNewYear } from "./komedaNewYear";
 import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
 import { shareLoungeArticle } from "./shareLoungeArticle";
+import { longStayArticle } from "./longStayArticle";
 
 const rawArticles: Article[] = [
   starbucksNewYearArticle,
@@ -15,6 +16,7 @@ const rawArticles: Article[] = [
   renoirNewYearArticle,
   komedaNewYearArticle,
   shareLoungeArticle,
+  longStayArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
     title: "犬連れで初詣に行ける東京の神社｜三が日のルールと帰りの犬OKカフェ（2027年・公式で確認）",
@@ -2097,6 +2099,57 @@ const rawArticles: Article[] = [
         { href: "/articles/yokohama-study-work-cafe/", label: "横浜駅で勉強できるカフェ" },
       ] },
       { p: "営業時間や設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "kyotsu-test-venue-cafe-tokyo",
+    title: "共通テストの会場近くで保護者が待てるカフェ｜東京5会場で朝から夕方まで座れる店（2027年1月16日・17日）",
+    lead: "共通テストの日、付き添いの保護者は試験場に入れません。朝から夕方まで、会場の近くで待てる店を会場ごとに1店選び、満席のときの行き先も添えました。",
+    purpose: "work",
+    publishedAt: "2027-01-02",
+    readMin: 2,
+    answer: "保護者は試験場に入れず、試験は1日目18:20・2日目18:00まで。会場を選ぶと、待つのにいちばん向いている店と、満席のときの行き先が分かります。",
+    examVenues: [
+      { name: "工学院大学（新宿キャンパス）", area: "新宿区", station: "新宿駅 西口", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "renoir-shinjuku-halc-yoko", walk: 5, open: "土 7:30／日 8:00〜22:00", why: "ゆったりした椅子で長く座れる。禁煙席を選ぶ" },
+        { id: "veloce-nishi-shinjuku", walk: 5, open: "土日 7:00〜22:00", why: "" },
+        { id: "cafe-la-voie-kadoya-hotel-shinjuku", walk: 5, open: "毎日 7:00〜22:00", why: "" },
+      ] },
+      { name: "駿台お茶の水2号館（東京未来大学）", area: "千代田区", station: "御茶ノ水駅", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "excelsior-ochanomizu", walk: 2, open: "土日 7:00〜21:00", why: "全82席が禁煙で、近くでいちばん席が多い" },
+        { id: "nyc-surugadai-4chome", walk: 3, open: "土 8:00〜22:00／日 〜21:30", why: "" },
+        { id: "veloce-shin-ochanomizu", walk: 4, open: "土日 7:00〜20:00", why: "" },
+      ] },
+      { name: "青山学院大学（青山キャンパス）", area: "渋谷区", station: "表参道駅・渋谷駅", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "komeda-shibuya-miyamasuzaka-ue", walk: 7, open: "毎日 7:00〜22:30", why: "全席禁煙で、昼ごはんも店の中で済ませられる" },
+        { id: "excelsior-shibuya-miyamasuzaka", walk: 10, open: "土日 7:00〜22:00", why: "" },
+        { id: "renoir-shibuya-miyashita-park", walk: 11, open: "毎日 8:00〜22:00", why: "" },
+      ] },
+      { name: "國學院大學（渋谷キャンパス）", area: "渋谷区", station: "渋谷駅", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "komeda-shibuya-miyamasuzaka-ue", walk: 14, open: "毎日 7:00〜22:30", why: "全席禁煙で食事もできる。会場の近くは店が少ないので、ここまで歩く" },
+        { id: "excelsior-shibuya-miyamasuzaka", walk: 15, open: "土日 7:00〜22:00", why: "" },
+      ] },
+      { name: "昭和女子大学", area: "世田谷区", station: "三軒茶屋駅", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "komeda-sangenjaya", walk: 7, open: "毎日 7:00〜23:00", why: "全席禁煙で夜まで開いている。南口Aを出てすぐ" },
+        { id: "junibun-bakery-cafe-sangenjaya", walk: 9, open: "毎日 9:00〜19:00", why: "" },
+        { id: "cafe-mamehico-sangenjaya", walk: 10, open: "毎日 9:00〜21:00", why: "" },
+      ] },
+    ],
+    faq: [
+      { q: "共通テストの日、保護者は会場の中で待てる？", a: "大学入試センターの「受験上の注意」では、受験者以外が試験場に入れるのは、受験上の配慮で付添者が許可された場合だけ。控室を用意する大学もあるので、試験場の大学の案内を確認し、ない場合は近くの店で待つ。" },
+      { q: "保護者はどのくらい待つことになる？", a: "受験生の入室は朝9:00まで（2科目受験の場合。1科目なら10:10まで）。最後の試験は、1日目の英語リスニングが18:20、2日目の情報が18:00に終わる。9時間ほどになるので、席が多く、夜まで開いている店が向く。" },
+      { q: "受験生が試験の朝に寄れる店は？", a: "入室が9:00までなので、朝7時に開く店が使える。工学院大学ならカフェ・ベローチェ 西新宿店、駿台お茶の水2号館ならエクセルシオール カフェ お茶の水店が、土日とも7:00から開いていて会場から歩いて5分以内。" },
+    ],
+    body: [
+      { h: "あわせて読みたい", links: [
+        { href: "/articles/exam-study-cafe-by-station/", label: "共通テスト前に自習できるカフェ（6駅）" },
+        { href: "/articles/free-study-space-exam-tokyo/", label: "受験生が使える無料の自習スペース" },
+      ] },
+      { h: "出典", links: [
+        { href: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017931.pdf", label: "大学入試センター：令和9年度 大学入学共通テスト 受験上の注意" },
+        { href: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf", label: "大学入試センター：令和9年度 大学入学共通テスト 試験場一覧" },
+      ] },
+      { p: "会場は受験票に書かれた試験場を確認してください。「徒歩◯分」は地図の上の距離から出した目安です。営業時間は変わることがあるので、各店のページの出典から公式情報を確認してください。" },
     ],
   },
   {

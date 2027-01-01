@@ -121,6 +121,7 @@ const WORK_GROUPS: ClusterGroup[] = [
     key: "study", label: "受験・勉強に使う", icon: "seat",
     items: [
       { slug: "exam-study-cafe-by-station", short: "共通テスト前の自習" },
+      { slug: "kyotsu-test-venue-cafe-tokyo", short: "会場の近くで待つ" },
       { slug: "free-study-space-exam-tokyo", short: "無料の自習スペース" },
       { slug: "winter-break-study-cafe-tokyo", short: "年末年始の勉強場所" },
       { slug: "cafe-study-how-long", short: "カフェで何時間まで？" },
