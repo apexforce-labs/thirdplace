@@ -73,7 +73,6 @@ export default function TokyoCafeData() {
       <article className="article data-report">
         <p className="dr-kicker">公式情報で確認した{s.total}店・{fmtDate(s.checked)}更新</p>
         <h1>東京のカフェを、条件と駅で探す</h1>
-        <p className="dr-lead">電源・Wi-Fi・夜遅くまで・犬と店内OKなど、お店の公式情報に書かれている条件で絞り込めます。いま開いている店が先に並びます。</p>
         <CafeFinder items={finderItems} stations={finderStations} />
 
         <h2 className="dr-section">数字で見る東京のカフェ</h2>

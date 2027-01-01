@@ -29,7 +29,8 @@ const CONDS: Record<Mode, { key: string; label: string; test: (i: FinderItem) =>
   ],
 };
 const WHERE = { inside: "店内OK", terrace: "テラスのみ", ask: "要相談" } as const;
-const SHOW = 8;
+const SHOW = 10;
+const PICKS = 3;
 
 type Now = ReturnType<typeof jstNow>;
 function status(i: FinderItem, now: Now | null): { open: boolean; text: string; rank: number } | null {
@@ -72,9 +73,34 @@ export function CafeFinder({ items, stations }: { items: FinderItem[]; stations:
   const withState = hits.map((i) => ({ i, s: status(i, now) }));
   const openCount = withState.filter((x) => x.s?.open).length;
   const shown = withState.filter((x) => !openOnly || x.s?.open).sort((a, b) => (a.s?.rank ?? 3) - (b.s?.rank ?? 3));
-  const list = more ? shown : shown.slice(0, SHOW);
   const stList = stations.filter((s) => (mode === "work" ? s.work : s.dog) > 0).sort((a, b) => (mode === "work" ? b.work - a.work : b.dog - a.dog));
   const stName = stations.find((s) => s.slug === st)?.name;
+
+  const Card = ({ i, s: st2, big }: { i: FinderItem; s: ReturnType<typeof status>; big?: boolean }) => (
+    <Link href={`/place/${i.id}/`} className={`cf-card${big ? " cf-big" : ""}`}>
+      <span className="cf-name">{i.name}</span>
+      <span className="cf-where">{i.stationName}・{i.access}</span>
+      <span className="cf-tags">
+        {st2 && <span className={`cf-tag ${st2.open ? "is-open" : "is-closed"}`}>{st2.text}</span>}
+        {mode === "work" ? (
+          <>
+            <span className={`cf-tag${i.power ? " yes" : " no"}`}>電源{i.power ? "あり" : "記載なし"}</span>
+            <span className={`cf-tag${i.wifi ? " yes" : " no"}`}>Wi-Fi{i.wifi ? "あり" : "記載なし"}</span>
+          </>
+        ) : (
+          i.dog && (
+            <>
+              <span className={`cf-tag${i.dog.where === "inside" ? " yes" : ""}`}>{WHERE[i.dog.where]}</span>
+              {i.dog.big && <span className="cf-tag yes">大型犬OK</span>}
+              {i.dog.parking && <span className="cf-tag yes">駐車場</span>}
+            </>
+          )
+        )}
+      </span>
+    </Link>
+  );
+  const top = shown.slice(0, PICKS);
+  const rest = (more ? shown : shown.slice(0, SHOW)).slice(PICKS);
 
   const switchMode = (m: Mode) => { setMode(m); setCond([m === "work" ? "both" : "inside"]); setSt(""); setMore(false); };
   const toggle = (k: string) => { setCond((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k])); setMore(false); };
@@ -86,55 +112,40 @@ export function CafeFinder({ items, stations }: { items: FinderItem[]; stations:
         <button type="button" role="tab" aria-selected={mode === "dog"} className={mode === "dog" ? "on" : ""} onClick={() => switchMode("dog")}>犬と行きたい</button>
       </div>
 
-      <div className="cf-step">
-        <span className="cf-label">駅</span>
-        <div className="cf-chips cf-scroll">
-          <button type="button" className={`cf-chip${st === "" ? " on" : ""}`} onClick={() => { setSt(""); setMore(false); }}>すべて</button>
-          {stList.map((s) => (
-            <button key={s.slug} type="button" className={`cf-chip${st === s.slug ? " on" : ""}`} onClick={() => { setSt(s.slug); setMore(false); }}>{s.name}</button>
-          ))}
+      <p className="cf-count"><b>{shown.length}</b>店{stName ? `（${stName}）` : ""}{now && !openOnly && hits.length > 0 ? <span>いま営業中 {openCount}店</span> : null}</p>
+      {top.length === 0 ? (
+        <p className="cf-empty">条件に合うお店がありません。条件を1つ外すか、駅を「すべて」にしてみてください。</p>
+      ) : (
+        <ol className="cf-picks">
+          {top.map(({ i, s }) => <li key={i.id}>{Card({ i, s, big: true })}</li>)}
+        </ol>
+      )}
+
+      <div className="cf-refine">
+        <p className="cf-refine-h">条件を足して探す</p>
+        <div className="cf-step">
+          <span className="cf-label">駅</span>
+          <div className="cf-chips cf-scroll">
+            <button type="button" className={`cf-chip${st === "" ? " on" : ""}`} onClick={() => { setSt(""); setMore(false); }}>すべて</button>
+            {stList.map((s) => (
+              <button key={s.slug} type="button" className={`cf-chip${st === s.slug ? " on" : ""}`} onClick={() => { setSt(s.slug); setMore(false); }}>{s.name}</button>
+            ))}
+          </div>
         </div>
-      </div>
-      <div className="cf-step">
-        <span className="cf-label">条件</span>
-        <div className="cf-chips">
-          {CONDS[mode].map((c) => (
-            <button key={c.key} type="button" aria-pressed={cond.includes(c.key)} className={`cf-chip${cond.includes(c.key) ? " on" : ""}`} onClick={() => toggle(c.key)}>{c.label}</button>
-          ))}
-          <button type="button" aria-pressed={openOnly} className={`cf-chip cf-open${openOnly ? " on" : ""}`} onClick={() => setOpenOnly((v) => !v)}>いま営業中{now ? ` ${openCount}` : ""}</button>
+        <div className="cf-step">
+          <span className="cf-label">条件</span>
+          <div className="cf-chips">
+            {CONDS[mode].map((c) => (
+              <button key={c.key} type="button" aria-pressed={cond.includes(c.key)} className={`cf-chip${cond.includes(c.key) ? " on" : ""}`} onClick={() => toggle(c.key)}>{c.label}</button>
+            ))}
+            <button type="button" aria-pressed={openOnly} className={`cf-chip cf-open${openOnly ? " on" : ""}`} onClick={() => setOpenOnly((v) => !v)}>いま営業中{now ? ` ${openCount}` : ""}</button>
+          </div>
         </div>
       </div>
 
-      <p className="cf-count"><b>{shown.length}</b>店{now && !openOnly && hits.length > 0 ? <span>（いま営業中 {openCount}店）</span> : null}</p>
-      {list.length === 0 ? (
-        <p className="cf-empty">条件に合うお店がありません。条件を1つ外すか、駅を「すべて」にしてみてください。</p>
-      ) : (
+      {rest.length > 0 && (
         <ol className="cf-list">
-          {list.map(({ i, s }) => (
-            <li key={i.id}>
-              <Link href={`/place/${i.id}/`} className="cf-card">
-                <span className="cf-name">{i.name}</span>
-                <span className="cf-where">{i.stationName}・{i.access}</span>
-                <span className="cf-tags">
-                  {s && <span className={`cf-tag ${s.open ? "is-open" : "is-closed"}`}>{s.text}</span>}
-                  {mode === "work" ? (
-                    <>
-                      <span className={`cf-tag${i.power ? " yes" : " no"}`}>電源{i.power ? "あり" : "記載なし"}</span>
-                      <span className={`cf-tag${i.wifi ? " yes" : " no"}`}>Wi-Fi{i.wifi ? "あり" : "記載なし"}</span>
-                    </>
-                  ) : (
-                    i.dog && (
-                      <>
-                        <span className={`cf-tag${i.dog.where === "inside" ? " yes" : ""}`}>{WHERE[i.dog.where]}</span>
-                        {i.dog.big && <span className="cf-tag yes">大型犬OK</span>}
-                        {i.dog.parking && <span className="cf-tag yes">駐車場</span>}
-                      </>
-                    )
-                  )}
-                </span>
-              </Link>
-            </li>
-          ))}
+          {rest.map(({ i, s }) => <li key={i.id}>{Card({ i, s })}</li>)}
         </ol>
       )}
       {!more && shown.length > SHOW && <button type="button" className="cf-more" onClick={() => setMore(true)}>残り{shown.length - SHOW}店を見る</button>}
