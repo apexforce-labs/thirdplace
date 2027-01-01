@@ -7,6 +7,8 @@ import { DOG_TILES, WORK_TILES, ThemeTiles, DogPlaceChips } from "@/components/H
 import { DOG_CLUSTER, clusterSize } from "@/lib/clusters";
 import { holidayActive } from "@/data/holidayHours";
 import { readyScenes, sceneShops } from "@/lib/scenes";
+import { HomeMyStation } from "@/components/MyStation";
+import { stationOptions } from "@/lib/stationOptions";
 
 const latest = (purpose: "work" | "dog", n: number) =>
   [...articles].filter((a) => (a.purpose ?? "work") === purpose).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, n);
@@ -38,6 +40,7 @@ export default function Home() {
           <span className="pop-door-bd"><b>犬と行く<small>店内OK・テラス・大型犬</small></b><span className="pop-door-n num">{dogCount}<small>店</small></span><span className="pop-go" aria-hidden>→</span></span>
         </Link>
       </div>
+      <HomeMyStation options={{ work: stationOptions("work"), dog: stationOptions("dog") }} />
       {holidayActive() && (
         <aside className="season-strip" aria-label="年末年始のおしらせ">
           <b>年末年始（12/29〜1/3）に出かける前に</b>

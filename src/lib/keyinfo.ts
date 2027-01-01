@@ -55,7 +55,11 @@ export function limitInfo(l: Listing): KeyItem {
 }
 
 export function smokeInfo(l: Listing): KeyItem | null {
-  const v = fact(l, "たばこ");
+  // 「たばこ」がない店は「禁煙・喫煙」、それもなければ席数の書き方（「全53席が禁煙」「禁煙72席・加熱式たばこ専用29席」）から読む
+  const seats = fact(l, "席数") ?? "";
+  const fromSeats = /全\s*\d+\s*席が禁煙|全席禁煙/.test(seats) ? (/ブース|喫煙室/.test(seats) ? "全席禁煙（喫煙ブースは別）" : "全席禁煙")
+    : /禁煙\d+席.*(たばこ|喫煙)/.test(seats) || /分煙/.test(seats) ? "分煙" : undefined;
+  const v = fact(l, "たばこ", "禁煙・喫煙") ?? fromSeats;
   if (!v) return null;
   const base = { key: "smoke" as const, label: "たばこ", detail: v };
   if (/全席喫煙/.test(v)) return { ...base, level: "no", short: "喫煙可" };
@@ -63,6 +67,8 @@ export function smokeInfo(l: Listing): KeyItem | null {
   if (/全席禁煙|全面禁煙|店内禁煙|^禁煙|喫煙スペースなし/.test(v)) return { ...base, level: "yes", short: /ブース|喫煙室|専用室/.test(v) ? "席は禁煙" : "全席禁煙" };
   if (/喫煙席あり/.test(v)) return { ...base, level: "no", short: "喫煙席あり" };
   if (/分煙/.test(v)) return { ...base, level: "some", short: "分煙" };
+  // 席が禁煙と喫煙（加熱式たばこ）に分かれている店は、喫煙ブースの有無より「分煙」が大事
+  if (fromSeats === "分煙") return { ...base, level: "some", short: "分煙" };
   return { ...base, level: "some", short: "喫煙室あり" };
 }
 
