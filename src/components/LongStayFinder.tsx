@@ -9,8 +9,7 @@ import { LS_CHECKED, longStays, type LongStayGroup, type LongStayRow } from "@/d
 const GROUPS: { key: LongStayGroup; label: string; sub: string }[] = [
   { key: "free", label: "ドリンク1杯で時間制限なし", sub: "公式に「席の時間制限なし」と書いている" },
   { key: "welcome", label: "長居歓迎のカフェ", sub: "公式に「長時間OK・長居歓迎」と書いている" },
-  { key: "paid", label: "時間で払う（1日の上限あり）", sub: "通話OK・ドリンク込みの有料スペース" },
-  { key: "busy", label: "混雑時だけ時間制", sub: "空いていればゆっくりできる" },
+  { key: "paid", label: "通話が多い日は、時間で払う場所", sub: "1日いても上限あり" },
 ];
 
 /** 日本時間のいま：曜日（0＝日）・0時からの分・月日（MMDD） */
@@ -48,22 +47,20 @@ function Card({ r, work, now }: { r: LongStayRow; work: Record<string, string>; 
         <div><dt>席数</dt><dd>{r.seats}</dd></div>
         <div><dt>営業時間</dt><dd>{r.hours}</dd></div>
       </dl>
-      <p className="lsf-rule"><b>{r.price}</b>{r.rule}</p>
-      <p className="lsf-call">{r.call}</p>
+      <p className="lsf-rule"><b>{r.price}</b></p>
+      <ul className="slf-tags">{[r.call, r.rule].filter(Boolean).map((t) => <li key={t}>{t}</li>)}</ul>
       <p className="slf-near">
         {r.addr && <a className="lsf-map" href={mapHref(r)} target="_blank" rel="noopener noreferrer">地図で行き方 ↗</a>}
         {r.place && <Link href={`/place/${r.place}/`}>お店のページ →</Link>}
         {r.near && work[r.near] && <Link href={`/work/${r.near}/`}>満席のときは：{work[r.near]}の作業カフェ →</Link>}
-        {!ext && <Link href={r.url}>店ごとに比べる →</Link>}
+        {!ext && <Link href={r.url}>39店を比べる →</Link>}
       </p>
     </li>
   );
 }
 
 export default function LongStayFinder({ work }: { work: Record<string, string> }) {
-  const [group, setGroup] = useState<LongStayGroup | "">("");
   const [late, setLate] = useState(false);
-  const [early, setEarly] = useState(false);
   const [openOnly, setOpenOnly] = useState(false);
   const [now, setNow] = useState<Now | null>(null);
   useEffect(() => {
@@ -71,22 +68,13 @@ export default function LongStayFinder({ work }: { work: Record<string, string> 
     const id = setInterval(() => setNow(jstNow()), 60_000);
     return () => clearInterval(id);
   }, []);
-  const rows = longStays.filter((r) => (!late || r.late) && (!early || r.early) && (!openOnly || (now && openNow(r, now))));
-  const shown = GROUPS.filter((g) => !group || g.key === group);
+  const rows = longStays.filter((r) => (!late || r.late) && (!openOnly || (now && openNow(r, now))));
+  const shown = GROUPS;
   return (
     <section className="slf lsf" aria-label="時間制限なしで長居できる場所">
       <div className="slf-ctrl">
-        <div className="slf-groups" role="group" aria-label="ルールの種類">
-          <button type="button" aria-pressed={!group} onClick={() => setGroup("")}>すべて<small>{rows.length}</small></button>
-          {GROUPS.map((g) => (
-            <button key={g.key} type="button" aria-pressed={group === g.key} onClick={() => setGroup(g.key)}>
-              {g.label}<small>{rows.filter((r) => r.group === g.key).length}</small>
-            </button>
-          ))}
-        </div>
         <div className="slf-opts">
           <label className="slf-only"><input type="checkbox" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} />いま営業時間内</label>
-          <label className="slf-only"><input type="checkbox" checked={early} onChange={(e) => setEarly(e.target.checked)} />朝6時台までに開く</label>
           <label className="slf-only"><input type="checkbox" checked={late} onChange={(e) => setLate(e.target.checked)} />23時以降も開いている</label>
         </div>
       </div>
@@ -101,7 +89,7 @@ export default function LongStayFinder({ work }: { work: Record<string, string> 
         );
       })}
       {!rows.length && <p className="slf-count">条件に合う場所がありません。チェックを外してください。</p>}
-      <p className="slf-legend">{LS_CHECKED.slice(5).replace("-", "/")}に各店の公式サイトで確認。席の時間のルールは公式に書かれているものだけを載せています。「いま営業時間内」は公式の営業時間から出した目安で、臨時休業や満席はわかりません。店名から公式ページへ。</p>
+      <p className="slf-legend">{LS_CHECKED.slice(5).replace("-", "/")}に各店の公式サイトで確認。「いま営業時間内」は公式の営業時間から出した目安です（臨時休業・満席はわかりません）。店名から公式ページへ。</p>
     </section>
   );
 }
