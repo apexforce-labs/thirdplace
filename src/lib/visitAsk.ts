@@ -15,12 +15,16 @@ export type Pending = { id: string; name: string; q: AskQ; at: number; station?:
 const KEY = "tp_visit_ask_v1";
 const DONE = "tp_visit_ask_done_v1";
 
-/** 地図から戻ってきたとき、これより長く離れていたら聞く（短いのは地図を見ただけ） */
-export const RETURN_MIN_MS = 90 * 1000;
+/**
+ * 地図を開いてから、これより時間がたっていなければ聞かない。
+ * すぐ戻った人はまだ店に着いていないので、想像の答えが「行った人の確認」に混ざらないようにする
+ * （歩いて着いて、席を見るまでの時間）。それより前に戻った人には、次に開いたときに聞く。
+ */
+export const RETURN_MIN_MS = 30 * 60 * 1000;
 /** 次にサイトを開いたときに聞くのは、地図を開いてからこの期間まで */
 export const MAX_AGE_MS = 3 * 24 * 3600 * 1000;
-/** 「まだ行っていない」を押したら、このあと以降にもう一度だけ聞く */
-export const SNOOZE_MS = 30 * 60 * 1000;
+/** 「まだ行っていない」を押したら、このあと以降にもう一度だけ聞く（「まだ」は集計に入れない） */
+export const SNOOZE_MS = 2 * 3600 * 1000;
 
 /**
  * 聞き方（店・企業向けの指標3「情報の確認」と、指標4「来た客の様子」）。
