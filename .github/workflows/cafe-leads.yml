@@ -1,0 +1,64 @@
+name: 新店・話題のカフェ候補
+
+# まだ載っていないカフェの候補を集める（scripts/find-cafe-leads.mjs）。
+# 4時間ごとに PR TIMES・Hanako の RSS を見て候補をため、月曜の朝7時（日本時間）にまとめて Issue にする。
+# データ（src/data）は書きかえない。候補は人が公式サイトで確かめてから載せる。
+on:
+  schedule:
+    - cron: "15 */4 * * *"   # 4時間ごと（PR TIMES の RSS は新着200件＝半日ほどしか残らない）
+    - cron: "0 22 * * 0"     # 月曜 7:00 JST に週のまとめ
+  workflow_dispatch:
+    inputs:
+      weekly:
+        description: "いま週のまとめを作って Issue にする"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: cafe-leads
+  cancel-in-progress: false
+
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # ためている候補は Actions のキャッシュで次の回に引き継ぐ（リポジトリにはコミットしない）
+      - uses: actions/cache/restore@v4
+        with:
+          path: .leads-state
+          key: cafe-leads-${{ github.run_id }}
+          restore-keys: cafe-leads-
+      - name: 候補を集める
+        id: run
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 22 * * 0" ] || [ "${{ inputs.weekly }}" = "true" ]; then
+            echo "weekly=1" >> "$GITHUB_OUTPUT"
+            node scripts/find-cafe-leads.mjs --weekly
+          else
+            node scripts/find-cafe-leads.mjs
+          fi
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .leads-state
+          key: cafe-leads-${{ github.run_id }}
+      - name: 週のまとめを Issue にする
+        if: steps.run.outputs.weekly == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="$(head -1 out/cafe-leads.md | sed 's/^# //')"
+          head -c 60000 out/cafe-leads.md > body.md
+          gh api repos/${{ github.repository }}/labels -f name=cafe-leads -f color=c5def5 -f description="新店・話題のカフェ候補" >/dev/null 2>&1 || true
+          gh api repos/${{ github.repository }}/issues -f title="$title" -F body=@body.md -f "labels[]=cafe-leads" -f "assignees[]=kiukouki0310-arch" --jq .html_url

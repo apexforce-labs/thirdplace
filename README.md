@@ -53,6 +53,19 @@ npm run video:route -- <店のid>    # 駅→お店の道順の縦動画（MP4�
 
 配信は Cloudflare Pages（2026-12-10 に Netlify から移行）。main へのマージで本番に反映され、ほかのブランチは `<ブランチ>.<プロジェクト>.pages.dev` のプレビューになる（検索エンジンには載せない）。ビルドは `npm run export`、出力は `out`。301 転送は `functions/_redirect-rules.js`、フォームの受け口は `functions/api/form.js`（KV バインディング `FORMS` に保存）。
 
+## 新店・話題のカフェ候補（未掲載の店を見つける）
+
+`npm run leads`（4時間ごと）と `npm run leads -- --weekly`（週1回）で、まだ載っていないカフェの候補を集める。GitHub Actions（`.github/workflows/cafe-leads.yml`）が月曜7時に、その週の候補を Issue（ラベル `cafe-leads`）にまとめる。データは自動で書きかえない。候補は公式サイトで確かめてから `src/data/listings.ts` に足す。
+
+| 情報源 | 何がわかるか | 使ってよい理由 |
+|---|---|---|
+| PR TIMES の RSS・検索 | 新店のプレスリリース（チェーン・個人店・ドッグカフェ） | robots.txt で許可、規約に自動取得の禁止なし。タイトルとリンクだけ使い、本文は写さない |
+| Hanako の RSS | 雑誌で取り上げられた話題の店 | RSS は配信用。タイトルとリンクだけ使う |
+| スターバックスの店舗サイトマップ | 新しい店番号＝新店（東京都・横浜・川崎だけ） | robots.txt で許可。前回の店番号は `data/leads/starbucks-ids.json` |
+| OpenStreetMap（Overpass API） | 最近地図に足されたカフェ、`dog=yes` のカフェ | ODbL（出典の表記が要る） |
+
+使わないもの：Googleマップ・Googleニュースの RSS（robots.txt で禁止）、食べログ・ホットペッパー・ぐるなび・Retty、Instagram・X・TikTok の画面（規約でスクレイピング禁止）、ELLE（このツールの名前で読むと 403）。SNS を使うなら公式 API で（X API は従量課金、Instagram はハッシュタグ検索にアプリ審査が要る）。
+
 ## 地図の道順アニメーション
 
 - 店舗ページ：駅の出口からお店まで、道順の線が地図の上を伸びていく（徒歩◯分・距離つき）。最初はSVGで道順だけ描き、地図に近づいてから MapLibre を読み込む
@@ -68,6 +81,19 @@ npm run video:route -- <店のid>    # 駅→お店の道順の縦動画（MP4�
 - 位置と店名の候補は OpenStreetMap（ODbL、クレジット表記必須）
 - 電源席の数・位置、時間制限などは現地調査と投稿で埋め、店ごとに「最終確認日」を出す
 - 見本データ（`source: "sample"`）はサイトマップと構造化データから除外している
+
+## 掲載店の見回り（基本情報の更新）
+
+`npm run check:listings -- --render --save` で、掲載店の**公式ページだけ**を開き、次の3つを `out/listings-check.md` に書き出す。データは自動で直さない（人が公式ページで確かめて `src/data/listings.ts` を直し、PRにする）。
+
+1. 閉店・移転の疑い：ページが開けない（404など）、店のページからトップに飛ばされる、「閉店」「営業終了」「休業中」などの記載
+2. 変わった・合わない：前回の見回りから「営業時間・電源・Wi-Fi・席数・犬・たばこ」の書き方が変わった／掲載の営業時間の時刻が公式ページに無い
+3. 自動では読めない：出典が食べログ・ホットペッパー・ぐるなびだけの店、robots.txt や 403 で断られたページ（手で確かめる）
+
+- 比較元は `data/watch/official-pages.json`（`--save` で更新）。年末年始など日付つきのお知らせは比較から外す
+- `--touch` を付けると、出典がすべて公式で、前回から変化なし・掲載とも合う店だけ `checkedAt` を今日にする
+- 食べログ・ホットペッパー・ぐるなび・Googleマップは規約で自動取得を禁じているので読まない。robots.txt を守り、同じサイトには3秒あけ、送り主が分かる User-Agent で読む
+- JavaScript で中身を出すページ（コメダ・スタバなど）は `--render` で Playwright を使う
 
 ## デザインの考え方
 
