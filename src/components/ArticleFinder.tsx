@@ -2,6 +2,7 @@
 
 import { memo, useMemo, useState } from "react";
 import { ArticleMap } from "./ArticleMap";
+import { DogWelcomePaws } from "./DogWhere";
 import type { TableGroup, TableRow } from "./ArticleTable";
 import "./finder.css";
 import { OwnerVisit } from "./OwnerVisit";
@@ -95,9 +96,9 @@ export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: 
       {r.seats !== undefined && <li>{Ico.seat}{r.seats}席</li>}
       {mode === "dog" && r.dog ? (
         <>
-          <li className={`af-dog is-${r.dog.where}`}>{r.dog.where === "inside" ? "店内OK" : r.dog.where === "terrace" ? "テラス" : "要確認"}</li>
-          <li className={r.dog.parking ? "" : "off"}>{Ico.park}駐車場{!r.dog.parking && <span className="visually-hidden">（記載なし）</span>}</li>
-          <li className={r.dog.menu ? "" : "off"}>{Ico.food}犬ごはん{!r.dog.menu && <span className="visually-hidden">（記載なし）</span>}</li>
+          <li className="ed-welcome"><span className={`af-dog is-${r.dog.where}`}>{r.dog.where === "inside" ? "店内OK" : r.dog.where === "terrace" ? "テラス" : "要確認"}</span>{r.dog.where !== "ask" && <DogWelcomePaws dog={r.dog} />}</li>
+          {r.dog.parking && <li>{Ico.park}駐車場</li>}
+          {r.dog.menu && <li>{Ico.food}犬ごはん</li>}
         </>
       ) : (
         <>
@@ -168,7 +169,7 @@ export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: 
         ))}
       </ol>
       {shown.length === 0 && <div className="af-none"><p>この条件に合う店はありません。条件を外してください。</p><ZeroWant finder={mode === "dog" ? "article_dog" : "article_work"} conds={demand} summary={summary} /></div>}
-      <p className="af-legend">薄い文字＝公式に記載なし。店名から、席・電源の場所など詳しい情報へ。</p>
+      <p className="af-legend">{mode === "dog" ? "肉球の数は犬の歓迎度（3つ＝店内OKで大型犬OKか犬ごはんあり／2つ＝店内OK／1つ＝テラス席のみ）。駐車場・犬ごはんは、あるお店だけ表示。店名から詳しい情報へ。" : "薄い文字＝公式に記載なし。店名から、席・電源の場所など詳しい情報へ。"}</p>
     </section>
   );
 }

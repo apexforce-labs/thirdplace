@@ -56,9 +56,12 @@ export function VisitAsk() {
     // 地図・公式などのリンク（data-ask-id の中）を押したら、聞く相手として覚える
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!a || !EXTERNAL(a)) return;
+      if (!a || (!EXTERNAL(a) && !a.href.startsWith("tel:"))) return;
       const box = a.closest("[data-ask-id]") as HTMLElement | null;
       if (!box) return;
+      // お店ページでは、出典（data-out="source"）は行く人の動きではないので数えない
+      const out = a.dataset.out;
+      if (out && !["route", "official", "reserve", "tel"].includes(out)) return;
       const d = box.dataset;
       setPending({
         id: d.askId ?? "", name: d.askName ?? "", q: (d.askQ as AskQ) ?? "crowd", at: Date.now(),

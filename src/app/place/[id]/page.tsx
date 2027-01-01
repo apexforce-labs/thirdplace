@@ -10,14 +10,16 @@ import { WalkRouteMap } from "@/components/WalkRouteMap";
 import { googleWalkUrl, walkRouteFor } from "@/lib/walkRoutes";
 import { ScoreRadar } from "@/components/ScoreRadar";
 import { IndieTag, KeyTiles } from "@/components/KeyInfo";
-import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
-import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
+import { DOG_WELCOME_LEGEND, DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
+import { DogGroupArt, DogWelcomePaws, DogWhereBadge } from "@/components/DogWhere";
 import { articlesWith, placeAnswer } from "@/lib/aiSummary";
 import { placeLd } from "@/lib/placeLd";
 import { FavoriteButton } from "@/components/Favorites";
 import { VisitReport } from "@/components/VisitReport";
 import { NearbyPlaces } from "@/components/NearbyPlaces";
 import { OpenMarks } from "@/components/OpenNow";
+import { OutboundTaps } from "@/components/OutboundTaps";
+import { outType } from "@/lib/outbound";
 import { encodeWeek, listingWeek } from "@/lib/hours";
 import { encodeHoliday, groupDays, holidayFor } from "@/data/holidayHours";
 import { workHubLabel } from "@/lib/workSeo";
@@ -53,7 +55,8 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
   const hol = holidayFor(l.id);
   const pageUrl = `${SITE_URL}/place/${l.id}/`;
   return (
-    <div className="wrap place">
+    // data-ask-*：このページから地図・公式・予約を開いた人に、あとで1問だけ聞く（src/components/VisitAsk.tsx）
+    <div className="wrap place" data-ask-id={l.id} data-ask-name={l.name} data-ask-q={isWork ? "power" : l.dog ? "dog" : "crowd"} data-ask-station={st.slug} data-ask-station-name={st.name}>
       <nav className="crumbs" aria-label="パンくず">
         <Link href="/">トップ</Link><span>/</span>
         <Link href={`/${purpose}/${st.slug}/`}>{st.name}駅</Link><span>/</span>
@@ -86,12 +89,13 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
               </div>
               <dl>
                 <dt>犬が入れる場所</dt><dd className="dog-where-dd"><DogWhereBadge where={l.dog.where} size="lg" /><span className="dog-where-note">{l.dog.whereNote}</span></dd>
+                {l.dog.where !== "ask" && (<><dt>犬の歓迎度</dt><dd><DogWelcomePaws dog={l.dog} withText /><br /><small className="dog-welcome-legend">{DOG_WELCOME_LEGEND}</small></dd></>)}
                 <dt>犬ごはん</dt><dd>{dogMenuText(l.dog)}</dd>
                 <dt>駐車場</dt>
                 <dd>
                   {dogParkingText(l.dog)}
                   <br />
-                  <a href={nearbyParkingUrl(l)} target="_blank" rel="noopener noreferrer">近くのコインパーキングを地図で見る</a>
+                  <a href={nearbyParkingUrl(l)} data-out="route" data-out-link="parking" target="_blank" rel="noopener noreferrer">近くのコインパーキングを地図で見る</a>
                 </dd>
               </dl>
             </section>
@@ -112,7 +116,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
                       </ul>
                     )}
                     {hol.rule && <span className="hol-rule">お店の記載：「{hol.rule}」</span>}
-                    <span className="hol-src"><a href={hol.src.url} target="_blank" rel="noopener noreferrer">{hol.src.label}</a>・{hol.checkedAt.replaceAll("-", ".")} 確認</span>
+                    <span className="hol-src"><a href={hol.src.url} data-out={outType(hol.src.url, true)} data-out-link="holiday" target="_blank" rel="noopener noreferrer">{hol.src.label}</a>・{hol.checkedAt.replaceAll("-", ".")} 確認</span>
                   </dd>
                 </>
               )}
@@ -123,6 +127,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           </section>
           <NearbyPlaces l={l} />
           <OpenMarks />
+          <OutboundTaps place={l.id} part={!isWork && l.dog ? "dog" : "work"} />
           <VisitReport placeId={l.id} placeName={l.name} station={st.slug} stationName={st.name} isWork={isWork} hasDog={!!l.dog} />
           <section className="note-box">
             <h2>編集部メモ</h2>
@@ -133,7 +138,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
             <ol>
               {l.sources.map((s) => (
                 <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
+                  <a href={s.url} data-out={outType(s.url, !!s.official)} data-out-link="source" target="_blank" rel="noopener noreferrer">{s.label}</a>
                   {s.official && <span className="official">公式</span>}
                 </li>
               ))}

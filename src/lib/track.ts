@@ -18,6 +18,10 @@
  * - station_open_home / station_open_list   登録した駅からトップ・駅の一覧へ進んだ
  * - finder_search      絞り込み・検索で探した条件と件数（finder, page, conds, hits, total, zero）。同じページで同じ条件は1回
  * - finder_zero_want   0件のときに「この条件で探していることを残す」を押した（finder, conds）
+ * - next_view            次の記事への導線が画面に入った（where: article_bottom / home_shelf_work / home_shelf_dog / home_season, from: 記事のslug か home）
+ * - next_click           その導線を押した（where, from, to: 行き先の記事slug, axis: 棚・軸, pos: 上から何番目）
+ * - outbound_route / outbound_tel / outbound_official / outbound_reserve / outbound_source
+ *                      お店ページから店へ送るリンクを押した（place, part: work / dog, link: map / walk / parking / source / holiday / instagram, host）
  * - form_submit          お店の情報提供・問い合わせなどのフォームを送れた（form_name）
  */
 type Params = Record<string, string | number>;

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/` },
     { url: `${BASE}/about/` },
     { url: `${BASE}/terms/` },
+    { url: `${BASE}/data/tokyo-cafes/`, lastModified: latestChecked(listings) || undefined },
     { url: `${BASE}/privacy/` },
     { url: `${BASE}/contact/` },
     { url: `${BASE}/for-shops/` },
