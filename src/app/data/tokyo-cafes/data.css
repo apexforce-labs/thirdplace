@@ -1,0 +1,20 @@
+.data-report .dr-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: var(--ink-3); margin: 0 0 6px; }
+.dr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 22px; }
+.dr-tile { padding: 14px 14px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--hair); box-shadow: 0 1px 0 var(--hair); }
+.dr-num { font-family: var(--font-display); font-weight: 900; font-size: 38px; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
+.dr-num span { font-size: 18px; margin-left: 2px; color: var(--ink-2); }
+.dr-bar { height: 6px; border-radius: 99px; background: var(--tint); margin: 10px 0 8px; overflow: hidden; }
+.dr-bar i { display: block; height: 100%; border-radius: 99px; background: #2f5fae; }
+.dr-label { font-weight: 800; font-size: 14px; }
+.dr-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.dr-table-wrap { overflow-x: auto; margin: 10px 0 22px; border: 1px solid var(--hair); border-radius: 12px; }
+.dr-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dr-table th, .dr-table td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+.dr-table th:first-child { text-align: left; }
+.dr-table thead th { font-size: 12px; color: var(--ink-3); font-weight: 800; background: var(--tint); }
+.dr-table tbody tr:last-child th, .dr-table tbody tr:last-child td { border-bottom: 0; }
+.dr-table a { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.dr-cite { margin: 26px 0; padding: 16px 18px; border-radius: 14px; background: var(--tint); border: 1px solid var(--hair); }
+.dr-cite h2 { margin-top: 0; }
+.dr-cite-text { font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px dashed var(--edge); word-break: break-all; user-select: all; }
+.dr-dl { display: inline-block; padding: 9px 14px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 800; font-size: 14px; }
