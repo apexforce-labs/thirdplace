@@ -5,6 +5,7 @@ import { readyPurposes } from "@/lib/purposes";
 import { readyScenes } from "@/lib/scenes";
 import { readyTopics } from "@/data/workTopics";
 import { dogRuns } from "@/data/dogruns";
+import { PET_SHOP_STATIONS, petShopPath } from "@/data/petShops";
 import { articleModified, latestChecked } from "@/lib/aiSummary";
 
 export const dynamic = "force-static";
@@ -25,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...readyPurposes.map((p) => ({ url: `${BASE}/${p.slug}/` })),
     { url: `${BASE}/dogrun/` },
     ...dogRuns.map((r) => ({ url: `${BASE}/dogrun/${r.id}/` })),
+    { url: `${BASE}/dog-goods/` },
+    ...PET_SHOP_STATIONS.map((s) => ({ url: `${BASE}${petShopPath(s)}`, lastModified: "2027-01-01" })),
     ...readyScenes().map((sc) => ({ url: `${BASE}/scene/${sc.slug}/` })),
     ...readyPurposes.flatMap((p) => stationSlugsFor(p.slug).map((s) => ({ url: `${BASE}/${p.slug}/${s}/`, lastModified: latestChecked(listings.filter((l) => l.station === s && l.purposes.includes(p.slug))) || undefined }))),
     ...readyTopics().map((t) => ({ url: `${BASE}/work/${t.station}/${t.slug}/` })),

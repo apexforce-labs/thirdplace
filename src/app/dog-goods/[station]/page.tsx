@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PetShopCards } from "@/components/PetShopCards";
+import { FaqSection, faqJsonLd } from "@/components/FaqSection";
+import { PET_SHOP_NOTES, PET_SHOP_STATIONS, petShopPath, petShopsAt, walkMin, type GoodsKey } from "@/data/petShops";
+import { listingsByStation } from "@/data/listings";
+import { dogRunsNear } from "@/data/dogruns";
+import { stations } from "@/data/stations";
+import { SITE_URL } from "@/lib/site";
+
+type Params = Promise<{ station: string }>;
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return PET_SHOP_STATIONS.map((station) => ({ station }));
+}
+
+const stationOf = (slug: string) => (PET_SHOP_STATIONS as readonly string[]).includes(slug) ? stations.find((s) => s.slug === slug) : undefined;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const st = stationOf((await params).station);
+  if (!st) return {};
+  const shops = petShopsAt(st.slug);
+  return {
+    title: `${st.name}駅のペット用品店｜犬のフード・おやつ・服が買える${shops.length}店（営業時間・犬連れ）`,
+    description: `${st.name}駅の近くで、犬のフード・おやつ・服・キャリー・ケア用品が買える店${shops.length}店。${shops.map((s) => s.name).join("、")}の営業時間・場所・犬連れで入れるかを、各店の公式ページで確かめてまとめました。`,
+    alternates: { canonical: petShopPath(st.slug) },
+  };
+}
+
+/** 買いたいもの → 店 の早見（3行に収める） */
+const PICKS: { label: string; icon: string; keys: GoodsKey[] }[] = [
+  { label: "フード・おやつ", icon: "🥣", keys: ["food", "treat", "frozen"] },
+  { label: "ケア用品", icon: "🧴", keys: ["care"] },
+  { label: "服・キャリー", icon: "👕", keys: ["wear", "carry"] },
+];
+
+export default async function DogGoodsStationPage({ params }: { params: Params }) {
+  const st = stationOf((await params).station);
+  if (!st) notFound();
+  const shops = [...petShopsAt(st.slug)].sort((a, b) => (walkMin(a) ?? 0) - (walkMin(b) ?? 0));
+  const picks = PICKS.map((g) => ({ g, shops: shops.filter((s) => g.keys.some((k) => s.goods.includes(k))) })).filter((x) => x.shops.length > 0);
+  const dogIn = shops.filter((s) => s.dogIn.ok);
+  const cafes = listingsByStation(st.slug, "dog").length;
+  const runs = dogRunsNear(st, 5).slice(0, 2);
+  const notes = PET_SHOP_NOTES[st.slug] ?? [];
+  const others = PET_SHOP_STATIONS.filter((x) => x !== st.slug).map((x) => stations.find((s) => s.slug === x)!);
+  const faq = [
+    { q: `${st.name}駅の近くでドッグフードが買える店は？`, a: `${shops.filter((s) => s.goods.includes("food")).map((s) => s.name).join("、")}です。営業時間や場所は各店のカードにまとめています。` },
+    { q: `${st.name}で犬を連れて入れるペット用品店は？`, a: dogIn.length ? `公式に犬連れでの来店を案内しているのは${dogIn.map((s) => s.name).join("、")}です。ほかの店は公式に書かれていないので、行く前にお店に確かめてください。` : `公式に犬連れでの来店を案内している店は見つかりませんでした。行く前にお店に確かめてください。` },
+  ];
+  const jsonLd = [
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "犬と行く", item: `${SITE_URL}/dog/` },
+        { "@type": "ListItem", position: 3, name: "犬の用品・フードの店", item: `${SITE_URL}/dog-goods/` },
+        { "@type": "ListItem", position: 4, name: `${st.name}駅`, item: `${SITE_URL}${petShopPath(st.slug)}` },
+      ],
+    },
+    {
+      "@context": "https://schema.org", "@type": "ItemList", name: `${st.name}駅の犬のペット用品店`,
+      numberOfItems: shops.length,
+      itemListElement: shops.map((s, i) => ({
+        "@type": "ListItem", position: i + 1,
+        item: { "@type": "PetStore", name: s.name, address: s.address, url: s.url, geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lng } },
+      })),
+    },
+    faqJsonLd(faq),
+  ];
+  return (
+    <div className="wrap section goods-page">
+      <nav className="crumbs" aria-label="パンくず"><Link href="/">トップ</Link> / <Link href="/dog/">犬と行く</Link> / <Link href="/dog-goods/">犬の用品・フードの店</Link> / {st.name}</nav>
+      <header className="goods-hero">
+        <p className="goods-kicker">カフェとは別のページです</p>
+        <h1>{st.name}駅で犬のフード・用品が買える店</h1>
+        <p>{st.name}駅の近くの{shops.length}店を、公式の店舗情報で確かめて載せています。</p>
+      </header>
+
+      <dl className="goods-picks" aria-label="買いたいものから選ぶ">
+        {picks.map(({ g, shops: ss }) => (
+          <div key={g.label}>
+            <dt><i aria-hidden>{g.icon}</i>{g.label}</dt>
+            <dd>{ss.map((s) => <a key={s.id} href={`#shop-${s.id}`}>{s.short}</a>)}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {notes.map((n) => (
+        <p key={n.text} className="goods-notice">{n.text}<a href={n.url} target="_blank" rel="noopener noreferrer">{n.label}</a></p>
+      ))}
+
+      <PetShopCards items={shops} />
+      <p className="goods-src">店名・住所・営業時間・扱うものは、各店の公式の店舗ページで2027年1月1日に確かめました。年末年始やセールの時期は時間が変わることがあります。徒歩の分数は駅の中心からの直線距離をもとにした目安です。</p>
+
+      <section className="goods-next" aria-label="買い物のあとに">
+        <h2>買い物のあとに</h2>
+        <ul>
+          {cafes > 0 && <li><Link href={`/dog/${st.slug}/`}><b>{st.name}駅で犬と入れるカフェ</b><span>{cafes}店。店内OKかテラスだけかで選べます</span></Link></li>}
+          {runs.map(({ run: r, km }) => (
+            <li key={r.id}><Link href={`/dogrun/${r.id}/`}><b>{r.park}のドッグラン</b><span>駅から約{km.toFixed(1)}km・事前登録が必要</span></Link></li>
+          ))}
+        </ul>
+      </section>
+
+      {others.length > 0 && (
+        <p className="goods-other">ほかの駅で探す：{others.map((o) => <Link key={o.slug} href={petShopPath(o.slug)}>{o.name}駅のペット用品店</Link>)}</p>
+      )}
+      <FaqSection title={`${st.name}駅のペット用品店 よくある質問`} items={faq} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </div>
+  );
+}
