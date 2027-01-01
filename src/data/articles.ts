@@ -3,7 +3,8 @@ import { listings } from "./listings";
 import { DOG_AREAS } from "@/lib/routes";
 import { dogItems, matchDog, parseDogQuery, type DogItem } from "@/lib/dogFinder";
 
-import { newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWardArticles, sbWards, starbucksNewYearArticle } from "./newYearArticles";
+import { komedaNewYearArticle, newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWardArticles, sbWards, starbucksNewYearArticle } from "./newYearArticles";
+import { komedaNewYear } from "./komedaNewYear";
 import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
 
@@ -11,6 +12,7 @@ const rawArticles: Article[] = [
   starbucksNewYearArticle,
   ...sbWardArticles,
   renoirNewYearArticle,
+  komedaNewYearArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
     title: "犬連れで初詣に行ける東京の神社｜三が日のルールと帰りの犬OKカフェ（2027年・公式で確認）",
@@ -69,7 +71,7 @@ const rawArticles: Article[] = [
     publishedAt: "2026-12-16",
     readMin: 3,
     answer: newYearAnswer(),
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     conclusion: "日にち別に選ぶなら、この5店",
     picks: [
       { label: "元日に新宿で", id: "renoir-shinjuku-nishiguchi-ekimae", why: "新宿西口駅前のルノアール。元日も8:00–22:00で、1/2・1/3も同じ（公式の年末年始営業日程）。電源サービスと無料Wi-Fiあり" },
@@ -81,6 +83,7 @@ const rawArticles: Article[] = [
     body: [
       { h: "チェーンから探す", top: true, navCards: [
         { href: "/articles/starbucks-new-year-hours/", title: "スタバ", sub: `東京・横浜・埼玉など${sbNewYear.length}店。元日も開くのは${sbNewYear.filter((r) => r.v[2]).length}店` },
+        { href: "/articles/komeda-new-year-hours/", title: "コメダ", sub: `東京・神奈川・埼玉・千葉の${komedaNewYear.length}店。元日も開くのは${komedaNewYear.filter((r) => r.v[2]).length}店` },
         { href: "/articles/renoir-new-year-hours/", title: "ルノアール", sub: `全${renoirNewYear.length}店。元旦も開くのは${renoirNewYear.filter((r) => r.v[4]).length}店` },
         ...["新宿区", "渋谷区", "港区", "千代田区"].filter((w) => sbWards.includes(w)).map((w) => ({ href: `/articles/starbucks-new-year-${({ 新宿区: "shinjuku", 渋谷区: "shibuya", 港区: "minato", 千代田区: "chiyoda" } as Record<string, string>)[w]}/`, title: `${w}のスタバ`, sub: `元日も開く${sbNewYear.filter((r) => r.ward === w && r.v[2]).length}店` })),
         { href: "/articles/winter-break-study-cafe-tokyo/", title: "図書館・勉強場所", sub: "23区の図書館の休館日と、年明けに開く日" },
@@ -1293,7 +1296,7 @@ const rawArticles: Article[] = [
   },
   {
     slug: "doutor-wifi-power",
-    title: "ドトールのコンセント・Wi-Fi｜充電できるのは8店中3店、Wi-Fiは1回1時間（東京・横浜）",
+    title: "ドトールにコンセントはある？｜充電できる店は一部（東京・横浜8店中3店）、Wi-Fiは1回1時間・何度でも",
     lead: "ドトールで公式にコンセントの記載があるのは、東京・横浜で調べた8店のうち3店（横浜南幸店・中目黒店・渋谷新南口店）です。Wi-Fiは8店すべてで使え、「DOUTOR_FREE_Wi-Fi」は1回1時間まで、何度でもつなぎ直せます。",
     answer: "東京・横浜のドトール8店のうち、公式にコンセントの記載があるのは3店（横浜南幸・中目黒・渋谷新南口）。Wi-Fiは8店すべてにあり、DOUTOR_FREE_Wi-Fiは1回1時間・何度でも使える。",
     publishedAt: "2026-12-09",
@@ -1320,7 +1323,7 @@ const rawArticles: Article[] = [
   },
   {
     slug: "starbucks-wifi-power",
-    title: "スタバのWi-Fi・コンセント｜電源は公式に記載なし、使えるWi-Fiは店ごとに違う（東京8店）",
+    title: "スタバにコンセントはある？｜公式の店舗ページに電源の記載なし。使えるWi-Fiは店ごとに違う（東京8店で確認）",
     lead: "スターバックスは、東京で調べた8店とも、公式の店舗ページにコンセントの記載がありませんでした。Wi-Fiは店ごとに使える種類が書かれていて、多くの店でSTARBUCKS Wi-Fi・docomo・SoftBank・Wi2 300が使えます。",
     answer: "東京のスタバ8店は、どこも公式の店舗ページにコンセントの記載なし。Wi-Fiは多くの店でSTARBUCKS Wi-Fi・docomo・SoftBank・Wi2 300が使える（店ごとに違う）。",
     publishedAt: "2026-12-09",
@@ -1340,7 +1343,7 @@ const rawArticles: Article[] = [
   },
   {
     slug: "tullys-wifi-power",
-    title: "タリーズのWi-Fi・コンセント｜Tully's Wi-Fiは8店中7店、電源は公式に記載なし（東京）",
+    title: "タリーズにコンセントはある？｜電源は公式に記載なし、Tully's Wi-Fiは東京8店中7店で使える",
     lead: "タリーズコーヒーは、東京で調べた8店のうち7店で「Tully's Wi-Fi」が使えます。コンセントは、8店とも公式の店舗ページに記載がありませんでした。Wi-Fiのつなぎ方と、朝早く・夜遅くまで開く店をまとめました。",
     answer: "東京のタリーズ8店のうち7店でTully's Wi-Fiが使える。コンセントは8店とも公式に記載なし。",
     publishedAt: "2026-12-09",
@@ -1405,7 +1408,7 @@ const rawArticles: Article[] = [
   },
   {
     slug: "pronto-wifi-power",
-    title: "プロント（PRONTO）のコンセント・充電・Wi-Fi｜15店とも電源の記載なし、Wi-Fiは14店",
+    title: "プロント（PRONTO）にコンセントはある？｜公式は15店とも電源の記載なし。Wi-Fiは15店中14店で使える",
     lead: "プロントは、東京・横浜で調べた15店のどれも、公式ページにコンセント（電源）の記載がありませんでした。Wi-Fiは「PRONTO FREE Wi-Fi」が15店中14店で使えます。夕方から夜の営業に切り替わる店が多いので、作業しやすい時間帯もまとめました。",
     answer: "東京・横浜のプロント15店は、どこも公式ページにコンセントの記載なし。Wi-Fi（PRONTO FREE Wi-Fi）は15店中14店で使える。",
     publishedAt: "2026-12-09",
@@ -1427,7 +1430,7 @@ const rawArticles: Article[] = [
   },
   {
     slug: "veloce-wifi-power",
-    title: "ベローチェのWi-Fi（ワイファイ）とコンセント｜Wi-Fiは全店、充電できる東京・横浜8店",
+    title: "ベローチェのWi-Fi・コンセント｜Free Wi-Fiは全店で使える。「お客様専用コンセント」がある東京・横浜8店",
     lead: "カフェ・ベローチェのFree Wi-Fiは全店で使えます（公式のよくある質問）。コンセントは公式の店舗ページに「お客様専用コンセント」と書かれた店にあり、東京・横浜で調べた8店はすべて記載がありました。朝6:45から開く店と、駅ごとの店をまとめています。",
     answer: "ベローチェのFree Wi-Fiは全店で使える（公式のよくある質問）。コンセントは店舗ページに「お客様専用コンセント」と書かれた店にあり、この記事の東京・横浜8店はすべて記載あり。",
     publishedAt: "2026-12-09",
@@ -1463,7 +1466,7 @@ const rawArticles: Article[] = [
   },
   {
     slug: "saint-marc-wifi-power",
-    title: "サンマルクカフェのWi-Fi（ワイファイ）・コンセント｜充電できるのは東京9店中4店",
+    title: "サンマルクカフェにコンセントはある？｜充電できるのは一部の店（東京9店中4店）、Wi-Fiは9店中8店",
     lead: "サンマルクカフェで公式にコンセントの記載があるのは、東京で調べた9店のうち4店（恵比寿駅前店・新宿新南口店・池袋東口店・品川インターシティ店）です。Wi-Fi（ワイファイ）は9店中8店で使えます。充電できる店とできない店に分けました。",
     answer: "東京のサンマルクカフェ9店のうち、公式にコンセントの記載があるのは4店（恵比寿駅前・新宿新南口・池袋東口・品川インターシティ）。Wi-Fiは9店中8店で使える。",
     purpose: "work",
@@ -2127,6 +2130,22 @@ const rawArticles: Article[] = [
       { h: "3. ドトールコーヒーショップ 五反田桜田通り店", icon: "seat", points: ["向いている人：朝早くから、広い店で座って勉強したい人", "電源：コンセントあり（公式の設備欄に記載）", "Wi-Fi：FREE Wi-Fi あり", "席：全114席（禁煙97・加熱式たばこの喫煙席17）", "営業：平日 6:45〜19:00、土日祝 7:45〜19:00", "アクセス：西五反田1丁目（五反田駅の近く）"] },
       { h: "勉強で使うときのポイント", icon: "info", points: ["朝いちばん早いのはドトールの平日6:45", "夜まで使えるのは Cafe au lait Tokyo（月〜木と日祝は23:00まで）", "Cafe au lait Tokyo は18時以降1人1ドリンク・1オーダー", "ほかの五反田のお店は「五反田で作業」のページで見られる"] },
       { h: "今回の3店", listings: ["cafe-au-lait-tokyo-gotanda", "mobacafe-gotanda", "doutor-gotanda-sakuradadori"] },
+      { p: "営業時間や設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "koenji-study-work-cafe",
+    title: "高円寺で勉強・作業に使えるカフェ3選｜電源・Wi-Fi・席数を公式情報で確認",
+    lead: "高円寺駅の近くで、電源が公式に書かれている3店を選びました。",
+    station: "koenji",
+    publishedAt: "2026-12-31",
+    readMin: 2,
+    body: [
+      { h: "1. Yonchome Cafe（ヨンチョウメ カフェ）", icon: "clock", points: ["向いている人：夜遅くまで、席の多い店で勉強したい人", "電源：電源あり", "Wi-Fi：無料Wi-Fiあり", "席：92席", "営業：毎日 11:30〜24:00", "アクセス：南口から徒歩1分（ビル2階）"] },
+      { h: "2. &tenna（アンテナ）", icon: "wifi", points: ["向いている人：朝9時から、電源とWi-Fiを使って作業したい人", "電源：コンセントあり", "Wi-Fi：無料Wi-Fiあり", "席：16席", "営業：毎日 9:00〜20:00（L.O. 19:30）", "アクセス：北口から徒歩8分"] },
+      { h: "3. 喫茶めでる／夜喫茶Mädle", icon: "power", points: ["向いている人：小さな喫茶店で、夜まで落ち着いて作業したい人", "電源：電源あり", "Wi-Fi：公式ページに記載なし（店舗で確認）", "席：12席（カウンター10席、テーブル2席）", "営業：水〜月 11:30〜22:30（火曜休み、17時以降は夜喫茶）", "アクセス：南口から徒歩約8分（新高円寺駅から徒歩約5分）"] },
+      { h: "勉強で使うときのポイント", icon: "info", points: ["朝いちばん早いのは &tenna の9:00", "夜いちばん遅くまで使えるのは Yonchome Cafe の24:00", "電源とWi-Fiの両方が公式に書かれているのは Yonchome Cafe と &tenna", "ほかの高円寺のお店は「高円寺で作業」のページで見られる"] },
+      { h: "今回の3店", listings: ["koenji-yonchome-cafe", "koenji-antenna", "koenji-kissa-mederu"] },
       { p: "営業時間や設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
     ],
   },

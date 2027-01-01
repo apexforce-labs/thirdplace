@@ -36,6 +36,7 @@ const range = (from: string, to: string, hours: string | null): HolidayDay[] => 
 };
 
 import { RENOIR_DATES, RENOIR_SRC, renoirNewYear } from "./renoirNewYear";
+import { KOMEDA_LISTING_IDS, KOMEDA_NY_CHECKED, KOMEDA_NY_SRC, komedaNewYear } from "./komedaNewYear";
 
 /** このサイトに載せているルノアール系の店と、公式の年末年始営業日程表の行 */
 const RENOIR_IDS: [string, string, string][] = [
@@ -94,11 +95,20 @@ const renoirEntries: HolidayHours[] = RENOIR_IDS.flatMap(([id, brand, name]) => 
   return [{ id, summary: summarize(days), days, newYearsDay: row.v[4] ? "open" : "closed", src: { label: RENOIR_SRC.label, url: RENOIR_SRC.url }, checkedAt: "2026-12-16" } satisfies HolidayHours];
 });
 
+const KOMEDA_DATES = ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"];
+const komedaEntries: HolidayHours[] = Object.entries(KOMEDA_LISTING_IDS).flatMap(([id, shop]) => {
+  const row = komedaNewYear.find((r) => r.id === shop);
+  if (!row) return [];
+  const days = KOMEDA_DATES.map((date, i) => ({ date, hours: row.v[i] ?? null }));
+  return [{ id, summary: summarize(days), days, newYearsDay: row.v[2] ? "open" : "closed", src: { label: KOMEDA_NY_SRC.label, url: `https://www.komeda.co.jp/shop/detail.html?id=${shop}` }, checkedAt: KOMEDA_NY_CHECKED } satisfies HolidayHours];
+});
+
 const FRESHNESS = "フレッシュネスバーガー 公式 店舗ページ（年末年始営業時間）";
 const SBUX = "スターバックス 公式 店舗ページ（臨時営業のお知らせ）";
 
 export const holidayHours: HolidayHours[] = [
   ...renoirEntries,
+  ...komedaEntries,
   // ── 日にちごとの営業が公式に出ている店 ──
   {
     id: "freshness-nakameguro-ekimae",
