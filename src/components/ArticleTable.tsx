@@ -79,7 +79,7 @@ export function ArticleTable({ groups, mode, detail = false }: { groups: TableGr
   const seen = new Set<string>();
 
   return (
-    <section className="at at-ed" aria-label="お店の一覧">
+    <section id="shops" className="at at-ed" aria-label="お店の一覧">
       {/* 犬の記事はスマホの最初の画面に店を出したいので、地図は一覧の下に置く */}
       {mode !== "dog" && <ArticleMapMemo points={points} />}
       {groups.map((g, gi) => {

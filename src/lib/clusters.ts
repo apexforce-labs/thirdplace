@@ -130,7 +130,6 @@ const WORK_GROUPS: ClusterGroup[] = [
   {
     key: "tips", label: "使い方のコツ", icon: "info",
     items: [
-      { slug: "shibuya-power-cafe-guide", short: "電源カフェの探し方" },
       { slug: "web-meeting-cafe-manners", short: "カフェからWeb会議" },
     ],
   },
