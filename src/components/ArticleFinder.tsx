@@ -4,6 +4,8 @@ import { memo, useMemo, useState } from "react";
 import { ArticleMap } from "./ArticleMap";
 import type { TableGroup, TableRow } from "./ArticleTable";
 import "./finder.css";
+import { OwnerVisit } from "./OwnerVisit";
+import { ownerVisitOf } from "@/data/ownerVisits";
 
 /*
   記事の店一覧（最初の画面から候補が見える形）。
@@ -155,6 +157,7 @@ export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: 
               {line(r) && <p className="af-note">{line(r)}</p>}
               {r.holiday && <p className="af-hol">年末年始：{r.holiday}</p>}
               {icons(r)}
+              {ownerVisitOf(r.id) && <OwnerVisit v={ownerVisitOf(r.id)!} compact />}
             </div>
           </li>
         ))}

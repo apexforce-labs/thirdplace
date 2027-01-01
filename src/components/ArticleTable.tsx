@@ -3,6 +3,8 @@
 import { memo, useState } from "react";
 import { ArticleMap } from "./ArticleMap";
 import { FavoriteStar } from "./Favorites";
+import { OwnerVisit } from "./OwnerVisit";
+import { ownerVisitOf } from "@/data/ownerVisits";
 
 /** 表の1行。サーバー側で店舗データから作って渡す（公式に書かれていることだけ） */
 export type TableRow = {
@@ -118,6 +120,7 @@ export function ArticleTable({ groups, mode, detail = false }: { groups: TableGr
                           </>
                         )}
                       </ul>
+                      {first && ownerVisitOf(r.id) && <OwnerVisit v={ownerVisitOf(r.id)!} compact />}
                       {detail && <a href={`/place/${r.id}/`} className="ed-more">席・コンセントの詳しい情報 →</a>}
                     </div>
                   </li>

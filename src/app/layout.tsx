@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { BRAND } from "@/lib/brand";
+import { VisitAsk } from "@/components/VisitAsk";
 
 // Webフォントはブラウザで Google Fonts から読み込む（ビルド時に取りに行くと、
 // Google Fonts の応答しだいでビルドが落ちることがあるため）
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <VisitAsk />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([

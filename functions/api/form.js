@@ -10,7 +10,7 @@ const FORMS = {
   shop: ["shop", "page", "name", "role", "email", "interests", "message"],
   // 行った報告（お店ページ）。個人情報は受け取らない
   // comment は運営が確認してから載せる（集計には入れない）
-  visit: ["place", "power", "crowd", "dog", "when", "weekday", "hour", "comment"],
+  visit: ["place", "power", "crowd", "dog", "open", "when", "weekday", "hour", "comment", "src"],
 };
 const MAX_LEN = 5000;
 const COMMENT_MAX = 80;
@@ -20,6 +20,8 @@ const VISIT_CHOICES = {
   power: ["空いてた", "少しだけ", "空いてなかった", "使わなかった"],
   crowd: ["すいてた", "ふつう", "混んでた"],
   dog: ["店内", "テラス", "入れない"],
+  // 地図・公式を開いた人への「開いてましたか？」（src/components/VisitAsk.tsx）
+  open: ["開いてた", "閉まってた"],
 };
 const RECENT_MAX = 12;
 
@@ -44,9 +46,9 @@ async function ipKey(request, place) {
  */
 async function addToAggregate(env, request, entry) {
   const place = String(entry.place ?? "");
-  if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(place)) return;
+  if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(place)) return null;
   const rl = `rl/${await ipKey(request, place)}`;
-  if (await env.FORMS.get(rl)) return;
+  if (await env.FORMS.get(rl)) return null;
   await env.FORMS.put(rl, "1", { expirationTtl: 1800 });
 
   const key = `agg/${place}`;
@@ -68,11 +70,12 @@ async function addToAggregate(env, request, entry) {
       agg.bands[b][q][v] = (agg.bands[b][q][v] ?? 0) + 1;
     }
   }
-  if (!counted) return;
+  if (!counted) return null;
   agg.n += 1;
   agg.last = entry.at;
   agg.recent = [item, ...agg.recent].slice(0, RECENT_MAX);
   await env.FORMS.put(key, JSON.stringify(agg));
+  return agg;
 }
 
 export async function onRequestPost({ request, env }) {
@@ -103,11 +106,14 @@ export async function onRequestPost({ request, env }) {
   const key = `${form}/${entry.at}-${crypto.randomUUID().slice(0, 8)}`;
   await env.FORMS.put(key, JSON.stringify(entry, null, 2));
   if (form === "visit") {
+    let agg = null;
     try {
-      await addToAggregate(env, request, entry);
+      agg = await addToAggregate(env, request, entry);
     } catch (e) {
       console.error("visit aggregate failed", String(e));
     }
+    // 答えた人にその場で集計を見せる（VisitAsk）。30分以内の重ねての報告など、数えなかったときは totals を返さない
+    return new Response(JSON.stringify({ ok: true, totals: agg?.totals ?? null }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
   }
   return new Response("ok");
 }

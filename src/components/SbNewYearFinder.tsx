@@ -29,9 +29,9 @@ function Hours({ v }: { v: string | null | undefined }) {
   return <span className="sbf-h on">{fmt(v)}</span>;
 }
 
-function Row({ r, day, href }: { r: ChainNyRow; day: number; href: string }) {
+function Row({ r, day, href, ask, askBrand }: { r: ChainNyRow; day: number; href: string; ask: string; askBrand: string }) {
   return (
-    <li className="sbf-row">
+    <li className="sbf-row" data-ask-id={`${ask}-${r.id}`.toLowerCase()} data-ask-name={r.name.startsWith(askBrand) ? r.name : `${askBrand} ${r.name}`} data-ask-q="open">
       <div className="sbf-main">
         <a className="sbf-name" href={href.replace("{id}", r.id)} target="_blank" rel="noopener noreferrer">{r.name}{(r.power || r.wifi) && <small className="sbf-pw">{r.power && <i>電源</i>}{r.wifi && <i>Wi-Fi</i>}</small>}</a>
         <Hours v={r.v[day]} />
@@ -50,6 +50,9 @@ function Row({ r, day, href }: { r: ChainNyRow; day: number; href: string }) {
 
 export default function SbNewYearFinder({ ward, wardHref, rows: given, brand = "スタバ", href = "https://store.starbucks.co.jp/detail-{id}/", legend, slot }: { ward?: string; wardHref?: Record<string, string>; rows?: ChainNyRow[]; brand?: string; href?: string; legend?: string; slot?: ReactNode }) {
   const src: ChainNyRow[] = given ?? sbNewYear;
+  // 地図・公式を開いた人に「開いてた？」を聞くときのID（VisitAsk）。チェーンの店番号の頭に付ける
+  const ask = brand === "スタバ" ? "sb" : brand === "コメダ" ? "komeda" : "chain";
+  const askBrand = brand === "スタバ" ? "スターバックス" : brand === "コメダ" ? "コメダ珈琲店" : brand;
   const all = useMemo(() => (ward ? src.filter((r) => r.ward === ward) : src), [ward, src]);
   const hasPw = src.some((r) => r.power);
   const [powerOnly, setPowerOnly] = useState(false);
@@ -124,7 +127,7 @@ export default function SbNewYearFinder({ ward, wardHref, rows: given, brand = "
             {searching && `／${rows.length}店が該当`}
           </p>
           {rows.length > 0 ? (
-            <ul className="sbf-list">{rows.slice(0, ward ? rows.length : 60).map((r) => <Row key={r.id} r={r} day={day} href={href} />)}</ul>
+            <ul className="sbf-list">{rows.slice(0, ward ? rows.length : 60).map((r) => <Row key={r.id} r={r} day={day} href={href} ask={ask} askBrand={askBrand} />)}</ul>
           ) : (
             <p className="sbf-empty">見つかりませんでした。駅名の一部（例：「新宿」「横浜」）や区の名前で探してみてください。</p>
           )}
@@ -151,7 +154,7 @@ export default function SbNewYearFinder({ ward, wardHref, rows: given, brand = "
                         <span className="w">{w}</span>
                         <span className="n">{dayLabel}<b>{open}店</b>営業<small>／{list.length}店</small></span>
                       </summary>
-                      <ul className="sbf-list">{list.map((r) => <Row key={r.id} r={r} day={day} href={href} />)}</ul>
+                      <ul className="sbf-list">{list.map((r) => <Row key={r.id} r={r} day={day} href={href} ask={ask} askBrand={askBrand} />)}</ul>
                       {wardHref?.[w] && <p className="sbf-more"><a href={wardHref[w]}>{w}の{brand}だけを見る →</a></p>}
                     </details>
                   );
