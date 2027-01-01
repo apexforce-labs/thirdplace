@@ -4,10 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { addMyReport, isFavorite, recordSeen, toggleFavorite } from "@/lib/favorites";
 import { track } from "@/lib/track";
+import { OwnerVisit } from "./OwnerVisit";
+import { ownerVisitOf } from "@/data/ownerVisits";
 
 /**
- * 「みんなの報告」と「行った報告」。
- * - 報告はログインなしで、電源の席・混み具合・犬の居場所を数タップで送る（functions/api/form.js の "visit"）。
+ * お店ページの「行った記録」。
+ * - 上に運営が行ったときの記録（src/data/ownerVisits.ts。ある店だけ）、その下にみんなの報告の集計。
+ * - 報告は、来た目的に合わせた2問だけ（作業＝電源の席・混み具合、犬＝犬の居場所・混み具合）。ログインなし。
+ *   送り先は functions/api/form.js の "visit"。地図を開いた人への1問（VisitAsk）と同じ集計に入る。
  * - 集計は GET /api/visits?place=<id>（functions/api/visits.js）から読む。ひとことは運営が確認してから載せるので、ここには出ない。
  * 選択肢を変えたら functions/api/form.js の VISIT_CHOICES も合わせて直すこと。
  */
@@ -28,8 +32,6 @@ const CROWD: Q = { key: "crowd", label: "混み具合", options: [
   { label: "すいてた", tone: "good" }, { label: "ふつう", tone: "mid" }, { label: "混んでた", tone: "bad" }] };
 const DOG: Q = { key: "dog", label: "犬がいられた場所", options: [
   { label: "店内", tone: "good" }, { label: "テラス", tone: "mid" }, { label: "入れない", tone: "bad" }] };
-const WHEN = ["いまいる", "今日", "もっと前"];
-const COMMENT_MAX = 80;
 
 const ICONS: Record<QKey, React.ReactNode> = {
   power: <path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4" />,
@@ -132,12 +134,11 @@ function Summary({ agg, qs }: { agg: Agg; qs: Q[] }) {
 export function VisitReport({ placeId, placeName, station, stationName, isWork, hasDog }: {
   placeId: string; placeName: string; station: string; stationName: string; isWork: boolean; hasDog: boolean;
 }) {
-  const qs: Q[] = [...(isWork ? [POWER] : []), CROWD, ...(hasDog ? [DOG] : [])];
+  // 来た目的に合わせた2問（犬の店は犬の居場所を先に）
+  const qs: Q[] = hasDog && !isWork ? [DOG, CROWD] : isWork ? [POWER, CROWD] : [CROWD];
+  const mine = ownerVisitOf(placeId);
   const [agg, setAgg] = useState<Agg | null>(null);
-  const [aggFailed, setAggFailed] = useState(false);
   const [ans, setAns] = useState<Partial<Record<QKey, string>>>({});
-  const [when, setWhen] = useState(WHEN[0]);
-  const [comment, setComment] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [saved, setSaved] = useState(false);
   const picked = qs.filter((q) => ans[q.key]).length;
@@ -167,51 +168,47 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
     fetch(`/api/visits?place=${encodeURIComponent(placeId)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((a: Agg) => { if (alive) setAgg({ ...a, n: a.n ?? 0, last: a.last ?? null, totals: a.totals ?? {}, bands: a.bands ?? {}, recent: a.recent ?? [] }); })
-      .catch(() => { if (alive) setAggFailed(true); });
+      .catch(() => { /* 集計が読めなくても、報告はできる */ });
     return () => { alive = false; };
   }, [placeId, placeName, stationName]);
 
-  /**
-   * 報告を送る。quick は「混んでた？」の1タップ報告（混み具合だけ、いつ＝今日）。
-   * 省略時は「くわしく報告する」の選択内容を送る。
-   */
-  async function send(quick?: string) {
+  async function send(a: Partial<Record<QKey, string>>) {
     setState("sending");
     const now = new Date();
-    const a: Partial<Record<QKey, string>> = quick ? { crowd: quick } : ans;
-    const w = quick ? "今日" : when;
-    const note = quick ? "" : comment.trim();
-    const body = new URLSearchParams({ "form-name": "visit", "bot-field": "", place: placeId, when: w, weekday: String(now.getDay()), hour: String(now.getHours()) });
+    const body = new URLSearchParams({ "form-name": "visit", "bot-field": "", place: placeId, when: "今日", weekday: String(now.getDay()), hour: String(now.getHours()), src: "place" });
     for (const q of qs) if (a[q.key]) body.append(q.key, a[q.key]!);
-    if (note) body.append("comment", note.slice(0, COMMENT_MAX));
     try {
       const res = await fetch("/api/form", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
       if (!res.ok) throw new Error(String(res.status));
       addMyReport({ id: placeId, name: placeName });
-      setAgg((g) => addLocal(g ?? { n: 0, last: null, totals: {}, bands: {}, recent: [] }, a, w));
+      setAgg((g) => addLocal(g ?? { n: 0, last: null, totals: {}, bands: {}, recent: [] }, a, "今日"));
       setSaved(isFavorite(placeId));
       setState("sent");
-      track("visit_submit", { place: placeId, has_comment: note ? 1 : 0, answers: quick ? 1 : picked, mode: quick ? "quick" : "full" });
-      // ひとこと付きの件数を GA4 の設定（カスタムディメンション）なしで数えられるよう、別のイベントでも送る
-      if (note) track("visit_comment_submit", { place: placeId });
+      track("visit_submit", { place: placeId, has_comment: 0, answers: qs.filter((q) => a[q.key]).length, mode: "two" });
     } catch {
       setState("error");
       track("visit_submit_error", { place: placeId });
     }
   }
 
+  /** 選ぶ。全部答えたらすぐ送る（1問目だけでも「送る」で送れる） */
+  function pick(q: QKey, v: string) {
+    once("visit_start");
+    const next = { ...ans, [q]: ans[q] === v ? "" : v };
+    setAns(next);
+    if (qs.every((x) => next[x.key])) send(next);
+  }
+
+  const hasAgg = !!agg && agg.n > 0;
   return (
     <section className="visit panel" aria-labelledby="visit-h" ref={sectionRef}>
       <header className="visit-head">
-        <h2 id="visit-h">みんなの報告</h2>
-        {agg && agg.n > 0 && <span className="visit-meta">{agg.n}件{agg.last ? `・最終 ${mmdd(agg.last)}` : ""}</span>}
+        <h2 id="visit-h">行った記録</h2>
+        {hasAgg && <span className="visit-meta">みんなの報告 {agg!.n}件{agg!.last ? `・最終 ${mmdd(agg!.last)}` : ""}</span>}
       </header>
 
-      {agg === null && !aggFailed && <div className="crowd-loading" aria-hidden="true"><span /><span /></div>}
-      {agg && agg.n > 0 && <Summary agg={agg} qs={qs} />}
-      {((agg && agg.n === 0) || aggFailed) && state !== "sent" && (
-        <p className="crowd-empty">まだ報告がありません。行ったことがあれば、最初の報告をお願いします。</p>
-      )}
+      {mine && <OwnerVisit v={mine} />}
+      {hasAgg && <Summary agg={agg!} qs={qs} />}
 
       <div className="visit-form">
         {state === "sent" ? (
@@ -221,7 +218,7 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               </span>
               <div>
-                <h3>報告ありがとうございます</h3>
+                <h3>ありがとうございます</h3>
                 <p>上の集計に加わりました。次にこのお店を探す人の目安になります。</p>
               </div>
             </div>
@@ -235,24 +232,10 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
           </>
         ) : (
           <>
-            <div className="visit-quick">
-              <div className="visit-form-head">
-                <h3><QIcon name="crowd" />今日、混んでた？</h3>
-                <span className="visit-badge">1タップで送信・登録なし</span>
-              </div>
-              <div className="visit-opts n3">
-                {CROWD.options.map((o) => (
-                  <button key={o.label} type="button" className={`visit-opt tone-${o.tone}`} disabled={state === "sending"}
-                    onClick={() => { once("visit_start"); send(o.label); }}>
-                    <span className="dot" aria-hidden="true" />{o.label}
-                  </button>
-                ))}
-              </div>
-              {state === "error" && <p className="form-error" role="alert">送信できませんでした。時間をおいて、もう一度お試しください。</p>}
-              <span className="visit-note">{state === "sending" ? "送信中…" : "押すとすぐ送られます。名前やメールアドレスは送られません。"}</span>
+            <div className="visit-form-head">
+              <h3>行ったことがあれば、{qs.length === 1 ? "1問" : `${qs.length}問`}だけ</h3>
+              <span className="visit-badge">登録なし</span>
             </div>
-            <details className="visit-more">
-              <summary>{[isWork ? "電源の席" : "", hasDog ? "犬の居場所" : "", "ひとこと"].filter(Boolean).join("・")}も報告する</summary>
             {qs.map((q) => (
               <fieldset key={q.key} className="visit-q">
                 <legend><QIcon name={q.key} />{q.label}</legend>
@@ -260,8 +243,8 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
                   {q.options.map((o) => {
                     const on = ans[q.key] === o.label;
                     return (
-                      <button key={o.label} type="button" className={`visit-opt tone-${o.tone}${on ? " on" : ""}`} aria-pressed={on}
-                        onClick={() => { once("visit_start"); setAns((a) => ({ ...a, [q.key]: a[q.key] === o.label ? "" : o.label })); }}>
+                      <button key={o.label} type="button" className={`visit-opt tone-${o.tone}${on ? " on" : ""}`} aria-pressed={on} disabled={state === "sending"}
+                        onClick={() => pick(q.key, o.label)}>
                         <span className="dot" aria-hidden="true" />{o.label}
                       </button>
                     );
@@ -269,30 +252,11 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
                 </div>
               </fieldset>
             ))}
-            <div className="visit-when">
-              <span className="visit-when-label" id={`when-${placeId}`}>いつ行った？</span>
-              <div className="visit-seg" role="group" aria-labelledby={`when-${placeId}`}>
-                {WHEN.map((o) => (
-                  <button key={o} type="button" className={when === o ? "on" : ""} aria-pressed={when === o} onClick={() => setWhen(o)}>{o}</button>
-                ))}
-              </div>
-            </div>
-            <details className="visit-comment" onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) once("visit_comment_open"); }}>
-              <summary>ひとこと添える（任意）</summary>
-              <label>
-                <span className="visually-hidden">ひとこと</span>
-                <textarea value={comment} maxLength={COMMENT_MAX} rows={2} placeholder="例：窓側の席に電源あり。15時ごろから混みはじめた"
-                  onChange={(e) => setComment(e.target.value)} />
-              </label>
-              <span className="visit-count">{comment.length}/{COMMENT_MAX}・運営が確認してから載せることがあります</span>
-            </details>
-            <div className="visit-foot">
-              <button type="button" className="btn visit-send" disabled={!picked || state === "sending"} onClick={() => send()}>
-                {state === "sending" ? "送信中…" : picked ? `報告を送る（${picked}/${qs.length}）` : "どれか1つ選んでください"}
-              </button>
-              <span className="visit-note">名前やメールアドレスは送られません。<Link href="/privacy/">プライバシーポリシー</Link></span>
-            </div>
-            </details>
+            {picked > 0 && picked < qs.length && (
+              <button type="button" className="btn visit-send" disabled={state === "sending"} onClick={() => send(ans)}>この{picked}問だけ送る</button>
+            )}
+            {state === "error" && <p className="form-error" role="alert">送信できませんでした。時間をおいて、もう一度お試しください。</p>}
+            <span className="visit-note">{state === "sending" ? "送信中…" : <>全部選ぶとすぐ送られます。名前やメールアドレスは送られません。<Link href="/privacy/">プライバシーポリシー</Link></>}</span>
           </>
         )}
       </div>

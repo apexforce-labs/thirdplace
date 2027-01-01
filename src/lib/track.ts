@@ -8,7 +8,10 @@
  * - visit_comment_open   「ひとこと添える」を開いた（1ページ1回）
  * - visit_submit         報告を送れた（has_comment: 1/0）
  * - visit_comment_submit ひとこと付きで報告を送れた
- * - visit_submit_error   報告を送れなかった
+ * - visit_submit_error   報告を送れなかった（where: ask は下から出る1問）
+ * - visit_ask_show       地図・公式を開いた人に、下から1問のシートを出した（q, how: return=戻った直後 / next=次に開いたとき, wait_min）
+ * - visit_ask_answer     その1問に答えた（q, how, answer）
+ * - visit_ask_skip       答えずに閉じた（why: close / later＝まだ行っていない）
  * - favorite_add / favorite_remove   保存・外す（where: place_header / article_card / after_report / favorites_list）
  * - station_register     よく使う駅を登録した（station, purpose, where: article / home）
  * - station_clear        よく使う駅の登録をやめた
