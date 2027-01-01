@@ -1690,3 +1690,44 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .fav-changed { display: block; margin-top: 4px; font-size: 13px; color: var(--ink); }
 .fav-changed em { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 999px; background: var(--c-power-soft); font-style: normal; font-weight: 800; font-size: 12px; }
 .fav-changed s { display: block; color: var(--ink-3); font-size: 12px; }
+
+/* シェアラウンジの記事：目的別のおすすめ → エリア・条件で絞れる店カード */
+.slf { margin: 16px 0 8px; }
+.slf-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.slf-pick { background: var(--surface); border: 1px solid var(--hair); border-top: 4px solid var(--c-work, #3f8f6b); border-radius: 14px; padding: 10px 12px; box-shadow: var(--pop-sm); }
+.slf .slf-pick-k { margin: 0 0 4px; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.slf-pick-k small { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.slf-pick ul { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.45; }
+.slf-pick li { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; border-top: 1px dashed var(--hair); }
+.slf-pick li a { color: var(--ink); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.slf-pick li span { flex: none; color: var(--ink-2); font-size: 12px; }
+.slf-pick li.slf-pick-more { color: var(--ink-3); font-size: 12px; }
+.article .slf-h { margin-top: 22px; }
+.slf-ctrl { margin-top: 12px; padding: 2px 0 8px; border-bottom: 1px solid var(--hair); }
+.slf-groups { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+.slf-groups button { flex: none; font: inherit; font-size: 13.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.slf-groups button small { margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.slf-groups button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.slf-groups button[aria-pressed="true"] small { color: var(--surface); opacity: .75; }
+.slf-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 6px; font-size: 13.5px; color: var(--ink-2); }
+.slf-sort select { margin-left: 6px; font: inherit; font-size: 14px; padding: 4px 6px; border-radius: 8px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); }
+.slf-only { display: flex; align-items: center; gap: 5px; }
+.slf-only input { width: 17px; height: 17px; }
+.slf .slf-count { margin: 10px 0 6px; font-size: 13px; color: var(--ink-3); }
+.slf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.slf-card { background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 11px 13px; box-shadow: var(--pop-sm); scroll-margin-top: 80px; }
+.slf-card:target { outline: 2px solid var(--c-work, #3f8f6b); }
+.slf-head { display: flex; align-items: baseline; gap: 8px; }
+.slf-area { flex: none; font-size: 11.5px; font-weight: 800; color: #2d6e50; background: var(--c-work-soft, #e5f0ea); border-radius: 999px; padding: 2px 9px; }
+.slf-name { font-size: 15.5px; font-weight: 800; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.slf .slf-access { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.slf-nums { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px; margin: 8px 0 0; }
+.slf-nums div { background: var(--tint); border-radius: 10px; padding: 5px 8px; }
+.slf-nums dt { font-size: 10.5px; color: var(--ink-3); font-weight: 700; }
+.slf-nums dd { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.slf-tags { list-style: none; margin: 7px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.slf-tags li { font-size: 11.5px; font-weight: 700; color: var(--ink-2); border: 1px solid var(--edge); border-radius: 999px; padding: 1px 8px; }
+.slf .slf-near { margin: 8px 0 0; font-size: 12.5px; }
+.slf-near a { color: var(--ink); font-weight: 700; text-decoration: none; background: var(--tint); border-radius: 8px; padding: 3px 8px; display: inline-block; }
+.slf .slf-legend { font-size: 12px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.7; }
+@media (min-width: 720px) { .slf-picks { grid-template-columns: repeat(4, 1fr); } .slf-list { grid-template-columns: 1fr 1fr; } }
