@@ -1135,7 +1135,7 @@ const rawArticles: Article[] = [
     purpose: "work",
     publishedAt: "2026-12-09",
     readMin: 3,
-    updatedAt: "2027-01-04",
+    updatedAt: "2027-01-01",
     conclusion: "コンセントがあるコメダ、駅ごとに選ぶならこの5店",
     picks: [
       { label: "新宿・週末は朝まで", id: "komeda-shinjuku-yasukuni-dori", why: "コンセントあり・全席禁煙。土日祝と祝前日は翌5:00まで（当面の営業時間）" },
