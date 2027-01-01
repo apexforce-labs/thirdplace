@@ -4,12 +4,27 @@ import { cafeStats, pct } from "@/lib/cafeStats";
 import { fmtDate } from "@/lib/aiSummary";
 import { FaqSection, faqJsonLd } from "@/components/FaqSection";
 import { OG_BASE, SITE_URL } from "@/lib/site";
+import { CafeFinder, type FinderItem } from "@/components/CafeFinder";
+import { listings } from "@/data/listings";
+import { stations } from "@/data/stations";
+import { encodeWeek, listingWeek } from "@/lib/hours";
+import { encodeHoliday } from "@/data/holidayHours";
+import { hasPower, hasWifi, opensLate } from "@/lib/workSeo";
+import { bigDogOk } from "@/lib/dogSeo";
 import "./data.css";
 
 const s = cafeStats();
 const URL = `${SITE_URL}/data/tokyo-cafes/`;
-const TITLE = `東京のカフェ${s.total}店を公式情報で調べた結果：電源は${pct(s.work.power, s.work.n)}%、犬と店内OKは${pct(s.dog.inside, s.dog.n)}%（${s.month}）`;
-const DESC = `作業・勉強向けのカフェ${s.work.n}店と犬連れOKのお店${s.dog.n}店について、電源・Wi-Fi・営業時間・犬の入店ルールを公式情報で数えました。駅別の表とCSVつき。出典リンクを添えれば自由に引用できます。`;
+const TITLE = `東京のカフェ${s.total}店を条件で探す｜電源・Wi-Fi・夜・犬と店内OK（公式情報で調査）`;
+const DESC = `電源とWi-Fiがある、22時以降も開いている、犬と店内に入れる、などの条件と駅で、いま営業中の店から探せます。作業向け${s.work.n}店・犬連れOK${s.dog.n}店を公式情報で確かめ、電源の記載は${pct(s.work.power, s.work.n)}%、犬と店内OKは${pct(s.dog.inside, s.dog.n)}%でした。`;
+
+const finderItems: FinderItem[] = listings.map((l) => ({
+  id: l.id, name: l.name, station: l.station, stationName: stations.find((x) => x.slug === l.station)?.name ?? "", access: l.access,
+  week: encodeWeek(listingWeek(l)), hol: encodeHoliday(l.id), work: l.purposes.includes("work"),
+  power: hasPower(l), wifi: hasWifi(l), late: opensLate(l), indie: l.indie === true,
+  dog: l.dog ? { where: l.dog.where, big: bigDogOk(l), parking: l.dog.parking === "own", menu: l.dog.menu } : undefined,
+}));
+const finderStations = stations.map((x) => ({ slug: x.slug, name: x.name, work: finderItems.filter((i) => i.work && i.station === x.slug).length, dog: finderItems.filter((i) => i.dog && i.station === x.slug).length }));
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,15 +42,15 @@ const faq = [
   { q: "このデータは引用してもいい？", a: "はい。このページへのリンクを出典として添えていただければ、数字・表・CSVは記事やSNS、資料に自由に使えます（CC BY 4.0）。" },
 ];
 
-function Tile({ n, of, label, sub }: { n: number; of: number; label: string; sub: string }) {
+function Tile({ n, of, label, sub, to }: { n: number; of: number; label: string; sub: string; to: string }) {
   const p = pct(n, of);
   return (
-    <div className="dr-tile">
+    <a className="dr-tile" href={`#find-${to}`}>
       <div className="dr-num">{p}<span>%</span></div>
       <div className="dr-bar" aria-hidden><i style={{ width: `${p}%` }} /></div>
       <div className="dr-label">{label}</div>
-      <div className="dr-sub">{sub}</div>
-    </div>
+      <div className="dr-sub">{sub}<span className="dr-go">店を見る →</span></div>
+    </a>
   );
 }
 
@@ -56,18 +71,20 @@ export default function TokyoCafeData() {
   return (
     <div className="wrap">
       <article className="article data-report">
-        <p className="dr-kicker">Third place 調べ・{fmtDate(s.checked)}更新</p>
-        <h1>東京のカフェ{s.total}店を、公式情報で調べた結果</h1>
-        <p className="answer-box"><b>まとめ</b>
-          作業・勉強向けのカフェ{w.n}店のうち、公式に電源が書かれているのは{pct(w.power, w.n)}%、Wi-Fiは{pct(w.wifi, w.n)}%、両方そろうのは{pct(w.both, w.n)}%。{"「カフェなら"}電源がある」とは言えず、半分は書かれていません。犬連れOKの{d.n}店では、店内まで入れるのは{pct(d.inside, d.n)}%で、大型犬OKは{pct(d.big, d.n)}%でした。
-        </p>
+        <p className="dr-kicker">公式情報で確認した{s.total}店・{fmtDate(s.checked)}更新</p>
+        <h1>東京のカフェを、条件と駅で探す</h1>
+        <p className="dr-lead">電源・Wi-Fi・夜遅くまで・犬と店内OKなど、お店の公式情報に書かれている条件で絞り込めます。いま開いている店が先に並びます。</p>
+        <CafeFinder items={finderItems} stations={finderStations} />
 
-        <h2>作業・勉強向けのカフェ（{w.n}店）</h2>
+        <h2 className="dr-section">数字で見る東京のカフェ</h2>
+        <p className="answer-box"><b>まとめ</b>作業・勉強向けのカフェ{w.n}店のうち、公式に電源が書かれているのは{pct(w.power, w.n)}%、Wi-Fiは{pct(w.wifi, w.n)}%、両方そろうのは{pct(w.both, w.n)}%。{"「カフェなら電源がある」とは言えず、半分は書かれていません。"}犬連れOKの{d.n}店では、店内まで入れるのは{pct(d.inside, d.n)}%で、大型犬OKは{pct(d.big, d.n)}%でした。</p>
+
+        <h3>作業・勉強向けのカフェ（{w.n}店）</h3>
         <div className="dr-grid">
-          <Tile n={w.power} of={w.n} label="電源あり" sub={`${w.power}店が公式に記載`} />
-          <Tile n={w.wifi} of={w.n} label="Wi-Fiあり" sub={`${w.wifi}店が公式に記載`} />
-          <Tile n={w.both} of={w.n} label="電源＋Wi-Fi" sub={`${w.both}店`} />
-          <Tile n={w.late} of={w.n} label="22時以降も営業" sub={`${w.late}店`} />
+          <Tile n={w.power} of={w.n} label="電源あり" sub={`${w.power}店が公式に記載`} to="work-power" />
+          <Tile n={w.wifi} of={w.n} label="Wi-Fiあり" sub={`${w.wifi}店が公式に記載`} to="work-wifi" />
+          <Tile n={w.both} of={w.n} label="電源＋Wi-Fi" sub={`${w.both}店`} to="work-both" />
+          <Tile n={w.late} of={w.n} label="22時以降も営業" sub={`${w.late}店`} to="work-late" />
         </div>
 
         <h3>チェーンと個人店のちがい</h3>
@@ -93,13 +110,12 @@ export default function TokyoCafeData() {
           </table>
         </div>
 
-        <h2>犬と行けるお店（{d.n}店）</h2>
+        <h3>犬と行けるお店（{d.n}店）</h3>
         <div className="dr-grid">
-          <Tile n={d.inside} of={d.n} label="店内OK" sub={`${d.inside}店`} />
-          <Tile n={d.terrace} of={d.n} label="テラス席のみ" sub={`${d.terrace}店`} />
-          <Tile n={d.big} of={d.n} label="大型犬OK" sub={`${d.big}店が公式に記載`} />
-          <Tile n={d.menu} of={d.n} label="犬用メニュー" sub={`${d.menu}店`} />
-          <Tile n={d.parking} of={d.n} label="お店の駐車場" sub={`${d.parking}店`} />
+          <Tile n={d.inside} of={d.n} label="店内OK" sub={`${d.inside}店`} to="dog-inside" />
+          <Tile n={d.big} of={d.n} label="大型犬OK" sub={`${d.big}店が公式に記載`} to="dog-big" />
+          <Tile n={d.menu} of={d.n} label="犬用メニュー" sub={`${d.menu}店`} to="dog-menu" />
+          <Tile n={d.parking} of={d.n} label="お店の駐車場" sub={`${d.parking}店`} to="dog-parking" />
         </div>
 
         <h3>駅別：犬と店内に入れるお店の数（上位15駅）</h3>
@@ -119,7 +135,7 @@ export default function TokyoCafeData() {
         <section className="dr-cite">
           <h2>引用・転載について</h2>
           <p>数字・表・CSVは、このページへのリンクを出典として添えれば、記事・SNS・資料に自由に使えます（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。</p>
-          <p className="dr-cite-text">出典：Third place「東京のカフェ{s.total}店を、公式情報で調べた結果」（{fmtDate(s.checked)}） {URL}</p>
+          <p className="dr-cite-text">出典：Third place「東京のカフェを、条件と駅で探す」（{fmtDate(s.checked)}） {URL}</p>
           <p><a className="dr-dl" href="/data/tokyo-cafes.csv" download>駅別の集計をCSVでダウンロード（全{s.stationRows.length + s.dogRows.length}行）</a></p>
         </section>
 
