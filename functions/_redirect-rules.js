@@ -16,4 +16,7 @@ export const PATH_REDIRECTS = {
   "/articles/shinjuku-power-wifi-cafe": "/work/shinjuku/",
   "/articles/yokohama-power-wifi-cafe": "/work/yokohama/",
   "/articles/ebisu-power-wifi-cafe": "/work/ebisu/",
+  // 霞空喫茶もあは公式サイトで「ペットの入店はご遠慮」と分かったので掲載から外した（2026-12-30）。江古田駅の犬ページもなくなる
+  "/place/kakukissa-moa-ekoda": "/dog/",
+  "/dog/ekoda": "/dog/",
 };
