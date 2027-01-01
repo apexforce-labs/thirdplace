@@ -139,7 +139,7 @@ export function WalkRouteMap({ station, shop, route, googleUrl }: Props) {
         <span className="wr-steps"><i className="wr-dot from" />{fromLabel}<span className="wr-arrow" aria-hidden>→</span><span className="wr-to"><i className="wr-dot to" />{shop.name}</span></span>
         <small>道のりは地図データ（OpenStreetMap）から計算した目安です。信号や地下通路で前後します。</small>
       </figcaption>
-      <a className="btn white" href={googleUrl} target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く</a>
+      <a className="btn white" href={googleUrl} data-out="route" data-out-link="walk" target="_blank" rel="noopener noreferrer">Googleマップで徒歩ルートを開く</a>
     </figure>
   );
 }
