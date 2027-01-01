@@ -8,6 +8,8 @@ const FORMS = {
   "submit-spot": ["shop", "station", "checks", "power", "memo", "email"],
   contact: ["name", "email", "message"],
   shop: ["shop", "page", "name", "role", "email", "interests", "message"],
+  // 犬OKのお店の方から、犬の条件と写真を受け取る（/for-shops/dog/）。公式情報と照らし合わせてから反映する
+  "dog-shop": ["place", "shop", "name", "role", "email", "where", "sizes", "rules", "menu", "parking", "photos", "photo_ok", "message"],
   // 行った報告（お店ページ）。個人情報は受け取らない
   // comment は運営が確認してから載せる（集計には入れない）
   visit: ["place", "power", "crowd", "dog", "when", "weekday", "hour", "comment"],
