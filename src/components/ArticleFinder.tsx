@@ -62,7 +62,7 @@ function filtersFor(rows: TableRow[], mode: "work" | "dog"): Filter[] {
   });
 }
 
-export function ArticleFinder({ groups, mode, picks }: { groups: TableGroup[]; mode: "work" | "dog"; picks: number }) {
+export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: TableGroup[]; mode: "work" | "dog"; picks: number; plain?: boolean }) {
   const rows = useMemo(() => [...new Map(groups.flatMap((g) => g.rows).map((r) => [r.id, r])).values()], [groups]);
   const filters = useMemo(() => filtersFor(rows, mode), [rows, mode]);
   const stations = useMemo(() => [...new Set(rows.map((r) => r.stationName).filter(Boolean))], [rows]);
@@ -73,8 +73,8 @@ export function ArticleFinder({ groups, mode, picks }: { groups: TableGroup[]; m
   const numOf = useMemo(() => new Map(rows.map((r, i) => [r.id, i + 1])), [rows]);
   // まず候補：目的別のおすすめ（なければ上から3店）
   const top = rows.filter((r) => r.pick).slice(0, 3);
-  // 4店以下なら、一覧そのものが候補なので分けて出さない
-  const cands = rows.length <= 4 ? [] : top.length >= 2 ? top : rows.slice(0, Math.min(3, picks || 3));
+  // 6店以下なら、一覧そのものが候補なので分けて出さない。記事に専用の検索がある（plain）ときも出さない
+  const cands = plain || rows.length <= 6 ? [] : top.length >= 2 ? top : rows.slice(0, Math.min(3, picks || 3));
   const shown = rows.filter((r) =>
     on.every((k) => filters.find((f) => f.key === k)?.test(r) ?? true)
     && (!st || r.stationName === st)
@@ -121,7 +121,7 @@ export function ArticleFinder({ groups, mode, picks }: { groups: TableGroup[]; m
           </ol>
         </div>
       )}
-      <div className="af-bar" role="search">
+      {!plain && <div className="af-bar" role="search">
         <p className="af-h">条件を足して、{rows.length}店から探す</p>
         {(stations.length > 2 || rows.length > 6) && (
           <label className="af-q">{Ico.search}<input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={stations.length > 1 ? "駅名・店名で探す（例：新宿）" : "店名で探す"} aria-label="駅名・店名で探す" /></label>
@@ -138,7 +138,7 @@ export function ArticleFinder({ groups, mode, picks }: { groups: TableGroup[]; m
             ))}
           </div>
         )}
-      </div>
+      </div>}
       <div className="af-head">
         <span><b className="num">{shown.length}</b>店{shown.length < rows.length && <button type="button" onClick={() => { setOn([]); setSt(""); setQ(""); }}>条件を外す</button>}</span>
         <button type="button" className="af-mapbtn" aria-expanded={map} onClick={() => setMap((m) => !m)}>{map ? "地図を閉じる" : "地図で見る"}</button>

@@ -240,7 +240,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <ShareLoungeFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.table && b.top ? dtable(b, i) : null,
         )}
-        {groups.length > 0 && <ArticleFinder groups={groups} mode={purpose === "dog" ? "dog" : "work"} picks={(a.picks ?? []).length} />}
+        {groups.length > 0 && <ArticleFinder groups={groups} mode={purpose === "dog" ? "dog" : "work"} picks={(a.picks ?? []).length} plain={a.body.some((b) => b.sbFinder || b.nyHub)} />}
         {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         {a.dogQuery !== undefined && (
           <Link href={`/dog/${a.dogQuery ? `?${a.dogQuery}` : ""}`} className="art-finder">
