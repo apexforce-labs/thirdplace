@@ -23,6 +23,8 @@ import { placeItemListLd } from "@/lib/placeLd";
 import { holidayActive, holidayFor } from "@/data/holidayHours";
 import { clusterOf } from "@/lib/clusters";
 import { ClusterMap, ClusterNav } from "@/components/ClusterMap";
+import { SituationNav } from "@/components/Situations";
+import { nextSituations, shelfLabel } from "@/lib/situations";
 import { ChainNearby } from "@/components/ChainNearby";
 import { ExamVenues } from "@/components/ExamVenues";
 import { StationSave } from "@/components/MyStation";
@@ -146,12 +148,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const url = `${SITE_URL}/articles/${a.slug}/`;
   // トピッククラスター：パンくずを「トップ / 犬と行く / まとめ記事 / この記事」にする
   const cl = clusterOf(a.slug);
+  const inShelf = shelfLabel(a.slug);
   // まとめの地図・ページ下の案内に出る記事。本文の「あわせて見る」から同じリンクを外して、重ねて出さない
   const covered = new Set<string>(
     !cl || cl.cluster.nav === false ? []
       : cl.group ? [cl.cluster.pillar, ...cl.group.items.map((i) => i.slug)]
       : cl.cluster.groups.flatMap((g) => g.items.map((i) => i.slug)),
   );
+  // 棚の記事は、下の「ほかの条件でも探す」に出る記事も外す
+  if (inShelf) for (const r of nextSituations(a.slug) ?? []) covered.add(r.card.slug);
   const isCovered = (href: string) => covered.has(href.match(/^\/articles\/([^/?#]+)\/?$/)?.[1] ?? "");
   const pillar = cl?.group ? articleBySlug(cl.cluster.pillar) : undefined;
   const crumbs = cl
@@ -311,7 +316,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             )}
           </nav>
         )}
-        {cl?.group && <ClusterNav slug={a.slug} />}
+        {inShelf ? <SituationNav slug={a.slug} hereLabel={inShelf} /> : cl?.group && <ClusterNav slug={a.slug} />}
         {holidayActive() && !NEW_YEAR_SLUGS.includes(a.slug) && shops.some((l) => holidayFor(l.id)) && (
           <section className="art-links">
             <h2>年末年始（12/29〜1/3）に行くなら</h2>
