@@ -4,6 +4,7 @@ import { listingById, listings } from "./listings";
 import { holidayFor, holidayHours, type HolidayHours } from "./holidayHours";
 import { RENOIR_DATES, renoirNewYear } from "./renoirNewYear";
 import { SB_NY_CHECKED, sbNewYear } from "./starbucksNewYear";
+import { KOMEDA_LISTING_IDS, KOMEDA_NY_CHECKED, komedaNewYear } from "./komedaNewYear";
 
 /**
  * 年末年始の記事で、店の振り分けと数を holidayHours から数えて作る。
@@ -44,7 +45,7 @@ export const newYearHubChecked = () => md(latest(workHol));
 export function newYearAnswer(): string {
   const g = newYearGroups;
   const total = g.open.length + g.dated.length + g.closed.length;
-  return `${md(latest(workHol))}時点で、年末年始の営業を公式に確認できた作業向けの掲載店は${total}店。元日（1/1）も開くと出ているのは${g.open.length}店で、ルノアール（${g.open.filter((id) => /^(renoir|nyc)-/.test(id)).length}店）やフレッシュネスバーガー 中目黒駅前店など。元日は休みの店は${g.dated.length + g.closed.length}店です。チェーンでは、${md(SB_NY_CHECKED)}時点でスタバは東京・横浜・埼玉など${sbNewYear.length}店のうち${sbNewYear.filter((r) => r.v[2]).length}店、ルノアールは全${renoirNewYear.length}店のうち${renoirNewYear.filter((r) => r.v[4]).length}店（12/16確認）が元旦も営業します（公式の店舗検索・案内PDF）。`;
+  return `${md(latest(workHol))}時点で、年末年始の営業を公式に確認できた作業向けの掲載店は${total}店。元日（1/1）も開くと出ているのは${g.open.length}店で、ルノアール（${g.open.filter((id) => /^(renoir|nyc)-/.test(id)).length}店）やフレッシュネスバーガー 中目黒駅前店など。元日は休みの店は${g.dated.length + g.closed.length}店です。チェーンでは、${md(SB_NY_CHECKED)}時点でスタバは東京・横浜・埼玉など${sbNewYear.length}店のうち${sbNewYear.filter((r) => r.v[2]).length}店、ルノアールは全${renoirNewYear.length}店のうち${renoirNewYear.filter((r) => r.v[4]).length}店（12/16確認）、コメダは1都3県の${komedaNewYear.length}店のうち${komedaNewYear.filter((r) => r.v[2]).length}店（${md(KOMEDA_NY_CHECKED)}確認）が元旦も営業します（公式の店舗検索・店舗ページ・案内PDF）。`;
 }
 
 // ── ルノアールの年末年始（公式PDFを書き写した全店の表） ──
@@ -183,6 +184,7 @@ function sbNextCards(w?: string) {
   if (q && qRn.length) cards.push({ href: `/articles/renoir-new-year-hours/?q=${encodeURIComponent(q)}#finder`, title: `${q}の元旦のルノアール`, sub: `元旦も開く${qRn.length}店の時間` });
   cards.push({ href: "/articles/new-year-cafe-hours-tokyo/", title: "元日も開く作業カフェ", sub: `席数・電源・Wi-Fiを載せた${hubOpen.length}店を日付で探す` });
   if (!qRn.length) cards.push({ href: "/articles/renoir-new-year-hours/", title: "元旦のルノアール", sub: `全${renoirNewYear.length}店のうち${rnOpen.length}店が元旦も営業` });
+  cards.push({ href: "/articles/komeda-new-year-hours/", title: "元旦のコメダ", sub: `${komedaNewYear.length}店のうち${komedaNewYear.filter((r) => r.v[2]).length}店が元日も営業` });
   cards.push({ href: "/articles/starbucks-wifi-power/", title: "スタバの電源とWi-Fi", sub: "電源とWi-Fiの扱い（店ごとに違う）" });
   cards.push({ href: "/articles/winter-break-study-cafe-tokyo/", title: "年末年始の勉強場所", sub: "図書館の休館日と、年明けに開く日" });
   return cards.slice(0, 4);
@@ -196,7 +198,7 @@ export const starbucksNewYearArticle: Article = {
   publishedAt: "2026-12-21",
   readMin: 3,
   answer: `${md(SB_NY_CHECKED)}時点のスターバックス公式の店舗検索で、東京・横浜・埼玉などの${sbNewYear.length}店のうち、元日（1/1）も開くのは${sbAllOpen.length}店、元日休みは${sbAllClosed.length}店。同じ駅でも店で違い、駅ビルやオフィスビルの中の店は休みが多めです。`,
-  updatedAt: "2026-12-30",
+  updatedAt: "2026-12-31",
   conclusion: "元日に作業するなら、この4店",
   picks: [
     { label: "新宿で元日に", id: "starbucks-shinjuku-southern-terrace", why: "新宿サザンテラス。元日は8:00–20:00、1/2・1/3は8:00–21:00（公式の臨時営業時間のお知らせ）" },
@@ -243,7 +245,7 @@ export const sbWardArticles: Article[] = sbWards.map((w) => {
     lead: `${w}のスターバックス${rows.length}店の、12/31〜1/3の営業時間です。スターバックス公式の店舗検索に出ている「臨時営業時間」「臨時休業」をそのまま書き写しました。`,
     purpose: "work",
     publishedAt: "2026-12-30",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     readMin: 2,
     answer: `${md(SB_NY_CHECKED)}時点の公式の店舗検索で、${w}のスタバ${rows.length}店のうち元日（1/1）も開くのは${open.length}店（${open.slice(0, 4).map((r) => r.name).join("・")}${open.length > 4 ? "など" : ""}）、元日休みは${closed.length}店。${late.length ? `元日に21時以降まで開くのは${late.map((r) => r.name).slice(0, 3).join("・")}${late.length > 3 ? "など" : ""}。` : ""}`,
     body: [
@@ -260,3 +262,57 @@ export const sbWardArticles: Article[] = sbWards.map((w) => {
     ],
   };
 });
+
+// ── コメダ珈琲店の年末年始（公式の店舗ページの「年末年始 営業時間のお知らせ」、1都3県の全店） ──
+const kmOpen = komedaNewYear.filter((r) => r.v[2]);
+const kmClosed = komedaNewYear.filter((r) => r.v[2] === null);
+const kmLate = kmOpen.filter((r) => /–(2[1-9]|[0-6]):/.test(r.v[2] ?? ""));
+const kmEve = komedaNewYear.filter((r) => r.v[1]);
+const kmEveBy = (h: number) => kmEve.filter((r) => Number((r.v[1] ?? "").split("–")[1]?.split(":")[0]) <= h && Number((r.v[1] ?? "").split("–")[1]?.split(":")[0]) >= 9).length;
+const kmPref = (p: string) => komedaNewYear.filter((r) => r.pref === p);
+const kmListed = Object.keys(KOMEDA_LISTING_IDS);
+export const komedaNewYearArticle: Article = {
+  slug: "komeda-new-year-hours",
+  title: `コメダの年末年始・大晦日・元旦の営業時間（2026→2027）｜東京・神奈川・埼玉・千葉の${komedaNewYear.length}店を日付別に一覧`,
+  lead: `コメダ珈琲店の年末年始は、店ごとに時間が違います。公式の店舗ページに出ている「年末年始 営業時間のお知らせ」を、東京都・神奈川県・埼玉県・千葉県の${komedaNewYear.length}店ぶん書き写して、12/31〜1/3の時間を店名・駅名・日付で探せるようにしました。`,
+  purpose: "work",
+  publishedAt: "2026-12-31",
+  updatedAt: "2026-12-31",
+  readMin: 2,
+  answer: `${md(KOMEDA_NY_CHECKED)}時点のコメダ公式の店舗ページで、東京・神奈川・埼玉・千葉の${komedaNewYear.length}店のうち、元日（1/1）も開くのは${kmOpen.length}店、元日休みは${kmClosed.length}店。大晦日は18時ごろまでの店が多く、元日は9:00開店の店もあります。`,
+  conclusion: "元日に作業するなら、この4店",
+  picks: [
+    { label: "新宿で元日も23時まで", id: "komeda-shinjuku-bunka-quint", why: "新宿文化クイントビル店。12/30〜1/3は毎日7:00–23:00（公式の年末年始 営業時間のお知らせ）。電源・Wi-Fiあり" },
+    { label: "池袋で毎日いつもどおり", id: "komeda-minami-ikebukuro-green-odori", why: "南池袋グリーン大通り店。12/30〜1/3は毎日7:00–23:00。電源・Wi-Fiあり" },
+    { label: "高円寺で元日も朝7時から", id: "komeda-koenji-kitaguchi", why: "高円寺北口店。12/30〜1/3は毎日7:00–23:00。電源・Wi-Fiあり" },
+    { label: "新宿三丁目で元日22時まで", id: "komeda-shinjuku-3chome", why: "新宿三丁目店。12/31〜1/2は7:00–22:00、1/3は7:00–23:00。電源・Wi-Fiあり" },
+  ],
+  body: [
+    { komedaFinder: true },
+    { h: "元日に作業するなら、こちらも", navCards: [
+      { href: "/articles/new-year-cafe-hours-tokyo/", title: "元日も開く作業カフェ", sub: "席数・電源・Wi-Fiを載せた店を日付で探す" },
+      { href: "/articles/starbucks-new-year-hours/", title: "元旦のスタバ", sub: `${sbNewYear.length}店のうち${sbNewYear.filter((r) => r.v[2]).length}店が元日も営業` },
+      { href: "/articles/renoir-new-year-hours/", title: "元旦のルノアール", sub: `全${renoirNewYear.length}店のうち${renoirNewYear.filter((r) => r.v[4]).length}店が元旦も営業` },
+      { href: "/articles/winter-break-study-cafe-tokyo/", title: "年末年始の勉強場所", sub: "図書館の休館日と、年明けに開く日" },
+    ] },
+    { h: "コメダの年末年始で知っておくこと", icon: "info", points: [
+      `元日も開くのは${kmOpen.length}店、元日休みは${kmClosed.length}店（東京${kmPref("東京都").length}店・神奈川${kmPref("神奈川県").length}店・埼玉${kmPref("埼玉県").length}店・千葉${kmPref("千葉県").length}店のうち）`,
+      `元日に開く店でも、多くは閉店を早めている。元日に21時以降まで開くのは${kmLate.length}店`,
+      "同じ駅でも店で違う。新宿は、新宿文化クイントビル店が12/30〜1/3も毎日7:00–23:00の一方、新宿ファーストウエスト店は12/31〜1/3が休み",
+      "公式の店舗ページの「年末年始 営業時間のお知らせ」には「都合により変更となる場合がございます」とある。出かける直前に店名から公式ページを見るのが確実",
+    ] },
+    { h: `このサイトに載せているコメダ${kmListed.length}店（電源・Wi-Fi・席数つき）`, listings: kmListed },
+    { h: "あわせて見る", links: [
+      { href: "/articles/komeda-wifi-power/", label: "コメダのWi-Fiと電源" },
+      { href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" },
+      { href: "/articles/starbucks-new-year-hours/", label: "スタバの年末年始（区・市ごとの一覧）" },
+    ] },
+    { p: "営業時間は、お店の都合で変わることがあります。お出かけ前に、コメダ珈琲店の公式の店舗ページで最新の案内を確認してください。" },
+  ],
+  faq: [
+    { q: "コメダは元日（1/1）も開いている？", a: `開いている店が多いです。${md(KOMEDA_NY_CHECKED)}時点の公式の店舗ページで、東京・神奈川・埼玉・千葉の${komedaNewYear.length}店のうち${kmOpen.length}店が元日も営業、${kmClosed.length}店が元日休みです。` },
+    { q: "コメダは大晦日（12/31）何時まで？", a: `店によって違います。大晦日も開く${kmEve.length}店のうち、${kmEveBy(18)}店が18時台までに閉まります（公式の店舗ページ、${md(KOMEDA_NY_CHECKED)}時点）。12/31を休む店は${komedaNewYear.filter((r) => r.v[1] === null).length}店です。` },
+    { q: "コメダの正月・三が日（1/1〜1/3）の営業は？", a: `元日は${kmOpen.length}店、1/2は${komedaNewYear.filter((r) => r.v[3]).length}店、1/3は${komedaNewYear.filter((r) => r.v[4]).length}店が営業します（${komedaNewYear.length}店のうち、公式の店舗ページ）。1/2から通常に近い時間に戻す店が多いです。` },
+    { q: "コメダの年末年始の営業時間はどこで確認できる？", a: "公式の店舗ページです。年末年始の時間が決まっている店は、ページに「年末年始 営業時間のお知らせ」として12/30〜1/3の時間が出ています。" },
+  ],
+};
