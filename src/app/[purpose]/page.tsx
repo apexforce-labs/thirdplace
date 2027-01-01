@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PET_SHOP_STATIONS, petShopPath, petShopsAt } from "@/data/petShops";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { purposeBySlug, readyPurposes } from "@/lib/purposes";
@@ -128,6 +129,16 @@ export default async function PurposePage({ params }: { params: Params }) {
             </div>
           </div>
           <DogRunDigest />
+          <section className="goods-strip" aria-label="犬の用品・フードの店">
+            <span className="goods-kicker">カフェとは別の情報</span>
+            <h2>駅で探す 犬の用品・フードの店</h2>
+            <ul>
+              {PET_SHOP_STATIONS.map((slug) => {
+                const st = stations.find((s) => s.slug === slug)!;
+                return <li key={slug}><Link href={petShopPath(slug)}><b>{st.name}駅</b><span>{petShopsAt(slug).length}店・フード、おやつ、服、キャリー</span></Link></li>;
+              })}
+            </ul>
+          </section>
           <div className="section-head" style={{ marginTop: 56 }}>
             <h2>犬と行けるお店の記事</h2>
             <Link href={`/articles/${DOG_CLUSTER.pillar}/`}>まとめ記事を見る →</Link>
