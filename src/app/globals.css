@@ -1655,4 +1655,3 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .logo { white-space: nowrap; }
 @media (max-width: 420px) { .site-header .btn { padding: 0 12px; font-size: 12px; } .site-header .btn::after { content: ""; } .logo { font-size: 20px; } }
 .pop .section-head h2, .pop .scene-group-head h2 { font-family: var(--font-body); font-weight: 900; }
-.sbf .hf-conds { display: flex; flex-wrap: wrap; gap: 4px 16px; }
