@@ -6,6 +6,8 @@ import type { TableGroup, TableRow } from "./ArticleTable";
 import "./finder.css";
 import { OwnerVisit } from "./OwnerVisit";
 import { ownerVisitOf } from "@/data/ownerVisits";
+import { useDemandTrack } from "@/lib/demand";
+import { ZeroWant } from "./ZeroWant";
 
 /*
   記事の店一覧（最初の画面から候補が見える形）。
@@ -82,6 +84,9 @@ export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: 
     && (!st || r.stationName === st)
     && (!q || norm(r.name + r.stationName + r.access).includes(norm(q))),
   );
+  // 探された条件（店・企業向けの指標）。条件ボタン・駅・検索語
+  const demand = useDemandTrack(mode === "dog" ? "article_dog" : "article_work", { c: [...on].sort().join("+"), st, q: q.trim() }, shown.length, rows.length);
+  const summary = [st, ...on.map((k) => filters.find((f) => f.key === k)?.label), q.trim()].filter(Boolean).join("・");
   const points = shown.map((r) => ({ id: r.id, n: numOf.get(r.id)!, name: r.name, lat: r.lat, lng: r.lng, pick: !!r.pick }));
   const toggle = (k: string) => setOn((xs) => (xs.includes(k) ? xs.filter((x) => x !== k) : [...xs, k]));
   const icons = (r: TableRow) => (
@@ -162,7 +167,7 @@ export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: 
           </li>
         ))}
       </ol>
-      {shown.length === 0 && <p className="af-none">この条件に合う店はありません。条件を外してください。</p>}
+      {shown.length === 0 && <div className="af-none"><p>この条件に合う店はありません。条件を外してください。</p><ZeroWant finder={mode === "dog" ? "article_dog" : "article_work"} conds={demand} summary={summary} /></div>}
       <p className="af-legend">薄い文字＝公式に記載なし。店名から、席・電源の場所など詳しい情報へ。</p>
     </section>
   );

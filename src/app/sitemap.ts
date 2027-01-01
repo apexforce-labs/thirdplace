@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${BASE}/` },
     { url: `${BASE}/about/` },
+    { url: `${BASE}/terms/` },
     { url: `${BASE}/privacy/` },
     { url: `${BASE}/contact/` },
     { url: `${BASE}/for-shops/` },

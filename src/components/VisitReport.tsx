@@ -6,6 +6,7 @@ import { addMyReport, isFavorite, recordSeen, toggleFavorite } from "@/lib/favor
 import { track } from "@/lib/track";
 import { OwnerVisit } from "./OwnerVisit";
 import { ownerVisitOf } from "@/data/ownerVisits";
+import { USE_NOTE } from "@/lib/visitAsk";
 
 /**
  * お店ページの「行った記録」。
@@ -17,7 +18,7 @@ import { ownerVisitOf } from "@/data/ownerVisits";
  */
 type Tone = "good" | "mid" | "bad" | "none";
 type Opt = { label: string; tone: Tone };
-type QKey = "power" | "crowd" | "dog";
+type QKey = "power" | "crowd" | "dog" | "outlet" | "stay" | "dogsize";
 type Q = { key: QKey; label: string; options: Opt[] };
 type Agg = {
   n: number; last: string | null;
@@ -26,16 +27,27 @@ type Agg = {
   recent: ({ at: string; when: string; band: string | null } & Partial<Record<QKey, string>>)[];
 };
 
-const POWER: Q = { key: "power", label: "電源の席", options: [
-  { label: "空いてた", tone: "good" }, { label: "少しだけ", tone: "mid" }, { label: "空いてなかった", tone: "bad" }, { label: "使わなかった", tone: "none" }] };
 const CROWD: Q = { key: "crowd", label: "混み具合", options: [
   { label: "すいてた", tone: "good" }, { label: "ふつう", tone: "mid" }, { label: "混んでた", tone: "bad" }] };
 const DOG: Q = { key: "dog", label: "犬がいられた場所", options: [
   { label: "店内", tone: "good" }, { label: "テラス", tone: "mid" }, { label: "入れない", tone: "bad" }] };
+/** 情報の確認（電源のある席があったか）。VisitAsk と同じ値 */
+const OUTLET: Q = { key: "outlet", label: "電源のある席", options: [
+  { label: "あった", tone: "good" }, { label: "見つからなかった", tone: "bad" }] };
+/** 来た客の様子（5件そろうまでは内訳を出さない） */
+const STAY: Q = { key: "stay", label: "いた時間", options: [
+  { label: "1時間まで", tone: "none" }, { label: "1〜3時間", tone: "none" }, { label: "3時間より長く", tone: "none" }] };
+const DOGSIZE: Q = { key: "dogsize", label: "一緒に行った犬", options: [
+  { label: "小型", tone: "none" }, { label: "中型", tone: "none" }, { label: "大型", tone: "none" }] };
+/** 内訳を出すのに要る件数（来た客の様子は、少ないと個人が分かりやすいため） */
+const MIN_BREAKDOWN: Partial<Record<QKey, number>> = { stay: 5, dogsize: 5 };
 
 const ICONS: Record<QKey, React.ReactNode> = {
   power: <path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4" />,
   crowd: <><circle cx="8" cy="8" r="2.6" /><circle cx="16.5" cy="9" r="2.2" /><path d="M3.5 19c.5-3.2 2.3-5 4.5-5s4 1.8 4.5 5M13.5 18.5c.4-2.4 1.6-3.9 3.3-3.9 1.8 0 3 1.5 3.4 3.9" /></>,
+  outlet: <path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4" />,
+  stay: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
+  dogsize: <><path d="M4 18c0-5 4-8 9-8s7 3 7 8M17 10l3-4 1.5 1-1 4" /></>,
   dog: <><path d="M5 5.5 3.5 11l3 1M19 5.5 20.5 11l-3 1" /><path d="M6.5 7.5C8 5.8 9.8 5 12 5s4 .8 5.5 2.5V15a5.5 5.5 0 0 1-11 0z" /><path d="M11 14.5h2l-1 1.2z" fill="currentColor" /></>,
 };
 function QIcon({ name }: { name: QKey }) {
@@ -87,6 +99,13 @@ function Summary({ agg, qs }: { agg: Agg; qs: Q[] }) {
         const t = agg.totals[q.key] ?? {};
         const n = sum(t);
         const top = q.options.reduce((a, o) => ((t[o.label] ?? 0) > (t[a.label] ?? 0) ? o : a), q.options[0]);
+        if (n < (MIN_BREAKDOWN[q.key] ?? 0)) {
+          return (
+            <div key={q.key} className="crowd-row">
+              <div className="crowd-row-head"><QIcon name={q.key} /><span className="crowd-q">{q.label}</span><span className="crowd-top"><span className="crowd-of">{n}件。{MIN_BREAKDOWN[q.key]}件そろうまでは件数だけ出します</span></span></div>
+            </div>
+          );
+        }
         return (
           <div key={q.key} className="crowd-row">
             <div className="crowd-row-head">
@@ -135,7 +154,8 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
   placeId: string; placeName: string; station: string; stationName: string; isWork: boolean; hasDog: boolean;
 }) {
   // 来た目的に合わせた2問（犬の店は犬の居場所を先に）
-  const qs: Q[] = hasDog && !isWork ? [DOG, CROWD] : isWork ? [POWER, CROWD] : [CROWD];
+  // 作業＝電源のある席（情報の確認）＋いた時間、犬＝犬の居場所（情報の確認）＋犬の大きさ
+  const qs: Q[] = hasDog && !isWork ? [DOG, DOGSIZE] : isWork ? [OUTLET, STAY] : [CROWD];
   const mine = ownerVisitOf(placeId);
   const [agg, setAgg] = useState<Agg | null>(null);
   const [ans, setAns] = useState<Partial<Record<QKey, string>>>({});
@@ -256,7 +276,7 @@ export function VisitReport({ placeId, placeName, station, stationName, isWork, 
               <button type="button" className="btn visit-send" disabled={state === "sending"} onClick={() => send(ans)}>この{picked}問だけ送る</button>
             )}
             {state === "error" && <p className="form-error" role="alert">送信できませんでした。時間をおいて、もう一度お試しください。</p>}
-            <span className="visit-note">{state === "sending" ? "送信中…" : <>全部選ぶとすぐ送られます。名前やメールアドレスは送られません。<Link href="/privacy/">プライバシーポリシー</Link></>}</span>
+            <span className="visit-note">{state === "sending" ? "送信中…" : <>全部選ぶとすぐ送られます。{USE_NOTE}<Link href="/privacy/#visit">くわしく</Link></>}</span>
           </>
         )}
       </div>

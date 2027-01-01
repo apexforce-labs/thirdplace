@@ -10,7 +10,9 @@ const FORMS = {
   shop: ["shop", "page", "name", "role", "email", "interests", "message"],
   // 行った報告（お店ページ）。個人情報は受け取らない
   // comment は運営が確認してから載せる（集計には入れない）
-  visit: ["place", "power", "crowd", "dog", "open", "when", "weekday", "hour", "comment", "src"],
+  // 絞り込みが0件のときの「この条件で探していることを残す」（src/components/ZeroWant.tsx）。個人情報は受け取らない
+  demand: ["finder", "page", "conds", "summary"],
+  visit: ["place", "power", "crowd", "dog", "open", "outlet", "stay", "dogsize", "when", "weekday", "hour", "comment", "src"],
 };
 const MAX_LEN = 5000;
 const COMMENT_MAX = 80;
@@ -22,6 +24,10 @@ const VISIT_CHOICES = {
   dog: ["店内", "テラス", "入れない"],
   // 地図・公式を開いた人への「開いてましたか？」（src/components/VisitAsk.tsx）
   open: ["開いてた", "閉まってた"],
+  // 情報の確認（電源のある席があったか）と、来た客の様子（滞在時間・犬の大きさ）。VisitAsk.tsx・VisitReport.tsx と合わせる
+  outlet: ["あった", "見つからなかった"],
+  stay: ["1時間まで", "1〜3時間", "3時間より長く"],
+  dogsize: ["小型", "中型", "大型"],
 };
 const RECENT_MAX = 12;
 

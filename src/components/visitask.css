@@ -44,3 +44,13 @@
 .ov-tag { border-radius: 999px; padding: 0 8px; font-size: 11px; font-weight: 800; }
 .ov-tag.tone-good { background: #dff3e6; color: #1d7a43; } .ov-tag.tone-mid { background: #fff1d6; color: #8a6400; } .ov-tag.tone-bad { background: #fde2df; color: #b3261e; }
 .ov-note { margin-top: 3px !important; color: var(--ink-2); }
+
+/* 0件のときの1タップ（ZeroWant.tsx） */
+.zw { margin-top: 10px; padding: 12px; border-radius: 12px; background: color-mix(in srgb, #f2b441 10%, var(--surface)); border: 1px solid color-mix(in srgb, #f2b441 40%, transparent); font-size: 13px; line-height: 1.65; }
+.zw p { margin: 0; }
+.zw-btn { display: block; width: 100%; margin-top: 8px; min-height: 44px; border: 0; border-radius: 10px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 900; cursor: pointer; }
+.zw-btn:disabled { opacity: .7; }
+.zw-done { font-weight: 800; color: #1d7a43; }
+.zw-link { display: block; margin-top: 8px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--accent, #3a55d8); }
+.vask-opt.tone-none { border-color: var(--edge); color: var(--ink); }
+.vask-fine a { margin-left: 4px; color: inherit; text-decoration: underline; }

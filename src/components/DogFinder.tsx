@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { DOG_AXIS_ARTICLES, DOG_WARD_ARTICLES, DOG_EXTRAS, EMPTY_QUERY, dogQueryString, matchDog, parseDogQuery, type DogExtra, type DogItem, type DogQuery, type DogSize } from "@/lib/dogFinder";
 import "./dogfinder.css";
+import { useDemandTrack } from "@/lib/demand";
+import { ZeroWant } from "./ZeroWant";
 
 /**
  * 犬と行くのまとめページの「条件でえらぶ」。
@@ -78,6 +80,8 @@ export function DogFinder({ items }: { items: DogItem[] }) {
     ? { slug: DOG_WARD_ARTICLES[s.w], label: `${s.w}で犬と入れるカフェ` }
     : DOG_AXIS_ARTICLES.find((a) => a.q === axisQ);
   const shown = more ? hits : hits.slice(0, 12);
+  // 探された条件（店・企業向けの指標）。駅・区・大きさ・席・あるとうれしいもの
+  const demand = useDemandTrack("dog", { st: s.st, w: s.w, size: s.size, seat: s.seat === "any" ? "" : s.seat, x: [...s.x].sort().join("+") }, hits.length, items.length);
   const go = () => results.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
@@ -171,6 +175,7 @@ export function DogFinder({ items }: { items: DogItem[] }) {
                 return n > 0 ? <li key={l.label}><button type="button" onClick={() => setS(l.next)}>{l.label} → <b>{n}店</b></button></li> : null;
               })}
             </ul>
+            <ZeroWant finder="dog" conds={demand} summary={summary} />
           </div>
         )}
 

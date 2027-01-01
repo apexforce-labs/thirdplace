@@ -22,25 +22,42 @@ export const MAX_AGE_MS = 3 * 24 * 3600 * 1000;
 /** 「まだ行っていない」を押したら、このあと以降にもう一度だけ聞く */
 export const SNOOZE_MS = 30 * 60 * 1000;
 
-/** 聞き方。value は functions/api/form.js の VISIT_CHOICES の値 */
-export const QUESTIONS: Record<AskQ, { key: "open" | "power" | "dog" | "crowd"; ask: (name: string) => string; opts: { label: string; value: string; tone: "good" | "mid" | "bad" }[]; why: string }> = {
+/**
+ * 聞き方（店・企業向けの指標3「情報の確認」と、指標4「来た客の様子」）。
+ * 1問目はお店の情報が合っていたか。答えた人にだけ、任意で2問目（more）を聞く。
+ * key と value は functions/api/form.js の VISIT_CHOICES と合わせる。
+ */
+export type Opt = { label: string; value: string; tone: "good" | "mid" | "bad" | "none" };
+export type Ask = { key: string; ask: (name: string) => string; opts: Opt[] };
+export const QUESTIONS: Record<AskQ, Ask & { more?: Ask; why: string }> = {
   open: {
     key: "open", ask: (n) => `${n}、開いていましたか？`, why: "次にこの日の営業を調べる人に表示されます。",
     opts: [{ label: "開いてた", value: "開いてた", tone: "good" }, { label: "閉まってた", value: "閉まってた", tone: "bad" }],
   },
   power: {
-    key: "power", ask: (n) => `${n}、電源の席に座れましたか？`, why: "次に電源の席を探す人の目安になります。",
-    opts: [{ label: "座れた", value: "空いてた", tone: "good" }, { label: "空いてなかった", value: "空いてなかった", tone: "bad" }],
+    key: "outlet", ask: (n) => `${n}、電源のある席はありましたか？`, why: "次に電源の席を探す人の目安になります。",
+    opts: [{ label: "あった", value: "あった", tone: "good" }, { label: "見つからなかった", value: "見つからなかった", tone: "bad" }],
+    more: {
+      key: "stay", ask: () => "どのくらいいましたか？",
+      opts: [{ label: "1時間まで", value: "1時間まで", tone: "none" }, { label: "1〜3時間", value: "1〜3時間", tone: "none" }, { label: "3時間より長く", value: "3時間より長く", tone: "none" }],
+    },
   },
   dog: {
-    key: "dog", ask: (n) => `${n}、犬はどこにいられましたか？`, why: "次に犬と行く人の目安になります。",
-    opts: [{ label: "店内", value: "店内", tone: "good" }, { label: "テラス", value: "テラス", tone: "mid" }, { label: "入れなかった", value: "入れない", tone: "bad" }],
+    key: "dog", ask: (n) => `${n}、犬と店内に入れましたか？`, why: "次に犬と行く人の目安になります。",
+    opts: [{ label: "店内OK", value: "店内", tone: "good" }, { label: "テラスだけ", value: "テラス", tone: "mid" }, { label: "入れない", value: "入れない", tone: "bad" }],
+    more: {
+      key: "dogsize", ask: () => "一緒に行った犬は？",
+      opts: [{ label: "小型", value: "小型", tone: "none" }, { label: "中型", value: "中型", tone: "none" }, { label: "大型", value: "大型", tone: "none" }],
+    },
   },
   crowd: {
     key: "crowd", ask: (n) => `${n}、混んでいましたか？`, why: "次にこのお店に行く人の目安になります。",
     opts: [{ label: "すいてた", value: "すいてた", tone: "good" }, { label: "ふつう", value: "ふつう", tone: "mid" }, { label: "混んでた", value: "混んでた", tone: "bad" }],
   },
 };
+
+/** 答えの使い道（答える画面に1行で出す。利用規約・プライバシーポリシーと合わせる） */
+export const USE_NOTE = "登録なし。答えは個人が分からない形で集計し、このサイトの表示と、お店への報告などに使います。";
 
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
