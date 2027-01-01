@@ -31,8 +31,10 @@ import { checkedMonth, fmtDate, latestChecked, stationDogAnswer, stationWorkAnsw
 
 type Params = Promise<{ purpose: string; station: string }>;
 
-const CONDITION_ARTICLES: Record<string, { slug: string; label: string }[]> = {
+const CONDITION_ARTICLES: Record<string, { slug: string; label: string; stations?: string[] }[]> = {
   work: [
+    // 長居できる店がある駅だけに出す（記事側のカードから各駅の /work/ に戻れる）
+    { slug: "long-stay-work-cafe-tokyo", label: "時間制限なしで長居できるカフェ", stations: ["shibuya", "shinjuku", "akihabara", "kichijoji", "sangenjaya", "takadanobaba", "ikebukuro"] },
     { slug: "early-morning-work-cafe-tokyo", label: "朝早くから作業できるカフェ" },
     { slug: "late-night-work-cafe-tokyo", label: "夜おそくまで作業できるカフェ" },
     { slug: "non-smoking-work-cafe-tokyo", label: "全席禁煙で作業できるカフェ" },
@@ -124,6 +126,7 @@ export default async function Page({ params }: { params: Params }) {
     renoir: items.some((l) => /^(renoir|nyc)-/.test(l.id)),
   } : null;
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
+  const conditionLinks = (CONDITION_ARTICLES[p.slug] ?? []).filter((c) => !c.stations || c.stations.includes(st.slug));
   return (
     <div className="wrap station-page">
       <nav className="crumbs" aria-label="パンくず">
@@ -252,11 +255,11 @@ export default async function Page({ params }: { params: Params }) {
           </ul>
         </nav>
       )}
-      {(CONDITION_ARTICLES[p.slug] ?? []).length > 0 && (
+      {conditionLinks.length > 0 && (
         <nav className="station-articles" aria-label="条件でさがす">
           <h2>条件でさがす</h2>
           <ul>
-            {(CONDITION_ARTICLES[p.slug] ?? []).map((c) => (
+            {conditionLinks.map((c) => (
               <li key={c.slug}><Link href={`/articles/${c.slug}/`}>{c.label}</Link></li>
             ))}
           </ul>
