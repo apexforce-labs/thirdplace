@@ -19,7 +19,7 @@ export function PlacePhotos({ l }: { l: Listing }) {
         <div className="ig-row">
           {l.instagram.map((url) => (
             <blockquote key={url} className="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14">
-              <a href={url} target="_blank" rel="noopener noreferrer">お店の公式Instagramで見る</a>
+              <a href={url} data-out="official" data-out-link="instagram" target="_blank" rel="noopener noreferrer">お店の公式Instagramで見る</a>
             </blockquote>
           ))}
         </div>
