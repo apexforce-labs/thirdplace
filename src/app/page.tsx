@@ -3,10 +3,9 @@ import { listings } from "@/data/listings";
 import { articles } from "@/data/articles";
 import { ArticleCards } from "@/components/ArticleCards";
 import { Illo } from "@/components/Illo";
-import { DOG_TILES, WORK_TILES, ThemeTiles, DogPlaceChips } from "@/components/HomeThemes";
+import { DogPlaceChips } from "@/components/HomeThemes";
+import { SeasonBox, Shelves } from "@/components/Situations";
 import { DOG_CLUSTER, clusterSize } from "@/lib/clusters";
-import { holidayActive } from "@/data/holidayHours";
-import { readyScenes, sceneShops } from "@/lib/scenes";
 import { HomeMyStation } from "@/components/MyStation";
 import { stationOptions } from "@/lib/stationOptions";
 
@@ -14,7 +13,7 @@ const latest = (purpose: "work" | "dog", n: number) =>
   [...articles].filter((a) => (a.purpose ?? "work") === purpose).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, n);
 
 /*
-  トップ：駅×目的のヒーローのあとは、テーマ（条件別の記事）への入口だけを並べる。
+  トップ：駅×目的のヒーローのあとは、いまの時期の枠と、状況の棚（src/lib/situations.ts）だけを並べる。
   犬はトピッククラスターの子記事・区と駅の記事・まとめ記事へ直接リンクする
 */
 export default function Home() {
@@ -23,11 +22,6 @@ export default function Home() {
   return (
     <div className="pop">
     <div className="wrap">
-      {holidayActive() && (
-        <Link href="/articles/new-year-cafe-hours-tokyo/" className="pop-season">
-          <b>年末年始：元日に開いているカフェ・スタバ・ルノアール</b><span className="pop-go" aria-hidden>→</span>
-        </Link>
-      )}
       <p className="pop-eyebrow">TOKYO CAFE GUIDE<span>東京の作業カフェ{workCount}店と犬と入れるお店{dogCount}店を、駅ごとに公式情報で確認</span></p>
       <h1 className="pop-h1">今日は<span className="pop-mk">どっち</span>で<br />カフェに行く？</h1>
       <div className="pop-doors">
@@ -41,34 +35,22 @@ export default function Home() {
         </Link>
       </div>
       <HomeMyStation options={{ work: stationOptions("work"), dog: stationOptions("dog") }} />
-      {holidayActive() && (
-        <aside className="season-strip" aria-label="年末年始のおしらせ">
-          <b>年末年始（12/29〜1/3）に出かける前に</b>
-          <Link href="/articles/new-year-cafe-hours-tokyo/">元日に開いているカフェ・休む店 →</Link>
-          <Link href="/articles/starbucks-new-year-hours/">スタバの年末年始（元日も開く店） →</Link>
-          <Link href="/articles/renoir-new-year-hours/">ルノアールは元日も多くの店が営業 →</Link>
-          <Link href="/articles/winter-break-study-cafe-tokyo/">冬休みの受験勉強に使えるカフェ →</Link>
-        </aside>
-      )}
+      <SeasonBox />
 
       <section className="scene-group" id="g-work">
         <div className="scene-group-head home-th-head">
-          <h2>カフェ作業<small>テーマで選ぶ</small></h2>
+          <h2>カフェ作業<small>状況で選ぶ</small></h2>
           <Link href="/work/">路線図・駅から →</Link>
         </div>
-        <ThemeTiles tiles={WORK_TILES} tone="work" />
-        <h3 className="sub-head">お店の一覧から選ぶ</h3>
-        <ul className="cl-chips th-place">
-          {readyScenes().map((s) => <li key={s.slug}><Link href={`/scene/${s.slug}/`}>{s.label}<span className="num" style={{ marginLeft: 4, color: "var(--ink-3)" }}>{sceneShops(s).length}</span></Link></li>)}
-        </ul>
+        <Shelves side="work" />
       </section>
 
       <section className="scene-group" id="g-dog">
         <div className="scene-group-head home-th-head">
-          <h2>犬と行く<small>テーマで選ぶ</small></h2>
+          <h2>犬と行く<small>状況で選ぶ</small></h2>
           <Link href="/dog/">地図・駅から →</Link>
         </div>
-        <ThemeTiles tiles={DOG_TILES} tone="dog" />
+        <Shelves side="dog" />
         <h3 className="sub-head">区・駅から選ぶ</h3>
         <DogPlaceChips />
         <Link href={`/articles/${DOG_CLUSTER.pillar}/`} className="cl-pillar home-pillar">

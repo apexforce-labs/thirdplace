@@ -13,6 +13,8 @@
  * - station_register     よく使う駅を登録した（station, purpose, where: article / home）
  * - station_clear        よく使う駅の登録をやめた
  * - station_open_home / station_open_list   登録した駅からトップ・駅の一覧へ進んだ
+ * - next_view            次の記事への導線が画面に入った（where: article_bottom / home_shelf_work / home_shelf_dog / home_season, from: 記事のslug か home）
+ * - next_click           その導線を押した（where, from, to: 行き先の記事slug, axis: 棚・軸, pos: 上から何番目）
  * - form_submit          お店の情報提供・問い合わせなどのフォームを送れた（form_name）
  */
 type Params = Record<string, string | number>;
