@@ -3,7 +3,8 @@ import { listings } from "./listings";
 import { DOG_AREAS } from "@/lib/routes";
 import { dogItems, matchDog, parseDogQuery, type DogItem } from "@/lib/dogFinder";
 
-import { newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWardArticles, sbWards, starbucksNewYearArticle } from "./newYearArticles";
+import { komedaNewYearArticle, newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWardArticles, sbWards, starbucksNewYearArticle } from "./newYearArticles";
+import { komedaNewYear } from "./komedaNewYear";
 import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
 
@@ -11,6 +12,7 @@ const rawArticles: Article[] = [
   starbucksNewYearArticle,
   ...sbWardArticles,
   renoirNewYearArticle,
+  komedaNewYearArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
     title: "犬連れで初詣に行ける東京の神社｜三が日のルールと帰りの犬OKカフェ（2027年・公式で確認）",
@@ -69,7 +71,7 @@ const rawArticles: Article[] = [
     publishedAt: "2026-12-16",
     readMin: 3,
     answer: newYearAnswer(),
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     conclusion: "日にち別に選ぶなら、この5店",
     picks: [
       { label: "元日に新宿で", id: "renoir-shinjuku-nishiguchi-ekimae", why: "新宿西口駅前のルノアール。元日も8:00–22:00で、1/2・1/3も同じ（公式の年末年始営業日程）。電源サービスと無料Wi-Fiあり" },
@@ -81,6 +83,7 @@ const rawArticles: Article[] = [
     body: [
       { h: "チェーンから探す", top: true, navCards: [
         { href: "/articles/starbucks-new-year-hours/", title: "スタバ", sub: `東京・横浜・埼玉など${sbNewYear.length}店。元日も開くのは${sbNewYear.filter((r) => r.v[2]).length}店` },
+        { href: "/articles/komeda-new-year-hours/", title: "コメダ", sub: `東京・神奈川・埼玉・千葉の${komedaNewYear.length}店。元日も開くのは${komedaNewYear.filter((r) => r.v[2]).length}店` },
         { href: "/articles/renoir-new-year-hours/", title: "ルノアール", sub: `全${renoirNewYear.length}店。元旦も開くのは${renoirNewYear.filter((r) => r.v[4]).length}店` },
         ...["新宿区", "渋谷区", "港区", "千代田区"].filter((w) => sbWards.includes(w)).map((w) => ({ href: `/articles/starbucks-new-year-${({ 新宿区: "shinjuku", 渋谷区: "shibuya", 港区: "minato", 千代田区: "chiyoda" } as Record<string, string>)[w]}/`, title: `${w}のスタバ`, sub: `元日も開く${sbNewYear.filter((r) => r.ward === w && r.v[2]).length}店` })),
         { href: "/articles/winter-break-study-cafe-tokyo/", title: "図書館・勉強場所", sub: "23区の図書館の休館日と、年明けに開く日" },
