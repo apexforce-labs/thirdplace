@@ -40,14 +40,19 @@ export default async function DogGoodsStationPage({ params }: { params: Params }
   if (!st) notFound();
   const shops = [...petShopsAt(st.slug)].sort((a, b) => (walkMin(a) ?? 0) - (walkMin(b) ?? 0));
   const picks = PICKS.map((g) => ({ g, shops: shops.filter((s) => g.keys.some((k) => s.goods.includes(k))) })).filter((x) => x.shops.length > 0);
-  const dogIn = shops.filter((s) => s.dogIn.ok);
+  const names = (l: string) => shops.filter((s) => s.dogIn.level === l).map((s) => s.name).join("、");
   const cafes = listingsByStation(st.slug, "dog").length;
   const runs = dogRunsNear(st, 5).slice(0, 2);
   const notes = PET_SHOP_NOTES[st.slug] ?? [];
   const others = PET_SHOP_STATIONS.filter((x) => x !== st.slug).map((x) => stations.find((s) => s.slug === x)!);
   const faq = [
     { q: `${st.name}駅の近くでドッグフードが買える店は？`, a: `${shops.filter((s) => s.goods.includes("food")).map((s) => s.name).join("、")}です。営業時間や場所は各店のカードにまとめています。` },
-    { q: `${st.name}で犬を連れて入れるペット用品店は？`, a: dogIn.length ? `公式に犬連れでの来店を案内しているのは${dogIn.map((s) => s.name).join("、")}です。ほかの店は公式に書かれていないので、行く前にお店に確かめてください。` : `公式に犬連れでの来店を案内している店は見つかりませんでした。行く前にお店に確かめてください。` },
+    { q: `${st.name}で犬を連れて入れるペット用品店は？`, a: [
+      names("ok") && `犬と一緒の来店を店が案内しているのは${names("ok")}です。`,
+      names("carrier") && `${names("carrier")}は、キャリーに入れれば入れます。`,
+      names("no") && `${names("no")}は、入っている建物が補助犬以外のペットを断っているので、犬は連れて行けません。`,
+      names("unknown") && `${names("unknown")}は公式に書かれていないので、行く前にお店に確かめてください。`,
+    ].filter(Boolean).join("") },
   ];
   const jsonLd = [
     {
@@ -75,7 +80,7 @@ export default async function DogGoodsStationPage({ params }: { params: Params }
       <header className="goods-hero">
         <p className="goods-kicker">カフェとは別のページです</p>
         <h1>{st.name}駅で犬のフード・用品が買える店</h1>
-        <p>{st.name}駅の近くの{shops.length}店を、公式の店舗情報で確かめて載せています。</p>
+        <p>{shops.length}店。犬を連れて行けるか、扱いブランドも公式の情報で確かめました。</p>
       </header>
 
       <dl className="goods-picks" aria-label="買いたいものから選ぶ">

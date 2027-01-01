@@ -19,6 +19,14 @@ export const GOODS: Record<GoodsKey, { label: string; icon: string }> = {
   gift: { label: "ギフト", icon: "🎁" },
 };
 
+export type DogIn = "ok" | "carrier" | "no" | "unknown";
+export const DOG_IN: Record<DogIn, string> = {
+  ok: "犬連れで来店OK",
+  carrier: "キャリーに入れれば入れる",
+  no: "犬は連れて入れない",
+  unknown: "犬連れは要確認",
+};
+
 export type PetShop = {
   id: string;
   name: string;
@@ -33,12 +41,16 @@ export type PetShop = {
   closed: string;
   /** ひとことで：この店で何を買うか */
   pitch: string;
+  /** この店ならではの点（公式で確かめたことだけ。2〜3個） */
+  points: string[];
   goods: GoodsKey[];
-  /** 公式に書かれた扱いブランド・商品の例 */
-  brands?: string;
+  /** 公式で確かめられた扱いブランド・商品 */
+  brands?: string[];
   services?: string[];
-  /** 犬連れで入れるか。ok は公式に来店を呼びかけている店だけ */
-  dogIn: { ok: boolean; text: string };
+  /** ポイント・支払い・クーポン */
+  perks?: string;
+  /** 犬連れで入れるか。ok は公式に来店を呼びかけている店、carrier/no は施設の公式ルール */
+  dogIn: { level: DogIn; text: string; src?: string };
   /** 子犬・子猫の販売がある */
   livePets: boolean;
   parking?: string;
@@ -52,7 +64,7 @@ export const PET_SHOP_STATIONS = ["shinjuku", "shibuya"] as const;
 /** 駅ページの上に出す、その駅で知っておくとよいこと（閉店など） */
 export const PET_SHOP_NOTES: Record<string, { text: string; url: string; label: string }[]> = {
   shibuya: [
-    { text: "ハンズ渋谷店6階の「P2 ハンズ渋谷店」は2026年11月15日で営業を終えました。フードやおやつなら、同じP2の渋谷ヒカリエShinQs店（下のカード）が駅から近いです。", url: "https://p2-pet.com/shops_pets", label: "P2の店舗一覧（公式）" },
+    { text: "ハンズ渋谷店6階にあった「P2 ハンズ渋谷店」は2026年11月15日で営業を終えました。", url: "https://p2-pet.com/shops_pets", label: "P2の店舗一覧（公式）" },
   ],
 };
 
@@ -63,11 +75,13 @@ export const petShops: PetShop[] = [
     lat: 35.687558, lng: 139.68884,
     address: "新宿区西新宿4-32-6 1F",
     hours: "平日 11:00〜20:00／土日祝 10:00〜20:00", closed: "年中無休",
-    pitch: "フードやおやつをまとめて買うなら。トリミングサロンもある大型チェーン。",
+    pitch: "いつものフードを買い足すなら。定番の大手ブランドがそろう大型チェーン。",
+    points: ["ロイヤルカナンなど定番フードのフェアを定期的に開く", "トリミングサロンがあり、LINE・Webで予約できる", "犬と一緒の来店を店が呼びかけている"],
     goods: ["food", "treat", "frozen", "care"],
-    brands: "ロイヤルカナン、プロフェッショナルバランス、冷凍ケーキ・惣菜など（店舗ページのセール案内より）",
-    services: ["トリミングサロン"],
-    dogIn: { ok: true, text: "店舗ページで「おうちの仔と一緒にご来店ください」と案内" },
+    brands: ["ロイヤルカナン", "プロフェッショナルバランス", "ユニ・チャーム", "ネスレ", "冷凍ケーキ・惣菜"],
+    services: ["トリミングサロン（予約制）"],
+    perks: "アプリ「コジポケ」のクーポンあり",
+    dogIn: { level: "ok", text: "店舗ページで「おうちの仔と一緒にご来店ください」と案内" },
     livePets: true, parking: "専用駐車場なし",
     url: "https://pets-kojima.com/shop/0111/", sourceLabel: "コジマ公式の店舗ページ", checked: "2027-01-01",
   },
@@ -77,9 +91,12 @@ export const petShops: PetShop[] = [
     address: "新宿区歌舞伎町1丁目 靖国通り下 新宿サブナード地下街内 109区画",
     access: "新宿サブナード（地下街）の中",
     hours: "10:30〜21:00（最新の時間は施設へ）", closed: "不定休",
-    pitch: "服・キャリー・ハウスを見たいとき。地下街の中なので雨の日でも寄りやすい。",
+    pitch: "服・ハーネス・お散歩バッグを選ぶなら。オリジナルのほか、キャラクターやアパレルとのコラボも。",
+    points: ["オリジナルの犬服に加え、ディズニー・スヌーピー、J.PRESS・Leeのコラボ服", "ダックス向け（DSS・DS）など小型犬のサイズが細かい", "地下街の中なので雨の日も濡れずに寄れる"],
     goods: ["wear", "carry"],
-    dogIn: { ok: false, text: "公式に記載なし（お店に確かめてください）" },
+    brands: ["PET PARADISE オリジナル", "ディズニー", "スヌーピー", "J.PRESS", "Lee"],
+    perks: "オンワードメンバーズのポイント対象",
+    dogIn: { level: "carrier", text: "サブナードの店舗案内で「キャリーバッグ使用でのペット同伴が可能」と案内（2021年の案内）", src: "https://www.subnade.co.jp/2021/03/10/post-1714" },
     livePets: false,
     url: "https://crosset.onward.co.jp/stores/50335220", sourceLabel: "オンワード・クローゼットの店舗ページ", checked: "2027-01-01",
   },
@@ -88,9 +105,11 @@ export const petShops: PetShop[] = [
     lat: 35.6918, lng: 139.7047,
     address: "新宿区新宿3-14-1 伊勢丹新宿店 本館5階",
     hours: "10:00〜20:00", closed: "定休日なし",
-    pitch: "ペットケア用品ブランドWAFONAの店。シャンプーなどのケア用品とおやつを選ぶなら。",
+    pitch: "肌や口のケア用品と、素材にこだわったおやつを選ぶなら。",
+    points: ["ペットケア用品ブランドWAFONAの直営店。自然派シャンプーは詰め替え用の大容量もある", "国産のおやつや、期間限定の「おやつ展」などの催しがある", "三越伊勢丹のオンラインストアでも同じブランドを買える"],
     goods: ["care", "treat", "food", "wear"],
-    dogIn: { ok: false, text: "公式に記載なし（百貨店の中の店なので、来店前に確かめてください）" },
+    brands: ["WAFONA（シャンプー・オーラルケア）", "ComeUme（ウェア）"],
+    dogIn: { level: "carrier", text: "伊勢丹新宿店の一般フロアは、手で運べるキャリーに全身を入れて閉めれば同伴できる（伊勢丹の公式案内）" },
     livePets: false,
     url: "https://www.paddy-wafona.com/", sourceLabel: "Paddy by WAFONA 公式サイト", checked: "2027-01-01",
   },
@@ -101,9 +120,10 @@ export const petShops: PetShop[] = [
     address: "渋谷区道玄坂2-2-1 しぶちか（渋谷地下商店街）",
     access: "渋谷駅からつながる地下商店街「しぶちか」の中",
     hours: "10:00〜20:00", closed: "不定休",
-    pitch: "犬・猫のフードと用品の専門店。駅の地下で、通勤や乗り換えのついでに買える。",
+    pitch: "通勤や乗り換えのついでにフードを買い足すなら。駅の地下にある犬・猫用品の専門店。",
+    points: ["渋谷駅の地下街の中。地上に出ずに寄れる", "ペットの健康や飼い方の相談にのってくれると案内", "クレジットカード・電子マネーが使える"],
     goods: ["food", "treat", "care"],
-    dogIn: { ok: false, text: "公式に記載なし（お店に確かめてください）" },
+    dogIn: { level: "unknown", text: "公式に記載なし（お店に確かめてください）" },
     livePets: false,
     url: "https://shibuchika.jp/?page_id=135", sourceLabel: "しぶちか（渋谷地下商店街振興組合）の店舗ページ", checked: "2027-01-01",
   },
@@ -112,9 +132,11 @@ export const petShops: PetShop[] = [
     lat: 35.659, lng: 139.7035,
     address: "渋谷区渋谷2-21-1 渋谷ヒカリエShinQs 5F",
     hours: "平日・土 11:00〜21:00／日・祝 11:00〜20:00", closed: "施設に準ずる",
-    pitch: "安全・安心をうたうフードとおやつ、日用品をそろえた犬と猫の専門店。",
-    goods: ["food", "treat", "care", "gift"],
-    dogIn: { ok: false, text: "公式に記載なし（商業施設の中の店なので、来店前に確かめてください）" },
+    pitch: "ごはんのトッピングやおやつ、おしゃれな服を選ぶなら。犬は連れて入れないので、ひとりで寄るときに。",
+    points: ["トッピングや手作りごはんの具材に使えるデリ・おやつを置くと案内", "韓国の人気ウェアブランドBENNYS・BITE MEを扱う", "ハンズ渋谷のP2が閉店したので、渋谷でP2に行くならここ"],
+    goods: ["food", "treat", "care", "wear", "gift"],
+    brands: ["BENNYS（ウェア）", "BITE ME（ウェア）"],
+    dogIn: { level: "no", text: "渋谷ヒカリエは補助犬以外のペットは館内に入れない。キャリーやカートでも不可（ヒカリエの公式案内）", src: "https://www.hikarie.jp/faq/" },
     livePets: false,
     url: "https://www.tokyu-dept.co.jp/shinqs/floor/detail.html?shopcode=P2", sourceLabel: "渋谷ヒカリエShinQs（東急百貨店）の店舗ページ", checked: "2027-01-01",
   },
@@ -123,9 +145,12 @@ export const petShops: PetShop[] = [
     lat: 35.661295, lng: 139.69891,
     address: "渋谷区宇田川町16-13 内田ビル1F",
     hours: "11:00〜21:00（最新の時間は店舗へ）", closed: "不定休",
-    pitch: "服・キャリーリュック・ハウスなど、お出かけと部屋の用品を見るなら。",
+    pitch: "服・ハーネス・お散歩バッグを選ぶなら。路面の1階にある店。",
+    points: ["オリジナルの犬服に加え、ディズニー・スヌーピー、J.PRESS・Leeのコラボ服", "ダックス向け（DSS・DS）など小型犬のサイズが細かい", "ビルの1階で、地上から入れる"],
     goods: ["wear", "carry"],
-    dogIn: { ok: false, text: "公式に記載なし（お店に確かめてください）" },
+    brands: ["PET PARADISE オリジナル", "ディズニー", "スヌーピー", "J.PRESS", "Lee"],
+    perks: "オンワードメンバーズのポイント対象",
+    dogIn: { level: "unknown", text: "公式に記載なし（お店に確かめてください）" },
     livePets: false,
     url: "https://crosset.onward.co.jp/stores/50335251", sourceLabel: "オンワード・クローゼットの店舗ページ", checked: "2027-01-01",
   },
