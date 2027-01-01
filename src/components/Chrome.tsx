@@ -42,6 +42,7 @@ export function SiteFooter() {
           <Link href="/about/">このサイトについて</Link>
           <Link href="/submit/">情報の追加・修正</Link>
           <Link href="/articles/">読みもの</Link>
+          <Link href="/terms/">利用規約</Link>
           <Link href="/privacy/">プライバシーポリシー</Link>
           <Link href="/operator/">運営者情報</Link>
           <Link href="/disclaimer/">免責事項</Link>

@@ -55,7 +55,8 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
   const hol = holidayFor(l.id);
   const pageUrl = `${SITE_URL}/place/${l.id}/`;
   return (
-    <div className="wrap place">
+    // data-ask-*：このページから地図・公式・予約を開いた人に、あとで1問だけ聞く（src/components/VisitAsk.tsx）
+    <div className="wrap place" data-ask-id={l.id} data-ask-name={l.name} data-ask-q={isWork ? "power" : l.dog ? "dog" : "crowd"} data-ask-station={st.slug} data-ask-station-name={st.name}>
       <nav className="crumbs" aria-label="パンくず">
         <Link href="/">トップ</Link><span>/</span>
         <Link href={`/${purpose}/${st.slug}/`}>{st.name}駅</Link><span>/</span>

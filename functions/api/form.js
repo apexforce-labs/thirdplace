@@ -12,7 +12,9 @@ const FORMS = {
   "dog-shop": ["place", "shop", "name", "role", "email", "where", "sizes", "rules", "menu", "parking", "photos", "photo_ok", "message"],
   // 行った報告（お店ページ）。個人情報は受け取らない
   // comment は運営が確認してから載せる（集計には入れない）
-  visit: ["place", "power", "crowd", "dog", "when", "weekday", "hour", "comment"],
+  // 絞り込みが0件のときの「この条件で探していることを残す」（src/components/ZeroWant.tsx）。個人情報は受け取らない
+  demand: ["finder", "page", "conds", "summary"],
+  visit: ["place", "power", "crowd", "dog", "open", "outlet", "stay", "dogsize", "when", "weekday", "hour", "comment", "src"],
 };
 const MAX_LEN = 5000;
 /** 送信1回の大きさの上限（バイト）。これより大きい送信は中を読まずに断る */
@@ -38,6 +40,12 @@ const VISIT_CHOICES = {
   power: ["空いてた", "少しだけ", "空いてなかった", "使わなかった"],
   crowd: ["すいてた", "ふつう", "混んでた"],
   dog: ["店内", "テラス", "入れない"],
+  // 地図・公式を開いた人への「開いてましたか？」（src/components/VisitAsk.tsx）
+  open: ["開いてた", "閉まってた"],
+  // 情報の確認（電源のある席があったか）と、来た客の様子（滞在時間・犬の大きさ）。VisitAsk.tsx・VisitReport.tsx と合わせる
+  outlet: ["あった", "見つからなかった"],
+  stay: ["1時間まで", "1〜3時間", "3時間以上"],
+  dogsize: ["小型", "中型", "大型"],
 };
 const RECENT_MAX = 12;
 
@@ -62,9 +70,9 @@ async function ipKey(request, place) {
  */
 async function addToAggregate(env, request, entry) {
   const place = String(entry.place ?? "");
-  if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(place)) return;
+  if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(place)) return null;
   const rl = `rl/${await ipKey(request, place)}`;
-  if (await env.FORMS.get(rl)) return;
+  if (await env.FORMS.get(rl)) return null;
   await env.FORMS.put(rl, "1", { expirationTtl: 1800 });
 
   const key = `agg/${place}`;
@@ -86,11 +94,12 @@ async function addToAggregate(env, request, entry) {
       agg.bands[b][q][v] = (agg.bands[b][q][v] ?? 0) + 1;
     }
   }
-  if (!counted) return;
+  if (!counted) return null;
   agg.n += 1;
   agg.last = entry.at;
   agg.recent = [item, ...agg.recent].slice(0, RECENT_MAX);
   await env.FORMS.put(key, JSON.stringify(agg));
+  return agg;
 }
 
 /** 同じ人（IPのハッシュ）・同じフォームの送信回数を数える。上限を超えたら true */
@@ -158,11 +167,14 @@ export async function onRequestPost({ request, env }) {
   await env.FORMS.put(key, JSON.stringify(entry, null, 2));
   logLine("form_saved", form, { key });
   if (form === "visit") {
+    let agg = null;
     try {
-      await addToAggregate(env, request, entry);
+      agg = await addToAggregate(env, request, entry);
     } catch (e) {
       console.error("visit aggregate failed", String(e));
     }
+    // 答えた人にその場で集計を見せる（VisitAsk）。30分以内の重ねての報告など、数えなかったときは totals を返さない
+    return new Response(JSON.stringify({ ok: true, totals: agg?.totals ?? null }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
   }
   return new Response("ok");
 }
