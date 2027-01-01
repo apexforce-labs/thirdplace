@@ -8220,7 +8220,7 @@ export const listings: Listing[] = [
   {
     id: "felice-domani-shimokitazawa", name: "felice domani（フェリーチェ ドマーニ）", kind: "cafe", station: "shimokitazawa", purposes: ["work"],
     lat: 35.661, lng: 139.667, address: "東京都世田谷区北沢2-26-14 下北沢Coo 1F",
-    access: "京王井の頭線 下北沢駅 西口徒歩2分（150m）／小田急線 下北沢駅 小田急中央口徒歩3分（250m）",
+    access: "下北沢駅 西口から徒歩2分",
     hours: "毎日 10:30–18:00、19:00–23:00（バータイムもカフェメニュー可）、不定休",
     facts: [
       { label: "電源", value: "電源あり", src: 0 },
