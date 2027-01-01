@@ -3,16 +3,18 @@ import { listings } from "./listings";
 import { DOG_AREAS } from "@/lib/routes";
 import { dogItems, matchDog, parseDogQuery, type DogItem } from "@/lib/dogFinder";
 
-import { komedaNewYearArticle, newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWardArticles, sbWards, starbucksNewYearArticle } from "./newYearArticles";
+import { newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWards } from "./newYearArticles";
 import { komedaNewYear } from "./komedaNewYear";
+import { komedaHoursArticle, sbHoursWardArticles, starbucksHoursArticle } from "./chainHoursArticles";
+import { sbHours } from "./starbucksHours";
 import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
 
 const rawArticles: Article[] = [
-  starbucksNewYearArticle,
-  ...sbWardArticles,
+  starbucksHoursArticle,
+  ...sbHoursWardArticles,
   renoirNewYearArticle,
-  komedaNewYearArticle,
+  komedaHoursArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
     title: "犬連れで初詣に行ける東京の神社｜三が日のルールと帰りの犬OKカフェ（2027年・公式で確認）",
@@ -82,10 +84,10 @@ const rawArticles: Article[] = [
     ],
     body: [
       { h: "チェーンから探す", top: true, navCards: [
-        { href: "/articles/starbucks-new-year-hours/", title: "スタバ", sub: `東京・横浜・埼玉など${sbNewYear.length}店。元日も開くのは${sbNewYear.filter((r) => r.v[2]).length}店` },
-        { href: "/articles/komeda-new-year-hours/", title: "コメダ", sub: `東京・神奈川・埼玉・千葉の${komedaNewYear.length}店。元日も開くのは${komedaNewYear.filter((r) => r.v[2]).length}店` },
+        { href: "/articles/starbucks-new-year-hours/", title: "スタバ", sub: `1都3県${sbHours.length}店の、曜日ごとの営業時間` },
+        { href: "/articles/komeda-new-year-hours/", title: "コメダ", sub: `1都3県${komedaNewYear.length}店の営業時間（電源・Wi-Fiつき）` },
         { href: "/articles/renoir-new-year-hours/", title: "ルノアール", sub: `全${renoirNewYear.length}店。元旦も開くのは${renoirNewYear.filter((r) => r.v[4]).length}店` },
-        ...["新宿区", "渋谷区", "港区", "千代田区"].filter((w) => sbWards.includes(w)).map((w) => ({ href: `/articles/starbucks-new-year-${({ 新宿区: "shinjuku", 渋谷区: "shibuya", 港区: "minato", 千代田区: "chiyoda" } as Record<string, string>)[w]}/`, title: `${w}のスタバ`, sub: `元日も開く${sbNewYear.filter((r) => r.ward === w && r.v[2]).length}店` })),
+        ...["新宿区", "渋谷区", "港区", "千代田区"].filter((w) => sbWards.includes(w)).map((w) => ({ href: `/articles/starbucks-new-year-${({ 新宿区: "shinjuku", 渋谷区: "shibuya", 港区: "minato", 千代田区: "chiyoda" } as Record<string, string>)[w]}/`, title: `${w}のスタバ`, sub: "曜日ごとの営業時間" })),
         { href: "/articles/winter-break-study-cafe-tokyo/", title: "図書館・勉強場所", sub: "23区の図書館の休館日と、年明けに開く日" },
       ] },
       { h: "このサイトの掲載店（個人店・チェーン）を日付で探す", top: true, nyHub: { rows: newYearHubRows(), checked: newYearHubChecked() } },
@@ -97,7 +99,7 @@ const rawArticles: Article[] = [
       { h: "元日は休み・年末年始の時間が出ている店", listings: newYearGroups.dated },
       { h: "元日は休みの店（休みの日は各店の案内のとおり）", listings: newYearGroups.closed },
       { h: "あわせて見る", links: [
-        { href: "/articles/starbucks-new-year-hours/", label: "スタバの年末年始の営業時間（掲載店の日別一覧）" },
+        { href: "/articles/starbucks-new-year-hours/", label: "スタバの営業時間（1都3県の全店）" },
         { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始の営業時間（全店の日別一覧）" },
         { href: "/articles/winter-break-study-cafe-tokyo/", label: "年末年始の勉強場所（図書館の休館日一覧と勉強カフェ12選）" },
         { href: "/articles/early-morning-work-cafe-tokyo/", label: "朝7時前に開く作業カフェ（仕事始めの朝に）" },
