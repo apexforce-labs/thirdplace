@@ -156,7 +156,7 @@ const sbEveBy = (h: string) => sbEve.filter((r) => sbEveClose(r) === Number(h)).
 const sbEveEarly = sbEve.filter((r) => sbEveClose(r) < 17).length;
 const sbCell = (v: string | null | undefined) => (v === undefined ? "—" : v === null ? "休" : v.replace(/:00/g, ""));
 // 区・市ごとのページ（店が多い区だけ）。スタバの記事の各区の表から飛べるようにする
-const SB_WARD_SLUG: Record<string, string> = {
+export const SB_WARD_SLUG: Record<string, string> = {
   新宿区: "shinjuku", 渋谷区: "shibuya", 豊島区: "toshima", 千代田区: "chiyoda", 中央区: "chuo", 港区: "minato", 品川区: "shinagawa", 目黒区: "meguro", 台東区: "taito",
   文京区: "bunkyo", 墨田区: "sumida", 江東区: "koto", 大田区: "ota", 世田谷区: "setagaya", 中野区: "nakano", 杉並区: "suginami", 北区: "kita", 荒川区: "arakawa",
   板橋区: "itabashi", 練馬区: "nerima", 足立区: "adachi", 葛飾区: "katsushika", 江戸川区: "edogawa", 武蔵野市: "musashino", 三鷹市: "mitaka", 立川市: "tachikawa",

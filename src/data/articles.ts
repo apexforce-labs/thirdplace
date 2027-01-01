@@ -3,18 +3,20 @@ import { listings } from "./listings";
 import { DOG_AREAS } from "@/lib/routes";
 import { dogItems, matchDog, parseDogQuery, type DogItem } from "@/lib/dogFinder";
 
-import { komedaNewYearArticle, newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWardArticles, sbWards, starbucksNewYearArticle } from "./newYearArticles";
+import { newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoirNewYearArticle, sbWards } from "./newYearArticles";
 import { komedaNewYear } from "./komedaNewYear";
+import { komedaHoursArticle, sbHoursWardArticles, starbucksHoursArticle } from "./chainHoursArticles";
+import { sbHours } from "./starbucksHours";
 import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
 import { shareLoungeArticle } from "./shareLoungeArticle";
 import { longStayArticle } from "./longStayArticle";
 
 const rawArticles: Article[] = [
-  starbucksNewYearArticle,
-  ...sbWardArticles,
+  starbucksHoursArticle,
+  ...sbHoursWardArticles,
   renoirNewYearArticle,
-  komedaNewYearArticle,
+  komedaHoursArticle,
   shareLoungeArticle,
   longStayArticle,
   {
@@ -86,10 +88,10 @@ const rawArticles: Article[] = [
     ],
     body: [
       { h: "チェーンから探す", top: true, navCards: [
-        { href: "/articles/starbucks-new-year-hours/", title: "スタバ", sub: `東京・横浜・埼玉など${sbNewYear.length}店。元日も開くのは${sbNewYear.filter((r) => r.v[2]).length}店` },
-        { href: "/articles/komeda-new-year-hours/", title: "コメダ", sub: `東京・神奈川・埼玉・千葉の${komedaNewYear.length}店。元日も開くのは${komedaNewYear.filter((r) => r.v[2]).length}店` },
+        { href: "/articles/starbucks-new-year-hours/", title: "スタバ", sub: `1都3県${sbHours.length}店の、曜日ごとの営業時間` },
+        { href: "/articles/komeda-new-year-hours/", title: "コメダ", sub: `1都3県${komedaNewYear.length}店の営業時間（電源・Wi-Fiつき）` },
         { href: "/articles/renoir-new-year-hours/", title: "ルノアール", sub: `全${renoirNewYear.length}店。元旦も開くのは${renoirNewYear.filter((r) => r.v[4]).length}店` },
-        ...["新宿区", "渋谷区", "港区", "千代田区"].filter((w) => sbWards.includes(w)).map((w) => ({ href: `/articles/starbucks-new-year-${({ 新宿区: "shinjuku", 渋谷区: "shibuya", 港区: "minato", 千代田区: "chiyoda" } as Record<string, string>)[w]}/`, title: `${w}のスタバ`, sub: `元日も開く${sbNewYear.filter((r) => r.ward === w && r.v[2]).length}店` })),
+        ...["新宿区", "渋谷区", "港区", "千代田区"].filter((w) => sbWards.includes(w)).map((w) => ({ href: `/articles/starbucks-new-year-${({ 新宿区: "shinjuku", 渋谷区: "shibuya", 港区: "minato", 千代田区: "chiyoda" } as Record<string, string>)[w]}/`, title: `${w}のスタバ`, sub: "曜日ごとの営業時間" })),
         { href: "/articles/winter-break-study-cafe-tokyo/", title: "図書館・勉強場所", sub: "23区の図書館の休館日と、年明けに開く日" },
       ] },
       { h: "このサイトの掲載店（個人店・チェーン）を日付で探す", top: true, nyHub: { rows: newYearHubRows(), checked: newYearHubChecked() } },
@@ -101,7 +103,7 @@ const rawArticles: Article[] = [
       { h: "元日は休み・年末年始の時間が出ている店", listings: newYearGroups.dated },
       { h: "元日は休みの店（休みの日は各店の案内のとおり）", listings: newYearGroups.closed },
       { h: "あわせて見る", links: [
-        { href: "/articles/starbucks-new-year-hours/", label: "スタバの年末年始の営業時間（掲載店の日別一覧）" },
+        { href: "/articles/starbucks-new-year-hours/", label: "スタバの営業時間（1都3県の全店）" },
         { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始の営業時間（全店の日別一覧）" },
         { href: "/articles/winter-break-study-cafe-tokyo/", label: "年末年始の勉強場所（図書館の休館日一覧と勉強カフェ12選）" },
         { href: "/articles/early-morning-work-cafe-tokyo/", label: "朝7時前に開く作業カフェ（仕事始めの朝に）" },
@@ -1177,13 +1179,13 @@ const rawArticles: Article[] = [
   },
   {
     slug: "komeda-wifi-power",
-    title: "コメダ珈琲のコンセントは東京106店中94店｜駅ごとの電源あり17店と全席・USB・勉強のQ&A",
+    title: "コメダ珈琲のコンセント・Wi-Fi｜1都3県237店中203店に電源あり。駅名で探せる全店一覧と、全席・USB・勉強のQ&A",
     lead: "コメダ珈琲店の公式の店舗情報で数えると、東京都の106店のうち94店に「電源」の記載があります（2026年12月28日時点）。どの席にあるか、USBで充電できるかは公式には書かれていません。新宿・渋谷・池袋・吉祥寺など駅の近くで、コンセントがある17店をまとめました。",
-    answer: "公式の店舗情報では、東京都のコメダ珈琲店106店のうち94店に「電源」あり（神奈川県は58店中45店）。席ごとの場所やUSBの有無は公式に書かれていないので、店で確認する。",
+    answer: "公式の店舗情報では、東京都のコメダ珈琲店106店のうち94店に「電源」あり（神奈川県は58店中45店、埼玉県は39店中35店、千葉県は34店中29店）。下の一覧で、店名・駅名から電源のある店を探せる。席ごとの場所やUSBの有無は公式に書かれていないので、店で確認する。",
     purpose: "work",
     publishedAt: "2026-12-09",
     readMin: 3,
-    updatedAt: "2026-12-28",
+    updatedAt: "2027-01-04",
     conclusion: "コンセントがあるコメダ、駅ごとに選ぶならこの5店",
     picks: [
       { label: "新宿・週末は朝まで", id: "komeda-shinjuku-yasukuni-dori", why: "コンセントあり・全席禁煙。土日祝と祝前日は翌5:00まで（当面の営業時間）" },
@@ -1201,6 +1203,7 @@ const rawArticles: Article[] = [
       { q: "コメダ珈琲のWi-Fiはどうやって使う？", a: "「Komeda_Wi-Fi」に、メールアドレスの登録かSNSアカウントの認証でつなぐ（公式の案内）。東京都では106店のうち103店の店舗情報にFree Wi-Fiの記載がある。店によっては「.FREE_Wi-Fi_PASSPORT_J」も使える。" },
     ],
     body: [
+      { h: "1都3県のコメダ237店から、電源のある店を探す", hoursFinder: { chain: "komeda" } },
       { h: "コメダのコンセント", icon: "power", points: ["公式の案内では「お客様用コンセントをご用意しております。店舗により設置状況が異なります」", "公式の店舗情報で数えると、東京都は106店中94店、神奈川県は58店中45店に「電源」の記載がある（2026年12月28日時点）", "店舗情報に書かれているのは「電源」の有無だけ。席ごとの場所や数、USBポートの有無は書かれていない", "横浜西口北幸店・高田馬場駅前店のように、駅前でも電源の記載がない店がある"] },
       { h: "コメダのWi-Fi", icon: "wifi", points: ["「Komeda_Wi-Fi」は、メールアドレスの登録かSNSアカウントの認証で使える（公式の案内）", "東京都は106店中103店の店舗情報にFree Wi-Fiの記載がある", "池袋西口店などは「.FREE_Wi-Fi_PASSPORT_J」も使える", "使えるWi-Fiの種類は店ごとに違うので、公式の店舗情報で確認する"] },
       { h: "朝・夜の使いやすさ", icon: "clock", points: ["この記事の17店は、ほとんどが朝7:00から（新宿ファーストウエスト店は日祝8:00から）", "夜は23:00までの店が多い", "新宿靖国通り店：土日祝と祝前日は翌朝5:00まで（当面の営業時間）", "ダイワロイネットホテル東京京橋店：当面は21:30まで"] },
