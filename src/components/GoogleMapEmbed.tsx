@@ -30,7 +30,7 @@ export function GoogleMapEmbed({ name, address }: { name: string; address: strin
           allowFullScreen
         />
       )}
-      <a className="btn white" href={open} target="_blank" rel="noopener noreferrer">Googleマップで開く</a>
+      <a className="btn white" href={open} data-out="route" data-out-link="map" target="_blank" rel="noopener noreferrer">Googleマップで開く</a>
     </div>
   );
 }

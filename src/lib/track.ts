@@ -10,6 +10,8 @@
  * - visit_comment_submit ひとこと付きで報告を送れた
  * - visit_submit_error   報告を送れなかった
  * - favorite_add / favorite_remove   保存・外す（where: place_header / after_report / favorites_list）
+ * - outbound_route / outbound_tel / outbound_official / outbound_reserve / outbound_source
+ *                      お店ページから店へ送るリンクを押した（place, part: work / dog, link: map / walk / parking / source / holiday / instagram, host）
  * - form_submit          お店の情報提供・問い合わせなどのフォームを送れた（form_name）
  */
 type Params = Record<string, string | number>;
