@@ -36,24 +36,23 @@ const OUTLET: Q = { key: "outlet", label: "電源のある席", options: [
   { label: "あった", tone: "good" }, { label: "見つからなかった", tone: "bad" }] };
 /** 来た客の様子（5件そろうまでは内訳を出さない） */
 const STAY: Q = { key: "stay", label: "いた時間", options: [
-  { label: "1時間まで", tone: "none" }, { label: "1〜3時間", tone: "none" }, { label: "3時間より長く", tone: "none" }] };
+  { label: "1時間まで", tone: "none" }, { label: "1〜3時間", tone: "none" }, { label: "3時間以上", tone: "none" }] };
 const DOGSIZE: Q = { key: "dogsize", label: "一緒に行った犬", options: [
   { label: "小型", tone: "none" }, { label: "中型", tone: "none" }, { label: "大型", tone: "none" }] };
 /** 内訳を出すのに要る件数（来た客の様子は、少ないと個人が分かりやすいため） */
 const MIN_BREAKDOWN: Partial<Record<QKey, number>> = { stay: 5, dogsize: 5 };
 
-const ICONS: Record<QKey, React.ReactNode> = {
+const ICONS: Record<Exclude<QKey, "dogsize">, React.ReactNode> = {
   power: <path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4" />,
   crowd: <><circle cx="8" cy="8" r="2.6" /><circle cx="16.5" cy="9" r="2.2" /><path d="M3.5 19c.5-3.2 2.3-5 4.5-5s4 1.8 4.5 5M13.5 18.5c.4-2.4 1.6-3.9 3.3-3.9 1.8 0 3 1.5 3.4 3.9" /></>,
   outlet: <path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4" />,
   stay: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
-  dogsize: <><path d="M4 18c0-5 4-8 9-8s7 3 7 8M17 10l3-4 1.5 1-1 4" /></>,
   dog: <><path d="M5 5.5 3.5 11l3 1M19 5.5 20.5 11l-3 1" /><path d="M6.5 7.5C8 5.8 9.8 5 12 5s4 .8 5.5 2.5V15a5.5 5.5 0 0 1-11 0z" /><path d="M11 14.5h2l-1 1.2z" fill="currentColor" /></>,
 };
 function QIcon({ name }: { name: QKey }) {
   return (
     <span className={`visit-ico ${name}`} aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS[name]}</svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS[name === "dogsize" ? "dog" : name]}</svg>
     </span>
   );
 }

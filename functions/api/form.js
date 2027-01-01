@@ -26,7 +26,7 @@ const VISIT_CHOICES = {
   open: ["開いてた", "閉まってた"],
   // 情報の確認（電源のある席があったか）と、来た客の様子（滞在時間・犬の大きさ）。VisitAsk.tsx・VisitReport.tsx と合わせる
   outlet: ["あった", "見つからなかった"],
-  stay: ["1時間まで", "1〜3時間", "3時間より長く"],
+  stay: ["1時間まで", "1〜3時間", "3時間以上"],
   dogsize: ["小型", "中型", "大型"],
 };
 const RECENT_MAX = 12;

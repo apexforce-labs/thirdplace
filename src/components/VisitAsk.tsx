@@ -152,7 +152,7 @@ export function VisitAsk() {
             </div>
             <button type="button" className="vask-later" onClick={() => close("later")}>まだ行っていない・行かなかった</button>
             {step === "error" && <p className="form-error" role="alert">送信できませんでした。時間をおいて、もう一度お試しください。</p>}
-            <p className="vask-fine">{USE_NOTE}<Link href="/privacy/#visit">くわしく</Link></p>
+            <p className="vask-fine">登録なし。{USE_NOTE}<Link href="/privacy/#visit">くわしく</Link></p>
           </>
         ) : step === "more" || (step === "sending" && Q.more && !totals) ? (
           <>

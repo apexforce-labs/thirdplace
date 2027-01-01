@@ -39,7 +39,7 @@ export const QUESTIONS: Record<AskQ, Ask & { more?: Ask; why: string }> = {
     opts: [{ label: "あった", value: "あった", tone: "good" }, { label: "見つからなかった", value: "見つからなかった", tone: "bad" }],
     more: {
       key: "stay", ask: () => "どのくらいいましたか？",
-      opts: [{ label: "1時間まで", value: "1時間まで", tone: "none" }, { label: "1〜3時間", value: "1〜3時間", tone: "none" }, { label: "3時間より長く", value: "3時間より長く", tone: "none" }],
+      opts: [{ label: "1時間まで", value: "1時間まで", tone: "none" }, { label: "1〜3時間", value: "1〜3時間", tone: "none" }, { label: "3時間以上", value: "3時間以上", tone: "none" }],
     },
   },
   dog: {
@@ -57,7 +57,7 @@ export const QUESTIONS: Record<AskQ, Ask & { more?: Ask; why: string }> = {
 };
 
 /** 答えの使い道（答える画面に1行で出す。利用規約・プライバシーポリシーと合わせる） */
-export const USE_NOTE = "登録なし。答えは個人が分からない形で集計し、このサイトの表示と、お店への報告などに使います。";
+export const USE_NOTE = "答えは個人が分からない形で集計し、このサイトの表示と、お店への報告などに使います。";
 
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
