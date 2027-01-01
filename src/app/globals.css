@@ -1868,7 +1868,7 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .goods-more { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--o-ink); text-decoration: underline; }
 .section.goods-page { padding-top: 10px; }
 .goods-page .crumbs { padding-top: 4px; margin-bottom: 2px; }
-.goods-map { position: relative; height: 230px; border-radius: 14px; border: 2px solid var(--o-line); overflow: hidden; background: var(--map-block); margin: 0 0 12px; }
+.goods-map { position: relative; height: 270px; border-radius: 14px; border: 2px solid var(--o-line); overflow: hidden; background: var(--map-block); margin: 0 0 12px; }
 @media (min-width: 720px) { .goods-map { height: 340px; } }
 .goods-map.map-failed { display: grid; place-items: center; padding: 20px; font-size: 13px; color: var(--ink-3); background: var(--tint); height: auto; }
 .pin.goods-pin { background: #fff; color: #9a5312; border: 2px solid #d9822b; font-weight: 800; font-size: 11px; height: 26px; padding: 0 8px 0 3px; gap: 4px; display: inline-flex; align-items: center; white-space: nowrap; border-radius: 999px; cursor: pointer; }
@@ -1881,3 +1881,4 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .goods-photo figcaption b { font-size: 12px; }
 .goods-photo figcaption small { font-size: 10px; opacity: .9; }
 .goods-photo figcaption a { color: inherit; text-decoration: underline; }
+.goods-walk.far { color: #35506b; background: #e8eef5; }
