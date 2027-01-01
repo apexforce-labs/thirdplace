@@ -1777,3 +1777,7 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .lsf-open { color: #fff; background: #2d8a5f; }
 .lsf-closed { color: var(--ink-3); border: 1px solid var(--edge); }
 .lsf .slf-near a.lsf-map { background: var(--ink); color: var(--surface); }
+
+/* 記事のタイトル：「｜」の前を大きく、後ろを小さく */
+.article h1.art-h1 { font-size: clamp(22px, 3.4vw, 32px); line-height: 1.4; }
+.article h1.art-h1 .art-sub { display: block; margin-top: 6px; font-family: var(--font-body); font-size: 13px; line-height: 1.55; font-weight: 700; color: var(--ink-2); letter-spacing: 0; }
