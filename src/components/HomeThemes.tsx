@@ -9,10 +9,10 @@ type Tile = { slug: string; label: string; sub: string; icon: Scene["icon"] };
 
 /** トップの「テーマで選ぶ」タイル。犬はトピッククラスターの子記事、作業は条件別の記事へ */
 export const DOG_TILES: Tile[] = [
+  { slug: "dog-lunch-tokyo", label: "ランチ", sub: "レストランも", icon: "dish" },
   { slug: "large-dog-cafe-tokyo", label: "大型犬OK", sub: "店内に入れる", icon: "house" },
   { slug: "dog-inside-cafe-tokyo", label: "店内OK", sub: "大きさ別", icon: "house" },
   { slug: "dog-terrace-cafe-tokyo", label: "テラス席", sub: "散歩のあとに", icon: "terrace" },
-  { slug: "rainy-day-dog-cafe-tokyo", label: "雨の日", sub: "駅近・店内だけ", icon: "house" },
   { slug: "morning-dog-cafe-tokyo", label: "朝から", sub: "9時までに開く", icon: "sun" },
   { slug: "night-dog-cafe-tokyo", label: "夜まで", sub: "22時以降も", icon: "moon" },
   { slug: "dog-cafe-parking-tokyo", label: "駐車場あり", sub: "車で行く", icon: "car" },

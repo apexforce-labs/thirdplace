@@ -198,7 +198,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <p className="art-answer">{answer}</p>
             {a.dogStats && a.dogStats.length > 0 && (
               <ul className="art-stats" aria-label="内訳">
-                {a.dogStats.filter((x) => (x.n ?? 0) > 0).map((x) => (
+                {a.dogStats.filter((x) => (x.n ?? 0) > 0).slice(0, 3).map((x) => (
                   <li key={x.q}>
                     <Link href={`/dog/?${x.q}`}><b className="num">{x.n}<span>店</span></b><small>{x.label}</small></Link>
                   </li>

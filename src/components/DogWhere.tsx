@@ -1,5 +1,5 @@
 import type { Listing } from "@/data/listings";
-import { DOG_WHERE } from "@/lib/dog";
+import { DOG_WHERE, DOG_WELCOME_TEXT, dogWelcome } from "@/lib/dog";
 
 type Where = NonNullable<Listing["dog"]>["where"];
 
@@ -40,6 +40,31 @@ export function DogWhereBadge({ where, size = "md" }: { where: Where; size?: "sm
     <span className={`dog-badge dog-badge-${where} dog-badge-${size}`}>
       <span className="dog-badge-ic"><DogWhereIcon where={where} /></span>
       {DOG_WHERE[where]}
+    </span>
+  );
+}
+
+function Paw({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={on ? "paw paw-on" : "paw"}>
+      <ellipse cx="12" cy="16" rx="5.2" ry="4.4" />
+      <ellipse cx="5.6" cy="10.4" rx="2.2" ry="2.7" />
+      <ellipse cx="9.6" cy="6.6" rx="2.2" ry="2.8" />
+      <ellipse cx="14.4" cy="6.6" rx="2.2" ry="2.8" />
+      <ellipse cx="18.4" cy="10.4" rx="2.2" ry="2.7" />
+    </svg>
+  );
+}
+
+/** 犬の歓迎度（肉球1〜3）。要確認の店には出さない */
+export function DogWelcomePaws({ dog, withText = false }: { dog: Pick<NonNullable<Listing["dog"]>, "where" | "whereNote" | "menu">; withText?: boolean }) {
+  const n = dogWelcome(dog);
+  if (n === 0) return null;
+  const text = DOG_WELCOME_TEXT[n];
+  return (
+    <span className={`dog-welcome dog-welcome-${n}`} role="img" aria-label={`犬の歓迎度 ${n}（${text}）`} title={`犬の歓迎度 ${n}：${text}`}>
+      <span className="dog-welcome-paws">{[1, 2, 3].map((i) => <Paw key={i} on={i <= n} />)}</span>
+      {withText && <span className="dog-welcome-text">{text}</span>}
     </span>
   );
 }

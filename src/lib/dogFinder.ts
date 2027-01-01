@@ -34,6 +34,8 @@ export type DogItem = {
   /** 朝9時までに開く日がある */
   morning: boolean;
   wifi: boolean;
+  /** 昼（12時台）に開いていて、ランチや食事を出しているとお店の情報（店名・営業時間・説明）に書かれている */
+  lunch: boolean;
 };
 
 /** 犬の大きさの上限を whereNote から読む。「大型犬まで」「大型犬は不可」のような書き方に合わせる */
@@ -50,6 +52,20 @@ export function dogSize(l: Listing): DogItem["size"] {
 export function walkMin(access: string): number | null {
   const m = [...access.matchAll(/徒歩\s*約?\s*(\d{1,2})\s*分/g)].map((x) => Number(x[1]));
   return m.length ? Math.min(...m) : null;
+}
+
+/** 食事を出している店の言葉。犬用のごはん・メニューの書き方は先に外してから見る */
+const MEAL = /ランチ|ディナー|食事|レストラン|ダイニング|DINING|Dining|ダイナー|Diner|定食|パスタ|ピザ|ピッツ|PIZZ|Pizz|カレー|バーガー|BURGER|Burger|キッチン|Kitchen|kitchen|食堂|ビストロ|Bistro|トラットリア|Trattoria|グリル|Grill|蕎麦|そば|牛たん|焼肉|塩焼|窯焼|ハンバーグ|デリ|Deli|DELICA|フレンチ|イタリアン|洋食|オムライス|スペアリブ|バル|Poke|ポケ|料理|ブランチ|丼|おにぎり|むすび|サンド|プレート|ごはん/;
+const DOG_FOOD = /(犬|ペット|わんこ|ワンちゃん|わんちゃん|愛犬|ワンコ|ドッグ)[^、。]{0,6}(ごはん|メニュー|プレート)/g;
+/** 昼の12〜14時に開いている時間帯が書かれている */
+const openAtNoon = (h: string) =>
+  [...h.matchAll(/(\d{1,2}):(\d{2})\s*[–〜～~-]\s*翌?(\d{1,2}):(\d{2})/g)].some((m) => Number(m[1]) <= 12 && (Number(m[3]) >= 14 || Number(m[3]) < Number(m[1])));
+/** 犬連れでランチできる店（昼に開いていて、食事を出しているとお店の情報に書かれている） */
+export function isDogLunch(l: Listing) {
+  const text = [l.name, l.hours, l.note, ...l.facts.filter((f) => !/犬|ペット|ドッグ/.test(f.label)).map((f) => f.value)].join(" ").replace(DOG_FOOD, "");
+  // 「ディナーの時間だけ犬OK」のように、昼は犬と入れないと書かれている店は入れない
+  if (l.dog && /(ディナー|夜)[^。]*(だけ|のみ)|ドリンク[^。]*(だけ|のみ)/.test(l.dog.whereNote)) return false;
+  return openAtNoon(l.hours) && MEAL.test(text);
 }
 
 export function dogItems(items: Listing[]): DogItem[] {
@@ -76,6 +92,7 @@ export function dogItems(items: Listing[]): DogItem[] {
         late: (latestHour(l.hours) ?? 0) >= 22,
         morning: ranges.some(([s]) => s <= 9 * 60),
         wifi: hasWifi(l),
+        lunch: isDogLunch(l),
       };
     });
 }
@@ -83,10 +100,11 @@ export function dogItems(items: Listing[]): DogItem[] {
 /* ---------- 条件（/dog/ の「条件でえらぶ」と、条件ごとの記事で共通） ---------- */
 export type DogSize = 0 | 1 | 2 | 3;
 export type DogSeat = "any" | "inside" | "terrace";
-export type DogExtra = "menu" | "parking" | "late" | "morning" | "wifi";
+export type DogExtra = "lunch" | "menu" | "parking" | "late" | "morning" | "wifi";
 export type DogQuery = { st: string; w?: string; size: DogSize; seat: DogSeat; x: DogExtra[] };
 export const EMPTY_QUERY: DogQuery = { st: "", size: 0, seat: "any", x: [] };
 export const DOG_EXTRAS: { k: DogExtra; label: string }[] = [
+  { k: "lunch", label: "ランチ" },
   { k: "menu", label: "犬用メニュー" },
   { k: "parking", label: "駐車場" },
   { k: "late", label: "22時以降も" },
@@ -126,6 +144,7 @@ export function matchDog(d: DogItem, s: DogQuery) {
   if (s.seat === "inside" && d.where !== "inside") return false;
   if (s.seat === "terrace" && !d.terraceOk) return false;
   for (const k of s.x) {
+    if (k === "lunch" && !d.lunch) return false;
     if (k === "menu" && !d.menu) return false;
     if (k === "parking" && d.parking !== "own") return false;
     if (k === "late" && !d.late) return false;
@@ -153,6 +172,8 @@ export const DOG_AXIS_ARTICLES: { q: string; slug: string; label: string }[] = [
   { q: "x=morning", slug: "morning-dog-cafe-tokyo", label: "朝から犬と入れるカフェ" },
   { q: "seat=inside&x=morning", slug: "morning-dog-cafe-tokyo", label: "朝から犬と店内に入れるカフェ" },
   { q: "x=wifi", slug: "dog-cafe-wifi-tokyo", label: "犬連れで作業できるカフェ（Wi-Fiあり）" },
+  { q: "x=lunch", slug: "dog-lunch-tokyo", label: "犬連れでランチできるお店" },
+  { q: "seat=inside&x=lunch", slug: "dog-lunch-tokyo", label: "犬と店内でランチできるお店" },
 ];
 
 /** 区・市ごとの記事。/dog/?w=目黒区 のときに出す */
