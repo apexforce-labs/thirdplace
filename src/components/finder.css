@@ -1,0 +1,37 @@
+/* 記事の店一覧：候補→条件→全店 */
+.af { margin-top: 18px; }
+.article .af-h { margin: 0 0 8px !important; font-family: var(--font-display); font-weight: 800; font-size: 16px !important; line-height: 1.4 !important; color: var(--ink); }
+.af-cands ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.af-cand { display: grid; gap: 3px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
+.af-cand b { font-size: 15.5px; line-height: 1.4; font-weight: 900; }
+.af-label { justify-self: start; display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 6px; background: #f06a3a; color: #fff; line-height: 1.5; margin-bottom: 2px; }
+.af-acc { display: flex; align-items: center; gap: 3px; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.af-icons { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.af-icons li { display: inline-flex; align-items: center; gap: 3px; }
+.af-icons li small { font-size: 10.5px; color: var(--ink-3); margin-left: 2px; }
+.af-icons li.off { color: #c3c9d4; text-decoration: line-through; }
+.af-dog { padding: 0 7px; border-radius: 6px; background: #e9f6ef; color: #2f7a55; }
+.af-dog.is-terrace { background: #fdf0e6; color: #b35a23; }
+.af-bar { margin-top: 20px; padding: 14px; border-radius: 16px; background: var(--tint); }
+.af-q { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 42px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink-3); margin-bottom: 10px; }
+.af-q input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--ink); }
+.af-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.af-chips + .af-chips { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--edge); }
+.af-chips button { font: inherit; cursor: pointer; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; line-height: 1.3; }
+.af-chips button small { margin-left: 5px; color: var(--ink-3); font-family: var(--font-display); }
+.af-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.af-chips button[aria-pressed="true"] small { color: inherit; opacity: .7; }
+.af-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 4px; font-size: 13px; font-weight: 800; }
+.af-head b { font-size: 20px; margin-right: 2px; }
+.af-head span button { font: inherit; margin-left: 10px; border: 0; background: none; color: var(--ink-2); text-decoration: underline; cursor: pointer; font-size: 12.5px; }
+.af-mapbtn { font: inherit; cursor: pointer; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13px; }
+.af .am { margin: 8px 0 4px; }
+.af-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.af-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--hair); scroll-margin-top: 90px; }
+.af-row[hidden] { display: none; }
+.af-no { font-size: 20px; line-height: 1.2; color: #f06a3a; }
+.article .af-row h3 { margin: 0 0 2px; font-family: var(--font-body); font-size: 15px; line-height: 1.4; font-weight: 900; }
+.af-row h3 a { color: var(--ink); text-decoration: none; }
+.article .af-note { margin: 4px 0 0 !important; font-size: 13px !important; line-height: 1.6 !important; color: var(--ink-2); }
+.article .af-hol { margin: 4px 0 0 !important; font-size: 12.5px !important; line-height: 1.6 !important; color: #b3261e; font-weight: 700; }
+.article .af-none, .article .af-legend { margin: 10px 0 0 !important; font-size: 12px !important; line-height: 1.6 !important; color: var(--ink-3); }
