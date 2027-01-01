@@ -7,12 +7,14 @@ import { komedaNewYearArticle, newYearAnswer, newYearGroups, newYearHubChecked, 
 import { komedaNewYear } from "./komedaNewYear";
 import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
+import { shareLoungeArticle } from "./shareLoungeArticle";
 
 const rawArticles: Article[] = [
   starbucksNewYearArticle,
   ...sbWardArticles,
   renoirNewYearArticle,
   komedaNewYearArticle,
+  shareLoungeArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
     title: "犬連れで初詣に行ける東京の神社｜三が日のルールと帰りの犬OKカフェ（2027年・公式で確認）",
