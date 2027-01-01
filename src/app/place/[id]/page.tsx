@@ -170,8 +170,8 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           </div>
           <div className="side-card panel">
             <b>このお店の方へ</b>
-            <span>掲載情報の更新や、写真・メニューの追加を受け付けています（無料）。</span>
-            <Link href="/for-shops/" className="btn white">お店の方の窓口</Link>
+            <span>{l.dog ? "犬の条件（店内・テラス・大きさ）や写真を、お店から直接送れます（無料）。" : "掲載情報の更新や、写真・メニューの追加を受け付けています（無料）。"}</span>
+            <Link href={l.dog ? `/for-shops/dog/?place=${l.id}` : "/for-shops/"} className="btn white">{l.dog ? "犬の条件・写真を送る" : "お店の方の窓口"}</Link>
           </div>
         </aside>
       </div>

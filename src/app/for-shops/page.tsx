@@ -23,6 +23,10 @@ export default function ForShops() {
           <li><b>写真・メニューの掲載（無料）</b>：お店からいただいた写真や、公式Instagramの投稿を載せられます。</li>
           <li><b>有料の掲載プラン（準備中）</b>：駅ページでの紹介枠や特集への掲載を準備しています。ご案内を希望される方は下のフォームでお知らせください。</li>
         </ul>
+        <Link href="/for-shops/dog/" className="dogshop-cta">
+          <b>犬と入れるお店の方へ</b>
+          <span>店内OK・テラスのみ・犬の大きさや写真を、専用のフォームで送れます →</span>
+        </Link>
         <p className="hint">有料プランでも、電源・Wi-Fi・犬の同伴ルールなどの事実は公式情報のとおりに載せ、評価を変えることはありません。有料の枠には「PR」と表示します（<Link href="/ad-policy/">広告・掲載ポリシー</Link>）。</p>
         <ShopForm />
       </div>

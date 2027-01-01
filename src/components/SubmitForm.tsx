@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, type ReactNode, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import { stations } from "@/data/stations";
 import { track } from "@/lib/track";
@@ -152,6 +152,94 @@ export function ShopForm() {
         内容
         <textarea name="message" rows={5} placeholder="電源のある席の数、Wi-Fi、時間制限、犬の同伴ルールなど、変わった点をお書きください" />
         <span className="hint">いただいた内容は、お店の公式サイトやSNSと照らし合わせてから反映します。</span>
+      </label>
+    </PostForm>
+  );
+}
+
+export const DOG_WHERE_CHOICES = ["店内OK", "テラス席のみ", "席や時間で変わる", "犬は入れない"] as const;
+export const DOG_SIZES = ["小型犬", "中型犬", "大型犬"] as const;
+export const DOG_RULES = ["リード必須", "マナーウェア・おむつ", "床に降ろさない（抱っこ・カート）", "ソファ・椅子に乗せない", "予約がおすすめ", "頭数の制限あり", "ワクチン証明が必要"] as const;
+
+type DogShop = { id: string; name: string; station: string };
+
+/**
+ * 犬OKのお店の方が、犬の条件と写真を送るフォーム（/for-shops/dog/）。
+ * ?place=<お店のid> で開くと、そのお店を選んだ状態になる
+ */
+export function DogShopForm({ shops }: { shops: DogShop[] }) {
+  const [place, setPlace] = useState("");
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("place") ?? "";
+    if (shops.some((s) => s.id === id)) setPlace(id);
+  }, [shops]);
+  const shop = shops.find((s) => s.id === place);
+  return (
+    <PostForm name="dog-shop" done={<>ありがとうございます。お店の公式サイトやSNSと照らし合わせて確認し、ページに反映します。確認のためにメールでご連絡することがあります。</>}>
+      <label>
+        掲載しているお店
+        <select name="place" value={place} onChange={(e) => setPlace(e.target.value)}>
+          <option value="">まだ載っていない・一覧にない</option>
+          {shops.map((s) => <option key={s.id} value={s.id}>{s.name}（{s.station}）</option>)}
+        </select>
+      </label>
+      {!shop && (
+        <label>
+          お店の名前
+          <input name="shop" type="text" required placeholder="例：〇〇カフェ 代々木公園店" />
+        </label>
+      )}
+      {shop && <input type="hidden" name="shop" value={shop.name} />}
+      <label>
+        ご担当者のお名前
+        <input name="name" type="text" required autoComplete="name" />
+      </label>
+      <label>
+        お店でのお立場
+        <select name="role" defaultValue="オーナー">
+          <option>オーナー</option>
+          <option>店長・スタッフ</option>
+          <option>本部・運営会社</option>
+        </select>
+      </label>
+      <label>
+        メールアドレス
+        <input name="email" type="email" required autoComplete="email" />
+        <span className="hint">確認のご連絡にだけ使い、ほかの目的には使いません。</span>
+      </label>
+      <fieldset>
+        <legend>犬が入れる場所</legend>
+        {DOG_WHERE_CHOICES.map((t) => <label key={t}><input type="radio" name="where" value={t} required /> {t}</label>)}
+      </fieldset>
+      <fieldset>
+        <legend>入れる犬の大きさ（いくつでも）</legend>
+        {DOG_SIZES.map((t) => <label key={t}><input type="checkbox" name="sizes" value={t} /> {t}</label>)}
+      </fieldset>
+      <fieldset>
+        <legend>お願いしていること（いくつでも）</legend>
+        {DOG_RULES.map((t) => <label key={t}><input type="checkbox" name="rules" value={t} /> {t}</label>)}
+      </fieldset>
+      <fieldset>
+        <legend>犬用のメニュー</legend>
+        {["ある", "ない"].map((t) => <label key={t}><input type="radio" name="menu" value={t} /> {t}</label>)}
+      </fieldset>
+      <fieldset>
+        <legend>駐車場</legend>
+        {["お店の駐車場がある", "提携の駐車場がある", "ない"].map((t) => <label key={t}><input type="radio" name="parking" value={t} /> {t}</label>)}
+      </fieldset>
+      <label>
+        載せてよい写真のURL（1行に1つ）
+        <textarea name="photos" rows={3} placeholder={"公式Instagramの投稿のURLや、Googleドライブなどの共有リンク"} />
+        <span className="hint">店内・テラスで犬と過ごせる様子が分かる写真がおすすめです。</span>
+      </label>
+      <fieldset>
+        <legend>写真の掲載</legend>
+        <label><input type="checkbox" name="photo_ok" value="掲載を許可する" /> 送った写真はお店の権利があるもので、このサイトに載せてかまいません</label>
+      </fieldset>
+      <label>
+        そのほか伝えたいこと
+        <textarea name="message" rows={4} placeholder="テラスは冬も使える、雨の日は店内OKになる、など" />
+        <span className="hint">いただいた内容は、公式サイトやSNSの記載と照らし合わせてから反映します。評価や順位は、掲載料やお申し込みで変わりません。</span>
       </label>
     </PostForm>
   );

@@ -8,11 +8,29 @@ const FORMS = {
   "submit-spot": ["shop", "station", "checks", "power", "memo", "email"],
   contact: ["name", "email", "message"],
   shop: ["shop", "page", "name", "role", "email", "interests", "message"],
+  // 犬OKのお店の方から、犬の条件と写真を受け取る（/for-shops/dog/）。公式情報と照らし合わせてから反映する
+  "dog-shop": ["place", "shop", "name", "role", "email", "where", "sizes", "rules", "menu", "parking", "photos", "photo_ok", "message"],
   // 行った報告（お店ページ）。個人情報は受け取らない
   // comment は運営が確認してから載せる（集計には入れない）
   visit: ["place", "power", "crowd", "dog", "when", "weekday", "hour", "comment"],
 };
 const MAX_LEN = 5000;
+/** 送信1回の大きさの上限（バイト）。これより大きい送信は中を読まずに断る */
+const MAX_BODY = 32 * 1024;
+/** 1つの項目で受け取る値の数の上限（チェックボックスなど） */
+const MAX_VALUES = 12;
+/**
+ * 外から送られるフォームの回数制限（同じ人＝同じIPから、window 秒に max 回まで）。
+ * visit は店ごとの集計側で 30 分に 1 回に絞っている
+ */
+const RATE = {
+  "dog-shop": { max: 5, window: 3600 },
+  shop: { max: 5, window: 3600 },
+  contact: { max: 5, window: 3600 },
+  "submit-spot": { max: 10, window: 3600 },
+};
+/** 項目ごとの長さの上限（MAX_LEN より短くしたいもの） */
+const FIELD_MAX = { place: 80, shop: 120, name: 80, role: 40, email: 254, where: 40, sizes: 40, rules: 60, menu: 20, parking: 40, photos: 2000, photo_ok: 20, message: 3000 };
 const COMMENT_MAX = 80;
 
 /** 行った報告の選択肢。これ以外の値は集計しない（VisitReport.tsx と合わせる） */
@@ -75,7 +93,28 @@ async function addToAggregate(env, request, entry) {
   await env.FORMS.put(key, JSON.stringify(agg));
 }
 
+/** 同じ人（IPのハッシュ）・同じフォームの送信回数を数える。上限を超えたら true */
+async function overRate(env, request, form) {
+  const r = RATE[form];
+  if (!r || !env.FORMS) return false;
+  const key = `rl-form/${form}/${await ipKey(request, form)}`;
+  const n = Number((await env.FORMS.get(key)) ?? 0);
+  if (n >= r.max) return true;
+  await env.FORMS.put(key, String(n + 1), { expirationTtl: r.window });
+  return false;
+}
+
+/** 記録用の1行。名前・メール・本文などの個人情報は入れない */
+function logLine(event, form, extra = {}) {
+  console.log(JSON.stringify({ event, form, at: new Date().toISOString(), ...extra }));
+}
+
 export async function onRequestPost({ request, env }) {
+  const len = Number(request.headers.get("Content-Length") ?? 0);
+  if (len > MAX_BODY) {
+    logLine("form_rejected", "", { reason: "too_large", bytes: len });
+    return new Response("too large", { status: 413 });
+  }
   let data;
   try {
     data = await request.formData();
@@ -91,17 +130,33 @@ export async function onRequestPost({ request, env }) {
 
   const entry = { form, at: new Date().toISOString() };
   for (const f of fields) {
-    const v = data.getAll(f).map((x) => String(x).slice(0, MAX_LEN));
+    const v = data.getAll(f).slice(0, MAX_VALUES).map((x) => String(x).slice(0, FIELD_MAX[f] ?? MAX_LEN));
     if (v.length) entry[f] = v.length === 1 ? v[0] : v;
   }
 
   if (!env.FORMS) {
-    console.error("KV binding FORMS is not set", JSON.stringify(entry));
+    // 記録に個人情報を残さない（フォームの名前だけ）
+    logLine("form_error", form, { reason: "kv_not_configured" });
     return new Response("not configured", { status: 503 });
+  }
+
+  if (form === "dog-shop") {
+    const email = typeof entry.email === "string" ? entry.email : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !entry.shop || !entry.name) {
+      logLine("form_rejected", form, { reason: "invalid" });
+      return new Response("bad request", { status: 400 });
+    }
+    if (entry.place && !/^[a-z0-9][a-z0-9-]{0,79}$/.test(String(entry.place))) delete entry.place;
+  }
+
+  if (await overRate(env, request, form)) {
+    logLine("form_rejected", form, { reason: "rate_limited" });
+    return new Response("too many requests", { status: 429 });
   }
   if (typeof entry.comment === "string") entry.comment = entry.comment.slice(0, COMMENT_MAX);
   const key = `${form}/${entry.at}-${crypto.randomUUID().slice(0, 8)}`;
   await env.FORMS.put(key, JSON.stringify(entry, null, 2));
+  logLine("form_saved", form, { key });
   if (form === "visit") {
     try {
       await addToAggregate(env, request, entry);

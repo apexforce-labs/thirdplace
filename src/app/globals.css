@@ -1776,6 +1776,14 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .art-stats:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .art-stats:has(> li:nth-child(3):last-child) a { flex-direction: column; align-items: flex-start; gap: 3px; }
 
+/* ---------- 犬OKのお店の方へ（/for-shops/dog/） ---------- */
+.dogshop-points { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 10px; }
+.dogshop-points li { padding: 12px 14px; border-radius: 12px; background: var(--p-dog-soft); font-size: 14px; line-height: 1.65; }
+.dogshop-points b { display: block; font-size: 15px; }
+.dogshop-cta { display: block; margin: 16px 0; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--c-dog); background: var(--p-dog-soft); color: var(--ink); text-decoration: none; }
+.dogshop-cta b { display: block; font-size: 16px; }
+.dogshop-cta span { font-size: 14px; color: var(--ink-2); }
+
 /* 長居できる場所の記事：シェアラウンジの .slf-* を土台に、電源・Wi-Fi・席数・営業時間の4マスとルールの行を足す */
 .lsf-group { margin-top: 18px; }
 .article .lsf-h, .lsf-h { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
