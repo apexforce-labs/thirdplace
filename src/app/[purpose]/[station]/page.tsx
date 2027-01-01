@@ -19,7 +19,7 @@ import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
 import { WorkPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
 import { topicItems, topicsForStation } from "@/data/workTopics";
-import { workDescription } from "@/lib/workSeo";
+import { workDescription, WORK_KW_TEST_STATIONS } from "@/lib/workSeo";
 import { stationWorkFaq } from "@/lib/workFaq";
 import { dogStationDescription, dogStationTitle, stationDogFaq } from "@/lib/dogSeo";
 import { placeItemListLd } from "@/lib/placeLd";
@@ -70,8 +70,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // 検索結果で「件数」と「いつ確かめたか」が見えるように、確認した年月を title の末尾に入れる（海外ガイドの Updated 表記にならう）
   const ym = checkedMonth(latestChecked(listingsByStation(st.slug, p.slug as PurposeSlug)));
   return {
-    title: `${st.name}駅の作業・電源カフェ${n > 0 ? `${n}選` : ""}｜Wi-Fi・営業時間を比較${ym ? `【${ym}確認】` : ""}`,
-    description: workDescription(st.name, listingsByStation(st.slug, p.slug as PurposeSlug)),
+    // 渋谷・新宿は「渋谷 作業カフェ」の言い方に合わせる検証中（WORK_KW_TEST_STATIONS）
+    title: WORK_KW_TEST_STATIONS.has(st.slug)
+      ? `${st.name}の作業カフェ${n > 0 ? `${n}選` : ""}｜電源・Wi-Fi・閉店時刻で比較${ym ? `【${ym}確認】` : ""}`
+      : `${st.name}駅の作業・電源カフェ${n > 0 ? `${n}選` : ""}｜Wi-Fi・営業時間を比較${ym ? `【${ym}確認】` : ""}`,
+    description: workDescription(st.name, listingsByStation(st.slug, p.slug as PurposeSlug), st.slug),
     alternates: { canonical: `/${p.slug}/${st.slug}/` },
   };
 }
@@ -135,7 +138,7 @@ export default async function Page({ params }: { params: Params }) {
         )}
         <div className="title">
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
-          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ${items.length > 0 ? `${items.length}選` : ""}` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店${items.length >= 3 ? `${items.length}選` : ""}`}</h1>
+          <h1>{isWork ? (WORK_KW_TEST_STATIONS.has(st.slug) ? `${st.name}の作業カフェ${items.length > 0 ? `${items.length}選` : ""}（電源・Wi-Fi・閉店時刻）` : `${st.name}駅で作業・勉強できる電源カフェ${items.length > 0 ? `${items.length}選` : ""}`) : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店${items.length >= 3 ? `${items.length}選` : ""}`}</h1>
         </div>
         <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         <OpenNowSummary items={items.map((l) => ({ id: l.id, name: l.name, week: encodeWeek(listingWeek(l)), hol: encodeHoliday(l.id) }))} filterable={isWork} />

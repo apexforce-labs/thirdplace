@@ -26,6 +26,7 @@ import { ChainNearby } from "@/components/ChainNearby";
 import { ExamVenues } from "@/components/ExamVenues";
 import { StationSave } from "@/components/MyStation";
 import { stationOptions } from "@/lib/stationOptions";
+import { WORK_KW_TEST_STATIONS } from "@/lib/workSeo";
 
 export const dynamicParams = false;
 const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours", "starbucks-new-year-hours"];
@@ -293,7 +294,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <nav className="art-next" aria-label={`${station.name}駅でもっと探す`}>
             <h2>{station.name}駅でもっと探す</h2>
             <Link href={`/${purpose}/${a.station}/`} className="art-next-main">
-              <b>{purpose === "dog" ? `${station.name}駅で犬と入れるお店をすべて見る` : `${station.name}駅の作業カフェをすべて見る`}</b>
+              <b>{purpose === "dog" ? `${station.name}駅で犬と入れるお店をすべて見る` : (WORK_KW_TEST_STATIONS.has(station.slug) ? `${station.name}の作業カフェ一覧をすべて見る` : `${station.name}駅の作業カフェをすべて見る`)}</b>
               <span>地図と条件（{purpose === "dog" ? "店内OK・駐車場など" : "電源・Wi-Fi・営業時間など"}）で絞り込めます</span>
             </Link>
             {sameStation.length > 0 && (
