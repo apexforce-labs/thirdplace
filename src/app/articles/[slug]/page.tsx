@@ -4,15 +4,14 @@ import ShareLoungeFinder from "@/components/ShareLoungeFinder";
 import LongStayFinder from "@/components/LongStayFinder";
 import { KOMEDA_NY_CHECKED, komedaNewYear } from "@/data/komedaNewYear";
 import type { Metadata } from "next";
-import type { Article } from "@/lib/types";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articleBySlug, articles } from "@/data/articles";
 import { listingById, stationSlugsFor } from "@/data/listings";
 import type { Listing } from "@/data/listings";
 import { ArticleBox, seatsOf, shortHours } from "@/components/ArticleParts";
-import { ArticleTable, type TableGroup, type TableRow } from "@/components/ArticleTable";
-import { ArticleChooser, type ChooserOption } from "@/components/ArticleChooser";
+import type { TableGroup, TableRow } from "@/components/ArticleTable";
+import { ArticleFinder } from "@/components/ArticleFinder";
 import { powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { dogParkingText } from "@/lib/dog";
 import { stationBySlug } from "@/data/stations";
@@ -135,7 +134,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     ? <StationSave options={opts} purpose={purpose} suggest={[a.station, oneStation].find((s) => s && opts.some((o) => o.slug === s))} />
     : null;
   const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops, chain);
-  const chooser = buildChooser(a, groups, chain, purpose === "dog" ? "dog" : "work");
   // タイトルは「｜」の前を大きく、後ろを小さく（h1 の文字はそのまま）
   const [titleMain, ...titleRest] = a.title.split("｜");
   const last = a.body[a.body.length - 1];
@@ -225,16 +223,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </ul>
         )}
         {a.examVenues && a.examVenues.length > 0 && <ExamVenues venues={a.examVenues} />}
-        {chooser && !a.spots?.length && !a.examVenues?.length && <ArticleChooser {...chooser} total={new Set(groups.flatMap((g) => g.rows.map((r) => r.id))).size} mode={purpose === "dog" ? "dog" : "work"} />}
-        {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
-        {a.dogQuery !== undefined && (
-          <Link href={`/dog/${a.dogQuery ? `?${a.dogQuery}` : ""}`} className="art-finder">
-            <span className="k">条件を足して探す</span>
-            <b>駅や犬の大きさも選んで、この中から絞り込む</b>
-            <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
-          </Link>
-        )}
         {body.map((b, i) =>
           b.navCards ? (
             <nav key={i} className="ny-nav" aria-label={b.h ?? "チェーンから探す"}>
@@ -251,7 +240,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <ShareLoungeFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.table && b.top ? dtable(b, i) : null,
         )}
-        {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
+        {groups.length > 0 && <ArticleFinder groups={groups} mode={purpose === "dog" ? "dog" : "work"} picks={(a.picks ?? []).length} />}
+        {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
+        {a.dogQuery !== undefined && (
+          <Link href={`/dog/${a.dogQuery ? `?${a.dogQuery}` : ""}`} className="art-finder">
+            <span className="k">条件を足して探す</span>
+            <b>駅や犬の大きさも選んで、この中から絞り込む</b>
+            <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
+          </Link>
+        )}
         {chain && <ChainNearby chain={chain} shops={shops} />}
         {!body.some((b) => b.sbFinder || b.komedaFinder) && (groups.length > 0 || body.some((b) => b.nyHub)) && stationBox}
         {a.voices && a.voices.length > 0 && (
@@ -387,42 +384,3 @@ function dogQueryLabel(qs: string) {
   return parts.length ? `「${parts.join("・")}」` : "条件なし";
 }
 
-/** 最初の画面の「選んで1店に絞る」。チェーンの記事は駅で、目的別のおすすめがある記事はおすすめの理由で選ぶ */
-function buildChooser(a: Article, groups: TableGroup[], chain: string | undefined, mode: "work" | "dog"): { question: string; options: ChooserOption[] } | undefined {
-  const rows = [...new Map(groups.flatMap((g) => g.rows).map((r) => [r.id, r])).values()];
-  if (rows.length < 3) return undefined;
-  const powered = (r: TableRow) => r.power === "yes" || r.power === "some";
-  const stations = [...new Set(rows.map((r) => r.stationName).filter(Boolean))];
-  if (chain && mode === "work" && stations.length >= 3) {
-    const byStation = stations
-      .map((st) => ({ st, slug: rows.find((r) => r.stationName === st)!.station, rs: rows.filter((r) => r.stationName === st) }))
-      .sort((x, y) => Number(y.rs.some(powered)) - Number(x.rs.some(powered)) || y.rs.length - x.rs.length)
-      .slice(0, 8);
-    return {
-      question: "どの駅で使いますか？",
-      options: byStation.map(({ st, slug, rs }) => {
-        const on = rs.filter(powered);
-        return {
-          key: st, label: st, mark: on.length > 0,
-          kicker: on.length ? `${st}で電源が使える${chain}` : `${st}の${chain}`,
-          best: on[0],
-          why: on.length ? `${st}の${chain}${rs.length}店のうち、公式にコンセントの記載があるのは${on.length === 1 ? (rs.length === 1 ? "この店" : "この店だけ") : `${on.length}店`}。` : undefined,
-          next: on[1] ? { row: on[1], note: "もう1店：" } : undefined,
-          empty: on.length ? undefined : { text: `${st}の${chain}${rs.length}店は、公式の店舗ページにコンセントの記載がありません。`, href: `/work/${slug}/`, link: `${st}駅で電源があるカフェを見る` },
-        };
-      }),
-    };
-  }
-  const picks = (a.picks ?? []).filter((p) => rows.some((r) => r.id === p.id));
-  if (picks.length >= 2) {
-    const row = (id: string) => rows.find((r) => r.id === id)!;
-    return {
-      question: mode === "dog" ? "どんなふうに行きますか？" : "どう使いますか？",
-      options: picks.slice(0, 6).map((p, i) => {
-        const nx = picks[(i + 1) % picks.length];
-        return { key: p.id + i, label: p.label, kicker: `${p.label}なら、この1店`, best: row(p.id), why: p.why, next: picks.length > 2 ? { row: row(nx.id), note: "ほかの候補：" } : undefined };
-      }),
-    };
-  }
-  return undefined;
-}
