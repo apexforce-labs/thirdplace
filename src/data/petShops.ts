@@ -51,6 +51,9 @@ export type PetShop = {
   perks?: string;
   /** 犬連れで入れるか。ok は公式に来店を呼びかけている店、carrier/no は施設の公式ルール */
   dogIn: { level: DogIn; text: string; src?: string };
+  /** 写真。店の中の写真ではなく、入っている建物の写真しかない店は caption にそう書く。
+   *  使ってよい素材（利用条件が明記されたもの・自分で撮ったもの・店の許可を得たもの）だけ */
+  photo?: { src: string; caption: string; credit: string; license: string; licenseUrl: string; fileUrl: string };
   /** 子犬・子猫の販売がある */
   livePets: boolean;
   parking?: string;
@@ -97,6 +100,7 @@ export const petShops: PetShop[] = [
     brands: ["PET PARADISE オリジナル", "ディズニー", "スヌーピー", "J.PRESS", "Lee"],
     perks: "オンワードメンバーズのポイント対象",
     dogIn: { level: "carrier", text: "サブナードの店舗案内で「キャリーバッグ使用でのペット同伴が可能」と案内（2021年の案内）", src: "https://www.subnade.co.jp/2021/03/10/post-1714" },
+    photo: { src: "/img/dog-goods/subnade.jpg", caption: "入っている地下街：新宿サブナード（2013年撮影）", credit: "Wikipedia user -Wpcpey", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.ja", fileUrl: "https://commons.wikimedia.org/wiki/File:SHINJUKU_SUBNADE_201306.jpg" },
     livePets: false,
     url: "https://crosset.onward.co.jp/stores/50335220", sourceLabel: "オンワード・クローゼットの店舗ページ", checked: "2027-01-01",
   },
@@ -110,6 +114,7 @@ export const petShops: PetShop[] = [
     goods: ["care", "treat", "food", "wear"],
     brands: ["WAFONA（シャンプー・オーラルケア）", "ComeUme（ウェア）"],
     dogIn: { level: "carrier", text: "伊勢丹新宿店の一般フロアは、手で運べるキャリーに全身を入れて閉めれば同伴できる（伊勢丹の公式案内）" },
+    photo: { src: "/img/dog-goods/isetan-shinjuku.jpg", caption: "入っている建物：伊勢丹新宿店 本館", credit: "Kakidai", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.ja", fileUrl: "https://commons.wikimedia.org/wiki/File:2025_Isetan_Shinjuku.jpg" },
     livePets: false,
     url: "https://www.paddy-wafona.com/", sourceLabel: "Paddy by WAFONA 公式サイト", checked: "2027-01-01",
   },
@@ -137,6 +142,7 @@ export const petShops: PetShop[] = [
     goods: ["food", "treat", "care", "wear", "gift"],
     brands: ["BENNYS（ウェア）", "BITE ME（ウェア）"],
     dogIn: { level: "no", text: "渋谷ヒカリエは補助犬以外のペットは館内に入れない。キャリーやカートでも不可（ヒカリエの公式案内）", src: "https://www.hikarie.jp/faq/" },
+    photo: { src: "/img/dog-goods/hikarie.jpg", caption: "入っている建物：渋谷ヒカリエ（2013年撮影）", credit: "Guilhem Vellut", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/deed.ja", fileUrl: "https://commons.wikimedia.org/wiki/File:Shibuya_Hikarie_(9046531648).jpg" },
     livePets: false,
     url: "https://www.tokyu-dept.co.jp/shinqs/floor/detail.html?shopcode=P2", sourceLabel: "渋谷ヒカリエShinQs（東急百貨店）の店舗ページ", checked: "2027-01-01",
   },

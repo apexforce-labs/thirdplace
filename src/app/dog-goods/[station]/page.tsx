@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PetShopCards } from "@/components/PetShopCards";
+import { PetShopMap } from "@/components/PetShopMap";
 import { FaqSection, faqJsonLd } from "@/components/FaqSection";
 import { PET_SHOP_NOTES, PET_SHOP_STATIONS, petShopPath, petShopsAt, walkMin, type GoodsKey } from "@/data/petShops";
 import { listingsByStation } from "@/data/listings";
@@ -96,6 +97,7 @@ export default async function DogGoodsStationPage({ params }: { params: Params }
         <p key={n.text} className="goods-notice">{n.text}<a href={n.url} target="_blank" rel="noopener noreferrer">{n.label}</a></p>
       ))}
 
+      <PetShopMap shops={shops.map(({ id, short, lat, lng }) => ({ id, short, lat, lng }))} stations={[{ name: st.name, lat: st.lat, lng: st.lng }]} center={st} />
       <PetShopCards items={shops} />
       <p className="goods-src">店名・住所・営業時間・扱うものは、各店の公式の店舗ページで2027年1月1日に確かめました。年末年始やセールの時期は時間が変わることがあります。徒歩の分数は駅の中心からの直線距離をもとにした目安です。</p>
 

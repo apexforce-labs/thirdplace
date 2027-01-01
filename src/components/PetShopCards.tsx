@@ -5,12 +5,22 @@ import { DOG_IN, GOODS, mapUrl, walkMin, type PetShop } from "@/data/petShops";
 export function PetShopCards({ items }: { items: PetShop[] }) {
   return (
     <ul className="goods-cards">
-      {items.map((s) => {
+      {items.map((s, i) => {
         const min = walkMin(s);
         return (
-          <li key={s.id} id={`shop-${s.id}`} className="goods-card">
+          <li key={s.id} id={`shop-${s.id}`} className={`goods-card${s.photo ? " has-photo" : ""}`}>
+            {s.photo && (
+              <figure className="goods-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.photo.src} alt={s.photo.caption} loading="lazy" width={960} height={540} />
+                <figcaption>
+                  <b>{s.photo.caption}</b>
+                  <small>写真：<a href={s.photo.fileUrl} target="_blank" rel="noopener noreferrer">{s.photo.credit}</a>（<a href={s.photo.licenseUrl} target="_blank" rel="noopener noreferrer">{s.photo.license}</a>）・店内の写真ではありません</small>
+                </figcaption>
+              </figure>
+            )}
             <div className="goods-card-head">
-              <span className="goods-tag">🛍 用品の店</span>
+              <span className="goods-tag"><b>{i + 1}</b>用品の店</span>
               {min !== undefined && <span className="goods-walk">駅から徒歩{min}分ほど</span>}
             </div>
             <h3>{s.name}</h3>
