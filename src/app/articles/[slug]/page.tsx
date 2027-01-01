@@ -1,6 +1,7 @@
 import SbNewYearFinder from "@/components/SbNewYearFinder";
 import NyDayFinder from "@/components/NyDayFinder";
 import HoursFinder from "@/components/HoursFinder";
+import ShareLoungeFinder from "@/components/ShareLoungeFinder";
 import { SB_HOURS_CHECKED, sbHours } from "@/data/starbucksHours";
 import { KOMEDA_HOURS_DAYS, SB_HOURS_DAYS } from "@/data/chainHoursArticles";
 import { KOMEDA_HOURS_CHECKED, komedaHours } from "@/data/komedaHours";
@@ -9,7 +10,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articleBySlug, articles } from "@/data/articles";
-import { listingById } from "@/data/listings";
+import { listingById, stationSlugsFor } from "@/data/listings";
 import type { Listing } from "@/data/listings";
 import { ArticleBox, seatsOf, shortHours } from "@/components/ArticleParts";
 import { ArticleTable, type TableGroup, type TableRow } from "@/components/ArticleTable";
@@ -236,6 +237,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             )
           ) : b.komedaFinder ? (
             <SbNewYearFinder key={i} rows={komedaNewYear} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_NY_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} />
+          ) : b.shareLounge ? (
+            <ShareLoungeFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.table && b.top ? dtable(b, i) : null,
         )}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
@@ -266,7 +269,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </section>
             );
           }
-          if (b.sbFinder || b.komedaFinder || b.hoursFinder || b.nyHub || b.navCards) return null;
+          if (b.sbFinder || b.komedaFinder || b.hoursFinder || b.nyHub || b.navCards || b.shareLounge) return null;
           if (b.table) return b.top ? null : dtable(b, i);
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           // 店の一覧がある記事では、見出しだけを見せて中身は開くと出る（検索語を含む見出しと本文は残す）

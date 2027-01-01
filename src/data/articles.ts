@@ -7,6 +7,7 @@ import { newYearAnswer, newYearGroups, newYearHubChecked, newYearHubRows, renoir
 import { komedaNewYear } from "./komedaNewYear";
 import { komedaHoursArticle, sbHoursWardArticles, starbucksHoursArticle } from "./chainHoursArticles";
 import { sbHours } from "./starbucksHours";
+import { shareLoungeArticle } from "./shareLoungeArticle";
 import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
 
@@ -15,6 +16,7 @@ const rawArticles: Article[] = [
   ...sbHoursWardArticles,
   renoirNewYearArticle,
   komedaHoursArticle,
+  shareLoungeArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
     title: "犬連れで初詣に行ける東京の神社｜三が日のルールと帰りの犬OKカフェ（2027年・公式で確認）",
