@@ -187,7 +187,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <p className="art-answer">{answer}</p>
             {a.dogStats && a.dogStats.length > 0 && (
               <ul className="art-stats" aria-label="内訳">
-                {a.dogStats.filter((x) => (x.n ?? 0) > 0).map((x) => (
+                {a.dogStats.filter((x) => (x.n ?? 0) > 0).slice(0, 3).map((x) => (
                   <li key={x.q}>
                     <Link href={`/dog/?${x.q}`}><b className="num">{x.n}<span>店</span></b><small>{x.label}</small></Link>
                   </li>
@@ -217,15 +217,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
         )}
-        {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
+        {groups.length > 0 && purpose !== "dog" && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
-        {a.dogQuery !== undefined && (
-          <Link href={`/dog/${a.dogQuery ? `?${a.dogQuery}` : ""}`} className="art-finder">
-            <span className="k">条件を足して探す</span>
-            <b>駅や犬の大きさも選んで、この中から絞り込む</b>
-            <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
-          </Link>
-        )}
         {body.map((b, i) =>
           b.navCards ? (
             <nav key={i} className="ny-nav" aria-label={b.h ?? "チェーンから探す"}>
@@ -241,6 +234,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ) : b.table && b.top ? dtable(b, i) : null,
         )}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
+        {a.dogQuery !== undefined && (
+          <Link href={`/dog/${a.dogQuery ? `?${a.dogQuery}` : ""}`} className="art-finder">
+            <span className="k">条件を足して探す</span>
+            <b>駅や犬の大きさも選んで、この中から絞り込む</b>
+            <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
+          </Link>
+        )}
         {chain && <ChainNearby chain={chain} shops={shops} />}
         {!body.some((b) => b.sbFinder || b.komedaFinder) && (groups.length > 0 || body.some((b) => b.nyHub)) && stationBox}
         {a.voices && a.voices.length > 0 && (
