@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PetShopCards } from "@/components/PetShopCards";
 import { PetShopMap } from "@/components/PetShopMap";
 import { FaqSection, faqJsonLd } from "@/components/FaqSection";
-import { PET_SHOP_NOTES, PET_SHOP_STATIONS, petShopPath, petShopsAt, walkMin, type GoodsKey } from "@/data/petShops";
+import { PET_SHOP_NOTES, PET_SHOP_STATIONS, isFar, petShopPath, petShopsAt, stationKm, type GoodsKey } from "@/data/petShops";
 import { listingsByStation } from "@/data/listings";
 import { dogRunsNear } from "@/data/dogruns";
 import { stations } from "@/data/stations";
@@ -22,9 +22,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const st = stationOf((await params).station);
   if (!st) return {};
   const shops = petShopsAt(st.slug);
+  const far = shops.some(isFar);
   return {
-    title: `${st.name}駅のペット用品店｜犬のフード・おやつ・服が買える${shops.length}店（営業時間・犬連れ）`,
-    description: `${st.name}駅の近くで、犬のフード・おやつ・服・キャリー・ケア用品が買える店${shops.length}店。${shops.map((s) => s.name).join("、")}の営業時間・場所・犬連れで入れるかを、各店の公式ページで確かめてまとめました。`,
+    title: far
+      ? `${st.name}のペット用品店｜駅近と車で行ける大型店${shops.length}店（駐車場・犬連れ・営業時間）`
+      : `${st.name}駅のペット用品店｜犬のフード・おやつ・服が買える${shops.length}店（営業時間・犬連れ）`,
+    description: `${st.name}${far ? "駅の近くと、車や自転車で行ける範囲" : "駅の近く"}で、犬のフード・おやつ・服・キャリー・ケア用品が買える店${shops.length}店。${shops.map((s) => s.name).join("、")}の営業時間・場所・${far ? "駐車場・" : ""}犬連れで入れるかを、各店の公式ページで確かめてまとめました。`,
     alternates: { canonical: petShopPath(st.slug) },
   };
 }
@@ -39,7 +42,9 @@ const PICKS: { label: string; icon: string; keys: GoodsKey[] }[] = [
 export default async function DogGoodsStationPage({ params }: { params: Params }) {
   const st = stationOf((await params).station);
   if (!st) notFound();
-  const shops = [...petShopsAt(st.slug)].sort((a, b) => (walkMin(a) ?? 0) - (walkMin(b) ?? 0));
+  const shops = [...petShopsAt(st.slug)].sort((a, b) => (stationKm(a) ?? 0) - (stationKm(b) ?? 0));
+  const farShops = shops.filter(isFar);
+  const parked = shops.filter((s) => s.parking && !/なし/.test(s.parking));
   const picks = PICKS.map((g) => ({ g, shops: shops.filter((s) => g.keys.some((k) => s.goods.includes(k))) })).filter((x) => x.shops.length > 0);
   const names = (l: string) => shops.filter((s) => s.dogIn.level === l).map((s) => s.name).join("、");
   const cafes = listingsByStation(st.slug, "dog").length;
@@ -54,6 +59,7 @@ export default async function DogGoodsStationPage({ params }: { params: Params }
       names("no") && `${names("no")}は、入っている建物が補助犬以外のペットを断っているので、犬は連れて行けません。`,
       names("unknown") && `${names("unknown")}は公式に書かれていないので、行く前にお店に確かめてください。`,
     ].filter(Boolean).join("") },
+    ...(parked.length > 0 ? [{ q: `${st.name}周辺で駐車場があるペット用品店は？`, a: parked.map((s) => `${s.name}（${s.parking}）`).join("、") + "。台数や無料の条件は各店・各施設の公式の情報です。" }] : []),
   ];
   const jsonLd = [
     {
@@ -80,8 +86,10 @@ export default async function DogGoodsStationPage({ params }: { params: Params }
       <nav className="crumbs" aria-label="パンくず"><Link href="/">トップ</Link> / <Link href="/dog/">犬と行く</Link> / <Link href="/dog-goods/">犬の用品・フードの店</Link> / {st.name}</nav>
       <header className="goods-hero">
         <p className="goods-kicker">カフェとは別のページです</p>
-        <h1>{st.name}駅で犬のフード・用品が買える店</h1>
-        <p>{shops.length}店。犬を連れて行けるか、扱いブランドも公式の情報で確かめました。</p>
+        <h1>{farShops.length > 0 ? `${st.name}で犬のフード・用品が買える店` : `${st.name}駅で犬のフード・用品が買える店`}</h1>
+        <p>{farShops.length > 0
+          ? `駅の近く${shops.length - farShops.length}店と、車や自転車で行ける${farShops.length}店。犬を連れて行けるか、駐車場、扱いブランドも公式の情報で確かめました。`
+          : `${shops.length}店。犬を連れて行けるか、扱いブランドも公式の情報で確かめました。`}</p>
       </header>
 
       <dl className="goods-picks" aria-label="買いたいものから選ぶ">
@@ -99,7 +107,7 @@ export default async function DogGoodsStationPage({ params }: { params: Params }
 
       <PetShopMap shops={shops.map(({ id, short, lat, lng }) => ({ id, short, lat, lng }))} stations={[{ name: st.name, lat: st.lat, lng: st.lng }]} center={st} />
       <PetShopCards items={shops} />
-      <p className="goods-src">店名・住所・営業時間・扱うものは、各店の公式の店舗ページで2027年1月1日に確かめました。年末年始やセールの時期は時間が変わることがあります。徒歩の分数は駅の中心からの直線距離をもとにした目安です。</p>
+      <p className="goods-src">店名・住所・営業時間・扱うものは、各店の公式の店舗ページで2027年1月1日に確かめました。年末年始やセールの時期は時間が変わることがあります。徒歩の分数と距離は、駅の中心からの直線距離をもとにした目安です。</p>
 
       <section className="goods-next" aria-label="買い物のあとに">
         <h2>買い物のあとに</h2>

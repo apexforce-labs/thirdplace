@@ -25,7 +25,7 @@ import { dogStationDescription, dogStationTitle, stationDogFaq } from "@/lib/dog
 import { placeItemListLd } from "@/lib/placeLd";
 import { SITE_URL } from "@/lib/site";
 import { dogRunsNear } from "@/data/dogruns";
-import { petShopPath, petShopsAt } from "@/data/petShops";
+import { petShopPath, petShopsAt, stationKm } from "@/data/petShops";
 import { DogRunMap } from "@/components/DogRunMap";
 import { DogRunCards } from "@/components/DogRunCards";
 import { checkedMonth, fmtDate, latestChecked, stationDogAnswer, stationWorkAnswer } from "@/lib/aiSummary";
@@ -216,11 +216,11 @@ export default async function Page({ params }: { params: Params }) {
           <span className="goods-kicker">帰りに寄れる</span>
           <h2>{st.name}駅で犬のフード・用品が買える店</h2>
           <ul>
-            {petShopsAt(st.slug).map((s) => (
+            {[...petShopsAt(st.slug)].sort((a, b) => (stationKm(a) ?? 0) - (stationKm(b) ?? 0)).slice(0, 4).map((s) => (
               <li key={s.id}><Link href={`${petShopPath(st.slug)}#shop-${s.id}`}><b>{s.name}</b><span>{s.pitch.split("。")[0]}</span></Link></li>
             ))}
           </ul>
-          <Link className="goods-more" href={petShopPath(st.slug)}>営業時間・犬連れで入れるかを見る</Link>
+          <Link className="goods-more" href={petShopPath(st.slug)}>{petShopsAt(st.slug).length > 4 ? `ほか${petShopsAt(st.slug).length - 4}店も。` : ""}営業時間・犬連れで入れるかを見る</Link>
         </section>
       )}
       {isWork && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}

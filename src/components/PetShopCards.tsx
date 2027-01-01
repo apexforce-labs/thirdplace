@@ -1,4 +1,4 @@
-import { DOG_IN, GOODS, mapUrl, walkMin, type PetShop } from "@/data/petShops";
+import { DOG_IN, GOODS, isFar, mapUrl, reachLabel, type PetShop } from "@/data/petShops";
 
 /** 犬の用品・フードの店のカード。カフェやドッグランと混ざらないよう、オレンジの枠と「用品の店」の札をつける。
  *  行く人が先に知りたい順：何を買う店か → 犬を連れて行けるか → 買えるもの・ブランド → この店ならでは → 時間・場所 */
@@ -6,7 +6,7 @@ export function PetShopCards({ items }: { items: PetShop[] }) {
   return (
     <ul className="goods-cards">
       {items.map((s, i) => {
-        const min = walkMin(s);
+        const reach = reachLabel(s);
         return (
           <li key={s.id} id={`shop-${s.id}`} className={`goods-card${s.photo ? " has-photo" : ""}`}>
             {s.photo && (
@@ -21,7 +21,7 @@ export function PetShopCards({ items }: { items: PetShop[] }) {
             )}
             <div className="goods-card-head">
               <span className="goods-tag"><b>{i + 1}</b>用品の店</span>
-              {min !== undefined && <span className="goods-walk">駅から徒歩{min}分ほど</span>}
+              {reach && <span className={`goods-walk${isFar(s) ? " far" : ""}`}>{isFar(s) ? "🚗 " : ""}{reach}</span>}
             </div>
             <h3>{s.name}</h3>
             <p className="goods-pitch">{s.pitch}</p>

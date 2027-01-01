@@ -26,7 +26,11 @@ export function PetShopMap({ shops, stations = [], center, zoom = 15 }: Props) {
         map = new maplibregl.Map({ container: box.current, style: STYLE_URL, center: [c.lng, c.lat], zoom, attributionControl: { compact: true } });
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
         map.on("error", () => { if (!loaded) setFailed(true); });
-        map.on("load", () => { loaded = true; });
+        map.on("load", () => {
+          loaded = true;
+          // 出典表示は畳んでおく（ピンに重ならないように）。タップで開ける
+          box.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+        });
         const bounds = new maplibregl.LngLatBounds([c.lng, c.lat], [c.lng, c.lat]);
         stations.forEach((s) => {
           const el = document.createElement("div");
@@ -49,7 +53,7 @@ export function PetShopMap({ shops, stations = [], center, zoom = 15 }: Props) {
           new maplibregl.Marker({ element: el }).setLngLat([r.lng, r.lat]).addTo(map!);
           bounds.extend([r.lng, r.lat]);
         });
-        if (shops.length + stations.length > 1) map.fitBounds(bounds, { padding: { top: 40, bottom: 50, left: 100, right: 110 }, maxZoom: 16, duration: 0 });
+        if (shops.length + stations.length > 1) map.fitBounds(bounds, { padding: { top: 40, bottom: 60, left: 100, right: 120 }, maxZoom: 16, duration: 0 });
       } catch {
         setFailed(true);
       }
