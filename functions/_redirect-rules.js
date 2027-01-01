@@ -16,6 +16,10 @@ export const PATH_REDIRECTS = {
   "/articles/shinjuku-power-wifi-cafe": "/work/shinjuku/",
   "/articles/yokohama-power-wifi-cafe": "/work/yokohama/",
   "/articles/ebisu-power-wifi-cafe": "/work/ebisu/",
+  // 「渋谷 作業カフェ」「新宿 作業カフェ」で駅ページ1本に評価を集める検証（2027-01-01 kohh OK）。勉強3選・電源のコツは駅ページへ
+  "/articles/shibuya-study-work-cafe": "/work/shibuya/",
+  "/articles/shinjuku-study-work-cafe": "/work/shinjuku/",
+  "/articles/shibuya-power-cafe-guide": "/work/shibuya/",
   // 霞空喫茶もあは公式サイトで「ペットの入店はご遠慮」と分かったので掲載から外した（2026-12-30）。江古田駅の犬ページもなくなる
   "/place/kakukissa-moa-ekoda": "/dog/",
   "/dog/ekoda": "/dog/",

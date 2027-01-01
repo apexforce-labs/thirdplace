@@ -20,6 +20,7 @@ import { NearbyPlaces } from "@/components/NearbyPlaces";
 import { OpenMarks } from "@/components/OpenNow";
 import { encodeWeek, listingWeek } from "@/lib/hours";
 import { encodeHoliday, groupDays, holidayFor } from "@/data/holidayHours";
+import { workHubLabel } from "@/lib/workSeo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -142,7 +143,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <section className="place-related" aria-labelledby="rel-h">
             <h2 id="rel-h">あわせて見る</h2>
             <ul>
-              <li><Link href={`/${purpose}/${st.slug}/`}>{purpose === "dog" ? `${st.name}駅で犬と入れるお店の一覧` : `${st.name}駅で作業できるカフェの一覧`}</Link></li>
+              <li><Link href={`/${purpose}/${st.slug}/`}>{purpose === "dog" ? `${st.name}駅で犬と入れるお店の一覧` : workHubLabel(st.slug, st.name)}</Link></li>
               {inArticles.map((a) => <li key={a.slug}><Link href={`/articles/${a.slug}/`}>{a.title}</Link></li>)}
             </ul>
           </section>
