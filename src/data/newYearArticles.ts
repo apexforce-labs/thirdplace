@@ -253,7 +253,7 @@ export const sbWardArticles: Article[] = sbWards.map((w) => {
       { h: "元日に作業するなら、こちらも", navCards: sbNextCards(w) },
       { h: "行く前に", icon: "info", points: ["同じ区でも店で違う。駅ビル・百貨店・オフィスビルの中の店は、元日休みや短い時間が多い", "公式の店舗ページの上に「臨時営業時間のお知らせ」「臨時休業のお知らせ」が日付つきで出る。出かける直前にそこを見るのが確実"] },
       { h: "ほかの区・市のスタバ", links: [{ href: "/articles/starbucks-new-year-hours/", label: `スタバの年末年始（東京・横浜・埼玉など${sbNewYear.length}店をまとめて見る）` }, ...others.sort((x, y) => sbWardRows(y).length - sbWardRows(x).length).map((x) => ({ href: sbWardHref(x), label: `${x}のスタバ` }))] },
-      { h: "あわせて見る", links: [{ href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" }, { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始（元旦も開く58店）" }] },
+      { h: "あわせて見る", links: [...(w === "渋谷区" ? [{ href: "/work/shibuya/", label: "渋谷の作業カフェ一覧（電源・Wi-Fi・閉店時刻で比較）" }] : w === "新宿区" ? [{ href: "/work/shinjuku/", label: "新宿の作業カフェ一覧（電源・Wi-Fi・閉店時刻で比較）" }] : []), { href: "/articles/new-year-cafe-hours-tokyo/", label: "年末年始・元日に開いているカフェ（ほかのチェーンも）" }, { href: "/articles/renoir-new-year-hours/", label: "ルノアールの年末年始（元旦も開く58店）" }] },
       { p: "営業時間は、お店の都合で変わることがあります。お出かけ前に、スターバックスの公式の店舗ページで最新の案内を確認してください。" },
     ],
     faq: [

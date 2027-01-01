@@ -9,7 +9,10 @@
  * - visit_submit         報告を送れた（has_comment: 1/0）
  * - visit_comment_submit ひとこと付きで報告を送れた
  * - visit_submit_error   報告を送れなかった
- * - favorite_add / favorite_remove   保存・外す（where: place_header / after_report / favorites_list）
+ * - favorite_add / favorite_remove   保存・外す（where: place_header / article_card / after_report / favorites_list）
+ * - station_register     よく使う駅を登録した（station, purpose, where: article / home）
+ * - station_clear        よく使う駅の登録をやめた
+ * - station_open_home / station_open_list   登録した駅からトップ・駅の一覧へ進んだ
  * - outbound_route / outbound_tel / outbound_official / outbound_reserve / outbound_source
  *                      お店ページから店へ送るリンクを押した（place, part: work / dog, link: map / walk / parking / source / holiday / instagram, host）
  * - form_submit          お店の情報提供・問い合わせなどのフォームを送れた（form_name）
