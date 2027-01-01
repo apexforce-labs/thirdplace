@@ -99,8 +99,13 @@ export function CafeFinder({ items, stations }: { items: FinderItem[]; stations:
       </span>
     </Link>
   );
-  const top = shown.slice(0, PICKS);
-  const rest = (more ? shown : shown.slice(0, SHOW)).slice(PICKS);
+  // 候補の3店は、同じチェーン・同じ駅が並ばないように散らす（足りなければ順に埋める）
+  const brand = (n: string) => n.split(/[\s　]/)[0];
+  const top: typeof shown = [];
+  for (const x of shown) { if (top.length >= PICKS) break; if (!top.some((t) => brand(t.i.name) === brand(x.i.name) || (!st && t.i.station === x.i.station))) top.push(x); }
+  for (const x of shown) { if (top.length >= PICKS) break; if (!top.includes(x)) top.push(x); }
+  const others = shown.filter((x) => !top.includes(x));
+  const rest = more ? others : others.slice(0, SHOW - PICKS);
 
   const switchMode = (m: Mode) => { setMode(m); setCond([m === "work" ? "both" : "inside"]); setSt(""); setMore(false); };
   const toggle = (k: string) => { setCond((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k])); setMore(false); };
@@ -112,6 +117,7 @@ export function CafeFinder({ items, stations }: { items: FinderItem[]; stations:
         <button type="button" role="tab" aria-selected={mode === "dog"} className={mode === "dog" ? "on" : ""} onClick={() => switchMode("dog")}>犬と行きたい</button>
       </div>
 
+      <p className="cf-picks-h">まず候補はこの{Math.min(PICKS, shown.length)}店</p>
       <p className="cf-count"><b>{shown.length}</b>店{stName ? `（${stName}）` : ""}{now && !openOnly && hits.length > 0 ? <span>いま営業中 {openCount}店</span> : null}</p>
       {top.length === 0 ? (
         <p className="cf-empty">条件に合うお店がありません。条件を1つ外すか、駅を「すべて」にしてみてください。</p>
@@ -124,15 +130,6 @@ export function CafeFinder({ items, stations }: { items: FinderItem[]; stations:
       <div className="cf-refine">
         <p className="cf-refine-h">条件を足して探す</p>
         <div className="cf-step">
-          <span className="cf-label">駅</span>
-          <div className="cf-chips cf-scroll">
-            <button type="button" className={`cf-chip${st === "" ? " on" : ""}`} onClick={() => { setSt(""); setMore(false); }}>すべて</button>
-            {stList.map((s) => (
-              <button key={s.slug} type="button" className={`cf-chip${st === s.slug ? " on" : ""}`} onClick={() => { setSt(s.slug); setMore(false); }}>{s.name}</button>
-            ))}
-          </div>
-        </div>
-        <div className="cf-step">
           <span className="cf-label">条件</span>
           <div className="cf-chips">
             {CONDS[mode].map((c) => (
@@ -141,14 +138,23 @@ export function CafeFinder({ items, stations }: { items: FinderItem[]; stations:
             <button type="button" aria-pressed={openOnly} className={`cf-chip cf-open${openOnly ? " on" : ""}`} onClick={() => setOpenOnly((v) => !v)}>いま営業中{now ? ` ${openCount}` : ""}</button>
           </div>
         </div>
+        <div className="cf-step">
+          <span className="cf-label">駅</span>
+          <div className="cf-chips cf-scroll">
+            <button type="button" className={`cf-chip${st === "" ? " on" : ""}`} onClick={() => { setSt(""); setMore(false); }}>すべて</button>
+            {stList.map((s) => (
+              <button key={s.slug} type="button" className={`cf-chip${st === s.slug ? " on" : ""}`} onClick={() => { setSt(s.slug); setMore(false); }}>{s.name}</button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {rest.length > 0 && (
         <ol className="cf-list">
-          {rest.map(({ i, s }) => <li key={i.id}>{Card({ i, s })}</li>)}
+          {rest.map(({ i, s }, k) => <li key={i.id} className="cf-row"><span className="cf-no">{k + PICKS + 1}</span>{Card({ i, s })}</li>)}
         </ol>
       )}
-      {!more && shown.length > SHOW && <button type="button" className="cf-more" onClick={() => setMore(true)}>残り{shown.length - SHOW}店を見る</button>}
+      {!more && others.length > SHOW - PICKS && <button type="button" className="cf-more" onClick={() => setMore(true)}>残り{shown.length - SHOW}店を見る</button>}
       {st && stName && <p className="cf-map"><Link href={`/${mode}/${st}/`}>{stName}駅のページで地図と出口別に見る →</Link></p>}
     </section>
   );
