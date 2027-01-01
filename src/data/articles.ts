@@ -8,6 +8,7 @@ import { komedaNewYear } from "./komedaNewYear";
 import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
 import { shareLoungeArticle } from "./shareLoungeArticle";
+import { longStayArticle } from "./longStayArticle";
 
 const rawArticles: Article[] = [
   starbucksNewYearArticle,
@@ -15,6 +16,7 @@ const rawArticles: Article[] = [
   renoirNewYearArticle,
   komedaNewYearArticle,
   shareLoungeArticle,
+  longStayArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
     title: "犬連れで初詣に行ける東京の神社｜三が日のルールと帰りの犬OKカフェ（2027年・公式で確認）",
@@ -1281,8 +1283,8 @@ const rawArticles: Article[] = [
       { h: "恵比寿", listings: ["saint-marc-ebisu-ekimae"] },
       { h: "中目黒", listings: ["good-sound-coffee-nakameguro"] },
       { h: "駅ごとにもっとくわしく", links: [
-        { href: "/articles/shinjuku-study-work-cafe/", label: "新宿で勉強できるカフェ" },
-        { href: "/articles/shibuya-study-work-cafe/", label: "渋谷で勉強できるカフェ" },
+        { href: "/work/shinjuku/", label: "新宿の作業カフェ一覧（勉強にも）" },
+        { href: "/work/shibuya/", label: "渋谷の作業カフェ一覧（勉強にも）" },
         { href: "/articles/ikebukuro-study-work-cafe/", label: "池袋で勉強できるカフェ" },
         { href: "/articles/tokyo-study-work-cafe/", label: "東京駅で勉強できるカフェ" },
         { href: "/articles/takadanobaba-study-work-cafe/", label: "高田馬場で勉強できるカフェ" },
@@ -1798,23 +1800,6 @@ const rawArticles: Article[] = [
     ],
   },
   {
-    slug: "shibuya-study-work-cafe",
-    title: "渋谷で勉強できるカフェ3選｜電源あり・長めに座れる店を公式情報で確認",
-    lead: "渋谷駅の東口・宮益坂側で、電源が公式に書かれている3店を選びました。",
-    station: "shibuya",
-    publishedAt: "2026-11-30",
-    updatedAt: "2026-12-16",
-    readMin: 2,
-    body: [
-      { h: "1. 喫茶室ルノアール 渋谷宮下公園店", icon: "seat", points: ["向いている人：ゆったり座って長めに勉強・作業したい人", "電源：電源サービスあり（席の場所は店舗で確認）", "Wi-Fi：無料Wi-Fiあり（1日3時間まで）", "席：禁煙64席・加熱式たばこ専用30席（分煙）", "営業：毎日 8:00〜22:00", "アクセス：JR渋谷駅 東口から徒歩5分（宮下公園前）"] },
-      { h: "2. エクセルシオール カフェ 渋谷宮益坂店", icon: "clock", points: ["向いている人：朝早くから作業したい人", "電源：コンセントあり（公式の設備欄に記載）", "Wi-Fi：FREE Wi-Fi あり", "席：全53席が禁煙", "営業：平日 6:45〜22:00、土日祝 7:00〜22:00", "アクセス：渋谷駅 東口側（宮益坂）"] },
-      { h: "3. コメダ珈琲店 渋谷宮益坂上店", icon: "power", points: ["向いている人：夜22時半まで作業・勉強したい人", "電源：コンセントあり（公式の店舗情報に記載）", "Wi-Fi：無料Wi-Fiあり（Komeda_Wi-Fi）", "席：全席禁煙（1・2階）", "営業：毎日 7:00〜22:30", "アクセス：渋谷駅から徒歩5分（宮益坂の上）"] },
-      { h: "勉強で使うときのポイント", icon: "info", points: ["3店とも東口〜宮益坂側にあり、歩いてはしごできる", "ルノアールのWi-Fiは1日3時間まで", "ほかの渋谷のお店は「渋谷で作業」のページで見られる"] },
-      { h: "今回の3店", listings: ["renoir-shibuya-miyashita-park", "excelsior-shibuya-miyamasuzaka", "komeda-shibuya-miyamasuzaka-ue"] },
-      { p: "営業時間や設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
-    ],
-  },
-  {
     slug: "komazawa-dog-friendly-cafe",
     title: "駒沢公園の近くで犬と入れるカフェ・ごはん2選｜店内OK・テラス席をお店の情報で確認",
     lead: "駒沢大学駅のまわりで、お店が犬連れOKと書いている2店を、店内OKかテラスのみかで分けて紹介します。",
@@ -1958,22 +1943,6 @@ const rawArticles: Article[] = [
     ],
   },
   {
-    slug: "shinjuku-study-work-cafe",
-    title: "新宿で勉強できるカフェ3選｜電源あり・長めに座れる店を公式情報で確認",
-    lead: "新宿駅の西口・東口・新南口から、電源が公式に書かれている店を1店ずつ選びました。",
-    station: "shinjuku",
-    publishedAt: "2026-11-23",
-    readMin: 2,
-    body: [
-      { h: "1. 喫茶室ルノアール 新宿ハルク横店", icon: "seat", points: ["向いている人：西口側で、座って長めに勉強・作業したい人", "電源：電源サービスあり（席の場所は店舗で確認）", "Wi-Fi：無料Wi-Fiあり（1日3時間まで）", "席：禁煙72席・加熱式たばこ専用29席", "営業：月〜土 7:30〜22:00、日祝 8:00〜22:00", "アクセス：JR西口から徒歩3分（小田急ハルク横）"] },
-      { h: "2. エクセルシオール カフェ 新宿三丁目店", icon: "clock", points: ["向いている人：東口側で、夜遅めまで使いたい人", "電源：コンセントあり（公式の設備欄に記載）", "Wi-Fi：FREE Wi-Fi あり", "席：全85席（禁煙68席・喫煙17席）", "営業：毎日 8:00〜22:30（L.O. 22:00）", "アクセス：新宿三丁目駅・新宿駅東口の周辺"] },
-      { h: "3. サンマルクカフェ 新宿新南口店", icon: "power", points: ["向いている人：新南口側で、朝7時から使いたい人", "電源：コンセントあり（公式に記載）", "Wi-Fi：あり", "席：106席（喫煙ブースあり）", "営業：月〜金 7:00〜22:00、土日祝 7:00〜21:00", "アクセス：新宿駅 新南口の周辺"] },
-      { h: "勉強で使うときのポイント", icon: "info", points: ["3店は西口・東口・新南口に分かれているので、使う出口で選べる", "夜いちばん遅くまで開いているのはエクセルシオールの22時半", "ルノアールの無料Wi-Fiは1日3時間まで", "長居や勉強のルールは公式に書かれていないので、店のルールに合わせて"] },
-      { h: "今回の3店", listings: ["renoir-shinjuku-halc-yoko", "excelsior-shinjuku-3chome", "saint-marc-shinjuku-shin-minamiguchi"] },
-      { p: "営業時間や設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
-    ],
-  },
-  {
     slug: "takadanobaba-study-work-cafe",
     title: "高田馬場で勉強できるカフェ3選｜電源あり・長めに座れる店を公式情報で確認",
     lead: "高田馬場駅の近くで、電源が公式に書かれている3店を選びました。",
@@ -2050,6 +2019,57 @@ const rawArticles: Article[] = [
         { href: "/articles/yokohama-study-work-cafe/", label: "横浜駅で勉強できるカフェ" },
       ] },
       { p: "営業時間や設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
+    ],
+  },
+  {
+    slug: "kyotsu-test-venue-cafe-tokyo",
+    title: "共通テストの会場近くで保護者が待てるカフェ｜東京5会場で朝から夕方まで座れる店（2027年1月16日・17日）",
+    lead: "共通テストの日、付き添いの保護者は試験場に入れません。朝から夕方まで、会場の近くで待てる店を会場ごとに1店選び、満席のときの行き先も添えました。",
+    purpose: "work",
+    publishedAt: "2027-01-02",
+    readMin: 2,
+    answer: "保護者は試験場に入れず、試験は1日目18:20・2日目18:00まで。会場を選ぶと、待つのにいちばん向いている店と、満席のときの行き先が分かります。",
+    examVenues: [
+      { name: "工学院大学（新宿キャンパス）", area: "新宿区", station: "新宿駅 西口", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "renoir-shinjuku-halc-yoko", walk: 5, open: "土 7:30／日 8:00〜22:00", why: "ゆったりした椅子で長く座れる。禁煙席を選ぶ" },
+        { id: "veloce-nishi-shinjuku", walk: 5, open: "土日 7:00〜22:00", why: "" },
+        { id: "cafe-la-voie-kadoya-hotel-shinjuku", walk: 5, open: "毎日 7:00〜22:00", why: "" },
+      ] },
+      { name: "駿台お茶の水2号館（東京未来大学）", area: "千代田区", station: "御茶ノ水駅", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "excelsior-ochanomizu", walk: 2, open: "土日 7:00〜21:00", why: "全82席が禁煙で、近くでいちばん席が多い" },
+        { id: "nyc-surugadai-4chome", walk: 3, open: "土 8:00〜22:00／日 〜21:30", why: "" },
+        { id: "veloce-shin-ochanomizu", walk: 4, open: "土日 7:00〜20:00", why: "" },
+      ] },
+      { name: "青山学院大学（青山キャンパス）", area: "渋谷区", station: "表参道駅・渋谷駅", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "komeda-shibuya-miyamasuzaka-ue", walk: 7, open: "毎日 7:00〜22:30", why: "全席禁煙で、昼ごはんも店の中で済ませられる" },
+        { id: "excelsior-shibuya-miyamasuzaka", walk: 10, open: "土日 7:00〜22:00", why: "" },
+        { id: "renoir-shibuya-miyashita-park", walk: 11, open: "毎日 8:00〜22:00", why: "" },
+      ] },
+      { name: "國學院大學（渋谷キャンパス）", area: "渋谷区", station: "渋谷駅", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "komeda-shibuya-miyamasuzaka-ue", walk: 14, open: "毎日 7:00〜22:30", why: "全席禁煙で食事もできる。会場の近くは店が少ないので、ここまで歩く" },
+        { id: "excelsior-shibuya-miyamasuzaka", walk: 15, open: "土日 7:00〜22:00", why: "" },
+      ] },
+      { name: "昭和女子大学", area: "世田谷区", station: "三軒茶屋駅", src: { label: "大学入試センター 試験場一覧", url: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf" }, near: [
+        { id: "komeda-sangenjaya", walk: 7, open: "毎日 7:00〜23:00", why: "全席禁煙で夜まで開いている。南口Aを出てすぐ" },
+        { id: "junibun-bakery-cafe-sangenjaya", walk: 9, open: "毎日 9:00〜19:00", why: "" },
+        { id: "cafe-mamehico-sangenjaya", walk: 10, open: "毎日 9:00〜21:00", why: "" },
+      ] },
+    ],
+    faq: [
+      { q: "共通テストの日、保護者は会場の中で待てる？", a: "大学入試センターの「受験上の注意」では、受験者以外が試験場に入れるのは、受験上の配慮で付添者が許可された場合だけ。控室を用意する大学もあるので、試験場の大学の案内を確認し、ない場合は近くの店で待つ。" },
+      { q: "保護者はどのくらい待つことになる？", a: "受験生の入室は朝9:00まで（2科目受験の場合。1科目なら10:10まで）。最後の試験は、1日目の英語リスニングが18:20、2日目の情報が18:00に終わる。9時間ほどになるので、席が多く、夜まで開いている店が向く。" },
+      { q: "受験生が試験の朝に寄れる店は？", a: "入室が9:00までなので、朝7時に開く店が使える。工学院大学ならカフェ・ベローチェ 西新宿店、駿台お茶の水2号館ならエクセルシオール カフェ お茶の水店が、土日とも7:00から開いていて会場から歩いて5分以内。" },
+    ],
+    body: [
+      { h: "あわせて読みたい", links: [
+        { href: "/articles/exam-study-cafe-by-station/", label: "共通テスト前に自習できるカフェ（6駅）" },
+        { href: "/articles/free-study-space-exam-tokyo/", label: "受験生が使える無料の自習スペース" },
+      ] },
+      { h: "出典", links: [
+        { href: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017931.pdf", label: "大学入試センター：令和9年度 大学入学共通テスト 受験上の注意" },
+        { href: "https://www.dnc.ac.jp/albums/abm.php?d=753&amp=&f=abm00017949.pdf&amp=&n=%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%AD%A6%E5%85%A5%E5%AD%A6%E5%85%B1%E9%80%9A%E3%83%86%E3%82%B9%E3%83%88%E8%A9%A6%E9%A8%93%E5%A0%B4%E4%B8%80%E8%A6%A7.pdf", label: "大学入試センター：令和9年度 大学入学共通テスト 試験場一覧" },
+      ] },
+      { p: "会場は受験票に書かれた試験場を確認してください。「徒歩◯分」は地図の上の距離から出した目安です。営業時間は変わることがあるので、各店のページの出典から公式情報を確認してください。" },
     ],
   },
   {
@@ -2213,23 +2233,6 @@ const rawArticles: Article[] = [
       { h: "勉強で使うときのポイント", icon: "info", points: ["3店とも東口側にあり、歩いてはしごできる距離", "混み具合や長居のルールは公式に書かれていないので、店のルールに合わせて", "ほかの池袋のお店（スタバ・タリーズ・ブルーボトル）は「池袋で作業」のページで見られる"] },
       { h: "今回の3店", listings: ["renoir-ikebukuro-seibu-mae", "excelsior-minami-ikebukuro-1chome", "saint-marc-ikebukuro-higashiguchi"] },
       { p: "営業時間や設備は変わることがあります。お出かけ前に、各店のページの出典から公式情報を確認してください。" },
-    ],
-  },
-  {
-    slug: "shibuya-power-cafe-guide",
-    title: "渋谷で電源のあるカフェを探すときの、3つのコツ",
-    lead: "駅前は満席でも、5分歩けば空いている。電源席を確実に取るための時間帯と選び方をまとめました。",
-    station: "shibuya",
-    publishedAt: "2026-10-28",
-    readMin: 4,
-    body: [
-      { h: "1. 駅から5分以上離れる" },
-      { p: "駅前の大型店は回転が速いぶん、電源席はほぼ埋まっています。坂を一本上がるだけで、席の空き具合はかなり変わります。" },
-      { h: "2. 13時半〜16時を狙う" },
-      { p: "ランチの波が引いたあとから夕方までが、もっとも席を取りやすい時間帯です。土日はこの時間だけ時間制限を設ける店もあるので、行く前に店頭やお店の案内を確認してください。" },
-      { h: "3. 電源の位置を先に確認する" },
-      { p: "同じ店でも、電源があるのは壁沿いやカウンターだけということがよくあります。各店のページには公式情報で確かめた電源の有無を載せています。席の場所は、入店時にお店の人に聞くのが確実です。" },
-      { h: "渋谷で電源のあるお店（公式情報で確認）", listings: ["excelsior-shibuya-miyamasuzaka", "doutor-shibuya-shin-minamiguchi", "renoir-shibuya-miyashita-park"] },
     ],
   },
   {

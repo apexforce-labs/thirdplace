@@ -1,6 +1,7 @@
 import SbNewYearFinder from "@/components/SbNewYearFinder";
 import NyDayFinder from "@/components/NyDayFinder";
 import ShareLoungeFinder from "@/components/ShareLoungeFinder";
+import LongStayFinder from "@/components/LongStayFinder";
 import { KOMEDA_NY_CHECKED, komedaNewYear } from "@/data/komedaNewYear";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,7 +10,8 @@ import { articleBySlug, articles } from "@/data/articles";
 import { listingById, stationSlugsFor } from "@/data/listings";
 import type { Listing } from "@/data/listings";
 import { ArticleBox, seatsOf, shortHours } from "@/components/ArticleParts";
-import { ArticleTable, type TableGroup, type TableRow } from "@/components/ArticleTable";
+import type { TableGroup, TableRow } from "@/components/ArticleTable";
+import { ArticleFinder } from "@/components/ArticleFinder";
 import { powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { dogParkingText } from "@/lib/dog";
 import { stationBySlug } from "@/data/stations";
@@ -22,6 +24,10 @@ import { holidayActive, holidayFor } from "@/data/holidayHours";
 import { clusterOf } from "@/lib/clusters";
 import { ClusterMap, ClusterNav } from "@/components/ClusterMap";
 import { ChainNearby } from "@/components/ChainNearby";
+import { ExamVenues } from "@/components/ExamVenues";
+import { StationSave } from "@/components/MyStation";
+import { stationOptions } from "@/lib/stationOptions";
+import { WORK_KW_TEST_STATIONS } from "@/lib/workSeo";
 
 export const dynamicParams = false;
 const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours", "starbucks-new-year-hours"];
@@ -70,6 +76,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     const pk = pickOf.get(l.id);
     return {
       id: l.id,
+      fullName: l.name,
       // チェーンの記事では「コメダ珈琲店」などの共通の頭を省いて短くする
       name: chain && l.name.includes(chain) ? l.name.slice(l.name.indexOf(" ") + 1) || l.name : l.name,
       station: l.station,
@@ -121,7 +128,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {b.more && <p className="art-dtable-more"><Link href={b.more.href}>{b.more.label} →</Link></p>}
               </section>);
   };
+  // 「よく使う駅を登録」。スタバの検索の下、なければ店の一覧の下に出す
+  const opts = purpose === "work" || purpose === "dog" ? stationOptions(purpose) : [];
+  const oneStation = shops.length > 0 && shops.every((l) => l.station === shops[0].station) ? shops[0].station : undefined;
+  const stationBox = (purpose === "work" || purpose === "dog") && opts.length > 0
+    ? <StationSave options={opts} purpose={purpose} suggest={[a.station, oneStation].find((s) => s && opts.some((o) => o.slug === s))} />
+    : null;
   const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops, chain);
+  // タイトルは「｜」の前を大きく、後ろを小さく（h1 の文字はそのまま）
+  const [titleMain, ...titleRest] = a.title.split("｜");
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
   // 店の一覧は表にまとめるので、本文の店リストと「駅ごとの店」の箇条書き（表の駅チップと同じ内容）は出さない
@@ -172,7 +187,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <Link href="/">トップ</Link>
           {crumbs.map((c) => <span key={c.href} style={{ display: "contents" }}><span>/</span><Link href={c.href}>{c.name}</Link></span>)}
         </nav>
-        <h1>{a.title}</h1>
+        <h1 className="art-h1">{titleMain}{titleRest.length > 0 && <small className="art-sub">{titleRest.join("｜")}</small>}</h1>
         {answer && (
           <div className="art-lede">
             <p className="art-answer">{answer}</p>
@@ -208,15 +223,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
         )}
-        {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
+        {a.examVenues && a.examVenues.length > 0 && <ExamVenues venues={a.examVenues} />}
         <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
-        {a.dogQuery !== undefined && (
-          <Link href={`/dog/${a.dogQuery ? `?${a.dogQuery}` : ""}`} className="art-finder">
-            <span className="k">条件を足して探す</span>
-            <b>駅や犬の大きさも選んで、この中から絞り込む</b>
-            <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
-          </Link>
-        )}
         {body.map((b, i) =>
           b.navCards ? (
             <nav key={i} className="ny-nav" aria-label={b.h ?? "チェーンから探す"}>
@@ -225,14 +233,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </nav>
           ) : b.nyHub ? (
             <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<NyDayFinder rows={b.nyHub.rows} checked={b.nyHub.checked} note={b.nyHub.note} placeholder={b.nyHub.placeholder} /></section>
-          ) : b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} /> : b.komedaFinder ? (
-            <SbNewYearFinder key={i} rows={komedaNewYear} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_NY_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} />
+          ) : b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} slot={stationBox} /> : b.komedaFinder ? (
+            <SbNewYearFinder key={i} slot={stationBox} rows={komedaNewYear} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_NY_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} />
+          ) : b.longStay ? (
+            <LongStayFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.shareLounge ? (
             <ShareLoungeFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.table && b.top ? dtable(b, i) : null,
         )}
-        {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
+        {groups.length > 0 && <ArticleFinder groups={groups} mode={purpose === "dog" ? "dog" : "work"} picks={(a.picks ?? []).length} plain={a.body.some((b) => b.sbFinder || b.nyHub)} />}
+        {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
+        {a.dogQuery !== undefined && (
+          <Link href={`/dog/${a.dogQuery ? `?${a.dogQuery}` : ""}`} className="art-finder">
+            <span className="k">条件を足して探す</span>
+            <b>駅や犬の大きさも選んで、この中から絞り込む</b>
+            <span className="d">{dogQueryLabel(a.dogQuery)}を選んだ状態で開きます</span>
+          </Link>
+        )}
         {chain && <ChainNearby chain={chain} shops={shops} />}
+        {!body.some((b) => b.sbFinder || b.komedaFinder) && (groups.length > 0 || body.some((b) => b.nyHub)) && stationBox}
         {a.voices && a.voices.length > 0 && (
           <section className="art-voices" aria-label="行ってみたひとこと">
             {a.voices.map((v, i) => {
@@ -259,7 +278,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </section>
             );
           }
-          if (b.sbFinder || b.komedaFinder || b.nyHub || b.navCards || b.shareLounge) return null;
+          if (b.sbFinder || b.komedaFinder || b.nyHub || b.navCards || b.shareLounge || b.longStay) return null;
           if (b.table) return b.top ? null : dtable(b, i);
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           // 店の一覧がある記事では、見出しだけを見せて中身は開くと出る（検索語を含む見出しと本文は残す）
@@ -278,7 +297,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <nav className="art-next" aria-label={`${station.name}駅でもっと探す`}>
             <h2>{station.name}駅でもっと探す</h2>
             <Link href={`/${purpose}/${a.station}/`} className="art-next-main">
-              <b>{purpose === "dog" ? `${station.name}駅で犬と入れるお店をすべて見る` : `${station.name}駅の作業カフェをすべて見る`}</b>
+              <b>{purpose === "dog" ? `${station.name}駅で犬と入れるお店をすべて見る` : (WORK_KW_TEST_STATIONS.has(station.slug) ? `${station.name}の作業カフェ一覧をすべて見る` : `${station.name}駅の作業カフェをすべて見る`)}</b>
               <span>地図と条件（{purpose === "dog" ? "店内OK・駐車場など" : "電源・Wi-Fi・営業時間など"}）で絞り込めます</span>
             </Link>
             {sameStation.length > 0 && (
@@ -365,3 +384,4 @@ function dogQueryLabel(qs: string) {
   ].filter(Boolean);
   return parts.length ? `「${parts.join("・")}」` : "条件なし";
 }
+

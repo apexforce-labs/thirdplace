@@ -19,7 +19,7 @@ import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
 import { WorkPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
 import { topicItems, topicsForStation } from "@/data/workTopics";
-import { workDescription } from "@/lib/workSeo";
+import { workDescription, WORK_KW_TEST_STATIONS } from "@/lib/workSeo";
 import { stationWorkFaq } from "@/lib/workFaq";
 import { dogStationDescription, dogStationTitle, stationDogFaq } from "@/lib/dogSeo";
 import { placeItemListLd } from "@/lib/placeLd";
@@ -31,8 +31,10 @@ import { checkedMonth, fmtDate, latestChecked, stationDogAnswer, stationWorkAnsw
 
 type Params = Promise<{ purpose: string; station: string }>;
 
-const CONDITION_ARTICLES: Record<string, { slug: string; label: string }[]> = {
+const CONDITION_ARTICLES: Record<string, { slug: string; label: string; stations?: string[] }[]> = {
   work: [
+    // 長居できる店がある駅だけに出す（記事側のカードから各駅の /work/ に戻れる）
+    { slug: "long-stay-work-cafe-tokyo", label: "時間制限なしで長居できるカフェ", stations: ["shibuya", "shinjuku", "akihabara", "kichijoji", "sangenjaya", "takadanobaba", "ikebukuro"] },
     { slug: "early-morning-work-cafe-tokyo", label: "朝早くから作業できるカフェ" },
     { slug: "late-night-work-cafe-tokyo", label: "夜おそくまで作業できるカフェ" },
     { slug: "non-smoking-work-cafe-tokyo", label: "全席禁煙で作業できるカフェ" },
@@ -70,8 +72,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // 検索結果で「件数」と「いつ確かめたか」が見えるように、確認した年月を title の末尾に入れる（海外ガイドの Updated 表記にならう）
   const ym = checkedMonth(latestChecked(listingsByStation(st.slug, p.slug as PurposeSlug)));
   return {
-    title: `${st.name}駅の作業・電源カフェ${n > 0 ? `${n}選` : ""}｜Wi-Fi・営業時間を比較${ym ? `【${ym}確認】` : ""}`,
-    description: workDescription(st.name, listingsByStation(st.slug, p.slug as PurposeSlug)),
+    // 渋谷・新宿は「渋谷 作業カフェ」の言い方に合わせる検証中（WORK_KW_TEST_STATIONS）
+    title: WORK_KW_TEST_STATIONS.has(st.slug)
+      ? `${st.name}の作業カフェ${n > 0 ? `${n}選` : ""}｜電源・Wi-Fi・閉店時刻で比較${ym ? `【${ym}確認】` : ""}`
+      : `${st.name}駅の作業・電源カフェ${n > 0 ? `${n}選` : ""}｜Wi-Fi・営業時間を比較${ym ? `【${ym}確認】` : ""}`,
+    description: workDescription(st.name, listingsByStation(st.slug, p.slug as PurposeSlug), st.slug),
     alternates: { canonical: `/${p.slug}/${st.slug}/` },
   };
 }
@@ -124,6 +129,7 @@ export default async function Page({ params }: { params: Params }) {
     renoir: items.some((l) => /^(renoir|nyc)-/.test(l.id)),
   } : null;
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
+  const conditionLinks = (CONDITION_ARTICLES[p.slug] ?? []).filter((c) => !c.stations || c.stations.includes(st.slug));
   return (
     <div className="wrap station-page">
       <nav className="crumbs" aria-label="パンくず">
@@ -135,7 +141,7 @@ export default async function Page({ params }: { params: Params }) {
         )}
         <div className="title">
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
-          <h1>{isWork ? `${st.name}駅で作業・勉強できる電源カフェ${items.length > 0 ? `${items.length}選` : ""}` : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店${items.length >= 3 ? `${items.length}選` : ""}`}</h1>
+          <h1>{isWork ? (WORK_KW_TEST_STATIONS.has(st.slug) ? `${st.name}の作業カフェ${items.length > 0 ? `${items.length}選` : ""}（電源・Wi-Fi・閉店時刻）` : `${st.name}駅で作業・勉強できる電源カフェ${items.length > 0 ? `${items.length}選` : ""}`) : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店${items.length >= 3 ? `${items.length}選` : ""}`}</h1>
         </div>
         <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         <OpenNowSummary items={items.map((l) => ({ id: l.id, name: l.name, week: encodeWeek(listingWeek(l)), hol: encodeHoliday(l.id) }))} filterable={isWork} />
@@ -252,11 +258,11 @@ export default async function Page({ params }: { params: Params }) {
           </ul>
         </nav>
       )}
-      {(CONDITION_ARTICLES[p.slug] ?? []).length > 0 && (
+      {conditionLinks.length > 0 && (
         <nav className="station-articles" aria-label="条件でさがす">
           <h2>条件でさがす</h2>
           <ul>
-            {(CONDITION_ARTICLES[p.slug] ?? []).map((c) => (
+            {conditionLinks.map((c) => (
               <li key={c.slug}><Link href={`/articles/${c.slug}/`}>{c.label}</Link></li>
             ))}
           </ul>
