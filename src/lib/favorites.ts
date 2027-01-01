@@ -2,7 +2,7 @@
  * お気に入り（保存したお店）。ログインなしで、この端末のブラウザ（localStorage）にだけ保存する。
  * サーバーには送らない。将来の会員登録で引き継げるよう、形を小さく保つ。
  */
-export type Favorite = { id: string; name: string; station: string; stationName: string; savedAt: string };
+export type Favorite = { id: string; name: string; station: string; stationName: string; savedAt: string; hours?: string };
 
 const KEY = "tp_favorites_v1";
 const EVENT = "tp-favorites-change";
@@ -38,6 +38,19 @@ export function toggleFavorite(f: Omit<Favorite, "savedAt">): boolean {
   }
   write([{ ...f, savedAt: new Date().toISOString() }, ...list].slice(0, 200));
   return true;
+}
+
+/** 保存した時点の営業時間を覚えておく（あとで変わったら一覧で知らせる）。hours が無い古い保存にも使う */
+export function setFavoriteHours(hours: Record<string, string>) {
+  const list = readFavorites();
+  let changed = false;
+  const next = list.map((f) => (f.hours === undefined && hours[f.id] ? ((changed = true), { ...f, hours: hours[f.id] }) : f));
+  if (changed) write(next);
+}
+
+/** 変わった営業時間を見たことにする */
+export function ackFavoriteHours(id: string, hours: string) {
+  write(readFavorites().map((f) => (f.id === id ? { ...f, hours } : f)));
 }
 
 export function removeFavorite(id: string) {

@@ -3,11 +3,14 @@
 import { memo, useState } from "react";
 import { ArticleMap } from "./ArticleMap";
 import { DogWelcomePaws } from "./DogWhere";
+import { FavoriteStar } from "./Favorites";
 
 /** 表の1行。サーバー側で店舗データから作って渡す（公式に書かれていることだけ） */
 export type TableRow = {
   id: string;
   name: string;
+  /** 省略しない店名（保存に使う） */
+  fullName?: string;
   station: string;
   stationName: string;
   access: string;
@@ -96,7 +99,7 @@ export function ArticleTable({ groups, mode, detail = false }: { groups: TableGr
                     <span className="ed-no" aria-hidden>{n}</span>
                     <div className="ed-body">
                       {r.pick && <span className="ed-label">{r.pick.label}</span>}
-                      <h3 className="ed-h"><a href={`/place/${r.id}/`} className="ed-name">{r.name}</a></h3>
+                      <h3 className="ed-h"><a href={`/place/${r.id}/`} className="ed-name">{r.name}</a><FavoriteStar id={r.id} name={r.fullName ?? r.name} station={r.station} stationName={r.stationName} hours={r.hoursFull} /></h3>
                       <span className="ed-loc">{Ico.pin}{r.access}</span>
                       {!r.pick && r.fit ? <p className="ed-note ed-fit"><span>向いている人</span>{r.fit}</p> : line && <p className="ed-note">{line}</p>}
                       {r.holiday && <p className="ed-hol">年末年始：{r.holiday}</p>}
