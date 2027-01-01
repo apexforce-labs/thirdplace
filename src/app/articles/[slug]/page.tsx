@@ -21,6 +21,7 @@ import { holidayActive, holidayFor } from "@/data/holidayHours";
 import { clusterOf } from "@/lib/clusters";
 import { ClusterMap, ClusterNav } from "@/components/ClusterMap";
 import { ChainNearby } from "@/components/ChainNearby";
+import { ExamVenues } from "@/components/ExamVenues";
 
 export const dynamicParams = false;
 const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours", "starbucks-new-year-hours"];
@@ -207,6 +208,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
         )}
+        {a.examVenues && a.examVenues.length > 0 && <ExamVenues venues={a.examVenues} />}
         {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
         {a.dogQuery !== undefined && (

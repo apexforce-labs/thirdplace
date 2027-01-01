@@ -78,6 +78,11 @@ export type Article = {
    * 答えのすぐ下に出す「場所のルール」カード（例：犬と行ける神社）。公式の案内で確かめたものだけを書き、出典を必ず付ける。
    * status：ok＝行ける／part＝場所に条件あり／reserve＝予約制／ng＝行けない。near は帰りに寄れる掲載店の id
    */
+  /**
+   * 試験会場ごとのカード（例：共通テストの会場の近くで待てる店）。会場の名前は大学入試センターの試験場一覧のとおりに書く。
+   * near は近くの掲載店：walk は会場から歩く分数の目安（地図上の距離から出した値）、open は試験の日（土日）の営業時間
+   */
+  examVenues?: { name: string; area: string; station: string; note?: string; src: { label: string; url: string }; near: { id: string; walk: number; open: string; why: string }[] }[];
   spots?: { name: string; area: string; status: "ok" | "part" | "reserve" | "ng"; badge: string; rules: string[]; newyear?: string; nyWarn?: boolean; src: { label: string; url: string }; near?: string[] }[];
   body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string }; top?: boolean; more?: { href: string; label: string }; sbFinder?: { ward?: string; wardHref?: Record<string, string> }; komedaFinder?: boolean; nyHub?: { rows: { id: string; name: string; station: string; href: string; summary: string; v: (string | null | undefined)[] }[]; checked: string; note?: string; placeholder?: string }; navCards?: { href: string; title: string; sub: string }[] }[];
 };
