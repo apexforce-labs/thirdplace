@@ -4,12 +4,14 @@ import HoursFinder from "@/components/HoursFinder";
 import { SB_HOURS_CHECKED, sbHours } from "@/data/starbucksHours";
 import { KOMEDA_HOURS_DAYS, SB_HOURS_DAYS } from "@/data/chainHoursArticles";
 import { KOMEDA_HOURS_CHECKED, komedaHours } from "@/data/komedaHours";
+import ShareLoungeFinder from "@/components/ShareLoungeFinder";
+import LongStayFinder from "@/components/LongStayFinder";
 import { KOMEDA_NY_CHECKED, komedaNewYear } from "@/data/komedaNewYear";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articleBySlug, articles } from "@/data/articles";
-import { listingById } from "@/data/listings";
+import { listingById, stationSlugsFor } from "@/data/listings";
 import type { Listing } from "@/data/listings";
 import { ArticleBox, seatsOf, shortHours } from "@/components/ArticleParts";
 import { ArticleTable, type TableGroup, type TableRow } from "@/components/ArticleTable";
@@ -25,6 +27,9 @@ import { holidayActive, holidayFor } from "@/data/holidayHours";
 import { clusterOf } from "@/lib/clusters";
 import { ClusterMap, ClusterNav } from "@/components/ClusterMap";
 import { ChainNearby } from "@/components/ChainNearby";
+import { ExamVenues } from "@/components/ExamVenues";
+import { StationSave } from "@/components/MyStation";
+import { stationOptions } from "@/lib/stationOptions";
 
 export const dynamicParams = false;
 const NEW_YEAR_SLUGS = ["new-year-cafe-hours-tokyo", "renoir-new-year-hours", "starbucks-new-year-hours"];
@@ -73,6 +78,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     const pk = pickOf.get(l.id);
     return {
       id: l.id,
+      fullName: l.name,
       // チェーンの記事では「コメダ珈琲店」などの共通の頭を省いて短くする
       name: chain && l.name.includes(chain) ? l.name.slice(l.name.indexOf(" ") + 1) || l.name : l.name,
       station: l.station,
@@ -124,6 +130,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {b.more && <p className="art-dtable-more"><Link href={b.more.href}>{b.more.label} →</Link></p>}
               </section>);
   };
+  // 「よく使う駅を登録」。スタバの検索の下、なければ店の一覧の下に出す
+  const opts = purpose === "work" || purpose === "dog" ? stationOptions(purpose) : [];
+  const oneStation = shops.length > 0 && shops.every((l) => l.station === shops[0].station) ? shops[0].station : undefined;
+  const stationBox = (purpose === "work" || purpose === "dog") && opts.length > 0
+    ? <StationSave options={opts} purpose={purpose} suggest={[a.station, oneStation].find((s) => s && opts.some((o) => o.slug === s))} />
+    : null;
   const answer = a.answer ?? autoAnswer(a.purpose === "dog", shops, chain);
   const last = a.body[a.body.length - 1];
   const foot = last && !last.h && !last.listings && !last.links ? last : undefined;
@@ -211,6 +223,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
         )}
+        {a.examVenues && a.examVenues.length > 0 && <ExamVenues venues={a.examVenues} />}
         {groups.length > 0 && <p className="art-dek">{a.lead}</p>}
         <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
         {a.dogQuery !== undefined && (
@@ -228,18 +241,23 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </nav>
           ) : b.nyHub ? (
             <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<NyDayFinder rows={b.nyHub.rows} checked={b.nyHub.checked} note={b.nyHub.note} placeholder={b.nyHub.placeholder} /></section>
-          ) : b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} /> : b.hoursFinder ? (
+          ) : b.sbFinder ? <SbNewYearFinder key={i} ward={b.sbFinder.ward} wardHref={b.sbFinder.wardHref} slot={stationBox} /> : b.hoursFinder ? (
             b.hoursFinder.chain === "sb" ? (
-              <HoursFinder key={i} rows={b.hoursFinder.ward ? sbHours.filter((r) => r.ward === b.hoursFinder?.ward) : sbHours} days={SB_HOURS_DAYS} brand="スタバ" href="https://store.starbucks.co.jp/detail-{id}/" ward={b.hoursFinder.ward} wardHref={b.hoursFinder.wardHref} legend={`${SB_HOURS_CHECKED.slice(5).replace("-", "/")}に公式の店舗検索で確認、店名から公式ページへ`} />
+              <HoursFinder key={i} slot={stationBox} rows={b.hoursFinder.ward ? sbHours.filter((r) => r.ward === b.hoursFinder?.ward) : sbHours} days={SB_HOURS_DAYS} brand="スタバ" href="https://store.starbucks.co.jp/detail-{id}/" ward={b.hoursFinder.ward} wardHref={b.hoursFinder.wardHref} legend={`${SB_HOURS_CHECKED.slice(5).replace("-", "/")}に公式の店舗検索で確認、店名から公式ページへ`} />
             ) : (
-              <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<HoursFinder rows={komedaHours} days={KOMEDA_HOURS_DAYS} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_HOURS_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} /></section>
+              <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<HoursFinder slot={stationBox} rows={komedaHours} days={KOMEDA_HOURS_DAYS} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_HOURS_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} /></section>
             )
           ) : b.komedaFinder ? (
-            <SbNewYearFinder key={i} rows={komedaNewYear} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_NY_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} />
+            <SbNewYearFinder key={i} slot={stationBox} rows={komedaNewYear} brand="コメダ" href="https://www.komeda.co.jp/shop/detail.html?id={id}" legend={`${KOMEDA_NY_CHECKED.slice(5).replace("-", "/")}にコメダ公式の店舗ページで確認。電源・Wi-Fiも公式の表示。店名から公式ページへ`} />
+          ) : b.longStay ? (
+            <LongStayFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
+          ) : b.shareLounge ? (
+            <ShareLoungeFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.table && b.top ? dtable(b, i) : null,
         )}
         {groups.length > 0 && <ArticleTable groups={groups} mode={purpose === "dog" ? "dog" : "work"} detail={!!chain} />}
         {chain && <ChainNearby chain={chain} shops={shops} />}
+        {!body.some((b) => b.sbFinder || b.komedaFinder || b.hoursFinder) && (groups.length > 0 || body.some((b) => b.nyHub)) && stationBox}
         {a.voices && a.voices.length > 0 && (
           <section className="art-voices" aria-label="行ってみたひとこと">
             {a.voices.map((v, i) => {
@@ -266,7 +284,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </section>
             );
           }
-          if (b.sbFinder || b.komedaFinder || b.hoursFinder || b.nyHub || b.navCards) return null;
+          if (b.sbFinder || b.komedaFinder || b.hoursFinder || b.nyHub || b.navCards || b.shareLounge || b.longStay) return null;
           if (b.table) return b.top ? null : dtable(b, i);
           if (!b.h) return <p key={i} className="art-foot">{b.p}</p>;
           // 店の一覧がある記事では、見出しだけを見せて中身は開くと出る（検索語を含む見出しと本文は残す）

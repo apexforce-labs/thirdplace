@@ -2,7 +2,7 @@
 
 // チェーンのいつもの営業時間を、店名・駅名・区で探して、曜日を選んで見る部品（スタバ・コメダの営業時間の記事）。
 // 全店の時間は最初のHTMLに入れておき（折りたたみの中も含む）、検索と曜日・条件の切り替えはブラウザ側で行う。
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 
 export type HoursRow = { id: string; name: string; ward: string; pref?: string; wifi?: boolean; power?: boolean; h: (string | undefined)[]; note?: string };
 export type HoursDay = { label: string; long: string };
@@ -47,7 +47,7 @@ function Row({ r, day, days, href, tagWifi }: { r: HoursRow; day: number; days: 
   );
 }
 
-export default function HoursFinder({ rows: src, days, brand, href, legend, ward, wardHref }: { rows: HoursRow[]; days: HoursDay[]; brand: string; href: string; legend: string; ward?: string; wardHref?: Record<string, string> }) {
+export default function HoursFinder({ rows: src, days, brand, href, legend, ward, wardHref, slot }: { slot?: ReactNode; rows: HoursRow[]; days: HoursDay[]; brand: string; href: string; legend: string; ward?: string; wardHref?: Record<string, string> }) {
   const all = useMemo(() => (ward ? src.filter((r) => r.ward === ward) : src), [ward, src]);
   const hasPw = src.some((r) => r.power);
   const hasMissing = src.some((r) => r.h.some((x) => !x));
@@ -67,6 +67,9 @@ export default function HoursFinder({ rows: src, days, brand, href, legend, ward
     const q0 = new URLSearchParams(window.location.search).get("q");
     if (q0) setQ(q0.slice(0, 20));
   }, [days.length]);
+
+  // 記事の下の「よく使う駅を登録」に、探した駅名を渡す
+  useEffect(() => { window.dispatchEvent(new CustomEvent("tp:sb-query", { detail: q })); }, [q]);
 
   const nq = norm(q);
   const hit = (r: HoursRow) =>
@@ -119,6 +122,8 @@ export default function HoursFinder({ rows: src, days, brand, href, legend, ward
           {!ward && rows.length > 80 && <p className="sbf-empty">ほかに{rows.length - 80}店。区の名前で絞りこむと見やすくなります。</p>}
         </div>
       )}
+
+      {slot}
 
       {!ward && (
         <div className={searching ? "sbf-regions dim" : "sbf-regions"}>

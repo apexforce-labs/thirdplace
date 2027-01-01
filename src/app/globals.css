@@ -1656,3 +1656,125 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 @media (max-width: 420px) { .site-header .btn { padding: 0 12px; font-size: 12px; } .site-header .btn::after { content: ""; } .logo { font-size: 20px; } }
 .pop .section-head h2, .pop .scene-group-head h2 { font-family: var(--font-body); font-weight: 900; }
 .sbf .hf-conds { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+
+/* 試験会場ごとの「待つならここ」（共通テストの付き添い） */
+.exv-wrap { margin: 14px 0 0; }
+.article .exv-pick-h { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: var(--ink-3); letter-spacing: .04em; }
+.exv-jump { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.exv-jump a { display: block; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 12px; text-decoration: none; }
+.exv { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.exv-card { scroll-margin-top: 90px; background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 12px 14px; box-shadow: var(--pop-sm); border-top: 4px solid #3b6fb6; }
+.article .exv-head h2 { border-left: 0; padding-left: 0; margin: 0; font-size: 16.5px; line-height: 1.35; font-family: var(--font-body); font-weight: 800; }
+.article .exv-head p { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.exv-main { margin: 10px 0 0; background: #eef3fb; border-radius: 12px; padding: 10px 12px; }
+.exv-tag { display: inline-block; font-size: 11px; font-weight: 800; color: #fff; background: #3b6fb6; border-radius: 6px; padding: 1px 8px; }
+.exv-name { display: block; margin: 4px 0 0; font-weight: 800; font-size: 16px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.article .exv-why { margin: 3px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.exv-chips { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 4px; }
+.exv-chips li { background: var(--surface); border-radius: 8px; padding: 4px 6px; display: flex; flex-direction: column; min-width: 0; }
+.exv-chips span { font-size: 10.5px; color: var(--ink-3); font-weight: 700; }
+.exv-chips b { font-size: 11.5px; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.exv-chips .is-good b { color: #2f7a57; }
+.exv-chips .is-unk b { color: var(--ink-3); font-weight: 600; }
+.exv-alt { margin: 8px 0 0; display: flex; gap: 8px; align-items: baseline; }
+.article .exv-alt p { flex: none; margin: 0; font-size: 11.5px; font-weight: 800; color: var(--ink-3); }
+.exv-alt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.exv-alt li { font-size: 13px; line-height: 1.4; }
+.exv-alt a { color: var(--ink); font-weight: 700; }
+.exv-alt span { display: block; font-size: 11.5px; color: var(--ink-3); }
+.article .exv-src { margin: 8px 0 0; font-size: 11.5px; }
+.exv-src a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 720px) { .exv { grid-template-columns: 1fr 1fr; } }
+/* ---------- よく使う駅（記事・トップ）と、記事カードの☆ ---------- */
+.mys { margin: 20px 0; padding: 14px 16px; border-radius: 16px; border: 1.5px dashed var(--edge); background: var(--tint); font-size: 14px; line-height: 1.65; }
+.mys.is-loading { min-height: 0; padding: 0; border: 0; margin: 0; background: none; }
+.mys.is-on { border-style: solid; border-color: var(--c-work); background: var(--c-work-soft); }
+.mys-h { margin: 0 0 4px; font: 800 15px/1.45 var(--font-display); display: flex; gap: 6px; align-items: baseline; }
+.mys-p { margin: 0 0 10px; color: var(--ink-2); }
+.mys-p b { color: var(--ink); }
+.mys-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.mys select { flex: 1 1 180px; min-width: 0; height: 42px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); font: 700 15px var(--font-body); }
+.mys-btn { height: 42px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); font: 800 14px var(--font-display); cursor: pointer; box-shadow: var(--pop-sm); }
+.mys-btn:disabled { opacity: .4; cursor: default; }
+.mys-links { margin: 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-weight: 700; }
+.mys-link { border: 0; background: none; padding: 0; color: var(--ink-2); font: 700 13px var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mys-sub { margin: 10px 0 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: var(--ink-2); font-size: 13px; }
+.mys-sub select { flex: 0 1 200px; height: 36px; font-size: 14px; }
+.mys-home { margin: 18px 0 8px; }
+.mys-home.is-on { background: var(--surface); }
+.mys-home.is-dog { border-color: var(--c-dog); }
+.mys-home-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.mys-home-head h2 { font-size: 18px; display: flex; gap: 6px; align-items: baseline; margin-right: auto; }
+.mys-home-head h2 small { font-size: 12.5px; color: var(--ink-2); font-family: var(--font-body); font-weight: 700; }
+.mys-all { display: inline-block; font-weight: 800; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.mys-fav { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--c-power-soft); color: var(--ink); font-weight: 700; font-size: 13.5px; text-decoration: none; }
+.mys-fav b { color: #a26a00; }
+.mys-fav-go { margin-left: auto; font-weight: 800; }
+.ed-h { display: flex; align-items: flex-start; gap: 8px; }
+.ed-h .ed-name { flex: 1; }
+.fav-star-wrap { position: relative; flex: none; }
+.fav-star-btn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--edge); background: var(--surface); color: var(--ink-3); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.fav-star-btn.on { color: #c98a00; background: var(--c-power-soft); border-color: var(--c-power); }
+.fav-star-hint { position: absolute; right: 0; top: 40px; z-index: 5; width: 210px; padding: 8px 10px; border-radius: 10px; background: var(--ink); color: var(--bg); font: 700 12px/1.5 var(--font-body); text-decoration: none; box-shadow: var(--pop); }
+.fav-changed { display: block; margin-top: 4px; font-size: 13px; color: var(--ink); }
+.fav-changed em { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 999px; background: var(--c-power-soft); font-style: normal; font-weight: 800; font-size: 12px; }
+.fav-changed s { display: block; color: var(--ink-3); font-size: 12px; }
+
+/* シェアラウンジの記事：目的別のおすすめ → エリア・条件で絞れる店カード */
+.slf { margin: 16px 0 8px; }
+.slf-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.slf-pick { background: var(--surface); border: 1px solid var(--hair); border-top: 4px solid var(--c-work, #3f8f6b); border-radius: 14px; padding: 10px 12px; box-shadow: var(--pop-sm); }
+.slf .slf-pick-k { margin: 0 0 4px; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.slf-pick-k small { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.slf-pick ul { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.45; }
+.slf-pick li { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; border-top: 1px dashed var(--hair); }
+.slf-pick li a { color: var(--ink); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.slf-pick li span { flex: none; color: var(--ink-2); font-size: 12px; }
+.slf-pick li.slf-pick-more { color: var(--ink-3); font-size: 12px; }
+.article .slf-h { margin-top: 22px; }
+.slf-ctrl { margin-top: 12px; padding: 2px 0 8px; border-bottom: 1px solid var(--hair); }
+.slf-groups { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+.slf-groups button { flex: none; font: inherit; font-size: 13.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.slf-groups button small { margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.slf-groups button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.slf-groups button[aria-pressed="true"] small { color: var(--surface); opacity: .75; }
+.slf-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 6px; font-size: 13.5px; color: var(--ink-2); }
+.slf-sort select { margin-left: 6px; font: inherit; font-size: 14px; padding: 4px 6px; border-radius: 8px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); }
+.slf-only { display: flex; align-items: center; gap: 5px; }
+.slf-only input { width: 17px; height: 17px; }
+.slf .slf-count { margin: 10px 0 6px; font-size: 13px; color: var(--ink-3); }
+.slf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.slf-card { background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 11px 13px; box-shadow: var(--pop-sm); scroll-margin-top: 80px; }
+.slf-card:target { outline: 2px solid var(--c-work, #3f8f6b); }
+.slf-head { display: flex; align-items: baseline; gap: 8px; }
+.slf-area { flex: none; font-size: 11.5px; font-weight: 800; color: #2d6e50; background: var(--c-work-soft, #e5f0ea); border-radius: 999px; padding: 2px 9px; }
+.slf-name { font-size: 15.5px; font-weight: 800; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.slf .slf-access { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.slf-nums { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px; margin: 8px 0 0; }
+.slf-nums div { background: var(--tint); border-radius: 10px; padding: 5px 8px; }
+.slf-nums dt { font-size: 10.5px; color: var(--ink-3); font-weight: 700; }
+.slf-nums dd { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.slf-tags { list-style: none; margin: 7px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.slf-tags li { font-size: 11.5px; font-weight: 700; color: var(--ink-2); border: 1px solid var(--edge); border-radius: 999px; padding: 1px 8px; }
+.slf .slf-near { margin: 8px 0 0; font-size: 12.5px; }
+.slf-near a { color: var(--ink); font-weight: 700; text-decoration: none; background: var(--tint); border-radius: 8px; padding: 3px 8px; display: inline-block; }
+.slf .slf-legend { font-size: 12px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.7; }
+@media (min-width: 720px) { .slf-picks { grid-template-columns: repeat(4, 1fr); } .slf-list { grid-template-columns: 1fr 1fr; } }
+
+/* 長居できる場所の記事：シェアラウンジの .slf-* を土台に、電源・Wi-Fi・席数・営業時間の4マスとルールの行を足す */
+.lsf-group { margin-top: 18px; }
+.article .lsf-h, .lsf-h { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+.lsf-h small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--ink-3); font-family: inherit; }
+.lsf-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 0; }
+.lsf-nums div { background: var(--tint); border-radius: 10px; padding: 5px 8px; min-width: 0; }
+.lsf-nums dt { font-size: 10.5px; color: var(--ink-3); font-weight: 700; }
+.lsf-nums dd { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+.lsf .lsf-rule { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.lsf-rule b { display: block; color: var(--ink); font-size: 14px; }
+.lsf .lsf-call { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.lsf .slf-near { display: flex; flex-wrap: wrap; gap: 6px; }
+.lsf .slf-near:empty { display: none; }
+.lsf-open, .lsf-closed { flex: none; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; }
+.lsf-open { color: #fff; background: #2d8a5f; }
+.lsf-closed { color: var(--ink-3); border: 1px solid var(--edge); }
+.lsf .slf-near a.lsf-map { background: var(--ink); color: var(--surface); }
