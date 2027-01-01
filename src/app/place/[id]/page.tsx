@@ -10,8 +10,8 @@ import { WalkRouteMap } from "@/components/WalkRouteMap";
 import { googleWalkUrl, walkRouteFor } from "@/lib/walkRoutes";
 import { ScoreRadar } from "@/components/ScoreRadar";
 import { IndieTag, KeyTiles } from "@/components/KeyInfo";
-import { DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
-import { DogGroupArt, DogWhereBadge } from "@/components/DogWhere";
+import { DOG_WELCOME_LEGEND, DOG_WHERE, dogMenuText, dogParkingText, nearbyParkingUrl } from "@/lib/dog";
+import { DogGroupArt, DogWelcomePaws, DogWhereBadge } from "@/components/DogWhere";
 import { articlesWith, placeAnswer } from "@/lib/aiSummary";
 import { placeLd } from "@/lib/placeLd";
 import { FavoriteButton } from "@/components/Favorites";
@@ -85,6 +85,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
               </div>
               <dl>
                 <dt>犬が入れる場所</dt><dd className="dog-where-dd"><DogWhereBadge where={l.dog.where} size="lg" /><span className="dog-where-note">{l.dog.whereNote}</span></dd>
+                {l.dog.where !== "ask" && (<><dt>犬の歓迎度</dt><dd><DogWelcomePaws dog={l.dog} withText /><br /><small className="dog-welcome-legend">{DOG_WELCOME_LEGEND}</small></dd></>)}
                 <dt>犬ごはん</dt><dd>{dogMenuText(l.dog)}</dd>
                 <dt>駐車場</dt>
                 <dd>

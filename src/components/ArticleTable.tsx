@@ -2,6 +2,7 @@
 
 import { memo, useState } from "react";
 import { ArticleMap } from "./ArticleMap";
+import { DogWelcomePaws } from "./DogWhere";
 
 /** 表の1行。サーバー側で店舗データから作って渡す（公式に書かれていることだけ） */
 export type TableRow = {
@@ -105,6 +106,7 @@ export function ArticleTable({ groups, mode, detail = false }: { groups: TableGr
                         {mode === "dog" && r.dog ? (
                           <>
                             {!sameWhere && <li><span className={`at-dog at-dog-${r.dog.where}`}>{DOG_SHORT[r.dog.where]}</span></li>}
+                            {r.dog.where !== "ask" && <li className="ed-welcome"><DogWelcomePaws dog={r.dog} /></li>}
                             <li className={r.dog.parking ? "" : "off"}>{Ico.park}駐車場{!r.dog.parking && <span className="visually-hidden">（記載なし）</span>}</li>
                             <li className={r.dog.menu ? "" : "off"}>{Ico.food}犬ごはん{!r.dog.menu && <span className="visually-hidden">（記載なし）</span>}</li>
                           </>
@@ -129,7 +131,7 @@ export function ArticleTable({ groups, mode, detail = false }: { groups: TableGr
       )}
       <p className="at-legend">
         {mode === "dog" && sameWhere ? `${total}店とも${sameWhere === "inside" ? "犬と店内OK" : sameWhere === "terrace" ? "犬はテラス席のみ" : "犬連れは事前に確認"}。` : ""}
-        薄い文字＝公式に記載なし。店名から詳しい情報へ。
+        薄い文字＝公式に記載なし。{mode === "dog" ? "肉球の数は犬の歓迎度（3つ＝店内OKで大型犬OKか犬ごはんあり／2つ＝店内OK／1つ＝テラス席のみ）。" : ""}店名から詳しい情報へ。
       </p>
     </section>
   );

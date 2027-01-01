@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { isSponsored, type Listing } from "@/data/listings";
 import { dogMenuText, dogParkingText } from "@/lib/dog";
-import { DogWhereBadge } from "./DogWhere";
+import { DogWelcomePaws, DogWhereBadge } from "./DogWhere";
 import { IndieTag, KeyChips } from "@/components/KeyInfo";
 import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { encodeWeek, listingWeek } from "@/lib/hours";
@@ -37,6 +37,7 @@ export function ListingList({ items, start = 0, mode = "work" }: { items: Listin
               {l.dog && (
                 <span className="dog-where-row">
                   <DogWhereBadge where={l.dog.where} />
+                  <DogWelcomePaws dog={l.dog} />
                   <span className="dog-where-note">{l.dog.whereNote}</span>
                 </span>
               )}

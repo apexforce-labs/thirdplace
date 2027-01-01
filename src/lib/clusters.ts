@@ -64,6 +64,7 @@ const DOG_GROUPS: ClusterGroup[] = [
   {
     key: "stay", label: "過ごし方で選ぶ", icon: "food",
     items: [
+      { slug: "dog-lunch-tokyo", short: "ランチできる" },
       { slug: "dog-menu-cafe-tokyo", short: "犬用メニューあり" },
       { slug: "dog-run-cafe-tokyo", short: "ドッグラン付き" },
       { slug: "dog-cafe-wifi-tokyo", short: "Wi-Fiあり・作業できる" },

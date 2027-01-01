@@ -244,8 +244,9 @@ p { margin: 0; }
 .score-panel .axis .v { font-size: 13px; min-width: 7em; }
 @media (max-width: 560px) { .score-panel { grid-template-columns: 1fr; } .score-panel .axis { grid-template-columns: 8.2em minmax(0, 1fr); } .score-panel .axis .v { grid-column: 2; text-align: left; } }
 .detail { margin-top: 20px; overflow: hidden; }
-.detail dl { margin: 0; display: grid; grid-template-columns: 10em 1fr; }
+.detail dl { margin: 0; display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); }
 .detail dt, .detail dd { margin: 0; padding: 14px 20px; border-bottom: 1.5px solid var(--hair); font-size: 14px; }
+.detail dt, .detail dd { min-width: 0; overflow-wrap: anywhere; }
 .detail dt { color: var(--ink-3); font-weight: 800; font-size: 13px; }
 .detail dd { font-weight: 700; }
 .detail dl > :nth-last-child(-n+2) { border-bottom: 0; }
@@ -1655,3 +1656,16 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .logo { white-space: nowrap; }
 @media (max-width: 420px) { .site-header .btn { padding: 0 12px; font-size: 12px; } .site-header .btn::after { content: ""; } .logo { font-size: 20px; } }
 .pop .section-head h2, .pop .scene-group-head h2 { font-family: var(--font-body); font-weight: 900; }
+
+/* 犬の歓迎度（肉球3段階） */
+.dog-welcome { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.dog-welcome-paws { display: inline-flex; gap: 1px; }
+.dog-welcome .paw { width: 15px; height: 15px; fill: #d9d3cb; }
+.dog-welcome .paw-on { fill: #e0813f; }
+.dog-welcome-text { font-size: 13px; font-weight: 700; color: var(--ink, #2b2a33); }
+.dog-where-row .dog-welcome .paw { width: 17px; height: 17px; }
+.dog-welcome-legend { color: var(--muted, #6b6a75); font-size: 12px; line-height: 1.6; }
+.ed-welcome .dog-welcome .paw { width: 14px; height: 14px; }
+.dog-welcome:has(.dog-welcome-text) { flex-wrap: wrap; }
+.dog-welcome-text { flex-basis: 100%; }
+.dog-panel .dog-welcome .paw { width: 22px; height: 22px; }

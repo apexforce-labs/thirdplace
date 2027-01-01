@@ -40,6 +40,7 @@ const CONDITION_ARTICLES: Record<string, { slug: string; label: string }[]> = {
     { slug: "chain-cafe-wifi-power", label: "カフェチェーンのWi-Fi・電源比較" },
   ],
   dog: [
+    { slug: "dog-lunch-tokyo", label: "犬連れでランチできる店（東京）" },
     { slug: "rainy-day-dog-cafe-tokyo", label: "雨の日も犬と店内で過ごせる店" },
     { slug: "dog-terrace-cafe-tokyo", label: "犬とテラス席で過ごせる店" },
     { slug: "large-dog-cafe-tokyo", label: "大型犬と店内に入れる店" },

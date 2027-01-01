@@ -1,8 +1,8 @@
 import type React from "react";
 import type { ArticleIcon } from "@/lib/types";
 import type { Listing } from "@/data/listings";
-import { DOG_WHERE } from "@/lib/dog";
-import { DogWhereBadge } from "./DogWhere";
+import { DOG_WELCOME_LEGEND, DOG_WHERE } from "@/lib/dog";
+import { DogWelcomePaws, DogWhereBadge } from "./DogWhere";
 
 const fact = (l: Listing, label: string) => l.facts.find((f) => f.label === label)?.value;
 /** 公式に「ある」と書かれているか（記載なし・紹介記事だけの情報は数えない） */
@@ -160,13 +160,14 @@ export function DogCompare({ items }: { items: Listing[] }) {
       <div className="art-table-wrap">
         <table>
           <thead>
-            <tr><th scope="col">お店</th><th scope="col">犬が入れる場所</th><th scope="col">犬ごはん</th><th scope="col">駐車場</th></tr>
+            <tr><th scope="col">お店</th><th scope="col">犬が入れる場所</th><th scope="col">歓迎度</th><th scope="col">犬ごはん</th><th scope="col">駐車場</th></tr>
           </thead>
           <tbody>
             {items.map((l, i) => (
               <tr key={l.id}>
                 <th scope="row"><a href={`#listing-${l.id}`}><span className="art-no num">{i + 1}</span>{l.name}</a></th>
                 <td>{l.dog ? <DogWhereBadge where={l.dog.where} size="sm" /> : <span className="mk mk-no" aria-label="記載なし">—</span>}</td>
+                <td>{l.dog && l.dog.where !== "ask" ? <DogWelcomePaws dog={l.dog} /> : <span className="mk mk-no" aria-label="要確認">—</span>}</td>
                 <td><Mark ok={!!l.dog?.menu} /></td>
                 <td>{l.dog?.parking === "own" ? "あり" : l.dog?.parking === "none" ? "なし" : <span className="mk mk-no" aria-label="記載なし">—</span>}</td>
               </tr>
@@ -174,7 +175,7 @@ export function DogCompare({ items }: { items: Listing[] }) {
           </tbody>
         </table>
       </div>
-      <p className="art-note">お店の公式サイトや、お店が予約サイトに載せている店舗情報に書かれている内容です。✓＝あり　—＝記載なし。「要確認」は、犬と座れる席が書かれていないなど、行く前にお店へ確認したいお店です。近くのコインパーキングは各店のページの地図から探せます。</p>
+      <p className="art-note">お店の公式サイトや、お店が予約サイトに載せている店舗情報に書かれている内容です。✓＝あり　—＝記載なし。「要確認」は、犬と座れる席が書かれていないなど、行く前にお店へ確認したいお店です。{DOG_WELCOME_LEGEND}近くのコインパーキングは各店のページの地図から探せます。</p>
     </section>
   );
 }
@@ -212,6 +213,7 @@ export function StationGlance({ groups, purpose }: { groups: StationGroup[]; pur
                     {purpose === "dog" ? (
                       <>
                         {l.dog && <DogWhereBadge where={l.dog.where} size="sm" />}
+                        {l.dog && <DogWelcomePaws dog={l.dog} />}
                         {l.dog?.menu && <span className="gt gt-on">犬ごはん</span>}
                         {l.dog?.parking === "own" && <span className="gt gt-on">駐車場</span>}
                       </>
@@ -255,6 +257,7 @@ export function ArticlePicks({ title, picks }: { title: string; picks: { label: 
                 {l.dog ? (
                   <>
                     <DogWhereBadge where={l.dog.where} size="sm" />
+                    <DogWelcomePaws dog={l.dog} />
                     {l.dog.menu && <span className="gt gt-on">犬ごはん</span>}
                     {l.dog.parking === "own" && <span className="gt gt-on">駐車場</span>}
                   </>
