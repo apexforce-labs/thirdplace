@@ -94,35 +94,38 @@ export function WorkTopicChips({ station, stationName, topics }: { station: stri
   );
 }
 
-/** 駅ページの最初の画面に出す「まずはこの3店」。電源とWi-Fiが公式に書かれている店から、チェーン以外を先に、同じブランドは1店まで */
+/** 駅ページの最初の画面に出す「まず選ぶならこの3店」。電源とWi-Fiが公式に書かれている店を駅に近い順に、同じブランドは1店まで */
 export const QUICK_PICK_STATIONS = new Set(["kagurazaka"]);
 const walkText = (l: Listing) => {
   const m = l.access.match(/([^\s「」（）、／]+駅)[^徒／（]*?徒歩(約?\d+(?:分|秒))/);
   return m ? `${m[1].replace(/^(JR|東京メトロ|地下鉄)/, "")} 徒歩${m[2]}` : null;
 };
 const brandOf = (l: Listing) => l.name.split(/[\s　]/)[0];
-export function pickQuick(items: Listing[], n = 3) {
-  const both = items.filter((l) => hasPower(l) && hasWifi(l));
-  const order = [...both].sort((a, b) => Number(isBigChain(a)) - Number(isBigChain(b)) || (latestHour(b) ?? 0) - (latestHour(a) ?? 0));
+const meters = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
+  const r = Math.PI / 180;
+  return 6371000 * Math.hypot((b.lat - a.lat) * r, (b.lng - a.lng) * r * Math.cos(((a.lat + b.lat) / 2) * r));
+};
+export function pickQuick(items: Listing[], at: { lat: number; lng: number }, n = 3) {
+  const order = items.filter((l) => hasPower(l) && hasWifi(l)).sort((a, b) => meters(at, a) - meters(at, b));
   const seen = new Set<string>(); const out: Listing[] = [];
   for (const l of order) { if (seen.has(brandOf(l))) continue; seen.add(brandOf(l)); out.push(l); if (out.length >= n) break; }
   return out;
 }
-export function WorkQuickPicks({ stationName, items, total }: { stationName: string; items: Listing[]; total: number }) {
-  const picks = pickQuick(items);
+export function WorkQuickPicks({ stationName, at, items }: { stationName: string; at: { lat: number; lng: number }; items: Listing[] }) {
+  const picks = pickQuick(items, at);
   if (picks.length === 0) return null;
-  const s = workStats(items);
   return (
     <section className="quick-picks" aria-label={`${stationName}駅でまず選ぶならこの${picks.length}店`}>
-      <h2>まず選ぶならこの{picks.length}店<small>電源とWi-Fiが公式に書かれている店から</small></h2>
+      <h2>まず選ぶならこの{picks.length}店<small>電源とWi-Fiが公式に書かれている店を、{stationName}駅に近い順に</small></h2>
       <ol>
         {picks.map((l) => {
-          const walk = walkText(l); const seat = seatText(l); const close = closeText(l);
+          const walk = walkText(l) ?? `${stationName}駅から約${Math.round(meters(at, l) / 50) * 50}m（直線）`;
+          const seat = seatText(l); const close = closeText(l);
           return (
             <li key={l.id}>
               <Link href={`/place/${l.id}/`}>
                 <b>{l.name}</b>
-                {walk && <span className="qp-walk">{walk}</span>}
+                <span className="qp-walk">{walk}</span>
                 <span className="qp-tags">
                   <em>電源あり</em><em>Wi-Fiあり</em>
                   {seat !== "—" && !/記載なし/.test(seat) && <em>{seat}</em>}
@@ -133,10 +136,13 @@ export function WorkQuickPicks({ stationName, items, total }: { stationName: str
           );
         })}
       </ol>
-      <p className="qp-more">
-        <a href="#all-shops">全{total}店を地図と一覧で見る</a>
-        <span>電源あり{s.power}店・Wi-Fiあり{s.wifi}店・22時以降{s.late}店</span>
-      </p>
+      <p className="qp-more"><a href="#all-shops">全{items.length}店を地図と一覧で見る</a></p>
     </section>
   );
+}
+
+/** 題名のすぐ下に、電源・Wi-Fiが公式に書かれている店の数 */
+export function WorkCountLine({ items }: { items: Listing[] }) {
+  const s = workStats(items);
+  return <p className="count-line">{s.n}店のうち、公式に<b>電源あり{s.power}店</b>・<b>Wi-Fiあり{s.wifi}店</b>・22時以降も開く{s.late}店</p>;
 }

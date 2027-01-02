@@ -2002,3 +2002,17 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .quick-picks .qp-more a { font-weight: 700; }
 .quick-picks .qp-more span { color: var(--ink-3); font-size: 12px; }
 .all-shops-h { font-size: 17px; margin: 24px 0 10px; scroll-margin-top: 80px; }
+.station-compact { padding-top: 0; gap: 12px; }
+.station-compact > .crumbs { padding-top: 14px; margin-bottom: -8px; }
+.station-compact .station-head h1 { margin-top: 0; }
+.count-line { margin: 0; font-size: 13px; color: var(--ink-2, var(--ink-3)); }
+.count-line b { color: var(--ink); }
+.listing-filter.short-5 .listing-grid > li:nth-child(n+6) { display: none; }
+.show-all { margin-top: 10px; width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--bg); color: var(--ink); font-weight: 700; font-size: 15px; cursor: pointer; }
+.more-box { border: 2px solid var(--hair); border-radius: var(--r); padding: 0 12px; }
+.more-box > summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
+.more-box[open] { padding-bottom: 12px; }
+.faq-fold { display: grid; gap: 6px; }
+.faq-fold details { border-bottom: 1px solid var(--hair); }
+.faq-fold summary { padding: 10px 0; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.faq-fold .faq-a { padding: 0 0 12px; font-size: 14px; line-height: 1.7; }

@@ -17,7 +17,7 @@ import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
-import { QUICK_PICK_STATIONS, WorkPicks, WorkQuickPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
+import { QUICK_PICK_STATIONS, WorkPicks, WorkCountLine, WorkQuickPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
 import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription, WORK_KW_TEST_STATIONS } from "@/lib/workSeo";
 import { stationWorkFaq } from "@/lib/workFaq";
@@ -134,7 +134,7 @@ export default async function Page({ params }: { params: Params }) {
   const quick = isWork && QUICK_PICK_STATIONS.has(st.slug);
   const conditionLinks = (CONDITION_ARTICLES[p.slug] ?? []).filter((c) => !c.stations || c.stations.includes(st.slug));
   return (
-    <div className="wrap station-page">
+    <div className={`wrap station-page${quick ? " station-compact" : ""}`}>
       <nav className="crumbs" aria-label="パンくず">
         <Link href="/">トップ</Link><span>/</span><Link href={`/${p.slug}/`}>{p.name}</Link><span>/</span><span>{st.name}駅</span>
       </nav>
@@ -146,7 +146,8 @@ export default async function Page({ params }: { params: Params }) {
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
           <h1>{isWork ? (WORK_KW_TEST_STATIONS.has(st.slug) ? `${st.name}の作業カフェ${items.length > 0 ? `${items.length}選` : ""}（電源・Wi-Fi・閉店時刻）` : `${st.name}駅で作業・勉強できる電源カフェ${items.length > 0 ? `${items.length}選` : ""}`) : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店${items.length >= 3 ? `${items.length}選` : ""}`}</h1>
         </div>
-        {quick && <WorkQuickPicks stationName={st.name} items={items} total={items.length} />}
+        {quick && <WorkCountLine items={items} />}
+        {quick && <WorkQuickPicks stationName={st.name} at={st} items={items} />}
         <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         <OpenNowSummary items={items.map((l) => ({ id: l.id, name: l.name, week: encodeWeek(listingWeek(l)), hol: encodeHoliday(l.id) }))} filterable={isWork} />
         <OpenMarks />
@@ -188,7 +189,7 @@ export default async function Page({ params }: { params: Params }) {
                 <ListingList items={g.items} start={start} mode={p.slug === "dog" ? "dog" : "work"} />
               </section>
             ) : (
-              <ListingFilter key="all" flags={flags}>
+              <ListingFilter key="all" flags={flags} shortCount={quick ? 5 : undefined}>
                 <ListingList items={g.items} mode="work" />
               </ListingFilter>
             );
@@ -226,11 +227,43 @@ export default async function Page({ params }: { params: Params }) {
           <Link className="goods-more" href={petShopPath(st.slug)}>{petShopsAt(st.slug).length > 4 ? `ほか${petShopsAt(st.slug).length - 4}店も。` : ""}営業時間・犬連れで入れるかを見る</Link>
         </section>
       )}
-      {isWork && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}
-      {isWork && <WorkPicks stationName={st.name} items={items} />}
+      {isWork && !quick && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}
+      {isWork && !quick && <WorkPicks stationName={st.name} items={items} />}
+      {quick && (
+        <details className="more-box">
+          <summary>全{items.length}店の早見表（電源・Wi-Fi・席数・閉店時刻）</summary>
+          <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />
+          <WorkPicks stationName={st.name} items={items} />
+        </details>
+      )}
       {faq.length > 0 && (
         <section className="station-faq" aria-label="よくある質問">
           <h2>{isWork ? `${st.name}駅のカフェ よくある質問` : `${st.name}駅で犬連れ よくある質問`}</h2>
+          {quick ? (
+            <div className="faq-fold">
+              {faq.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                {f.rows?.length ? (
+                  <div className="faq-a">
+                    {f.lead}
+                    <ul className="faq-rows">
+                      {f.rows.map((r) => (
+                        <li key={r.id} className={(r.value?.length ?? 0) > 14 ? "faq-long" : undefined}>
+                          <Link href={`/place/${r.id}/`}>{r.name}</Link>
+                          <span className="faq-meta">
+                            {r.value && <span className="faq-val">{r.value}</span>}
+                            {r.power && <span className="faq-power">電源</span>}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : <div className="faq-a">{f.a}</div>}
+                </details>
+              ))}
+            </div>
+          ) : (
           <dl>
             {faq.map((f) => (
               <div key={f.q}>
@@ -254,6 +287,7 @@ export default async function Page({ params }: { params: Params }) {
               </div>
             ))}
           </dl>
+          )}
         </section>
       )}
       {otherPurposes.length > 0 && (
