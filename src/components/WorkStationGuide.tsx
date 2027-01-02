@@ -95,7 +95,9 @@ export function WorkTopicChips({ station, stationName, topics }: { station: stri
 }
 
 /** 駅ページの最初の画面に出す「まず選ぶならこの3店」。電源とWi-Fiが公式に書かれている店を駅に近い順に、同じブランドは1店まで */
-export const QUICK_PICK_STATIONS = new Set(["kagurazaka"]);
+/** 渋谷・新宿は「駅名 作業カフェ」の検証中なので 1/15 の見直しまで入れない（作業カフェの検索上位スレッド） */
+const QUICK_PICK_HOLD = new Set(["shibuya", "shinjuku"]);
+export const QUICK_PICK_STATIONS = { has: (slug: string) => !QUICK_PICK_HOLD.has(slug) };
 const walkText = (l: Listing) => {
   const m = l.access.match(/([^\s「」（）、／]+駅)[^徒／（]*?徒歩(約?\d+(?:分|秒))/);
   return m ? `${m[1].replace(/^(JR|東京メトロ|地下鉄)/, "")} 徒歩${m[2]}` : null;
