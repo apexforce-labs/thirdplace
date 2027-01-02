@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/dogrun/` },
     ...dogRuns.map((r) => ({ url: `${BASE}/dogrun/${r.id}/` })),
     { url: `${BASE}/dog-goods/` },
+    { url: `${BASE}/dog-mall/`, lastModified: "2027-01-02" },
     ...PET_SHOP_STATIONS.map((s) => ({ url: `${BASE}${petShopPath(s)}`, lastModified: "2027-01-01" })),
     ...readyScenes().map((sc) => ({ url: `${BASE}/scene/${sc.slug}/` })),
     ...readyPurposes.flatMap((p) => stationSlugsFor(p.slug).map((s) => ({ url: `${BASE}/${p.slug}/${s}/`, lastModified: latestChecked(listings.filter((l) => l.station === s && l.purposes.includes(p.slug))) || undefined }))),

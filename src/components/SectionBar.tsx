@@ -11,7 +11,7 @@ export function sectionOf(path: string, dogArticles: string[], dogPlaces: string
   const [a, b] = seg;
   if (!a) return null;
   if (a === "work" || a === "scene") return "work";
-  if (a === "dog" || a === "dogrun") return "dog";
+  if (a === "dog" || a === "dogrun" || a === "dog-goods" || a === "dog-mall") return "dog";
   if (a === "articles" && b) return dogArticles.includes(decodeURIComponent(b)) ? "dog" : "work";
   if (a === "place" && b) return dogPlaces.includes(decodeURIComponent(b)) ? "dog" : "work";
   return null;

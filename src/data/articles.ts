@@ -251,6 +251,7 @@ const rawArticles: Article[] = [
       { h: "大型犬もテラス席ならOK", listings: ["kuss-daikanyama", "accueil-ebisu", "l-for-you-omotesando", "unplan-kagurazaka-cafe", "denenchofu-club", "tokyo-fruits-okusawa", "belle-aube-toyosu", "ddsk-saigon-kitchen-toyosu"] },
       { h: "あわせて見る", links: [
         { href: "/articles/dog-lunch-tokyo/", label: "犬連れでランチできるお店（レストラン・カフェ）" },
+        { href: "/dog-mall/", label: "犬と入れるショッピングモール（東京と横浜の7か所）" },
         { href: "/articles/large-dog-cafe-tokyo/", label: "大型犬と店内に入れるカフェ・ごはん" },
         { href: "/articles/dog-menu-cafe-tokyo/", label: "犬用メニューがあるカフェ・ごはん" },
       ] },
