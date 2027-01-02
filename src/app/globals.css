@@ -1882,3 +1882,26 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .goods-photo figcaption small { font-size: 10px; opacity: .9; }
 .goods-photo figcaption a { color: inherit; text-decoration: underline; }
 .goods-walk.far { color: #35506b; background: #e8eef5; }
+
+/* コメダのコンセント（区・市ごと）の店カード */
+.kmp-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.kmp-list.in { padding: 8px 10px 4px; border-top: 1px solid var(--hair); margin: 0; }
+.kmp-card { border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); padding: 12px 14px; }
+.kmp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.kmp-name { font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.kmp-name::after { content: " ↗"; font-size: 12px; color: var(--ink-3); font-weight: 500; }
+.kmp-hours { font-size: 15px; font-weight: 700; white-space: nowrap; color: #2d6e50; background: var(--c-work-soft); padding: 2px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.kmp-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0 !important; }
+.kmp-badges i { font-style: normal; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--tint); color: var(--ink-2); }
+.kmp-badges i.on { background: #e6f1fb; color: #1f5a96; }
+.kmp-badges i.off { background: #f4f1ee; color: var(--ink-3); font-weight: 500; }
+.kmp-access { font-size: 13px !important; color: var(--ink-2); margin: 6px 0 0 !important; line-height: 1.6; }
+.kmp-note { font-size: 12px !important; color: #8a5a1c; margin: 4px 0 0 !important; line-height: 1.6; }
+.kmp-region { border-bottom: 1px solid var(--hair); }
+.kmp-region > summary { display: flex; justify-content: space-between; align-items: center; padding: 14px 2px; cursor: pointer; list-style: none; }
+.kmp-region > summary::-webkit-details-marker { display: none; }
+.kmp-region > summary b { font-size: 16px; }
+.kmp-region > summary span { font-size: 13px; color: var(--ink-2); margin-left: auto; }
+.kmp-region > summary::after { content: "▾"; color: var(--ink-3); margin-left: 8px; }
+.kmp-region[open] > summary::after { content: "▴"; }
+.kmp-region[open] { padding-bottom: 8px; }
