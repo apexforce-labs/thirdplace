@@ -28,6 +28,7 @@ const FAQ = [
 const MORE = [
   { href: "/dog/", icon: "☕", label: "犬と入れるカフェ", sub: "駅・区から探す" },
   { href: "/articles/dog-lunch-tokyo/", icon: "🍝", label: "犬連れでランチ", sub: "レストラン・カフェ" },
+  { href: "/dogrun/indoor/", icon: "🏠", label: "室内ドッグラン", sub: "雨・寒い日に走らせる" },
   { href: "/dogrun/", icon: "🐾", label: "都立公園のドッグラン", sub: "12か所・登録のしかた" },
   { href: "/dog-goods/", icon: "🦴", label: "犬の用品・フードの店", sub: "駅ごとに" },
   { href: "/articles/large-dog-cafe-tokyo/", icon: "🐕‍🦺", label: "大型犬と店内に入れる店", sub: "13店" },
