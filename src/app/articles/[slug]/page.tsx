@@ -28,8 +28,8 @@ import { SituationNav } from "@/components/Situations";
 import { nextSituations, shelfLabel } from "@/lib/situations";
 import { ChainNearby } from "@/components/ChainNearby";
 import KomedaPowerFinder from "@/components/KomedaPowerFinder";
-import FamiresGuide, { FamiresChains } from "@/components/FamiresFinder";
-import { famiresChains, famiresGlance, famiresPicks } from "@/data/famiresArticle";
+import FamiresGuide from "@/components/FamiresFinder";
+import { famiresChains, famiresGlance } from "@/data/famiresArticle";
 import { famiresFind } from "@/data/famiresFind";
 import { KOMEDA_STORES_CHECKED, komedaStores } from "@/data/komedaStores";
 import { ExamVenues } from "@/components/ExamVenues";
@@ -268,9 +268,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ) : b.komedaPower ? (
             <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<KomedaPowerFinder stores={komedaStores} area={b.komedaPower.area} areaHref={b.komedaPower.areaHref} checked={KOMEDA_STORES_CHECKED} /></section>
           ) : b.famires ? (
-b.famires === "guide" ? <FamiresGuide key={i} picks={famiresPicks} glance={famiresGlance} rows={famiresFind} />
-              : b.famires === "qa" ? <Fragment key={i}>{faqBlock}</Fragment>
-              : <details key={i} className="fam-sources"><summary>チェーンごとの根拠と出典を見る</summary><FamiresChains chains={famiresChains} /></details>
+b.famires === "guide" ? <FamiresGuide key={i} chains={famiresChains} glance={famiresGlance} rows={famiresFind} />
+              : <Fragment key={i}>{faqBlock}</Fragment>
           ) : b.longStay ? (
             <LongStayFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.shareLounge ? (
