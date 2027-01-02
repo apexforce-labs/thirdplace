@@ -27,9 +27,10 @@ import { SituationNav } from "@/components/Situations";
 import { nextSituations, shelfLabel } from "@/lib/situations";
 import { ChainNearby } from "@/components/ChainNearby";
 import KomedaPowerFinder from "@/components/KomedaPowerFinder";
-import DennysFinder, { FamiresChains } from "@/components/FamiresFinder";
+import DennysFinder, { FamiresChains, FamiresPicks, FamiresStores } from "@/components/FamiresFinder";
 import { DENNYS_CHECKED, dennysStores } from "@/data/dennysStores";
-import { famiresChains } from "@/data/famiresArticle";
+import { famiresChains, famiresPicks } from "@/data/famiresArticle";
+import { macLarge, skylarkCounter } from "@/data/famiresStores";
 import { KOMEDA_STORES_CHECKED, komedaStores } from "@/data/komedaStores";
 import { ExamVenues } from "@/components/ExamVenues";
 import { StationSave } from "@/components/MyStation";
@@ -115,7 +116,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const dtable = (b: (typeof body)[number], i: number) => {
     const t = b.table!;
     return (
-      <section key={i} className="art-dtable">
+      <section key={i} id={b.anchor} className="art-dtable">
                 {b.h && <h2>{b.h}</h2>}
                 {b.p && <p>{b.p}</p>}
                 <div className="art-dtable-scroll">
@@ -248,7 +249,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ) : b.komedaPower ? (
             <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<KomedaPowerFinder stores={komedaStores} area={b.komedaPower.area} areaHref={b.komedaPower.areaHref} checked={KOMEDA_STORES_CHECKED} /></section>
           ) : b.famires ? (
-            <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}{b.famires === "chains" ? <FamiresChains chains={famiresChains} /> : <DennysFinder stores={dennysStores} checked={DENNYS_CHECKED} />}</section>
+            <section key={i} id={b.table ? undefined : `fam-${b.famires}`}>{b.h && <h2 className="ny-h">{b.h}</h2>}{b.famires === "picks" ? <FamiresPicks picks={famiresPicks} /> : b.famires === "chains" ? <FamiresChains chains={famiresChains} /> : b.famires === "stores" ? <FamiresStores counter={skylarkCounter} mac={macLarge} /> : <DennysFinder stores={dennysStores} checked={DENNYS_CHECKED} />}</section>
           ) : b.longStay ? (
             <LongStayFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.shareLounge ? (

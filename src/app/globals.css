@@ -1906,22 +1906,60 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .kmp-region[open] > summary::after { content: "▴"; }
 .kmp-region[open] { padding-bottom: 8px; }
 
-/* ファミレス比較（famires-study-power-wifi）：チェーンごとに電源・Wi-Fi・夜を1枚で見せる */
-.fam-chains { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+/* ファミレス比較（famires-study-power-wifi）：使い方で選ぶ4枚 → チェーンごとの6項目（根拠の札つき） → 店の一覧 */
+.fam-picks { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fam-picks a { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--hair); border-radius: 14px; background: var(--surface); padding: 12px; text-decoration: none; color: var(--ink); }
+.fam-picks small { display: inline-block; font-size: 12px; font-weight: 700; color: #2d6e50; background: var(--c-work-soft); border-radius: 999px; padding: 2px 9px; }
+.fam-picks b { display: block; font-size: 15.5px; line-height: 1.4; margin-top: 7px; }
+.fam-picks span { display: block; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); margin-top: 4px; }
+.article .fam-key { font-size: 12px; line-height: 2; color: var(--ink-2); margin: 8px 0 0; }
+.fam-key i { margin: 0 5px 0 0 !important; }
+.fam-key i:not(:first-child) { margin-left: 12px !important; }
+.fam-key i, .fam-rows i { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; white-space: nowrap; margin-left: 6px; }
+i.k1 { background: #e6f1fb; color: #1f5a96; }
+i.k2 { background: #efeafa; color: #5b3fa0; }
+i.k3 { background: #fbf0dd; color: #8a5a1c; }
+.fam-chains { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
 .fam-card { border: 1px solid var(--hair); border-radius: 14px; background: var(--surface); padding: 14px; }
 .fam-card.top { border: 2px solid #2d6e50; }
 .fam-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fam-head h3 { font-size: 18px; margin: 0; }
 .fam-head span { font-size: 12px; font-weight: 700; color: #2d6e50; background: var(--c-work-soft); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
-.fam-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 0; }
-.fam-facts > div { background: var(--tint); border-radius: 10px; padding: 8px 10px; }
-.fam-facts > div:nth-child(3) { grid-column: 1 / -1; }
-.fam-facts > div.on { background: var(--c-work-soft); }
-.fam-facts dt { font-size: 12px; color: var(--ink-2); }
-.fam-facts dd { margin: 1px 0 0; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-.fam-facts > div.on dd { color: #2d6e50; }
-.fam-facts > div.off dd { color: var(--ink-2); font-weight: 600; }
-.fam-card > p { font-size: 14px; line-height: 1.7; color: var(--ink-2); margin: 10px 0 0; }
-.fam-card > p.fam-src { font-size: 12.5px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+summary.fam-head { list-style: none; cursor: pointer; }
+summary.fam-head::-webkit-details-marker { display: none; }
+summary.fam-head h3 { flex: 1; }
+summary.fam-head::after { content: "＋"; color: var(--ink-3); font-weight: 700; }
+details[open] > summary.fam-head::after { content: "−"; }
+.fam-glance { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; margin: 8px 0 0; font-size: 12.5px; }
+.fam-glance th { font-weight: 700; color: var(--ink-2); padding: 4px 0; text-align: center; }
+.fam-glance th:first-child { width: 23%; text-align: left; }
+.fam-glance tbody th { color: var(--ink); font-size: 13px; word-break: keep-all; }
+.fam-glance td { text-align: center; line-height: 1.4; padding: 8px 3px; border-radius: 8px; height: 36px; font-weight: 700; }
+.fam-glance td.good { background: #d9efe3; color: #1f5a40; }
+.fam-glance td.ok { background: #f0f3f8; color: var(--ink); }
+.fam-glance td.none { color: var(--ink-3); font-weight: 500; }
+.article .fam-glnote { margin: 4px 0 0 !important; font-size: 12px !important; line-height: 1.6 !important; }
+.fam-rows { margin: 8px 0 0; }
+.fam-rows > div { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--hair); }
+.fam-rows dt { font-size: 13px; font-weight: 700; color: var(--ink-2); line-height: 1.6; }
+.fam-rows dd { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
+.article .fam-src { font-size: 12.5px; line-height: 1.7; margin: 6px 0 0; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .fam-src a { color: var(--pink); }
-@media (min-width: 720px) { .fam-chains { grid-template-columns: 1fr 1fr; } }
+.fam-folds { margin-top: 10px; }
+.fam-fold summary .w { font-size: 15px !important; line-height: 1.4; }
+.fam-fold summary .n { white-space: nowrap; padding-left: 8px; }
+.article .fam-foldnote { margin: 0 !important; padding: 0 14px 8px; font-size: 12.5px !important; line-height: 1.6 !important; }
+.fam-list { list-style: none; margin: 0; padding: 0 14px 8px; }
+.fam-list li { display: flex; align-items: baseline; gap: 8px; padding: 9px 0; border-top: 1px solid var(--hair); font-size: 14.5px; }
+.fam-list a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.fam-list small { color: var(--ink-3); font-size: 12px; white-space: nowrap; }
+.fam-list span { margin-left: auto; white-space: nowrap; font-size: 13.5px; font-weight: 700; color: #2d6e50; }
+#dennys, #counter, #mac, #price { scroll-margin-top: 84px; }
+@media (min-width: 720px) { .fam-chains { grid-template-columns: 1fr 1fr; } .fam-picks { grid-template-columns: repeat(4, 1fr); } }
+
+/* 記事の題名の上の余白を詰める（最初の画面で答えまで見えるように） */
+.article { padding-top: 4px; }
+.article .crumbs { padding-top: 10px; }
+.article h1.art-h1 { margin-top: 6px; }
+.article h1.art-h1 { word-break: auto-phrase; }
+.fam-glance td { word-break: auto-phrase; }
