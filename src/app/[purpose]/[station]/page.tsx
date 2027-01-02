@@ -26,6 +26,7 @@ import { placeItemListLd } from "@/lib/placeLd";
 import { SITE_URL } from "@/lib/site";
 import { dogRunsNear } from "@/data/dogruns";
 import { petShopPath, petShopsAt, stationKm } from "@/data/petShops";
+import { MALL_HOW, dogMallsNear } from "@/data/dogMalls";
 import { DogRunMap } from "@/components/DogRunMap";
 import { DogRunCards } from "@/components/DogRunCards";
 import { checkedMonth, fmtDate, latestChecked, stationDogAnswer, stationWorkAnswer } from "@/lib/aiSummary";
@@ -221,6 +222,18 @@ export default async function Page({ params }: { params: Params }) {
             ))}
           </ul>
           <Link className="goods-more" href={petShopPath(st.slug)}>{petShopsAt(st.slug).length > 4 ? `ほか${petShopsAt(st.slug).length - 4}店も。` : ""}営業時間・犬連れで入れるかを見る</Link>
+        </section>
+      )}
+      {p.slug === "dog" && dogMallsNear(st.slug).length > 0 && (
+        <section className="goods-strip mall-strip" aria-label={`${st.name}駅の近くの犬と入れるショッピングモール`}>
+          <span className="goods-kicker">雨の日にも</span>
+          <h2>{st.name}駅の近くの犬と入れるショッピングモール</h2>
+          <ul>
+            {dogMallsNear(st.slug).slice(0, 2).map(({ m, km }) => (
+              <li key={m.id}><Link href={`/dog-mall/#mall-${m.id}`}><b>{m.name}</b><span>{MALL_HOW[m.how].label}・駅から約{km.toFixed(1)}km</span></Link></li>
+            ))}
+          </ul>
+          <Link className="goods-more" href="/dog-mall/">東京と横浜の7か所の犬連れのルールを見る</Link>
         </section>
       )}
       {isWork && <WorkTable items={items} caption={`${st.name}駅の作業カフェ早見表（電源・Wi-Fi・席数・閉店時刻）`} />}

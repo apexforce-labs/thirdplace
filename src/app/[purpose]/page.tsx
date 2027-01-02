@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { purposeBySlug, readyPurposes } from "@/lib/purposes";
 import { WorkRouteMap } from "@/components/WorkRouteMap";
 import { DogRunDigest } from "@/components/DogRunDigest";
+import { MALL_HOW, dogMalls } from "@/data/dogMalls";
 import { DogAreaMap, type DogAreaData } from "@/components/DogAreaMap";
 import { DogFinder } from "@/components/DogFinder";
 import { dogItems } from "@/lib/dogFinder";
@@ -138,6 +139,16 @@ export default async function PurposePage({ params }: { params: Params }) {
                 return <li key={slug}><Link href={petShopPath(slug)}><b>{st.name}駅</b><span>{petShopsAt(slug).length}店・フード、おやつ、服、キャリー</span></Link></li>;
               })}
             </ul>
+          </section>
+          <section className="goods-strip mall-strip" aria-label="犬と入れるショッピングモール">
+            <span className="goods-kicker">冬・雨の日に</span>
+            <h2>犬と入れるショッピングモール</h2>
+            <ul>
+              {["grandberry-park", "yokohama-bay-quarter", "mop-tama-minamiosawa", "lalaport-toyosu"].map((id) => dogMalls.find((x) => x.id === id)!).map((m) => (
+                <li key={m.id}><Link href={`/dog-mall/#mall-${m.id}`}><b>{m.name}</b><span>{MALL_HOW[m.how].label}・{m.area}</span></Link></li>
+              ))}
+            </ul>
+            <Link className="goods-more" href="/dog-mall/">7か所の犬連れのルールを見る（歩いてOK・カートならOK）</Link>
           </section>
           <div className="section-head" style={{ marginTop: 56 }}>
             <h2>犬と行けるお店の記事</h2>
