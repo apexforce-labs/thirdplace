@@ -15,6 +15,7 @@ export type FamiresChain = {
   rows: [string, string, string][];
   /** 下の店さがしで絞り込む名前（データがあるチェーンだけ） */ find?: string;
   /** 公式の店舗検索 */ shop: string;
+  /** そのチェーンだけの詳しい記事 */ more?: { slug: string; label: string };
   src: { label: string; url: string }[];
 };
 
@@ -41,7 +42,7 @@ export const famiresGlance: { name: string; cells?: [string, string, boolean][];
 
 /** ボタンの並びは、チェーン名つきの検索が多い順（マック → ガスト → サイゼリヤ → …） */
 export const famiresChains: FamiresChain[] = [
-  { id: "mac", name: "マクドナルド", short: "マック", tag: "席が多い", find: "マクドナルド", shop: "https://map.mcdonalds.co.jp/",
+  { id: "mac", name: "マクドナルド", short: "マック", tag: "席が多い", find: "マクドナルド", shop: "https://map.mcdonalds.co.jp/", more: { slug: "mcdonalds-study", label: "何を頼む・何時間まで・席の多い店の探し方" },
     verdict: "勉強を禁止する決まりは、公式に見つからない。席の多い店を選べるのが強み。",
     rows: [
       ["長居", "時間制限の案内なし", "混んだら席をゆずる"],
@@ -111,7 +112,7 @@ export const famiresChains: FamiresChain[] = [
 
 export const famiresArticle: Article = {
   slug: "famires-study-power-wifi",
-  title: "ファミレスで勉強していい？長居できる店の選び方｜マック・ガスト・サイゼリヤ・デニーズの電源・広さ・静かさ",
+  title: "ファミレスで勉強していい？長居できる店の選び方｜ガスト・サイゼリヤ・デニーズ・マックの電源・広さ・静かさ",
   lead: "ファミレスやマクドナルドで長く勉強するときに気になる、勉強していいか・席の広さ・静かさ・電源・値段を、各社の公式情報で調べて比べました。公式で分からないことは「要確認」と書いています。",
   purpose: "work",
   publishedAt: DENNYS_CHECKED,

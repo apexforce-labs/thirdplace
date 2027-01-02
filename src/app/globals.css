@@ -1964,6 +1964,21 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .faq-table thead th { font-size: 12.5px; color: var(--ink-3); }
 @media (min-width: 720px) { .fam-tabs { grid-template-columns: repeat(6, 1fr); } }
 
+.article .fam-moreart { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; font-weight: 700; }
+.fam-moreart a { color: var(--pink); }
+.mac-one { padding: 0; border: 0; }
+.article .mac-one dl { margin-top: 0; }
+.mac-go { display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 8px; border-radius: 13px; background: var(--pink); color: #fff; font-size: 15.5px; font-weight: 700; text-decoration: none; }
+.mac-list { margin-top: 12px; border: 1px solid var(--edge); border-radius: 13px; }
+.mac-list summary { cursor: pointer; padding: 12px 14px; font-size: 14px; font-weight: 700; }
+.mac-list dl { margin: 0; padding: 0 14px 8px; }
+.mac-list dl > div { display: grid; grid-template-columns: 68px 1fr; gap: 8px; padding: 7px 0; border-top: 1px solid var(--hair); font-size: 14px; line-height: 1.7; }
+.mac-list dt { font-size: 13px; color: var(--ink-2); font-weight: 700; }
+.mac-list dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.mac-list a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; }
+.article .mac-other { margin: 12px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.mac-other a { color: var(--pink); font-weight: 700; }
+
 /* 記事の題名の上の余白を詰める（最初の画面で答えまで見えるように） */
 .article { padding-top: 4px; }
 .article .crumbs { padding-top: 10px; }

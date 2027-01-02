@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useDemandTrack } from "@/lib/demand";
 import { track } from "@/lib/track";
+import { NextLink } from "./NextTrack";
 import { OutboundTaps } from "./OutboundTaps";
 import type { FamiresChain } from "@/data/famiresArticle";
 import type { FamiresFilter, FamiresFindRow } from "@/data/famiresFind";
@@ -65,6 +66,7 @@ export default function FamiresGuide({ chains, glance, rows }: { chains: Famires
               : <a className="main" href={c.shop} data-out="official" data-out-link={`search_${c.id}`} target="_blank" rel="noopener noreferrer">公式で近くの{c.short}を探す ↗</a>}
             <button type="button" onClick={() => show(null)}>6つを比べる</button>
           </div>
+          {c.more && <p className="fam-moreart"><NextLink href={`/articles/${c.more.slug}/`} where="article_body" from="famires-study-power-wifi" axis="chain" pos={1}>{c.short}をもっと詳しく：{c.more.label} →</NextLink></p>}
           <p className="fam-src">出典：{c.src.map((x) => <a key={x.url} href={x.url} data-out="source" data-out-link={c.id} target="_blank" rel="noopener noreferrer">{x.label}</a>)}</p>
         </section>
       ))}

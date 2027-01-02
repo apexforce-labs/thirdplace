@@ -18,9 +18,9 @@
  * - station_open_home / station_open_list   登録した駅からトップ・駅の一覧へ進んだ
  * - finder_search      絞り込み・検索で探した条件と件数（finder, page, conds, hits, total, zero）。同じページで同じ条件は1回
  * - finder_zero_want   0件のときに「この条件で探していることを残す」を押した（finder, conds）
- * - next_view            次の記事への導線が画面に入った（where: article_bottom / article_cluster＝まとめの子記事のページ下 / home_shelf_work / home_shelf_dog / home_season, from: 記事のslug か home）
+ * - next_view            次の記事への導線が画面に入った（where: article_bottom / article_cluster＝まとめの子記事のページ下 / article_body＝記事の途中 / home_shelf_work / home_shelf_dog / home_season, from: 記事のslug か home）
  * - next_click           その導線を押した（where, from, to: 行き先の記事slug, axis: 棚・軸, pos: 上から何番目）
- * - chain_tap            チェーンのボタンを押した（page, chain: mac / gusto / … / all, action: open＝答えを開く / compare＝比較表に戻る / find＝近くの店を探す）
+ * - chain_tap            チェーンのボタンを押した（page, chain: mac / gusto / … / all, action: open＝答えを開く / compare＝比較表に戻る / find＝近くの店を探す / cond_番号＝マックの条件 / list＝店の一覧を開いた）
  * - outbound_route / outbound_tel / outbound_official / outbound_reserve / outbound_source
  *                      お店ページから店へ送るリンクを押した（place, part: work / dog, link: map / walk / parking / source / holiday / instagram, host）
  *                      ファミレス記事では place=記事のslug、link: store＝店のページ / search_チェーン＝公式の店舗検索 / チェーン名＝出典
