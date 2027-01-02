@@ -31,6 +31,9 @@ import KomedaPowerFinder from "@/components/KomedaPowerFinder";
 import FamiresGuide from "@/components/FamiresFinder";
 import { famiresChains, famiresGlance } from "@/data/famiresArticle";
 import { famiresFind } from "@/data/famiresFind";
+import { macLarge } from "@/data/famiresStores";
+import { MAC_SEARCH, macRows, macSrc } from "@/data/macStudyArticle";
+import MacStudy from "@/components/MacStudy";
 import { KOMEDA_STORES_CHECKED, komedaStores } from "@/data/komedaStores";
 import { ExamVenues } from "@/components/ExamVenues";
 import { StationSave } from "@/components/MyStation";
@@ -191,7 +194,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     }] : []),
   ];
-  // ファミレスの記事は、質問を本文の途中（店を探す欄のすぐ下）に出す
+  // ファミレス・マックの記事は、質問を本文の途中（店を探す欄のすぐ下）に出す
   const isFam = a.body.some((b) => b.famires);
   const faqBlock = faq.length > 0 && (
           <section className="art-faq" aria-label="よくある質問">
@@ -268,7 +271,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ) : b.komedaPower ? (
             <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<KomedaPowerFinder stores={komedaStores} area={b.komedaPower.area} areaHref={b.komedaPower.areaHref} checked={KOMEDA_STORES_CHECKED} /></section>
           ) : b.famires ? (
-b.famires === "guide" ? <FamiresGuide key={i} chains={famiresChains} glance={famiresGlance} rows={famiresFind} />
+b.famires === "mac" ? <MacStudy key={i} slug={a.slug} rows={macRows} src={macSrc} search={MAC_SEARCH} stores={macLarge} />
+              : b.famires === "guide" ? <FamiresGuide key={i} chains={famiresChains} glance={famiresGlance} rows={famiresFind} />
               : <Fragment key={i}>{faqBlock}</Fragment>
           ) : b.longStay ? (
             <LongStayFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />

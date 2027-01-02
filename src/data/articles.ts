@@ -12,6 +12,7 @@ import { longStayArticle } from "./longStayArticle";
 import { komedaAreaHrefs, komedaPowerArticles } from "./komedaPowerArticles";
 import { komedaStores } from "./komedaStores";
 import { famiresArticle } from "./famiresArticle";
+import { macStudyArticle } from "./macStudyArticle";
 
 const rawArticles: Article[] = [
   starbucksNewYearArticle,
@@ -22,6 +23,7 @@ const rawArticles: Article[] = [
   shareLoungeArticle,
   longStayArticle,
   famiresArticle,
+  macStudyArticle,
   {
     slug: "dog-hatsumode-cafe-tokyo",
     title: "犬連れで初詣に行ける東京の神社｜三が日のルールと帰りの犬OKカフェ（2027年・公式で確認）",
