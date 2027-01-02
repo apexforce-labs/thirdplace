@@ -2043,3 +2043,5 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .mall-next a i { grid-row: 1 / 3; font-style: normal; font-size: 18px; }
 .mall-next a b { font-size: 13.5px; line-height: 1.35; }
 .mall-next a small { font-size: 11.5px; color: var(--ink-3); }
+.mall-faq { margin-top: 28px; }
+.mall-faq h2 { font-size: 17px; margin: 0 0 6px; }

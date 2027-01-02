@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DOG_MALL_CHECKED, dogMalls } from "@/data/dogMalls";
 import { DogMallFinder } from "@/components/DogMallFinder";
-import { FaqSection, faqJsonLd } from "@/components/FaqSection";
+import { faqJsonLd } from "@/components/FaqSection";
 import { SITE_URL } from "@/lib/site";
 
 const TITLE = "東京で犬と入れるショッピングモール7選｜歩かせてOK・カートならOKの違い";
@@ -75,7 +75,15 @@ export default function DogMallPage() {
           ))}
         </ul>
       </section>
-      <FaqSection title="犬とショッピングモール よくある質問" items={FAQ} />
+      <section className="art-faq mall-faq" aria-label="よくある質問">
+        <h2>犬とショッピングモール よくある質問</h2>
+        {FAQ.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );
