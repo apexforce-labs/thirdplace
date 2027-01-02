@@ -14,6 +14,7 @@ export default function Privacy() {
         <h2>1. アクセス解析（Googleアナリティクス）</h2>
         <p>当サイトは、利用状況を知ってサイトを良くするために、Google LLCのアクセス解析ツール「Googleアナリティクス（GA4）」を使っています。Googleアナリティクスは、Cookie などを使って、見たページ、滞在時間、おおよその地域、使っている端末やブラウザなどの情報を集めます。この情報で個人を特定することはありません。</p>
         <p>集めた情報は Google のプライバシーポリシーにもとづいて管理されます。詳しくは「<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>」をご覧ください。ブラウザの設定で Cookie を無効にするか、「<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer">Google アナリティクス オプトアウト アドオン</a>」を使うと、収集を止められます。</p>
+        <p id="signals">当サイトは、Googleアナリティクスの「Googleシグナル」を有効にしています。Googleアカウントにログインし、広告のカスタマイズをオンにしている方については、Googleがその方の年齢層・性別・興味の情報を当サイトのアクセス解析にあてはめます。運営者が見られるのは「25〜34歳が何人」のような集計だけで、特定の方の年齢や性別、Googleアカウントの情報は見られません。人数が少ない集計はGoogleが表示しません。当サイトはこの情報を、どんな方に読まれているかを知り、記事を良くするためだけに使い、広告の配信には使いません。この情報を当サイトに使わせたくない場合は、「<a href="https://myadcenter.google.com/?hl=ja" target="_blank" rel="noopener noreferrer">マイ アド センター</a>」で広告のカスタマイズをオフにするか、上のオプトアウト アドオンをお使いください。</p>
 
         <h2>2. 情報の投稿・お問い合わせで受け取る情報</h2>
         <p><Link href="/submit/">情報を送る</Link>・<Link href="/contact/">お問い合わせ</Link>のフォームでは、入力していただいた内容（お店の名前、最寄り駅、設備の情報、ひとこと、お名前、メールアドレスなど）を受け取ります。お名前とメールアドレスは任意です。</p>
@@ -41,7 +42,7 @@ export default function Privacy() {
 
         <h2>6. お問い合わせ先・改定</h2>
         <p>投稿の扱いは<Link href="/terms/">利用規約</Link>にも書いています。このポリシーについてのお問い合わせは、<Link href="/contact/">お問い合わせ</Link>からお送りください。内容は必要に応じて改定し、このページでお知らせします。</p>
-        <p className="muted">制定日：2026年11月5日／改定日：2027年1月1日</p>
+        <p className="muted">制定日：2026年11月5日／改定日：2027年1月2日</p>
       </article>
     </div>
   );
