@@ -17,7 +17,7 @@ import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
-import { WorkPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
+import { QUICK_PICK_STATIONS, WorkPicks, WorkQuickPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
 import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription, WORK_KW_TEST_STATIONS } from "@/lib/workSeo";
 import { stationWorkFaq } from "@/lib/workFaq";
@@ -131,6 +131,7 @@ export default async function Page({ params }: { params: Params }) {
     renoir: items.some((l) => /^(renoir|nyc)-/.test(l.id)),
   } : null;
   const related = articles.filter((a) => a.station === st.slug && (a.purpose ?? "work") === p.slug);
+  const quick = isWork && QUICK_PICK_STATIONS.has(st.slug);
   const conditionLinks = (CONDITION_ARTICLES[p.slug] ?? []).filter((c) => !c.stations || c.stations.includes(st.slug));
   return (
     <div className="wrap station-page">
@@ -145,6 +146,7 @@ export default async function Page({ params }: { params: Params }) {
           <span className="dot" style={{ background: st.lineColor } as CSSProperties} aria-hidden />
           <h1>{isWork ? (WORK_KW_TEST_STATIONS.has(st.slug) ? `${st.name}の作業カフェ${items.length > 0 ? `${items.length}選` : ""}（電源・Wi-Fi・閉店時刻）` : `${st.name}駅で作業・勉強できる電源カフェ${items.length > 0 ? `${items.length}選` : ""}`) : `${st.name}駅で犬と入れるカフェ・犬連れOKのお店${items.length >= 3 ? `${items.length}選` : ""}`}</h1>
         </div>
+        {quick && <WorkQuickPicks stationName={st.name} items={items} total={items.length} />}
         <p className="answer-box"><b>まとめ</b>{answer}{checked && <span className="answer-date">最終確認 {fmtDate(checked)}</span>}</p>
         <OpenNowSummary items={items.map((l) => ({ id: l.id, name: l.name, week: encodeWeek(listingWeek(l)), hol: encodeHoliday(l.id) }))} filterable={isWork} />
         <OpenMarks />
@@ -165,9 +167,10 @@ export default async function Page({ params }: { params: Params }) {
             ? `${items.length}店。犬連れのルール（店内OK・テラスのみ・要確認）は、各店の公式サイトやお店の掲載情報で確かめたものです（出典は各店のページに）。`
             : `${items.length}店。電源・Wi-Fi・席数・営業時間は各店の公式情報で確かめたものです。`}
         </p>
-        {isWork && <WorkStats items={items} />}
+        {isWork && !quick && <WorkStats items={items} />}
         {isWork && <WorkTopicChips station={st.slug} stationName={st.name} topics={topicsForStation(st.slug).map((t) => ({ slug: t.slug, label: t.label, n: topicItems(t).length }))} />}
       </header>
+      {quick && <h2 className="all-shops-h" id="all-shops">{st.name}駅の作業カフェ 全{items.length}店（地図と一覧）</h2>}
       <div className="station-layout">
         <ListingMap center={{ lat: st.lat, lng: st.lng, label: st.name }} points={items.map((l, i) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, n: i + 1, route: walkRouteFor(l.id) }))} />
         <div className="listing-groups">

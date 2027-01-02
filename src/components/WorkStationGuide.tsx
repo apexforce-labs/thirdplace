@@ -93,3 +93,50 @@ export function WorkTopicChips({ station, stationName, topics }: { station: stri
     </nav>
   );
 }
+
+/** 駅ページの最初の画面に出す「まずはこの3店」。電源とWi-Fiが公式に書かれている店から、チェーン以外を先に、同じブランドは1店まで */
+export const QUICK_PICK_STATIONS = new Set(["kagurazaka"]);
+const walkText = (l: Listing) => {
+  const m = l.access.match(/([^\s「」（）、／]+駅)[^徒／（]*?徒歩(約?\d+(?:分|秒))/);
+  return m ? `${m[1].replace(/^(JR|東京メトロ|地下鉄)/, "")} 徒歩${m[2]}` : null;
+};
+const brandOf = (l: Listing) => l.name.split(/[\s　]/)[0];
+export function pickQuick(items: Listing[], n = 3) {
+  const both = items.filter((l) => hasPower(l) && hasWifi(l));
+  const order = [...both].sort((a, b) => Number(isBigChain(a)) - Number(isBigChain(b)) || (latestHour(b) ?? 0) - (latestHour(a) ?? 0));
+  const seen = new Set<string>(); const out: Listing[] = [];
+  for (const l of order) { if (seen.has(brandOf(l))) continue; seen.add(brandOf(l)); out.push(l); if (out.length >= n) break; }
+  return out;
+}
+export function WorkQuickPicks({ stationName, items, total }: { stationName: string; items: Listing[]; total: number }) {
+  const picks = pickQuick(items);
+  if (picks.length === 0) return null;
+  const s = workStats(items);
+  return (
+    <section className="quick-picks" aria-label={`${stationName}駅でまず選ぶならこの${picks.length}店`}>
+      <h2>まず選ぶならこの{picks.length}店<small>電源とWi-Fiが公式に書かれている店から</small></h2>
+      <ol>
+        {picks.map((l) => {
+          const walk = walkText(l); const seat = seatText(l); const close = closeText(l);
+          return (
+            <li key={l.id}>
+              <Link href={`/place/${l.id}/`}>
+                <b>{l.name}</b>
+                {walk && <span className="qp-walk">{walk}</span>}
+                <span className="qp-tags">
+                  <em>電源あり</em><em>Wi-Fiあり</em>
+                  {seat !== "—" && !/記載なし/.test(seat) && <em>{seat}</em>}
+                  {close !== "—" && <em>{close}まで</em>}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="qp-more">
+        <a href="#all-shops">全{total}店を地図と一覧で見る</a>
+        <span>電源あり{s.power}店・Wi-Fiあり{s.wifi}店・22時以降{s.late}店</span>
+      </p>
+    </section>
+  );
+}
