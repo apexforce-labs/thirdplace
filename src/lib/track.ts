@@ -16,6 +16,7 @@
  * - station_register     よく使う駅を登録した（station, purpose, where: article / home）
  * - station_clear        よく使う駅の登録をやめた
  * - station_open_home / station_open_list   登録した駅からトップ・駅の一覧へ進んだ
+ * - gap_answer         記事の店カードで、公式に書かれていないこと（電源・犬の席）に答えた（place, q, answer）
  * - finder_search      絞り込み・検索で探した条件と件数（finder, page, conds, hits, total, zero）。同じページで同じ条件は1回
  * - finder_zero_want   0件のときに「この条件で探していることを残す」を押した（finder, conds）
  * - next_view            次の記事への導線が画面に入った（where: article_bottom / article_cluster＝まとめの子記事のページ下 / article_body＝記事の途中 / home_shelf_work / home_shelf_dog / home_season, from: 記事のslug か home）

@@ -8,6 +8,7 @@ import "./finder.css";
 import { OwnerVisit } from "./OwnerVisit";
 import { ownerVisitOf } from "@/data/ownerVisits";
 import { useDemandTrack } from "@/lib/demand";
+import { GapAsk, GapResult, useVisitTotals } from "./GapAsk";
 import { ZeroWant } from "./ZeroWant";
 
 /*
@@ -85,6 +86,9 @@ export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: 
     && (!st || r.stationName === st)
     && (!q || norm(r.name + r.stationName + r.access).includes(norm(q))),
   );
+  // 行った人の回答（公式に書かれていないことだけ聞く）。記事の店の件数を1回だけ読む
+  const visits = useVisitTotals(useMemo(() => rows.map((r) => r.id), [rows]));
+  const gapOf = (r: TableRow): "outlet" | "dog" | null => (mode === "dog" ? (r.dog?.where === "ask" ? "dog" : null) : r.power === "unknown" ? "outlet" : null);
   // 探された条件（店・企業向けの指標）。条件ボタン・駅・検索語
   const demand = useDemandTrack(mode === "dog" ? "article_dog" : "article_work", { c: [...on].sort().join("+"), st, q: q.trim() }, shown.length, rows.length);
   const summary = [st, ...on.map((k) => filters.find((f) => f.key === k)?.label), q.trim()].filter(Boolean).join("・");
@@ -164,6 +168,7 @@ export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: 
               {r.holiday && <p className="af-hol">年末年始：{r.holiday}</p>}
               {icons(r)}
               {ownerVisitOf(r.id) && <OwnerVisit v={ownerVisitOf(r.id)!} compact />}
+              {gapOf(r) ? <GapAsk id={r.id} kind={gapOf(r)!} agg={visits[r.id]} /> : <GapResult kind={mode === "dog" ? "dog" : "outlet"} agg={visits[r.id]} />}
             </div>
           </li>
         ))}
