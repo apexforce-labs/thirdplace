@@ -244,3 +244,66 @@ export function DogShopForm({ shops }: { shops: DogShop[] }) {
     </PostForm>
   );
 }
+
+export type ConfirmItem = { label: string; value: string };
+
+/**
+ * お店の方が、いま載っている内容を1項目ずつ「合っている／違う」で返すフォーム（/for-shops/confirm/<id>/）。
+ * 合っている項目は ok、違う項目は fixes に「項目：正しい内容」で入れて送る
+ */
+export function ShopConfirmForm({ place, shop, items }: { place: string; shop: string; items: ConfirmItem[] }) {
+  const [ans, setAns] = useState<Record<number, "ok" | "ng">>({});
+  const [fix, setFix] = useState<Record<number, string>>({});
+  const allOk = () => setAns(Object.fromEntries(items.map((_, i) => [i, "ok" as const])));
+  const done = items.filter((_, i) => ans[i]).length;
+  return (
+    <PostForm name="shop-confirm" done={<>ありがとうございます。いただいた内容を公式の連絡先と照らし合わせてから、ページに「お店が確認済み」と表示します。直す点があれば、公式サイトやSNSで確かめて反映します。</>}>
+      <input type="hidden" name="place" value={place} />
+      <input type="hidden" name="shop" value={shop} />
+      <div className="cf-head">
+        <span>{done}/{items.length} 項目</span>
+        <button type="button" className="btn white cf-all" onClick={allOk}>すべて合っている</button>
+      </div>
+      <ol className="cf-list">
+        {items.map((it, i) => (
+          <li key={it.label} className={`cf-item${ans[i] === "ok" ? " is-ok" : ans[i] === "ng" ? " is-ng" : ""}`}>
+            <div className="cf-q"><b>{it.label}</b><span>{it.value}</span></div>
+            <div className="cf-a" role="group" aria-label={`${it.label}は合っていますか`}>
+              <button type="button" aria-pressed={ans[i] === "ok"} onClick={() => setAns({ ...ans, [i]: "ok" })}>合っている</button>
+              <button type="button" aria-pressed={ans[i] === "ng"} onClick={() => setAns({ ...ans, [i]: "ng" })}>違う</button>
+            </div>
+            {ans[i] === "ok" && <input type="hidden" name="ok" value={it.label} />}
+            {ans[i] === "ng" && (
+              <label className="cf-fix">
+                正しい内容
+                <input type="text" value={fix[i] ?? ""} onChange={(e) => setFix({ ...fix, [i]: e.target.value })} placeholder="例：月曜定休、11:00〜20:00" required />
+                <input type="hidden" name="fixes" value={`${it.label}：${fix[i] ?? ""}`} />
+              </label>
+            )}
+          </li>
+        ))}
+      </ol>
+      <label>
+        ご担当者のお名前
+        <input name="name" type="text" required autoComplete="name" />
+      </label>
+      <label>
+        お店でのお立場
+        <select name="role" defaultValue="オーナー">
+          <option>オーナー</option>
+          <option>店長・スタッフ</option>
+          <option>本部・運営会社</option>
+        </select>
+      </label>
+      <label>
+        メールアドレス
+        <input name="email" type="email" required autoComplete="email" />
+        <span className="hint">お店の公式サイトに載っている連絡先と同じアドレスだと、すぐに「確認済み」にできます。確認のご連絡にだけ使います。</span>
+      </label>
+      <label>
+        そのほか伝えたいこと（任意）
+        <textarea name="message" rows={3} placeholder="写真を載せてほしい、メニューが変わった、など" />
+      </label>
+    </PostForm>
+  );
+}

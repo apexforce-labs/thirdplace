@@ -42,6 +42,11 @@ export type Listing = {
    * 有料でも facts・dog・scores は公式情報と実測のとおりに書き、評価は変えない（/ad-policy/ 参照）
    */
   sponsored?: { from: string; until: string };
+  /**
+   * お店の方が掲載内容を確かめた記録（/for-shops/confirm/ から）。送ってきた人が公式の連絡先と一致したときだけ入れる。
+   * at＝確かめた日、role＝オーナー・店長・本部など、items＝「合っている」と答えた項目
+   */
+  shopConfirmed?: { at: string; role: string; items: string[] };
   /** チェーンではないお店（個人店や1〜数店舗だけのお店）。一覧に「チェーン以外」と出す */
   indie?: boolean;
   /** 現地で測った作業スコア（各1〜5）。測っていない項目は書かない。仮の値は入れない */

@@ -4,6 +4,7 @@ import { memo, useState } from "react";
 import { ArticleMap } from "./ArticleMap";
 import { DogWelcomePaws } from "./DogWhere";
 import { FavoriteStar } from "./Favorites";
+import { ShopConfirmedBadge } from "./ShopConfirmed";
 import { OwnerVisit } from "./OwnerVisit";
 import { ownerVisitOf } from "@/data/ownerVisits";
 
@@ -11,6 +12,8 @@ import { ownerVisitOf } from "@/data/ownerVisits";
 export type TableRow = {
   id: string;
   name: string;
+  /** お店の方が掲載内容を確かめた日 */
+  shopOk?: string;
   /** 省略しない店名（保存に使う） */
   fullName?: string;
   station: string;
@@ -103,6 +106,7 @@ export function ArticleTable({ groups, mode, detail = false }: { groups: TableGr
                     <div className="ed-body">
                       {r.pick && <span className="ed-label">{r.pick.label}</span>}
                       <h3 className="ed-h"><a href={`/place/${r.id}/`} className="ed-name">{r.name}</a><FavoriteStar id={r.id} name={r.fullName ?? r.name} station={r.station} stationName={r.stationName} hours={r.hoursFull} /></h3>
+                      {r.shopOk && <ShopConfirmedBadge at={r.shopOk} small />}
                       <span className="ed-loc">{Ico.pin}{r.access}</span>
                       {!r.pick && r.fit ? <p className="ed-note ed-fit"><span>向いている人</span>{r.fit}</p> : line && <p className="ed-note">{line}</p>}
                       {r.holiday && <p className="ed-hol">年末年始：{r.holiday}</p>}
