@@ -9,7 +9,7 @@ import { macLarge, skylarkCounter } from "./famiresStores";
  * 店数は 2027-01-02 に各社の公式の店舗検索で数えた（東京都：ガスト168店、ジョナサン68店、マクドナルド359店）。
  */
 export type FamiresBasis = "公式" | "報道" | "要確認";
-/** glance：一覧表の4マス（長居・広さ・静かさ・電源）。[短い言葉, 手がかりの強さ] */
+/** glance：一覧表の4マス（長居・広さ・静かさ・電源）。[短い言葉|小さく添える補足, 手がかりの強さ] */
 export type FamiresChain = { name: string; best: string; glance: [string, "good" | "ok" | "none"][]; rows: [string, string, FamiresBasis][]; src: { label: string; url: string }[] };
 
 const tokyo = dennysStores.filter((s) => s.pref === "東京都");
@@ -32,7 +32,7 @@ export const famiresPicks: { want: string; go: string; why: string; href: string
 ];
 
 export const famiresChains: FamiresChain[] = [
-  { name: "デニーズ", best: "迷ったらここ", glance: [["制限の 案内なし", "ok"], ["130席の店", "good"], ["通話は遠慮", "good"], ["全店", "good"]], rows: [
+  { name: "デニーズ", best: "迷ったらここ", glance: [["制限の 案内なし", "ok"], ["130席|高田馬場店の例", "ok"], ["通話は遠慮", "good"], ["全店", "good"]], rows: [
     ["勉強・長居", "時間制限の案内なし。電源の案内で「ちょっと仕事をしたい」時の利用をすすめている", "公式"],
     ["広さ", "130席（高田馬場）、124席（金沢八景）など。ほかの店の席数は公式に出ていない", "公式"],
     ["静かさ", "店内の電話とWEB会議の通話は「ご遠慮ください」。全席禁煙", "公式"],
@@ -40,16 +40,16 @@ export const famiresChains: FamiresChain[] = [
     ["Wi-Fi", "全店。パスワードは店内の掲示", "公式"],
     ["夜", `東京${tokyo.length}店中${late}店が23時以降まで`, "公式"],
   ], src: [{ label: "よくある質問", url: "https://www.dennys.co.jp/dennys-japan/contact/" }, { label: "コンセント", url: "https://www.dennys.jp/service/charge/" }, { label: "店舗検索", url: "https://shop.dennys.jp/" }] },
-  { name: "ガスト", best: "1人で使うなら", glance: [["禁止 しない", "good"], [`1人席 ${gustoCounter}店`, "ok"], ["案内なし", "none"], ["1人席に ※", "ok"]], rows: [
-    ["勉強・長居", "「勉強や仕事を禁止していない」「ドリンクバーだけでもよい」。混雑時は声をかけることがある", "報道"],
+  { name: "ガスト", best: "1人で使うなら", glance: [["禁止なし|2019年の取材", "ok"], [`1人席 ${gustoCounter}店`, "ok"], ["案内なし", "none"], ["1人席に|2022年の発表", "ok"]], rows: [
+    ["勉強・長居", "「勉強や仕事を禁止していない」「ドリンクバーだけでもよい」。混雑時は声をかけることがある（2019年の取材）", "報道"],
     ["広さ", `カウンター席がある店は東京168店中${gustoCounter}店（1店に平均5〜6席）`, "公式"],
     ["静かさ", "静かに使うための案内はない。1人席のある店を選ぶ", "要確認"],
     ["電源", "カウンター全席に設置と2022年に発表。同じ年の末に一部を見直したので、店で確認", "公式"],
     ["Wi-Fi", "全店。60分ごとにつなぎ直し、回数の制限なし", "公式"],
     ["夜", "東京168店中153店が23時以降まで", "公式"],
   ], src: [PRESS_SK, COUNTER_SK, WIFI_SK, { label: "電源の見直し（J-CAST）", url: "https://www.j-cast.com/2022/12/23453253.html" }] },
-  { name: "ジョナサン", best: "朝から使うなら", glance: [["禁止 しない", "good"], [`1人席 ${jonaCounter}店`, "ok"], ["案内なし", "none"], ["1人席に ※", "ok"]], rows: [
-    ["勉強・長居", "ガストと同じ会社で、広報の答えも同じ（禁止していない・混雑時は声かけ）", "報道"],
+  { name: "ジョナサン", best: "朝から使うなら", glance: [["禁止なし|2019年の取材", "ok"], [`1人席 ${jonaCounter}店`, "ok"], ["案内なし", "none"], ["1人席に|2022年の発表", "ok"]], rows: [
+    ["勉強・長居", "ガストと同じ会社で、広報の答えも同じ（2019年。禁止していない・混雑時は声かけ）", "報道"],
     ["広さ", `カウンター席がある店は東京68店中${jonaCounter}店`, "公式"],
     ["静かさ", "静かに使うための案内はない。全席禁煙（東京の全店）", "要確認"],
     ["電源", "カウンター全席に設置と2022年に発表。今あるかは店で確認", "公式"],

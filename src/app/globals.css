@@ -1963,3 +1963,4 @@ details[open] > summary.fam-head::after { content: "−"; }
 .article h1.art-h1 { margin-top: 6px; }
 .article h1.art-h1 { word-break: auto-phrase; }
 .fam-glance td { word-break: auto-phrase; }
+.fam-glance td small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.35; font-weight: 500; color: var(--ink-2); }

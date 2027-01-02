@@ -39,9 +39,9 @@ export function FamiresChains({ chains }: { chains: FamiresChain[] }) {
     <>
       <table className="fam-glance">
         <thead><tr><th scope="col">店</th>{["長居", "広さ", "静かさ", "電源"].map((k) => <th key={k} scope="col">{k}</th>)}</tr></thead>
-        <tbody>{chains.map((c) => <tr key={c.name}><th scope="row">{c.name}</th>{c.glance.map(([t, g], i) => <td key={i} className={g}>{t}</td>)}</tr>)}</tbody>
+        <tbody>{chains.map((c) => <tr key={c.name}><th scope="row">{c.name}</th>{c.glance.map(([t, g], i) => <td key={i} className={g}>{t.split("|")[0]}{t.includes("|") && <small>{t.split("|")[1]}</small>}</td>)}</tr>)}</tbody>
       </table>
-      <p className="sbf-legend fam-glnote">店数は東京。緑は、はっきりした手がかりがあるもの。「案内なし」は公式を調べても書かれていなかったもの。※2022年の発表。今も使えるかは店で確認</p>
+      <p className="sbf-legend fam-glnote">店数は東京。緑は、はっきりした手がかりがあるもの。「案内なし」は公式を調べても書かれていなかったもの。年のついたものは、今の扱いを店で確認</p>
       <p className="fam-key"><i className="k1">公式</i>各社のサイト・発表<i className="k2">報道</i>広報が取材に答えたもの<i className="k3">要確認</i>公式を調べても出てこない</p>
       <ul className="fam-chains">
         {chains.map((c, i) => (
