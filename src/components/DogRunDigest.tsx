@@ -28,6 +28,7 @@ export function DogRunDigest() {
         ))}
       </div>
       <Link className="dogrun-more" href="/dogrun/">登録のしかた・駐車場・行き方をくわしく見る</Link>
+      <Link className="run-banner" href="/dogrun/indoor/"><i aria-hidden>🏠</i><span><b>雨・寒い日は室内ドッグラン</b><small>東京の6か所・料金と犬の大きさの条件</small></span></Link>
     </section>
   );
 }

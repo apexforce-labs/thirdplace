@@ -43,6 +43,7 @@ export default function DogRunPage() {
           <span><b>12</b>か所</span><span><b>4</b>地域</span><span><b>12</b>か所とも駐車場あり</span>
         </div>
       </header>
+      <Link className="run-banner" href="/dogrun/indoor/"><i aria-hidden>🏠</i><span><b>雨・寒い日は室内ドッグラン</b><small>都立公園の登録なしで使える6か所・中大型犬OKの所も</small></span></Link>
 
       <DogRunMap runs={dogRuns.map(({ id, park, lat, lng }) => ({ id, park, lat, lng }))} center={{ lat: 35.69, lng: 139.62 }} />
 

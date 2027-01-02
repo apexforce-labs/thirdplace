@@ -135,6 +135,7 @@ export default async function DogRunParkPage({ params }: { params: Params }) {
         </ul>
       </nav>
       <p><Link className="dogrun-more" href="/dogrun/">都立公園のドッグラン12か所を地図で見る</Link></p>
+      <Link className="run-banner" href="/dogrun/indoor/"><i aria-hidden>🏠</i><span><b>雨の日は室内ドッグランへ</b><small>東京の6か所・料金と犬の大きさの条件</small></span></Link>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );

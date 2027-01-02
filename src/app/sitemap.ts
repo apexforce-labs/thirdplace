@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/disclaimer/` },
     ...readyPurposes.map((p) => ({ url: `${BASE}/${p.slug}/` })),
     { url: `${BASE}/dogrun/` },
+    { url: `${BASE}/dogrun/indoor/`, lastModified: "2027-01-02" },
     ...dogRuns.map((r) => ({ url: `${BASE}/dogrun/${r.id}/` })),
     { url: `${BASE}/dog-goods/` },
     { url: `${BASE}/dog-mall/`, lastModified: "2027-01-02" },

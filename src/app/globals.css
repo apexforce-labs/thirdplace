@@ -2077,3 +2077,14 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .faq-fold summary { padding: 10px 0; font-weight: 700; font-size: 14.5px; cursor: pointer; }
 .faq-fold .faq-a { padding: 0 0 12px; font-size: 14px; line-height: 1.7; }
 .answer-date-line { margin: 0; font-size: 11.5px; color: var(--ink-3); }
+.run-choose { grid-template-columns: repeat(2, 1fr); }
+.run-choose button { flex-direction: row; gap: 6px; padding: 9px 8px; }
+.run-need { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--dog-ask-bg); color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.run-need b { color: var(--ink); }
+.run-banner { display: flex; gap: 10px; align-items: center; margin: 12px 0; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--ink); background: #fff5ea; color: var(--ink); text-decoration: none; box-shadow: 3px 3px 0 #d9822b; }
+.run-banner i { font-style: normal; font-size: 22px; }
+.run-banner span { display: grid; gap: 1px; }
+.run-banner b { font-size: 14.5px; }
+.run-banner small { font-size: 12px; color: var(--ink-2); }
+.run-banner::after { content: "→"; margin-left: auto; font-weight: 800; color: #9a5312; }
+:root[data-theme="dark"] .run-banner { background: var(--surface); }
