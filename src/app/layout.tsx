@@ -3,6 +3,7 @@ import Script from "next/script";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
+import { LIVE_SOCIAL } from "@/lib/social";
 import { BRAND } from "@/lib/brand";
 import { VisitAsk } from "@/components/VisitAsk";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE_URL}/#org`,
               name: BRAND.name, url: `${SITE_URL}/`, logo: `${SITE_URL}/apple-icon.png`,
               parentOrganization: { "@type": "Organization", name: "apexforce", url: "https://apexforce.co" },
+              ...(LIVE_SOCIAL.length ? { sameAs: LIVE_SOCIAL.map((x) => x.url) } : {}),
             },
             {
               "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`,
