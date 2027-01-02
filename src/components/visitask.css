@@ -54,3 +54,23 @@
 .zw-link { display: block; margin-top: 8px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--accent, #3a55d8); }
 .vask-opt.tone-none { border-color: var(--edge); color: var(--ink); }
 .vask-fine a { margin-left: 4px; color: inherit; text-decoration: underline; }
+
+/* 記事の店カードで、公式にないことを聞く（GapAsk.tsx） */
+.ga { margin-top: 8px; }
+.ga-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-radius: 10px; background: var(--tint); border: 1px dashed var(--edge); }
+.ga-lead { font-size: 12px; font-weight: 700; color: var(--ink-2); line-height: 1.5; flex: 1 1 100%; }
+.ga-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.ga-opt { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.ga-opt.tone-good { border-color: #2f9b5a; color: #1d7a43; } .ga-opt.tone-mid { border-color: #c99a1e; color: #8a6400; } .ga-opt.tone-bad { border-color: #d6483b; color: #b3261e; }
+.ga-opt:disabled { opacity: .6; }
+.ga-fine { flex: 1 1 100%; font-size: 10.5px; color: var(--ink-3); }
+.ga-fine a { color: inherit; text-decoration: underline; }
+.ga-res { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 6px; font-size: 12px; }
+.ga-lb { font-size: 10.5px; font-weight: 900; letter-spacing: .04em; color: #1d7a43; }
+.ga-pill { border-radius: 999px; padding: 1px 8px; font-size: 11.5px; font-weight: 800; }
+.ga-pill.tone-good { background: #dff3e6; color: #1d7a43; } .ga-pill.tone-mid { background: #fff1d6; color: #8a6400; } .ga-pill.tone-bad { background: #fde2df; color: #b3261e; }
+.ga-pill.me { outline: 2px solid currentColor; }
+.ga-res small { color: var(--ink-3); font-size: 10.5px; }
+.ga-thx { margin: 0; font-size: 12px; font-weight: 800; color: #1d7a43; }
+.article .ga-thx, .article .ga-res { font-size: 12px !important; line-height: 1.6 !important; margin: 0 0 6px !important; }
+.article .ga-res small { font-size: 10.5px !important; }
