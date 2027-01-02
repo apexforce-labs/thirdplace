@@ -53,7 +53,7 @@ export type Article = {
   readMin: number;
   /** 本文。h＋points（箇条書き）を四角の枠で表示する。p は短い補足だけに使う */
   /** 手で書く「よくある質問」。店舗データから作る分の前に出す */
-  faq?: { q: string; a: string }[];
+  faq?: { q: string; a: string; /** ページ内リンクの行き先 */ id?: string; /** 答えの下に出す小さな表 */ table?: { cols: string[]; rows: string[][] } }[];
   /** 冒頭の「結論」：目的ごとのおすすめ（目的・お店のid・選んだ理由） */
   picks?: { label: string; id: string; why: string }[];
   /** 結論の見出しの一文（例：「目的別に選ぶなら、この5店」） */
@@ -84,7 +84,7 @@ export type Article = {
    */
   examVenues?: { name: string; area: string; station: string; note?: string; src: { label: string; url: string }; near: { id: string; walk: number; open: string; why: string }[] }[];
   spots?: { name: string; area: string; status: "ok" | "part" | "reserve" | "ng"; badge: string; rules: string[]; newyear?: string; nyWarn?: boolean; src: { label: string; url: string }; near?: string[] }[];
-  body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string }; top?: boolean; more?: { href: string; label: string }; sbFinder?: { ward?: string; wardHref?: Record<string, string> }; komedaFinder?: boolean; komedaPower?: { area?: string; areaHref?: Record<string, string> }; /** ページ内リンクの行き先 */ anchor?: string; famires?: "picks" | "chains" | "dennys" | "stores"; shareLounge?: boolean; longStay?: boolean; nyHub?: { rows: { id: string; name: string; station: string; href: string; summary: string; v: (string | null | undefined)[] }[]; checked: string; note?: string; placeholder?: string }; navCards?: { href: string; title: string; sub: string }[] }[];
+  body: { h?: string; icon?: ArticleIcon; p?: string; points?: string[]; listings?: string[]; links?: { href: string; label: string }[]; table?: { cols: string[]; rows: string[][]; note?: string }; top?: boolean; more?: { href: string; label: string }; sbFinder?: { ward?: string; wardHref?: Record<string, string> }; komedaFinder?: boolean; komedaPower?: { area?: string; areaHref?: Record<string, string> }; /** ファミレス記事の部品。qa は「よくある質問」をここに出す */ famires?: "guide" | "qa" | "sources"; shareLounge?: boolean; longStay?: boolean; nyHub?: { rows: { id: string; name: string; station: string; href: string; summary: string; v: (string | null | undefined)[] }[]; checked: string; note?: string; placeholder?: string }; navCards?: { href: string; title: string; sub: string }[] }[];
 };
 
 export type ArticleIcon = "power" | "wifi" | "clock" | "seat" | "smoke" | "info" | "dog" | "terrace" | "food";

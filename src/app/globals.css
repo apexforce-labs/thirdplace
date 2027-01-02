@@ -1907,11 +1907,11 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .kmp-region[open] { padding-bottom: 8px; }
 
 /* ファミレス比較（famires-study-power-wifi）：使い方で選ぶ4枚 → チェーンごとの6項目（根拠の札つき） → 店の一覧 */
-.fam-picks { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.fam-picks a { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--hair); border-radius: 14px; background: var(--surface); padding: 12px; text-decoration: none; color: var(--ink); }
-.fam-picks small { display: inline-block; font-size: 12px; font-weight: 700; color: #2d6e50; background: var(--c-work-soft); border-radius: 999px; padding: 2px 9px; }
-.fam-picks b { display: block; font-size: 15.5px; line-height: 1.4; margin-top: 7px; }
-.fam-picks span { display: block; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); margin-top: 4px; }
+.fam-picks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fam-picks a { display: block; height: 100%; box-sizing: border-box; border: 1.5px solid var(--edge); border-radius: 14px; background: var(--surface); padding: 11px 12px; text-decoration: none; color: var(--ink); }
+.fam-picks small { font-size: 12.5px; font-weight: 700; color: #2d6e50; }
+.fam-picks b { display: block; font-size: 18px; line-height: 1.35; margin-top: 1px; }
+.fam-picks span { display: block; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); margin-top: 2px; }
 .article .fam-key { font-size: 12px; line-height: 2; color: var(--ink-2); margin: 8px 0 0; }
 .fam-key i { margin: 0 5px 0 0 !important; }
 .fam-key i:not(:first-child) { margin-left: 12px !important; }
@@ -1945,16 +1945,28 @@ details[open] > summary.fam-head::after { content: "−"; }
 .fam-rows dd { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
 .article .fam-src { font-size: 12.5px; line-height: 1.7; margin: 6px 0 0; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .fam-src a { color: var(--pink); }
-.fam-folds { margin-top: 10px; }
-.fam-fold summary .w { font-size: 15px !important; line-height: 1.4; }
-.fam-fold summary .n { white-space: nowrap; padding-left: 8px; }
-.article .fam-foldnote { margin: 0 !important; padding: 0 14px 8px; font-size: 12.5px !important; line-height: 1.6 !important; }
-.fam-list { list-style: none; margin: 0; padding: 0 14px 8px; }
-.fam-list li { display: flex; align-items: baseline; gap: 8px; padding: 9px 0; border-top: 1px solid var(--hair); font-size: 14.5px; }
-.fam-list a { color: var(--ink); font-weight: 600; text-decoration: none; }
-.fam-list small { color: var(--ink-3); font-size: 12px; white-space: nowrap; }
-.fam-list span { margin-left: auto; white-space: nowrap; font-size: 13.5px; font-weight: 700; color: #2d6e50; }
-#dennys, #counter, #mac, #price { scroll-margin-top: 84px; }
+.fam-glance td.line { background: none; text-align: left; font-weight: 500; color: var(--ink-2); padding-left: 8px; }
+.fam-find, #price { scroll-margin-top: 84px; }
+.fam-find .ny-h { margin-bottom: 10px; }
+.fam-chips { display: flex; gap: 6px; margin-top: 10px; }
+.fam-chips button { flex: 1; min-height: 40px; padding: 0 4px; font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ink); background: var(--surface); border: 1.5px solid var(--edge); border-radius: 999px; cursor: pointer; }
+.fam-chips button[aria-pressed="true"] { background: #2d6e50; border-color: #2d6e50; color: #fff; }
+.article .fam-areas { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.fam-areas button { min-height: 36px; padding: 0 2px; font: inherit; font-weight: 700; color: var(--pink); background: none; border: 0; cursor: pointer; }
+.article .fam-findnote { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
+.fam-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.fam-list li { padding: 11px 0; border-top: 1px solid var(--hair); }
+.article .fam-list p { margin: 5px 0 0; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
+.article .fam-list p.o { margin: 0; }
+.fam-list i { display: inline-block; font-style: normal; font-size: 12px; line-height: 1.5; font-weight: 600; padding: 1px 7px; margin-left: 6px; border-radius: 6px; background: #e6f1fb; color: #1f5a96; }
+.fam-list i.q { background: #f4f1ee; color: var(--ink-2); font-weight: 500; }
+.fam-more { width: 100%; min-height: 44px; margin-top: 4px; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--tint); border: 0; border-radius: 12px; cursor: pointer; }
+.faq-table { width: 100%; border-collapse: collapse; margin: 0 0 10px; font-size: 14px; }
+.faq-table th, .faq-table td { padding: 7px 4px; text-align: right; border-bottom: 1px solid var(--hair); }
+.faq-table th:first-child { text-align: left; }
+.faq-table thead th { font-size: 12.5px; color: var(--ink-3); }
+.fam-sources { margin-top: 18px; }
+.fam-sources > summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--ink-2); padding: 8px 0; }
 @media (min-width: 720px) { .fam-chains { grid-template-columns: 1fr 1fr; } .fam-picks { grid-template-columns: repeat(4, 1fr); } }
 
 /* 記事の題名の上の余白を詰める（最初の画面で答えまで見えるように） */

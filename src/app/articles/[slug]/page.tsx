@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import SbNewYearFinder from "@/components/SbNewYearFinder";
 import NyDayFinder from "@/components/NyDayFinder";
 import ShareLoungeFinder from "@/components/ShareLoungeFinder";
@@ -27,10 +28,9 @@ import { SituationNav } from "@/components/Situations";
 import { nextSituations, shelfLabel } from "@/lib/situations";
 import { ChainNearby } from "@/components/ChainNearby";
 import KomedaPowerFinder from "@/components/KomedaPowerFinder";
-import DennysFinder, { FamiresChains, FamiresPicks, FamiresStores } from "@/components/FamiresFinder";
-import { DENNYS_CHECKED, dennysStores } from "@/data/dennysStores";
-import { famiresChains, famiresPicks } from "@/data/famiresArticle";
-import { macLarge, skylarkCounter } from "@/data/famiresStores";
+import FamiresGuide, { FamiresChains } from "@/components/FamiresFinder";
+import { famiresChains, famiresGlance, famiresPicks } from "@/data/famiresArticle";
+import { famiresFind } from "@/data/famiresFind";
 import { KOMEDA_STORES_CHECKED, komedaStores } from "@/data/komedaStores";
 import { ExamVenues } from "@/components/ExamVenues";
 import { StationSave } from "@/components/MyStation";
@@ -116,7 +116,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const dtable = (b: (typeof body)[number], i: number) => {
     const t = b.table!;
     return (
-      <section key={i} id={b.anchor} className="art-dtable">
+      <section key={i} className="art-dtable">
                 {b.h && <h2>{b.h}</h2>}
                 {b.p && <p>{b.p}</p>}
                 <div className="art-dtable-scroll">
@@ -191,6 +191,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     }] : []),
   ];
+  // ファミレスの記事は、質問を本文の途中（店を探す欄のすぐ下）に出す
+  const isFam = a.body.some((b) => b.famires);
+  const faqBlock = faq.length > 0 && (
+          <section className="art-faq" aria-label="よくある質問">
+            <h2>よくある質問</h2>
+            {faq.map((f) => (
+              <details key={f.q} id={f.id}>
+                <summary>{f.q}</summary>
+                {f.table && (
+                  <table className="faq-table">
+                    <thead><tr>{f.table.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                    <tbody>{f.table.rows.map((r) => <tr key={r[0]}>{r.map((c, j) => (j ? <td key={j}>{c}</td> : <th key={j} scope="row">{c}</th>))}</tr>)}</tbody>
+                  </table>
+                )}
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        );
   return (
     <div className="wrap">
       <article className="article">
@@ -235,7 +254,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </ul>
         )}
         {a.examVenues && a.examVenues.length > 0 && <ExamVenues venues={a.examVenues} />}
-        <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>
+        {!isFam && <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>}
         {body.map((b, i) =>
           b.navCards ? (
             <nav key={i} className="ny-nav" aria-label={b.h ?? "チェーンから探す"}>
@@ -249,7 +268,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ) : b.komedaPower ? (
             <section key={i}>{b.h && <h2 className="ny-h">{b.h}</h2>}<KomedaPowerFinder stores={komedaStores} area={b.komedaPower.area} areaHref={b.komedaPower.areaHref} checked={KOMEDA_STORES_CHECKED} /></section>
           ) : b.famires ? (
-            <section key={i} id={b.table ? undefined : `fam-${b.famires}`}>{b.h && <h2 className="ny-h">{b.h}</h2>}{b.famires === "picks" ? <FamiresPicks picks={famiresPicks} /> : b.famires === "chains" ? <FamiresChains chains={famiresChains} /> : b.famires === "stores" ? <FamiresStores counter={skylarkCounter} mac={macLarge} /> : <DennysFinder stores={dennysStores} checked={DENNYS_CHECKED} />}</section>
+b.famires === "guide" ? <FamiresGuide key={i} picks={famiresPicks} glance={famiresGlance} rows={famiresFind} />
+              : b.famires === "qa" ? <Fragment key={i}>{faqBlock}</Fragment>
+              : <details key={i} className="fam-sources"><summary>チェーンごとの根拠と出典を見る</summary><FamiresChains chains={famiresChains} /></details>
           ) : b.longStay ? (
             <LongStayFinder key={i} work={Object.fromEntries(stationSlugsFor("work").map((s) => [s, stationBySlug(s)?.name ?? s]))} />
           ) : b.shareLounge ? (
@@ -280,7 +301,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             })}
           </section>
         )}
-        {groups.length === 0 && <p className="lead">{a.lead}</p>}
+        {groups.length === 0 && !isFam && <p className="lead">{a.lead}</p>}
         {cl && !cl.group && cl.cluster.nav !== false && <ClusterMap cluster={cl.cluster} />}
         {body.map((b, i) => {
           if (b.links) {
@@ -337,17 +358,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </ul>
           </section>
         )}
-        {faq.length > 0 && (
-          <section className="art-faq" aria-label="よくある質問">
-            <h2>よくある質問</h2>
-            {faq.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </section>
-        )}
+        {!isFam && faqBlock}
+        {isFam && <p className="art-date num">{articleModified(a, shops).replaceAll("-", ".")} 更新<span>各店の公式ページで確認</span></p>}
         {foot && <p className="art-foot">{foot.p}</p>}
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

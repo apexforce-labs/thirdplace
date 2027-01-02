@@ -78,3 +78,12 @@ export const macLarge: FamiresStoreRow[] = [
   ["羽村店", "羽村市", "24時間", "https://map.mcdonalds.co.jp/map/13137"],
   ["河辺店", "青梅市", "24時間", "https://map.mcdonalds.co.jp/map/13191"],
 ];
+/** カウンター席はないが、毎日 翌5:00まで開いているガスト・ジョナサン */
+export const skylarkLate: FamiresStoreRow[] = [
+  ["ガスト 渋谷宇田川町店", "渋谷区", "6:00〜翌5:00", "https://store-info.skylark.co.jp/map/017883"],
+  ["ガスト 新宿靖国通店", "新宿区", "6:00〜翌5:00", "https://store-info.skylark.co.jp/map/018933"],
+  ["ガスト 池袋西口店", "豊島区", "6:00〜翌5:00", "https://store-info.skylark.co.jp/map/017885"],
+  ["ガスト 立川駅南口店", "立川市", "6:00〜翌5:00", "https://store-info.skylark.co.jp/map/018649"],
+  ["ガスト 上野広小路店", "台東区", "7:00〜翌5:00", "https://store-info.skylark.co.jp/map/018988"],
+  ["ジョナサン 新宿西口大ガード店", "新宿区", "7:00〜翌5:00", "https://store-info.skylark.co.jp/map/020500"],
+];
