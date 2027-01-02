@@ -104,6 +104,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       note: l.note,
       closed: l.facts.find((f) => f.label === "定休日")?.value,
       hoursFull: l.hours,
+      shopOk: l.shopConfirmed?.at,
       pick: pk ? { label: pk.label, why: pk.why } : undefined,
       fit: fitOf.get(l.id),
       photo: !!l.photos?.length,

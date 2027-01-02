@@ -8,6 +8,8 @@ const FORMS = {
   "submit-spot": ["shop", "station", "checks", "power", "memo", "email"],
   contact: ["name", "email", "message"],
   shop: ["shop", "page", "name", "role", "email", "interests", "message"],
+  // お店の方が、いま載っている内容を「合っている／違う」で確かめる（/for-shops/confirm/<id>/）
+  "shop-confirm": ["place", "shop", "name", "role", "email", "ok", "fixes", "message"],
   // 犬OKのお店の方から、犬の条件と写真を受け取る（/for-shops/dog/）。公式情報と照らし合わせてから反映する
   "dog-shop": ["place", "shop", "name", "role", "email", "where", "sizes", "rules", "menu", "parking", "photos", "photo_ok", "message"],
   // 行った報告（お店ページ）。個人情報は受け取らない
@@ -27,12 +29,13 @@ const MAX_VALUES = 12;
  */
 const RATE = {
   "dog-shop": { max: 5, window: 3600 },
+  "shop-confirm": { max: 5, window: 3600 },
   shop: { max: 5, window: 3600 },
   contact: { max: 5, window: 3600 },
   "submit-spot": { max: 10, window: 3600 },
 };
 /** 項目ごとの長さの上限（MAX_LEN より短くしたいもの） */
-const FIELD_MAX = { place: 80, shop: 120, name: 80, role: 40, email: 254, where: 40, sizes: 40, rules: 60, menu: 20, parking: 40, photos: 2000, photo_ok: 20, message: 3000 };
+const FIELD_MAX = { place: 80, shop: 120, name: 80, role: 40, email: 254, where: 40, sizes: 40, rules: 60, menu: 20, parking: 40, photos: 2000, photo_ok: 20, message: 3000, ok: 40, fixes: 600 };
 const COMMENT_MAX = 80;
 
 /** 行った報告の選択肢。これ以外の値は集計しない（VisitReport.tsx と合わせる） */
@@ -149,13 +152,17 @@ export async function onRequestPost({ request, env }) {
     return new Response("not configured", { status: 503 });
   }
 
-  if (form === "dog-shop") {
+  if (form === "dog-shop" || form === "shop-confirm") {
     const email = typeof entry.email === "string" ? entry.email : "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !entry.shop || !entry.name) {
       logLine("form_rejected", form, { reason: "invalid" });
       return new Response("bad request", { status: 400 });
     }
     if (entry.place && !/^[a-z0-9][a-z0-9-]{0,79}$/.test(String(entry.place))) delete entry.place;
+    if (form === "shop-confirm" && !entry.place) {
+      logLine("form_rejected", form, { reason: "no_place" });
+      return new Response("bad request", { status: 400 });
+    }
   }
 
   if (await overRate(env, request, form)) {

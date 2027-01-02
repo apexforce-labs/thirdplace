@@ -10,6 +10,8 @@ import { ownerVisitOf } from "@/data/ownerVisits";
 import { useDemandTrack } from "@/lib/demand";
 import { GapAsk, GapResult, useVisitTotals } from "./GapAsk";
 import { ZeroWant } from "./ZeroWant";
+import { FavoriteStar } from "./Favorites";
+import { ShopConfirmedBadge } from "./ShopConfirmed";
 
 /*
   記事の店一覧（最初の画面から候補が見える形）。
@@ -162,7 +164,8 @@ export function ArticleFinder({ groups, mode, picks, plain = false }: { groups: 
             <span className="af-no num" aria-hidden>{numOf.get(r.id)}</span>
             <div>
               {r.pick && <span className="af-label">{r.pick.label}</span>}
-              <h3><a href={`/place/${r.id}/`}>{r.name}</a></h3>
+              <h3 className="af-name"><a href={`/place/${r.id}/`}>{r.name}</a><FavoriteStar id={r.id} name={r.fullName ?? r.name} station={r.station} stationName={r.stationName} hours={r.hoursFull} /></h3>
+              {r.shopOk && <ShopConfirmedBadge at={r.shopOk} small />}
               <span className="af-acc">{Ico.pin}{r.access}</span>
               {line(r) && <p className="af-note">{line(r)}</p>}
               {r.holiday && <p className="af-hol">年末年始：{r.holiday}</p>}

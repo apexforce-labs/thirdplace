@@ -18,6 +18,7 @@ import { FavoriteButton } from "@/components/Favorites";
 import { VisitReport } from "@/components/VisitReport";
 import { NearbyPlaces } from "@/components/NearbyPlaces";
 import { OpenMarks } from "@/components/OpenNow";
+import { ShopConfirmedBadge } from "@/components/ShopConfirmed";
 import { OutboundTaps } from "@/components/OutboundTaps";
 import { outType } from "@/lib/outbound";
 import { encodeWeek, listingWeek } from "@/lib/hours";
@@ -71,6 +72,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
         <p className="sub">
           <IndieTag l={l} />
           <span>公開情報の確認 {l.checkedAt.replaceAll("-", ".")}</span>
+          {l.shopConfirmed && <ShopConfirmedBadge at={l.shopConfirmed.at} role={l.shopConfirmed.role} />}
           <FavoriteButton id={l.id} name={l.name} station={st.slug} stationName={st.name} hours={l.hours} />
         </p>
         <p className="answer-box"><b>まとめ</b>{answer}</p>
@@ -171,8 +173,9 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           </div>
           <div className="side-card panel">
             <b>このお店の方へ</b>
-            <span>{l.dog ? "犬の条件（店内・テラス・大きさ）や写真を、お店から直接送れます（無料）。" : "掲載情報の更新や、写真・メニューの追加を受け付けています（無料）。"}</span>
-            <Link href={l.dog ? `/for-shops/dog/?place=${l.id}` : "/for-shops/"} className="btn white">{l.dog ? "犬の条件・写真を送る" : "お店の方の窓口"}</Link>
+            <span>{l.shopConfirmed ? `お店の方に確認していただきました（${l.shopConfirmed.at.replaceAll("-", ".")}）。変わった点があれば教えてください。` : "載っている内容が合っているか、2分で確かめられます。確認が済むと「お店が確認済み」と表示します（無料）。"}</span>
+            <Link href={`/for-shops/confirm/${l.id}/`} className="btn white">掲載内容を確認する</Link>
+            {l.dog && <Link href={`/for-shops/dog/?place=${l.id}`} className="side-sub">犬の条件・写真を送る →</Link>}
           </div>
         </aside>
       </div>
