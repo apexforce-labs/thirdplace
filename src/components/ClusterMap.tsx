@@ -2,6 +2,7 @@ import Link from "next/link";
 import { articles } from "@/data/articles";
 import { type Cluster, clusterOf, groupCards } from "@/lib/clusters";
 import { stationBySlug } from "@/data/stations";
+import { NextLink, NextView } from "./NextTrack";
 import "./cluster.css";
 
 /** まとめ記事・/dog/・トップに出す「テーマ別の記事の地図」。グループごとに子記事をカードで並べる */
@@ -51,34 +52,34 @@ export function ClusterNav({ slug }: { slug: string }) {
   }
   const others = cluster.groups.filter((g) => g.key !== group.key);
   return (
-    <section className="cl-nav" aria-label="同じテーマの記事">
+    <NextView className="cl-nav" label="同じテーマの記事" where="article_cluster" from={slug}>
       {siblings.length > 0 && (
         <>
           <h2>{nearStations ? "近くの駅で探す" : group.label}</h2>
           <ul className={siblings.length > 6 ? "cl-cards cl-cards-sm" : "cl-cards"}>
-            {siblings.map((c) => (
+            {siblings.map((c, i) => (
               <li key={c.slug}>
-                <Link href={`/articles/${c.slug}/`}><b>{c.short}</b>{c.n > 0 && <span className="num">{c.n}<small>店</small></span>}</Link>
+                <NextLink href={`/articles/${c.slug}/`} where="article_cluster" from={slug} axis={group.key} pos={i + 1}><b>{c.short}</b>{c.n > 0 && <span className="num">{c.n}<small>店</small></span>}</NextLink>
               </li>
             ))}
           </ul>
         </>
       )}
-      {nearStations && <p className="cl-more"><Link href={`/articles/${cluster.pillar}/#cl-${group.key}`}>ほかの駅もすべて見る →</Link></p>}
+      {nearStations && <p className="cl-more"><NextLink href={`/articles/${cluster.pillar}/#cl-${group.key}`} where="article_cluster" from={slug} axis="more" pos={1}>ほかの駅もすべて見る →</NextLink></p>}
       <h2>ほかの選び方</h2>
       <ul className="cl-chips">
-        {others.map((g) => {
+        {others.map((g, i) => {
           const first = groupCards(g)[0];
-          return first ? <li key={g.key}><Link href={`/articles/${cluster.pillar}/#cl-${g.key}`}>{g.label}</Link></li> : null;
+          return first ? <li key={g.key}><NextLink href={`/articles/${cluster.pillar}/#cl-${g.key}`} where="article_cluster" from={slug} axis={`other_${g.key}`} pos={i + 1}>{g.label}</NextLink></li> : null;
         })}
       </ul>
       {pillar && (
-        <Link href={`/articles/${pillar.slug}/`} className="cl-pillar">
+        <NextLink href={`/articles/${pillar.slug}/`} className="cl-pillar" where="article_cluster" from={slug} axis="pillar" pos={1}>
           <small>まとめ</small>
           <b>{cluster.name}をすべて見る</b>
           <span>{pillar.title.split("｜")[0]} →</span>
-        </Link>
+        </NextLink>
       )}
-    </section>
+    </NextView>
   );
 }
