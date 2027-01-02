@@ -39,10 +39,11 @@ export function DogMallFinder({ malls }: { malls: DogMall[] }) {
             <h3>{m.name}</h3>
             <p className="mall-pitch">{m.pitch}</p>
             <details className="mall-more">
-              <summary>犬連れのルールと設備を見る</summary>
+              <summary>ルール・設備・駐車場</summary>
               <ul className="mall-rules">
                 {m.rules.map((r) => <li key={r}>{r}</li>)}
               </ul>
+              {m.parking && <p className="mall-park"><i aria-hidden>P</i>{m.parking}</p>}
               {m.extras && (
                 <div className="mall-extras" aria-label="犬のための設備">
                   {m.extras.map((x) => <span key={x}>{x}</span>)}
@@ -53,7 +54,6 @@ export function DogMallFinder({ malls }: { malls: DogMall[] }) {
               <li><i aria-hidden>🍽️</i><span>{m.food}</span></li>
               {m.size && <li><i aria-hidden>📏</i><span>{m.size}</span></li>}
               <li><i aria-hidden>🚉</i><span>{m.access}</span></li>
-              {m.parking && <li><i aria-hidden className="p">P</i><span>{m.parking}</span></li>}
             </ul>
             <p className="mall-links">
               <a className="btn-main" href={m.petUrl} target="_blank" rel="noopener noreferrer">公式のペットのルール</a>

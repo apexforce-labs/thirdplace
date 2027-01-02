@@ -66,7 +66,7 @@ export default function DogMallPage() {
         </dl>
       </header>
       <DogMallFinder malls={dogMalls} />
-      <p className="mall-note">店ごとに入れるかは、各店の入口のステッカーで決まります。ここに書いたのは施設全体のルールです。出典は各施設の公式の「ペットをお連れのお客様へ」の案内で、{md(DOG_MALL_CHECKED)}に確認しました。ルールは変わることがあるので、行く前に「公式のペットのルール」を開いて確かめてください。</p>
+      <p className="mall-note">施設全体のルールです。店ごとの可否は入口のステッカーで決まります。各施設の公式の案内で{md(DOG_MALL_CHECKED)}に確認。行く前に「公式のペットのルール」も見てください。</p>
       <section className="mall-next" aria-label="犬とのお出かけ、ほかの行き先">
         <h2>犬とのお出かけ、ほかの行き先</h2>
         <ul>
