@@ -9,10 +9,13 @@ import { sbNewYear } from "./starbucksNewYear";
 import { renoirNewYear } from "./renoirNewYear";
 import { shareLoungeArticle } from "./shareLoungeArticle";
 import { longStayArticle } from "./longStayArticle";
+import { komedaAreaHrefs, komedaPowerArticles } from "./komedaPowerArticles";
+import { komedaStores } from "./komedaStores";
 
 const rawArticles: Article[] = [
   starbucksNewYearArticle,
   ...sbWardArticles,
+  ...komedaPowerArticles,
   renoirNewYearArticle,
   komedaNewYearArticle,
   shareLoungeArticle,
@@ -1201,6 +1204,7 @@ const rawArticles: Article[] = [
       { q: "コメダ珈琲のWi-Fiはどうやって使う？", a: "「Komeda_Wi-Fi」に、メールアドレスの登録かSNSアカウントの認証でつなぐ（公式の案内）。東京都では106店のうち103店の店舗情報にFree Wi-Fiの記載がある。店によっては「.FREE_Wi-Fi_PASSPORT_J」も使える。" },
     ],
     body: [
+      { h: `区・市から探す（1都3県でコンセントがある${komedaStores.filter((x) => x.power).length}店）`, komedaPower: { areaHref: komedaAreaHrefs } },
       { h: "コメダのコンセント", icon: "power", points: ["公式の案内では「お客様用コンセントをご用意しております。店舗により設置状況が異なります」", "公式の店舗情報で数えると、東京都は106店中94店、神奈川県は58店中45店に「電源」の記載がある（2026年12月28日時点）", "店舗情報に書かれているのは「電源」の有無だけ。席ごとの場所や数、USBポートの有無は書かれていない", "横浜西口北幸店・高田馬場駅前店のように、駅前でも電源の記載がない店がある"] },
       { h: "コメダのWi-Fi", icon: "wifi", points: ["「Komeda_Wi-Fi」は、メールアドレスの登録かSNSアカウントの認証で使える（公式の案内）", "東京都は106店中103店の店舗情報にFree Wi-Fiの記載がある", "池袋西口店などは「.FREE_Wi-Fi_PASSPORT_J」も使える", "使えるWi-Fiの種類は店ごとに違うので、公式の店舗情報で確認する"] },
       { h: "朝・夜の使いやすさ", icon: "clock", points: ["この記事の17店は、ほとんどが朝7:00から（新宿ファーストウエスト店は日祝8:00から）", "夜は23:00までの店が多い", "新宿靖国通り店：土日祝と祝前日は翌朝5:00まで（当面の営業時間）", "ダイワロイネットホテル東京京橋店：当面は21:30まで"] },
