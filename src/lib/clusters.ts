@@ -124,6 +124,7 @@ const WORK_GROUPS: ClusterGroup[] = [
       { slug: "kyotsu-test-venue-cafe-tokyo", short: "会場の近くで待つ" },
       { slug: "free-study-space-exam-tokyo", short: "無料の自習スペース" },
       { slug: "winter-break-study-cafe-tokyo", short: "年末年始の勉強場所" },
+      { slug: "famires-study-power-wifi", short: "ファミレス・マック" },
       { slug: "cafe-study-how-long", short: "カフェで何時間まで？" },
     ],
   },
