@@ -1986,3 +1986,34 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .article h1.art-h1 { word-break: auto-phrase; }
 .fam-glance td { word-break: auto-phrase; }
 .fam-glance td small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.35; font-weight: 500; color: var(--ink-2); }
+
+/* 駅ページの最初の画面「まず選ぶならこの3店」 */
+.quick-picks { margin: 10px 0 14px; }
+.quick-picks h2 { font-size: 17px; margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.quick-picks h2 small { font-size: 12px; font-weight: 400; color: var(--ink-3); }
+.quick-picks ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: qp; }
+.quick-picks li a { display: grid; gap: 4px; padding: 10px 12px 10px 40px; position: relative; border: 2px solid var(--hair); border-radius: var(--r); background: var(--bg); color: var(--ink); text-decoration: none; }
+.quick-picks li a::before { counter-increment: qp; content: counter(qp); position: absolute; left: 12px; top: 11px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.quick-picks li b { font-size: 15px; line-height: 1.35; }
+.quick-picks .qp-walk { font-size: 12.5px; color: var(--ink-2, var(--ink-3)); }
+.quick-picks .qp-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.quick-picks .qp-tags em { font-style: normal; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--tint); border: 1px solid var(--hair); }
+.quick-picks .qp-more { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 13px; }
+.quick-picks .qp-more a { font-weight: 700; }
+.quick-picks .qp-more span { color: var(--ink-3); font-size: 12px; }
+.all-shops-h { font-size: 17px; margin: 24px 0 10px; scroll-margin-top: 80px; }
+.station-compact { padding-top: 0; gap: 12px; }
+.station-compact > .crumbs { padding-top: 14px; margin-bottom: -8px; }
+.station-compact .station-head h1 { margin-top: 0; }
+.count-line { margin: 0; font-size: 13px; color: var(--ink-2, var(--ink-3)); }
+.count-line b { color: var(--ink); }
+.listing-filter.short-5 .listing-grid > li:nth-child(n+6) { display: none; }
+.show-all { margin-top: 10px; width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--bg); color: var(--ink); font-weight: 700; font-size: 15px; cursor: pointer; }
+.more-box { border: 2px solid var(--hair); border-radius: var(--r); padding: 0 12px; }
+.more-box > summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
+.more-box[open] { padding-bottom: 12px; }
+.faq-fold { display: grid; gap: 6px; }
+.faq-fold details { border-bottom: 1px solid var(--hair); }
+.faq-fold summary { padding: 10px 0; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.faq-fold .faq-a { padding: 0 0 12px; font-size: 14px; line-height: 1.7; }
+.answer-date-line { margin: 0; font-size: 11.5px; color: var(--ink-3); }
