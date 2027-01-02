@@ -7,7 +7,7 @@ import { stationBySlug } from "@/data/stations";
  * 書かれていないこと（静かさ・混み具合など）は答えに入れない。
  * 検索やAIアシスタントで多い「〜はどこ？」「何時から？」「駅から何分？」の形に合わせる。
  */
-export type Faq = { q: string; a: string };
+export type Faq = NonNullable<Article["faq"]>[number];
 
 const fact = (l: Listing, label: string) => l.facts.find((f) => f.label === label)?.value;
 const officialYes = (v?: string) => !!v && !/記載なし|紹介記事/.test(v);

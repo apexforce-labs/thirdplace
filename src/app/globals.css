@@ -1905,3 +1905,69 @@ html[data-section="dog"] .logo .cup-mark path[fill="#3b5bdb"], html[data-section
 .kmp-region > summary::after { content: "▾"; color: var(--ink-3); margin-left: 8px; }
 .kmp-region[open] > summary::after { content: "▴"; }
 .kmp-region[open] { padding-bottom: 8px; }
+
+/* ファミレス比較（famires-study-power-wifi）：チェーンのボタン → 押すと1枚の答え（押す前は比較表） → 店を探す */
+.article .fam-ask { margin: 12px 0 0; font-size: 13px; line-height: 1.5; font-weight: 700; color: var(--ink-2); }
+.fam-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 5px 0 0; scroll-margin-top: 76px; }
+.fam-tabs button { font: inherit; text-align: center; padding: 9px 2px 8px; border: 1.5px solid var(--edge); border-radius: 13px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.fam-tabs b { display: block; font-size: 15px; line-height: 1.35; white-space: nowrap; }
+.fam-tabs small { display: block; font-size: 11.5px; line-height: 1.4; font-weight: 600; color: #2d6e50; }
+.fam-tabs button[aria-pressed="true"] { background: #2d6e50; border-color: #2d6e50; color: #fff; }
+.fam-tabs button[aria-pressed="true"] small { color: #fff; }
+.fam-one { margin-top: 10px; border: 1.5px solid #2d6e50; border-radius: 16px; background: var(--surface); padding: 14px 14px 10px; }
+.fam-one[hidden] { display: none; }
+.article .fam-one h2 { margin: 0; padding: 0; border: 0; font-size: 18px; line-height: 1.4; }
+.article .fam-one .v { margin: 5px 0 0; font-size: 14.5px; line-height: 1.65; font-weight: 600; color: var(--ink); }
+.fam-one dl { margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fam-one dl > div { padding: 7px 9px 8px; border-radius: 10px; background: var(--tint); }
+.fam-one dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.fam-one dt { font-size: 11.5px; line-height: 1.4; font-weight: 700; color: var(--ink-2); }
+.fam-one dd { margin: 0; line-height: 1.4; }
+.fam-one dd b { display: block; font-size: 14.5px; word-break: auto-phrase; color: #1f5a40; }
+.fam-one dd b.q { color: var(--ink-2); font-weight: 600; }
+.fam-one dd small { display: block; font-size: 11.5px; line-height: 1.45; word-break: auto-phrase; color: var(--ink-2); }
+.fam-one .go { display: flex; gap: 8px; margin-top: 8px; }
+.fam-one .go > * { flex: 1; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 8px; font: inherit; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); cursor: pointer; }
+.fam-one .go > .main { flex: 1.7; background: var(--pink); border-color: var(--pink); color: #fff; }
+.article .fam-src { font-size: 12px; line-height: 1.7; margin: 8px 0 0; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 0 10px; }
+.fam-src a, .fam-findnote a { color: var(--pink); }
+.fam-findnote a { font-weight: 700; white-space: nowrap; }
+.fam-glance { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; margin: 8px 0 0; font-size: 12.5px; }
+.fam-glance th { font-weight: 700; color: var(--ink-2); padding: 4px 0; text-align: center; }
+.fam-glance th:first-child { width: 23%; text-align: left; }
+.fam-glance tbody th { color: var(--ink); font-size: 13px; word-break: keep-all; }
+.fam-glance td { text-align: center; line-height: 1.4; padding: 8px 3px; border-radius: 8px; height: 36px; font-weight: 700; }
+.fam-glance td.good { background: #d9efe3; color: #1f5a40; }
+.fam-glance td.ok { background: #f0f3f8; color: var(--ink); }
+.fam-glance td.none { color: var(--ink-3); font-weight: 500; }
+.article .fam-glnote { margin: 4px 0 0 !important; font-size: 12px !important; line-height: 1.6 !important; }
+.fam-glance td.line { background: none; text-align: left; font-weight: 500; color: var(--ink-2); padding-left: 8px; }
+.fam-find, #price { scroll-margin-top: 84px; }
+.fam-find .ny-h { margin-bottom: 10px; }
+.fam-chips { display: flex; gap: 6px; margin-top: 10px; }
+.fam-chips button { flex: 1; min-height: 40px; padding: 0 4px; font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ink); background: var(--surface); border: 1.5px solid var(--edge); border-radius: 999px; cursor: pointer; }
+.fam-chips button:only-child { flex: none; padding: 0 16px; }
+.fam-chips button[aria-pressed="true"] { background: #2d6e50; border-color: #2d6e50; color: #fff; }
+.article .fam-areas { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.fam-areas button { min-height: 36px; padding: 0 2px; font: inherit; font-weight: 700; color: var(--pink); background: none; border: 0; cursor: pointer; }
+.article .fam-findnote { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
+.fam-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.fam-list li { padding: 11px 0; border-top: 1px solid var(--hair); }
+.article .fam-list p { margin: 5px 0 0; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
+.article .fam-list p.o { margin: 0; }
+.fam-list i { display: inline-block; font-style: normal; font-size: 12px; line-height: 1.5; font-weight: 600; padding: 1px 7px; margin-left: 6px; border-radius: 6px; background: #e6f1fb; color: #1f5a96; }
+.fam-list i.q { background: #f4f1ee; color: var(--ink-2); font-weight: 500; }
+.fam-more { width: 100%; min-height: 44px; margin-top: 4px; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--tint); border: 0; border-radius: 12px; cursor: pointer; }
+.faq-table { width: 100%; border-collapse: collapse; margin: 0 0 10px; font-size: 14px; }
+.faq-table th, .faq-table td { padding: 7px 4px; text-align: right; border-bottom: 1px solid var(--hair); }
+.faq-table th:first-child { text-align: left; }
+.faq-table thead th { font-size: 12.5px; color: var(--ink-3); }
+@media (min-width: 720px) { .fam-tabs { grid-template-columns: repeat(6, 1fr); } }
+
+/* 記事の題名の上の余白を詰める（最初の画面で答えまで見えるように） */
+.article { padding-top: 4px; }
+.article .crumbs { padding-top: 10px; }
+.article h1.art-h1 { margin-top: 6px; }
+.article h1.art-h1 { word-break: auto-phrase; }
+.fam-glance td { word-break: auto-phrase; }
+.fam-glance td small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.35; font-weight: 500; color: var(--ink-2); }
