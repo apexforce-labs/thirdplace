@@ -146,3 +146,7 @@ export function WorkCountLine({ items }: { items: Listing[] }) {
   const s = workStats(items);
   return <p className="count-line">{s.n}店のうち、公式に<b>電源あり{s.power}店</b>・<b>Wi-Fiあり{s.wifi}店</b>・22時以降も開く{s.late}店</p>;
 }
+
+/** 電源とWi-Fiの両方が公式にある店 → どちらか → どちらもなし の順。同じ段では駅に近い順 */
+export const sortByPowerWifi = (items: Listing[], at: { lat: number; lng: number }) =>
+  items.map((l) => ({ l, d: meters(at, l), k: (hasPower(l) ? 0 : 1) + (hasWifi(l) ? 0 : 1) })).sort((a, b) => a.k - b.k || a.d - b.d).map((x) => x.l);

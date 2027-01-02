@@ -17,7 +17,7 @@ import { isIndie, powerInfo, wifiInfo } from "@/lib/keyinfo";
 import { DOG_GROUPS } from "@/lib/dog";
 import { listingsByStation, stationSlugsFor } from "@/data/listings";
 import { articles } from "@/data/articles";
-import { QUICK_PICK_STATIONS, WorkPicks, WorkCountLine, WorkQuickPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
+import { QUICK_PICK_STATIONS, sortByPowerWifi, WorkPicks, WorkCountLine, WorkQuickPicks, WorkStats, WorkTable, WorkTopicChips } from "@/components/WorkStationGuide";
 import { topicItems, topicsForStation } from "@/data/workTopics";
 import { workDescription, WORK_KW_TEST_STATIONS } from "@/lib/workSeo";
 import { stationWorkFaq } from "@/lib/workFaq";
@@ -91,7 +91,7 @@ export default async function Page({ params }: { params: Params }) {
   // 犬と行くは「店内OK → テラスのみ → 要確認」の順に並べ、見出しで分ける
   const groups = p.slug === "dog"
     ? DOG_GROUPS.map((g) => ({ ...g, items: raw.filter((l) => l.dog?.where === g.where) })).filter((g) => g.items.length > 0)
-    : [{ where: null, title: "", lead: "", items: raw }];
+    : [{ where: null, title: "", lead: "", items: QUICK_PICK_STATIONS.has(st.slug) ? sortByPowerWifi(raw, st) : raw }];
   const items = groups.flatMap((g) => g.items);
   const flags = items.map((l) => ({ power: ["yes", "some"].includes(powerInfo(l).level), wifi: wifiInfo(l).level === "yes", indie: isIndie(l) }));
   const isWork = p.slug === "work";
